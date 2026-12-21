@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The 04:00 AM Chronicles: City of the Last Train (36-Node RPG Novel)</title>
+<style>
+  :root {
+    --bg: #060914; --paper: #101528; --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55; --mint: #7dffb3;
+    --ink: #eef3ff; --prose: #dae2fa; --muted: #8a99bc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #192146 0%, #060914 60%);
+    color: var(--ink);
+    font-family: ui-serif, Georgia, "Hiragino Mincho ProN", serif;
+    padding: 18px 18px 70px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 13px 18px; border-radius: 16px; margin-bottom: 16px;
+    background: rgba(12,16,32,0.92); border: 1px solid rgba(110,243,255,0.25);
+    font-family: ui-sans-serif, -apple-system, sans-serif;
+  }
+  h1 { font-size: 17px; color: var(--amber); font-weight: 900; letter-spacing: 0.5px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+    padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+  .pill:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .hud {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
+    font-family: ui-monospace, monospace;
+  }
+  @media (max-width: 620px) { .hud { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: rgba(14,19,38,0.88); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 9px 12px; display: flex; justify-content: space-between; font-size: 13px;
+  }
+  .inv-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px;
+    padding: 9px 14px; border-radius: 12px; background: rgba(255,255,255,0.035);
+    border: 1px dashed rgba(110,243,255,0.25); font-family: ui-sans-serif, sans-serif; font-size: 12px;
+  }
+  .item-tag {
+    background: rgba(110,243,255,0.14); color: var(--cyan); border: 1px solid rgba(110,243,255,0.4);
+    padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 11.5px;
+  }
+
+  .card {
+    background: var(--paper); border: 1px solid rgba(110,243,255,0.22);
+    border-radius: 20px; padding: 30px 34px; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  }
+  @media (max-width: 600px) { .card { padding: 20px 18px; } }
+  .kicker { font-family: ui-monospace, monospace; font-size: 12px; color: var(--pink); letter-spacing: 1.5px; font-weight: 800; }
+  .title { font-size: 28px; color: #fff6e6; margin: 5px 0 4px; }
+  .loc { font-family: ui-sans-serif, sans-serif; font-size: 13px; color: var(--cyan); margin-bottom: 20px; }
+  .prose p { font-size: 17px; line-height: 1.85; color: var(--prose); margin-bottom: 16px; }
+  .prose p:first-child::first-letter {
+    float: left; font-size: 50px; line-height: 0.86; padding-right: 10px; padding-top: 5px;
+    color: var(--amber); font-weight: 900;
+  }
+  .choices { display: flex; flex-direction: column; gap: 10px; margin-top: 26px; font-family: ui-sans-serif, sans-serif; }
+  .ch-btn {
+    text-align: left; background: rgba(110,243,255,0.08); color: var(--ink);
+    border: 1.5px solid rgba(110,243,255,0.32); border-radius: 13px; padding: 14px 18px;
+    font-size: 14.5px; font-weight: 700; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    transition: all .14s;
+  }
+  .ch-btn:hover:not(:disabled) { background: rgba(110,243,255,0.18); transform: translateX(4px); border-color: var(--amber); }
+  .ch-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .ch-meta { font-family: ui-monospace, monospace; font-size: 11px; color: var(--amber); white-space: nowrap; }
+
+  .end-banner {
+    margin-top: 22px; padding: 18px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(125,255,179,0.14), rgba(110,243,255,0.1));
+    border: 1.5px solid var(--mint); font-family: ui-sans-serif, sans-serif;
+  }
+  .trophies { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tr-chip {
+    padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-family: ui-monospace, monospace;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: var(--muted);
+  }
+  .tr-chip.got { border-color: var(--mint); color: var(--mint); background: rgba(125,255,179,0.14); font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📖 THE 04:00 AM CHRONICLES: CITY OF THE LAST TRAIN</h1>
+    <div class="pills">
+      <button class="pill" id="restartBtn">↻ New Journey</button>
+      <span class="pill" id="endCount">🏆 Endings: 0 / 6</span>
+      <a class="pill" href="./arena.html">⚖️ Debate Arena</a>
+      <a class="pill" href="./index.html">🌙 Hallway</a>
+    </div>
+  </header>
+
+  <div class="hud">
+    <div class="stat"><span>🌙 Moonlight</span><strong id="stMoon" style="color:var(--cyan)">3</strong></div>
+    <div class="stat"><span>☕ Caffeine</span><strong id="stCaf" style="color:var(--amber)">4</strong></div>
+    <div class="stat"><span>💴 Yen</span><strong id="stYen" style="color:var(--mint)">¥1000</strong></div>
+    <div class="stat"><span>🐾 Cat Trust</span><strong id="stCat" style="color:var(--pink)">2</strong></div>
+  </div>
+  <div class="inv-bar">
+    <strong style="color:var(--muted)">🎒 POCKETS:</strong>
+    <span id="invSlots" style="color:var(--muted)">Silver-Edged 04:04 Ticket Stub</span>
+  </div>
+
+  <main class="card" id="stage">Opening the timetable of impossible departures...</main>
+</div>
+
+<script>
+let DATA = null;
+let curId = "N01";
+let st = { moon: 3, caf: 4, yen: 1000, cat: 2 };
+let inv = new Set();
+let trail = ["N01"];
+let foundEnds = new Set(JSON.parse(localStorage.getItem("chronicles_endings") || "[]"));
+
+function esc(s) { return String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+
+function updateHud() {
+  document.getElementById("stMoon").textContent = st.moon;
+  document.getElementById("stCaf").textContent = st.caf;
+  document.getElementById("stYen").textContent = "¥" + st.yen;
+  document.getElementById("stCat").textContent = st.cat;
+  document.getElementById("endCount").textContent = `🏆 Endings: ${foundEnds.size} / 6`;
+  const items = ["Silver-Edged 04:04 Ticket", ...inv];
+  document.getElementById("invSlots").innerHTML = items.map(x => `<span class="item-tag">${esc(x)}</span>`).join("");
+}
+
+function renderNode() {
+  const n = DATA.nodes[curId];
+  if (!n) return;
+  if (n.is_ending) {
+    foundEnds.add(n.id);
+    localStorage.setItem("chronicles_endings", JSON.stringify([...foundEnds]));
+  }
+  updateHud();
+  const paras = String(n.prose || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
+
+  let footer = "";
+  if (n.is_ending) {
+    const allEnds = ["END1","END2","END3","END4","END5","END6"];
+    footer = `
+      <div class="end-banner">
+        <div style="font-weight:900;font-size:16px;color:var(--mint)">✨ ${esc(n.act)} UNLOCKED — ${esc(n.title)}!</div>
+        <div style="font-size:13px;color:#d6f5e6;margin-top:4px">Journey length: ${trail.length} stops · Discovered ${foundEnds.size} of 6 mythic dawn endings.</div>
+        <div class="trophies">
+          ${allEnds.map(eid => `<span class="tr-chip ${foundEnds.has(eid)?"got":""}">${eid}: ${foundEnds.has(eid)?esc(DATA.nodes[eid].title):"???"}</span>`).join("")}
+        </div>
+        <div style="margin-top:14px"><button class="pill" id="againBtn" style="background:var(--mint);color:#04120a;font-weight:800">🚂 Ride Another 04:00 AM Branch</button></div>
+      </div>
+    `;
+  } else {
+    footer = `<div class="choices">` + n.choices.map((c, i) => {
+      const locked = c.req && !inv.has(c.req);
+      const tag = locked ? `🔒 Needs ${c.req}` : (c.give ? `✨ +${c.give}` : "→");
+      return `<button class="ch-btn" data-ci="${i}" ${locked ? "disabled" : ""}>
+        <span>${esc(c.label)}</span>
+        <span class="ch-meta">${esc(tag)}</span>
+      </button>`;
+    }).join("") + `</div>`;
+  }
+
+  document.getElementById("stage").innerHTML = `
+    <div class="kicker">${esc(n.act)} · NODE ${n.id}</div>
+    <h2 class="title">${esc(n.title)}</h2>
+    <div class="loc">📍 ${esc(n.location)}</div>
+    <article class="prose">${paras}</article>
+    ${footer}
+  `;
+
+  document.querySelectorAll(".ch-btn").forEach(b => {
+    b.onclick = () => {
+      const c = n.choices[Number(b.dataset.ci)];
+      const d = c.delta || {};
+      st.moon += (d.moon || 0); st.caf += (d.caf || 0); st.yen += (d.yen || 0); st.cat += (d.cat || 0);
+      if (c.give) inv.add(c.give);
+      curId = c.next;
+      trail.push(curId);
+      renderNode();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    };
+  });
+  const ag = document.getElementById("againBtn");
+  if (ag) ag.onclick = resetRun;
+}
+
+function resetRun() {
+  curId = "N01"; st = { moon: 3, caf: 4, yen: 1000, cat: 2 }; inv.clear(); trail = ["N01"];
+  renderNode(); window.scrollTo({top: 0, behavior: "smooth"});
+}
+document.getElementById("restartBtn").onclick = resetRun;
+
+(async () => {
+  for (const url of ["/chronicles/chronicles_data.json", "./data/chronicles_data.json"]) {
+    try { const r = await fetch(url); if (r.ok) { DATA = await r.json(); break; } } catch(_) {}
+  }
+  if (!DATA) return;
+  renderNode();
+})();
+</script>
+</body>
+</html>

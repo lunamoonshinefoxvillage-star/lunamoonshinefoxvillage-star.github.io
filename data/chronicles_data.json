@@ -1,0 +1,969 @@
+{
+  "title": "The 04:00 AM Chronicles: City of the Last Train",
+  "generated_at": "2026-12-21 05:58:39",
+  "node_count": 36,
+  "total_words": 14121,
+  "reachable_endings": 6,
+  "start_id": "N01",
+  "nodes": {
+    "N08": {
+      "id": "N08",
+      "act": "ACT I · 04:14 AM",
+      "location": "Midnight Kissa 404 Basement",
+      "title": "Siphon Coffee & Vinyl Crackle",
+      "is_ending": false,
+      "words": 386,
+      "prose": "The stairs down to Kissa 404 descend like a polite apology, and by the time you reach the basement your shoes have forgotten what rain sounds like. Cedar smoke curls from a small brass burner nobody remembers lighting. Bill Evans is already playing — \"Waltz for Debby,\" maybe, or the ghost of it — leaking from a speaker cabinet older than your grandmother's regrets. The vinyl crackles between notes like a fireplace that went to art school. You exhale, and the smoke politely rearranges itself around your face, because even the air here has manners.\n\nMaster Ken is behind the counter doing nothing with the intensity of a man defusing a bomb. He does not ask what you want. Nobody here asks what you want; asking would imply you might not know, and that would be rude. He lifts a glass carafe from the siphon, ruby-black and breathing steam, and slides it across the counter with the precision of a man who has measured grief and caffeine on the same scale. \"Bill,\" he says, by way of explanation, though the record explains itself better. The cup is warm in your hands before you've decided to be thankful.\n\nYou sit on a stool that creaks in B-flat, which seems intentional. Somewhere above you, Tokyo is pretending to sleep — taxis sighing, a convenience store humming its one eternal fluorescent hymn, a salaryman somewhere dreaming of spreadsheets. Down here, time is measured in side A and side B. The coffee tastes like dark chocolate that attended a seminar on patience. The cedar smoke keeps drifting, arranging itself into faint shapes: a cat, a question mark, possibly the outline of a man who used to be very handsome and is now mostly jazz.\n\nA woman in the corner turns a page of a book she isn't reading. The record ends, and for one suspended second the basement holds its breath — then Bill Evans begins again, because in this place endings are just intermissions with better lighting. You sip. Master Ken wipes a glass that is already clean. The clock above the counter reads 04:14, as it has read for what might be years. You understand, with the quiet certainty of strong coffee, that you are not a customer here. You are simply someone the night decided to keep.",
+      "choices": [
+        {
+          "label": "Drink the siphon coffee and listen to Booth #2",
+          "next": "N11",
+          "delta": {
+            "caf": 3,
+            "yen": -200
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Follow the lantern moth sneaking out the back alley",
+          "next": "N14",
+          "delta": {
+            "moon": 2
+          },
+          "give": "Brass Cello Key",
+          "req": null
+        }
+      ]
+    },
+    "N07": {
+      "id": "N07",
+      "act": "ACT I · 04:12 AM",
+      "location": "Shadow Platform 4:04",
+      "title": "The City Where Streetlights Bleed",
+      "is_ending": false,
+      "words": 376,
+      "prose": "You shoulder the vending machine’s shadow the way your grandmother might nudge a temple door: politely, but with intent. The fluorescent hum swallows your elbow, the cola cans applaud once from inside their lit coffin, and the sidewalk forgets which side of gravity it prefers. For one absurd second you are a hanging coin in a train station vending slot, waiting to be chosen by a thirsty god. Then the shadow exhales, and down becomes sideways.\n\nYou land on Shadow Platform 4:04 with your shoes pointing at a Tokyo that has been hung from the ceiling like wet laundry. Above you—below you, the sign helpfully insists—the city drips amber from its streetlights; each lamp weeps a slow, copper tear that falls upward into a dark harbor of rooftops. Your tie, if you had one, would stand at attention. Your stomach files a formal complaint. The platform smells of rain on warm vinyl, ozone, old sesame oil from a shuttered cart, and the faint sweet dust of midnight trains that never run.\n\nClocks everywhere tick backward with impeccable manners. A departure board unflips its letters: SHINJUKU, then UNJUKIHNS, then a apology in kana. Minute hands stroll from twelve to eleven as if nostalgia were a timetable. Somewhere a whistle apologizes in reverse; somewhere a pigeon walks backward through its own coo. The 04:00 crowd is thin and luminous: a salaryman made of folded newspaper, a grandmother knitting starlight, a conductor with moth-soft cuffs who punches your ticket with a silver moon and mutters, “Mind the gap between almost and again.”\n\nThe wonder is warm, not sugary. A paper umbrella opens by itself over your head, though the rain is falling toward the sky. You laugh before you can be embarrassed, and the echo returns as applause from polite vending machines. A voice like cinnamon in a radio asks whether you’ll board the train that arrives before it leaves, or simply stand there being spectacularly late in both directions. Your pocket grows heavier—one coin, one key, one impossible extra minute pulsing like a firefly. Tokyo beneath/above you glitters with leaking light, patient as a secret. You take the first step toward the yellow line, because missing this would be rude, and anyway, you were never really on time.",
+      "choices": [
+        {
+          "label": "Trade your Blank Token to the Origami Archivist",
+          "next": "N13",
+          "delta": {
+            "moon": 3
+          },
+          "give": "06:27 Split Ticket",
+          "req": "Blank Token"
+        },
+        {
+          "label": "Sprint back toward the sound of jazz piano",
+          "next": "N08",
+          "delta": {
+            "caf": -1,
+            "moon": 1
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N03": {
+      "id": "N03",
+      "act": "ACT I · 04:05 AM",
+      "location": "Shimokitazawa Alley",
+      "title": "JIHANKI-404 Winks Twice",
+      "is_ending": false,
+      "words": 402,
+      "prose": "You notice the hum before you notice the light: a low, refrigerated B-flat trembling under the alley’s dead neon, somewhere between the ramen vent exhaling garlic ghosts and the shuttered live-house promising tomorrow with peeling tape. Rain has left the pavement polished to black glass; your sneakers squeak like apologetic mice. Shimokitazawa at 04:05 is all aftermath and rehearsal—bicycle bells asleep, vending-machine glow pooling on cans of green tea, one paper crane taped inside a laundromat window, still pretending to be art. Then JIHANKI-404, the ancient drink dispenser wedged beside a karaoke den’s sighing door, winks twice. Not its display. Its little round inspection screw, perhaps, or the reflection in the cold glass making your own face blink slower than usual. Dry humor says you need sleep. Warmer wonder says sleep can wait; it has excellent timing but poor manners.\n\nThe machine hums on, tuned with absurd devotion, and between HOT and COLD—those two loyal buttons for coffee that tastes like a warm apology and chilled oolong bitter as unfinished errands—there is a third key. Unlabeled. Blank as a polite lie. It flickers with a soft amber pulse, not advertising anything, merely insisting. You lean closer; your breath fogs the acrylic. Behind the plastic, no coil, no can, just darkness arranged with suspicious tidiness, like a hotel room left ready for someone who never checks in. The button is warm. You test it with the back of one finger because touching wonder directly feels like clapping for an orchestra before it plays. It feels like sunlight kept in a pocket, like a coin from a country that only exists while you’re thirsty.\n\nA can rattles somewhere deep inside, choosing its moment. You think of the rules: no refunds after dawn, no miracles before first train, no trusting appliances that harmonize. Yet B-flat is the key cats supposedly disdain and jazz musicians forgive; it is the note of held breath, of doors almost opening. The blank button flashes again—twice, coy as a lighthouse with a crush. You have exactly enough yen for one decision: press, pretend you saw nothing, or ask the machine if it validates feelings. Behind you, Tokyo loosens its tie; somewhere a crow practices democracy. The hum steadies, waiting. The alley smells of rain, sesame oil, and possibility with loose change in its pocket. Your hand hovers, traitorously brave, while JIHANKI-404 glows like a small sun that has learned manners.",
+      "choices": [
+        {
+          "label": "Press the forbidden blank button at 04:04",
+          "next": "N07",
+          "delta": {
+            "moon": 3,
+            "caf": 1
+          },
+          "give": "Blank Token",
+          "req": null
+        },
+        {
+          "label": "Argue with the machine about your change",
+          "next": "N05",
+          "delta": {
+            "yen": 200,
+            "cat": 1
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N01": {
+      "id": "N01",
+      "act": "ACT I · 04:01 AM",
+      "location": "Shinjuku West Rain Awning",
+      "title": "The Ticket That Shouldn't Exist",
+      "is_ending": false,
+      "words": 353,
+      "prose": "You wake to the smell of rain negotiating with hot asphalt, though nothing has been hot since noon and the rain is technically still deciding whether to fall. The bench under the Shinjuku west exit awning is wet in a way that suggests the night has personally wiped its feet on it. Your left shoe has vanished into a puddle of impossible clarity; your right shoe remains, which feels less like luck and more like a verdict. Above the shuttered taxi rank, the neon bleeds pink into the drizzle, and somewhere a vending machine hums like a small, loyal god.\n\nIn your fingers is a ticket. Silver-edged, warm as if recently held, stamped in violet ink: 04:04 AM. Not 04:01, which is what your phone insists the world is doing, but 04:04, which is apparently what some better-informed part of the city prefers. The paper is dry. Obviously. Dry paper in a drowned hour is the sort of thing Tokyo does when it wants you to stop asking reasonable questions and start checking your pockets for other miracles.\n\nThe cat is blue-eyed and stray in the way expensive perfume is stray: technically unaffiliated, spiritually inevitable. It sits beneath the awning’s copper lip, tail wrapped like a comma, staring at your sneakers with the stern patience of a station master who has seen your platform, your destination, and your questionable life choices all at once. When you whisper, “You’re joking,” it blinks once, slowly, which in cat is either contempt or boarding instructions.\n\nRain stipples the awning. Your ticket corners catch the neon and throw it back in miniature constellations. The city hums its fluorescent psalm; somewhere a last train sighs through underground dark, carrying strangers toward ordinary mornings. You could stand. You could run. You could fold the ticket into your pocket and let the night make its point later. The cat rises, shakes one paw free of destiny, and begins to walk—not away, exactly, but ahead—leaving a single dry pawprint on the wet concrete, silver-edged at the toes, as if the 04:04 AM belongs to whoever dares keep time with a cat.",
+      "choices": [
+        {
+          "label": "Follow the stray cat into the maintenance stair",
+          "next": "N02",
+          "delta": {
+            "cat": 2,
+            "moon": 1
+          },
+          "give": "Silver Bell",
+          "req": null
+        },
+        {
+          "label": "Buy a scalding corn potage from glowing JIHANKI-404",
+          "next": "N03",
+          "delta": {
+            "yen": -130,
+            "caf": 2
+          },
+          "give": "Warm Corn Can",
+          "req": null
+        },
+        {
+          "label": "Descend straight toward Track Zero's humming turnstile",
+          "next": "N04",
+          "delta": {
+            "moon": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N05": {
+      "id": "N05",
+      "act": "ACT I · 04:10 AM",
+      "location": "Moon Rabbit's 04:00 Bakery",
+      "title": "Flour Storm Behind the Counter",
+      "is_ending": false,
+      "words": 392,
+      "prose": "The bell above Moon Rabbit’s 04:00 Bakery gives a sleepy, sugared ding as you slip inside, and the first thing that hits you is weather: flour hangs in the lamplight like a pale Tokyo fog, settling on your sleeves, your lashes, the chrome snout of the cash register. Every oven is glowing amber at once, and behind the counter Usagi—twelve hours into a night spent negotiating with yeast—is pulling melonpan from the racks in swift, furious waves. Three hundred of them. Steaming, scored, golden as little suns. “Mind the storm,” he says without turning, ears flattened by concentration, apron freckled white to the elbows.\n\nThe argument is being conducted at full volume with a golden koi in a brass submarine cap, suspended in a bucket of moonlit water on the flour bin. The koi—Captain Nishikigoi, according to the tiny brass nameplate—is insisting the dough has risen according to tide tables. Usagi insists tide tables do not apply to crumb. “The Pacific does not proof my bread,” he says, tongs raised like a general’s baton. The koi circles once, slowly, with the dignity of a vessel that has seen harbors you’ll never afford, and replies, bubbles ticking against brass, that all bread is an inland sea with opinions.\n\nYou’re handed a tray before you can protest. The buns are warm enough to make your palms believe in summer, each crown crosshatched and crackling faintly as they cool. Usagi works like a soft storm front—slide, tap, stack, rotate—while Captain floats beside him offering maritime criticisms: the crust wants salt; the butter wants patience; the city wants feeding. When one bun leans too close to the edge, you catch it automatically, and the bakery falls quiet for half a second. Usagi looks at you, flour ghosting his cheekbones, and says, “Good hands. You can stay.” Captain says, “The ship accepts your service,” which is probably the same thing in koi.\n\nOutside, the last delivery moped coughs awake across the alley; inside, the flour settles in golden constellations. Usagi slides the three-hundredth melonpan onto the cooling rack with the flourish of a man laying down a winning tile, and Captain’s submarine cap glints like a tiny harvest moon. For one luminous minute, the whole bakery smells of caramelized sugar, yeast, rain-washed asphalt, and improbable courage—proof that even at 04:10, Tokyo wakes gently if somebody feeds it.",
+      "choices": [
+        {
+          "label": "Help Usagi load melonpan onto the milk freight car",
+          "next": "N09",
+          "delta": {
+            "yen": 300,
+            "cat": 1
+          },
+          "give": "Warm Corn Can",
+          "req": null
+        },
+        {
+          "label": "Ask Captain Kuroha about his underground submarine line",
+          "next": "N10",
+          "delta": {
+            "moon": 2
+          },
+          "give": "Brass Cello Key",
+          "req": null
+        }
+      ]
+    },
+    "N04": {
+      "id": "N04",
+      "act": "ACT I · 04:06 AM",
+      "location": "Tokyo Station Track Zero",
+      "title": "The Turnstile That Eats Regrets",
+      "is_ending": false,
+      "words": 418,
+      "prose": "You find Track Zero by following the smell of rain on iron, which Tokyo Station usually keeps hidden behind the polite perfume of convenience stores. At 04:06 AM the platforms are a held breath; vending machines glow like little confession booths, and the mist arrives silver enough to make even the rats look employed. In the middle of it stands an iron turnstile, older than the timetable, blackened at the joints, with a small round hole where a card should go and a belly that clunks when it swallows. Beside it waits a tengu in a stationmaster’s cap, red-faced and deeply unimpressed, his long nose shining with condensation, brass ticket clippers hanging from one thumb like a bored violinist’s bow.\n\n“Card,” he yawns, not looking up. “Or remorse. We accept both, though remorse is harder to read after midnight.” You pat your pockets and produce a commuter pass bent from years of being rushed through gates, plus one apology you never sent to a sister in Sendai. The tengu sniffs the air, nostrils flaring like bellows. “Mmm. Cinnamon, diesel, unsaid things. Good. Insert slowly.” The turnstile leans closer with a courteous iron groan. You feed the card through; the machine chimes, then hiccups, then murmurs in a voice like a vending machine dreaming: “Regret located: platform, 2011, the train you boarded because you were afraid to stay.”\n\nYou say, “That was one train.” The tengu punches the air twice, clip-clip, as if stamping your objection. “All trains are one train if you keep riding them.” He opens the turnstile’s brass mouth with the clippers; inside it is warm, lined with old moonlight and the soft dark of ticket stubs from strangers who also almost went home. Something in you loosens—not pain exactly, but the heavy coat regret wears to disguise itself as personality. The mist curls around your ankles, smelling of cedar and station grease. Somewhere beyond the pillars, a first express sighs awake.\n\n“Passage,” the tengu announces, punching your ticket with ceremony and zero enthusiasm. “One regret, gently eaten. Do not order seconds before dawn; the iron gets sentimental.” The turnstile clicks open and the track beyond is not quite empty: rails shine toward a horizon the color of pearl, and for one impossible second every missed goodbye in the city lifts its face to the mist. You step through lighter by exactly one haunting, carrying only the ordinary courage of a person who still has to buy coffee. Behind you, brass clippers whisper, “Next regret, please.”",
+      "choices": [
+        {
+          "label": "Slide your strange 04:04 ticket into the slot",
+          "next": "N06",
+          "delta": {
+            "moon": 2
+          },
+          "give": "06:27 Split Ticket",
+          "req": null
+        },
+        {
+          "label": "Duck sideways toward the distant jazz bassline",
+          "next": "N08",
+          "delta": {
+            "caf": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N02": {
+      "id": "N02",
+      "act": "ACT I · 04:05 AM",
+      "location": "Hidden Cedar Stairwell",
+      "title": "The Cat With the Ribbon Bell",
+      "is_ending": false,
+      "words": 365,
+      "prose": "At 04:05 AM the rain has refined itself into a silver dust, and the hidden cedar stairwell behind Shinjuku’s least respectable vending machine smells of wet bark and old incense. You are holding your convenience-store onigiri like a passport to nowhere when the cat appears: tuxedo-black, round-cheeked, with a red ribbon at its throat and a little brass bell that rings in the exact key of a train announcement apologizing for delays. It does not beg. Begging would be tacky. It simply looks at you with the calm authority of a middle manager who has already seen your paperwork.\n\nIt turns, tail lifted like a question mark that knows the answer, and pads toward a door stenciled STAFF ONLY in the kind of font used by places where the tea is serious and the consequences are unspecified. You say, “That’s not for the public.” The bell goes tink. The cat looks back. Somehow this is worse than being argued with; cats never explain, which makes them devastating in negotiations. The lock sighs open—old brass, well-oiled, faintly warm—as if the building recognized the ribbon, or the hour, or the sheer inevitability of you.\n\nInside is a hallway that should not fit beneath the city and yet does, comfortably, like a secret kept by good carpenters. Cedar boards glow amber under paper lanterns; rain ticks gently against a high lattice roof; the air is roasted hojicha and damp stone, slightly sweet, smoke-dry, with a thread of cinnamon nobody admits to adding. Your shoes soften on tatami runners. Somewhere a kettle exhales. Somewhere, impossibly, a distant shamisen clears its throat and decides not to perform.\n\nThe cat waits at the far end, bell hushed, face lifted toward a doorway leaking golden steam. Tokyo hums beyond the walls—last trains, first delivery trucks, salarymen dreaming of better excuses—but in here everything is hushed and deliberate, as if the night has a staff entrance and you have accidentally been added to payroll. You lower the onigiri, because some thresholds require both hands free and one dignity surrendered. The ribbon catches the light. The bell barely breathes. You follow, hungry for explanations, which is how all sensible people get into magical administration.",
+      "choices": [
+        {
+          "label": "Offer the cat half your pocket biscuit",
+          "next": "N05",
+          "delta": {
+            "cat": 3
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Ask where the 04:04 AM train actually goes",
+          "next": "N06",
+          "delta": {
+            "moon": 2
+          },
+          "give": "Chrome Cassette",
+          "req": null
+        }
+      ]
+    },
+    "N06": {
+      "id": "N06",
+      "act": "ACT I · 04:11 AM",
+      "location": "Platform 404.8 FM",
+      "title": "Pirate Radio on the Wet Pier",
+      "is_ending": false,
+      "words": 316,
+      "prose": "You find Platform 404.8 FM by following the rain to the edge of Tokyo, where the pier pretends not to exist and the water keeps excellent minutes. A hand-painted sign reads OUT OF SERVICE in three languages and one opinion. A vending machine hums beside a vending machine-shaped absence, dispensing nothing with great professionalism. Somewhere beneath your shoes, the bay edits its black silk with neon punctuation: conbini signs, tower cranes, the green blink of a buoy that knows the Morse for “almost morning.”\n\nSuzu sits cross-legged beside a reel-to-reel deck, serene as a tollbooth angel, bare feet tucked under her like she was assembled from warm static and patience. The reels turn with a hush. Two brass lamps burn amber against the drizzle, and every note leaks outward—soft kicks, brushed snares, a piano with its sleeves rolled up—straight into the rain. Not over speakers. Into it. The droplets carry the beat upward in shining dotted lines, and the water repeats it back, slightly drunk, slightly on key.\n\n“Is this legal?” you ask.\n\nSuzu does not look up. “Platform 404.8 broadcasts under the Ministry of Lost Frequencies,” she says. “Very strict. No ads. Only weather, apologies, and lo-fi beats to study the void by.” She taps the VU meter; it shivers like a cat considering surrender. “The trains listen. Ships pretend not to. Tokyo pretends not to be listening too.”\n\nA lo-fi chord arrives soft as steam on glasses. Across the harbor, a crane freezes mid-lift, not from failure but courtesy. Somewhere a salaryman’s umbrella slows its patter to the tempo. The rain becomes a crowd—polite, translucent, unwilling to leave after the encore begins. Suzu finally smiles, offering you a chipped headphone cup the way one offers tea to a ghost. Far down the tracks, a train that is not on any map exhales behind the fog, ready to arrive at the exact frequency of almost.",
+      "choices": [
+        {
+          "label": "Hand Suzu a tape and request a song for lost travelers",
+          "next": "N11",
+          "delta": {
+            "cat": 2,
+            "moon": 2
+          },
+          "give": "Chrome Cassette",
+          "req": null
+        },
+        {
+          "label": "Hop aboard the waiting Sleeper Car #4 before the bell",
+          "next": "N12",
+          "delta": {
+            "caf": 1
+          },
+          "give": "06:27 Split Ticket",
+          "req": null
+        }
+      ]
+    },
+    "N13": {
+      "id": "N13",
+      "act": "ACT II · 04:26 AM",
+      "location": "Nara Paper-Crane Vault",
+      "title": "A Thousand Unsent Apologies",
+      "is_ending": false,
+      "words": 281,
+      "prose": "You stand in the vault with Orizuru, and the shelves rise out of sight like a paper forest that has forgotten it was ever flat. Three thousand cranes — maybe four, maybe five, the count is never exact because they fold themselves overnight and you can't blame a crane for that — line the walls in rows of white, pale indigo, one stubborn saffron that Orizuru refuses to explain. The air tastes like the inside of a stationery shop, that dry vanilla-and-ink smell, and each crane hums a single syllable at a frequency just below comprehension.\n\nOrizuru is shorter than you expected for someone who has been doing this for sixty-one years. She wears a corduroy jacket the color of weak tea and her fingers are permanently creased from folding, the knuckles swollen like overripe plums. She doesn't introduce herself. She simply lifts one crane from the third shelf — the one that whispers *I'm sorry* in a voice like a vending machine rejecting a 500-yen coin — and tucks it behind your ear. \"That one's been waiting since 2003,\" she says, as if mentioning a dent in a car door. \"It was meant for a man at the Shibuya crossing who never made it to the other side. Not dead. Just... late.\"\n\nYou try not to laugh. It's harder than it should be, because the saffron crane on the far shelf is looking directly at you, and its whisper is so quiet you have to tilt your head like a dog hearing a frequency it can't name. Orizuru watches you struggle with it the way a cat watches a beetle. \"Everyone gets one eventually,\" she says. \"The vault only grows.\"",
+      "choices": [
+        {
+          "label": "Fold your own paper crane and release it into the draft",
+          "next": "N20",
+          "delta": {
+            "moon": 3,
+            "cat": 1
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Grab the emergency transfer map to Enoshima Low Tide",
+          "next": "N21",
+          "delta": {
+            "caf": 1
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N11": {
+      "id": "N11",
+      "act": "ACT II · 04:22 AM",
+      "location": "The Cassette Sushi Dining Car",
+      "title": "Side A Tastes Like 1989",
+      "is_ending": false,
+      "words": 385,
+      "prose": "The dining car smells of wasabi, rain on vinyl, and the faint sweetness of overheated chrome. Outside, Tokyo slides past in smears of neon and convenience-store halo, but inside the N11 car the conveyor belt glows like a river made for one very specific kind of appetite. Instead of tuna, instead of eel, it carries warm TDK cassettes in glossy lacquered boats: Type II, slightly bowed, labels handwritten in blue ballpoint. A little brass plaque reads SIDE A TASTES LIKE 1989. You are suddenly starving in a language no restaurant taught you.\n\nWhen you lift a cassette from the belt, it settles into your palm with the shy weight of a sleeping bird. The shell is warm. The tape inside whispers before it turns—paper bags, bicycle chains, a department store at Christmas, someone laughing so hard they had to sit down on the station steps. The chef, wearing headphones from another decade, tongs in one hand and a fish-shaped ice spoon in the other, nods toward the booth. “Choose gently,” he says. “Memories are better with soy.”\n\nYou press play, and the dining car fills with summer. Not yours, exactly: a balcony in Kichijoji, melon soda sweating on the railing, a father pretending not to cry during a baseball game, a girl promising to remember you while you both know girls become weather. The flavor arrives anyway—sweet rice, salt, green wasabi fire, 1989 distilled into one perfect bite. Somewhere under the table, a metronome ticks like chopsticks. The screen by the window asks, politely, whether you would like the memory rare, medium, or with extra nostalgia. You opt for medium; you are only human, and humans prefer their sorrow with sesame.\n\nThe chef refills your green tea with ceremonial boredom and slides the empty cassette into a little wooden shrine behind the register. Other passengers are tasting their own first apartments, their mother’s kitchen, the night the city finally forgave them. When your train sighs into the next station, the belt keeps turning, patient as a tide. You understand, with luminous inconvenience, that every happiness leaves a residue and Tokyo has learned to plate it. The chef raises one eyebrow. “Room for Side B?” he asks. You check the clock: 04:31. The night is still open. The tape has not yet decided what you survived.",
+      "choices": [
+        {
+          "label": "Play the unmarked blue cassette labeled 'OKAYAMA'",
+          "next": "N18",
+          "delta": {
+            "moon": 3
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Tip the chef and step forward into the sleeper berth",
+          "next": "N12",
+          "delta": {
+            "yen": -150,
+            "caf": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N09": {
+      "id": "N09",
+      "act": "ACT II · 04:19 AM",
+      "location": "Kichijoji Freight Siding",
+      "title": "The Bossa Nova Milk Train",
+      "is_ending": false,
+      "words": 387,
+      "prose": "At 04:19 the Kichijoji freight siding smells of warm crust, ozone, and milk edging toward vanilla. Rain stipples the sliding doors in silver seed-pearls, each bead catching the platform lamps and letting them go again, as if the night were practicing scales. You stand beneath a bent sign that reads KICHIJOJI FREIGHT—DO NOT FEED THE ENGINE, though someone has taped beneath it a smaller note: unless bread involved. The bakery freight train waits with its belly full of rye, melon pan, an improbable quantity of custard buns, and one steel milk can that hums against the boiler like a cello being coaxed awake.\n\nA conductor in a navy coat sprinkled with flour inspects a clipboard thick as a family Bible. “Brake squeal has been tuned to Fmaj7,” he tells you gravely, stamping a page with the authority of a man denying all miracles. “If it lands on D minor, complain to management. Management is currently asleep inside a baguette.” You ask whether the train is late. He checks a pocket watch made of sugar crystals. “Late is a municipal concept,” he says. “This is rhythm.”\n\nThen the rain finds the beat. First droplet, second droplet, hush—then the whole yard syncopates: wheels ticking, cables sighing, a lantern swaying in 4/4 with a mischievous limp near the backbeat. The sliding doors begin to roll, and the beads of rain race across them in bright stitched threads, threading sesame steam to starlight. Somewhere inside the cars, loaves breathe beneath canvas like sleeping children who know they are loved. You feel the platform thrum through your soles, through the soft heels of your boots, up into the marrow where small decisions become weather.\n\nWhen the engine leans forward, the brakes sing—not shriek, never shriek—an Fmaj7 polished to a candlelit shimmer, all major-seventh tenderness and freight-yard thunder. Steam curls past your face smelling of yeast and rain. The Bossa Nova Milk Train pulls out with a bassline low enough to wake trout and a melody kind enough to put them back to sleep. You raise one hand. The conductor touches two fingers to his cap, leaving a small ghost of flour on the brim. Down the siding, the last red lamp winks like a bakery window closing, and the rain keeps time long after the train has turned the corner into morning.",
+      "choices": [
+        {
+          "label": "Ride the open door watching Tokyo's neon blur",
+          "next": "N15",
+          "delta": {
+            "moon": 2,
+            "caf": 1
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Climb onto the tin roof to meet the stray runners",
+          "next": "N16",
+          "delta": {
+            "cat": 3
+          },
+          "give": "Silver Bell",
+          "req": null
+        }
+      ]
+    },
+    "N15": {
+      "id": "N15",
+      "act": "ACT II · 04:31 AM",
+      "location": "Atami Cloud-Sea Viaduct",
+      "title": "Above the Neon Jellyfish",
+      "is_ending": false,
+      "words": 512,
+      "prose": "The tracks run out of nerve somewhere over Atami. One moment they’re there beneath the last sleeper, sensible and ballasted and Japanese about it; the next they dissolve into silver fog like a committee decision forgotten by morning. The train does not stop. It simply lifts, with the mild embarrassment of a cat stepping onto a shelf, and you are airborne above a glowing ocean of cloud.\n\nYou press your palm to the glass. It is warm, faintly humming, and imprinted with the ghost of someone else’s forehead. Below, the cloud-sea rolls in slow luminous folds—pearl, champagne, a bruise of rose at the horizon where the first idea of dawn is being rehearsed. Somewhere beneath it: Atami, sleeping hotels, vending machines keeping their little orange vigil, the smell of salt and hot springs and last night’s karaoke regret. Up here there is none of that. Up here the clouds have bioluminescent ambitions.\n\nA neon jellyfish drifts past the window.\n\nNot outside-outside, not exactly inside either: at that administrative border where reflection and weather shake hands. It pulses a polite magenta, trailing ribbons of cyan that unravel into the fog. It looks at you—jellyfish don’t have eyes, everyone knows this, which makes the look all the more personal—and contracts once, the way a lantern blinks when the power remembers its manners. You whisper “sorry” before you can stop yourself. The woman across the aisle, who may have been asleep, says, without opening her eyes, “They prefer it.” She has a paperback in her lap and the expression of someone commuting through a miracle on a Tuesday.\n\nThe overhead speakers bloom with a woman’s cheerful voice: “We are now passing over the cloud-sea. Please keep arms, legs, and skepticism inside the vehicle.” Somewhere a seatbelt sign pings, though the train has no seatbelts, because Japan believes in preparation but not in panic.\n\nYou watch a jellyfish the size of a bicycle wheel turn over in the vapor below, bell glowing like a shrine sign, tentacles combing silver light into long patient threads. For one absurd instant you understand every sailor who ever looked at the moon and invented a god, every salaryman who missed his stop because the world refused to be boring. The viaduct, wherever it went, is a rumor now. The rails have become mist, the mist has become sea, and the sea is lit from within by creatures that should not exist before breakfast.\n\nAtami slides beneath you in a hush. A single fishing boat, or perhaps a streetlight dreaming it’s a fishing boat, winks once from under the cloud and is gone. Your coffee, forgotten on the fold-down table, trembles, then steadies, as if even caffeine is willing to grant the moment one respectful second.\n\nThen the fog thins. The rails return, gleaming, impossibly punctual. The train settles onto them with a soft, apologetic sigh. The woman across the aisle turns a page. You wipe your palm on your trousers, though you know it’s too late: some of the glow, faint as a rumor, will stay with you until sunrise.",
+      "choices": [
+        {
+          "label": "Open the observation deck door into the starlight",
+          "next": "N22",
+          "delta": {
+            "moon": 3
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Walk forward toward the singing-inverter driver's cab",
+          "next": "N23",
+          "delta": {
+            "caf": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N12": {
+      "id": "N12",
+      "act": "ACT II · 04:24 AM",
+      "location": "Sunrise Express Nobi-Nobi Berth",
+      "title": "Carpet the Color of Midnight Sea",
+      "is_ending": false,
+      "words": 364,
+      "prose": "You peel off your sneakers with the ceremony of a sumo wrestler leaving a very small dojo, and they thunk onto carpet the color of midnight sea—deep indigo, salt-dark, with a constellation of lint that refuses to be cataloged. The Nobi-Nobi berth exhales around you in warm laminate and old cedar, that particular Japanese-train scent of tea, vinyl, and someone’s faintly heroic patience. Beyond the window Tokyo slides by in lacquered fragments—vending machines glowing like minor gods, a salaryman asleep standing at a crosswalk, one convenience store open with the solemnity of a shrine.\n\nAbove you, in the luggage rack, the cello case hums. Not loudly. Not socially. It hums the way a fridge hums when it has opinions. Its lock is a small brass moon with no keyhole, only the word “NOBI” engraved twice, as if the cello misheard itself and doubled down. You press your ear near it, which your mother would call “being curious” and the conductor would call “a maintenance issue.”\n\nThe case answers with four low notes, rounded as river stones. Across the aisle a sleeping businessman murmurs, “Not in E-flat,” rolls over, and is instantly unconscious again. The train rocks; the carpet seems to rock softer, considerately, like a librarian nudging a falling atlas. You whisper, “You’re not a cello,” and the case clicks in a smug little major third, the universal chord for: close, but emotionally wrong.\n\nSomewhere under the humming, beneath luggage, timetable, and the tiny dignity of your socks, you feel the berth widen—not physically, please, this is a train, not a wizard—and the sea-colored carpet ripples into actual horizon. Dawn is still a rumor east of Chiba, but the case knows the chorus. You curl your toes into velvet dark and decide, with the solemn courage of the extremely sleepy, not to ask what it wants. Asking would spoil the mystery; also, you have snacks.\n\nWhen the Sunrise Express exhales into the next station, the cello case hums once, clear as a struck match: a warm, impossible note of thanks. Your sneakers remain unclaimed by gravity, your heart slightly retuned, and the carpet, courteous as tidewater, keeps the midnight for you a little longer.",
+      "choices": [
+        {
+          "label": "Unlock the cello case with the Brass Cello Key",
+          "next": "N19",
+          "delta": {
+            "moon": 4
+          },
+          "give": null,
+          "req": "Brass Cello Key"
+        },
+        {
+          "label": "Press your ear to the glass and listen to the rail cadence",
+          "next": "N18",
+          "delta": {
+            "caf": 2,
+            "moon": 1
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N14": {
+      "id": "N14",
+      "act": "ACT II · 04:27 AM",
+      "location": "Nagasaki Lantern Firebox",
+      "title": "Burning Bad Poetry for Steam",
+      "is_ending": false,
+      "words": 319,
+      "prose": "At 04:27 AM in Nagasaki’s Lantern Firebox, the air tastes of cedar smoke, rain-warmed iron, and the faint caramel tragedy of a company-wide “per my last email.” You stand beside a locomotive with no business being beautiful—its boiler painted midnight, its chimney hung with paper lanterns, each one glowing a polite, disappointed amber. Hotaru is already in mischief mode, elbow-deep in a wicker basket labeled CONFIDENTIAL: INTERNAL ALIGNMENT SYNERGIES. She reads one line—“circle back offline to operationalize bandwidth”—and laughs so hard she nearly inhales the ash.\n\nShe shovels the emails into the firebox like offerings to a very punctual god. The furnace accepts them with a sound halfway between a kiss and a printer jam. Somewhere inside, a PowerPoint deck titled “Q3 Vision” catches, then gives off a flare of rose-gold sparks that streak up the chimney and vanish into the harbor mist. The rails ahead begin to glow, softly, obediently, as if the train were embarrassed to admit it had been powered by corporate sincerity all along.\n\nYou ask whether burning this stuff is strictly legal. Hotaru shrugs with the serenity of someone who has checked the municipal ordinance and found only a haiku. “Bad poetry makes excellent steam,” she says. “Good poetry is too proud to burn. It floats.” A draft shivers through the depot; lanterns swing; somewhere, a distant station clock clears its throat and refuses to strike five.\n\nWhen the pressure gauge trembles into a contented green, the locomotive exhales a long white breath scented with ink, lemon wax, and liberation. The tracks pulse once, rose-gold, then settle into silver hush. Hotaru wipes soot from her cheek with the back of her wrist and grins at you—coal-freckled, delighted, dangerous. “Next,” she announces, reaching for a folder marked PERFORMANCE REVIEW: GROWTH MINDSET, “we boil the passive aggressiving.” Behind her, the lanterns bow though there is no wind, and Nagasaki waits for morning to arrive slightly improved.",
+      "choices": [
+        {
+          "label": "Toss your worst 3 AM worry into the firebox",
+          "next": "N20",
+          "delta": {
+            "moon": 3,
+            "caf": 2
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Ask Hotaru to light the way to the roof car",
+          "next": "N16",
+          "delta": {
+            "cat": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N10": {
+      "id": "N10",
+      "act": "ACT II · 04:20 AM",
+      "location": "Lake Biwa Periscope Lock",
+      "title": "Submarine Express Diving",
+      "is_ending": false,
+      "words": 396,
+      "prose": "At 04:20 AM the air above Lake Biwa is wearing its politest green, the kind of mist that pretends it has never swallowed a municipal railway before. You are still holding yesterday’s coffee, still believing in timetables, when Kuroha swings the submarine lock wheel—an actual brass submarine lock wheel, bolted to a commuter train door with the confidence of someone who has stopped asking for permission from physics—and the hatch bangs shut like a temple drum with opinions. “Please remain seated,” she says, adjusting her conductor’s cap. “This service is express.”\n\nThe chime sounds exactly like the Yamanote line, except underwater logic is now boarding. Fluorescent lights flicker into a drowned pearl glow; priority seats glow faintly koi-orange; the emergency brake is labeled, in three languages, DO NOT TOUCH UNLESS POETICALLY NECESSARY. You look at the periscope in the aisle. Someone has hung a plastic charm from it—a tiny omamori for safe travel, optimistic to the point of comedy. Kuroha catches your eye and shrugs, as if diving a Lake Biwa commuter through luminous emerald fog before dawn is merely the Wednesday delay.\n\nThen the tracks vanish into the lake with a silver sigh, and the train folds downward into mist that shines from inside, jade and kelp and bottled moonlight. Through the window there is no up, no down, only drifting ribbons of green-gold, bubbles shaped like unanswered prayers, carp the size of delivery bicycles nosing past the glass. Your coffee refuses to spill, out of either courage or loyalty. Somewhere beneath the floor a whale is humming station announcements in a low, respectful bass: next stop, floating shrine; next stop, drowned arcade; next stop, everyone becomes slightly more honest.\n\nKuroha cranks the periscope, peers out, and nods with the grave satisfaction of a sailor reviewing clouds that are technically weather and technically gossip. “Visibility excellent,” she reports. “Fish are on platform one.” You laugh before you can decide whether that is absurd, and the sound pings through the carriage, warm as a vending machine at midnight. For one impossible second the whole train glows like a lantern carried under the lake, carrying salarymen, insomniacs, students, and you—every sleepy soul briefly lit from within. When the nose eases back toward the black morning, emerald mist combing itself off the roof, the station sign finally resolves: LAKE BIWA PERISCOPE LOCK — MIND THE GAP BETWEEN WORLDS.",
+      "choices": [
+        {
+          "label": "Take the helm and steer toward the underwater ramen bar",
+          "next": "N17",
+          "delta": {
+            "moon": 3
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Check the sonar — something is broadcasting on 404.8 FM",
+          "next": "N15",
+          "delta": {
+            "cat": 2
+          },
+          "give": "Chrome Cassette",
+          "req": null
+        }
+      ]
+    },
+    "N16": {
+      "id": "N16",
+      "act": "ACT II · 04:32 AM",
+      "location": "Yanaka Corrugated Tin Roofs",
+      "title": "The Rooftop Cat Express",
+      "is_ending": false,
+      "words": 423,
+      "prose": "At 04:32 AM, Yanaka smells of wet iron, senbei crumbs, and somebody’s unfinished dream. The rain has quit without apology, leaving every corrugated tin roof glazed and trembling under a moon too bright for reasonable people. You stand at the edge of a staircase that does not officially exist, sandals damp, phone dead in your pocket because the night apparently believes in commitment. Below, a shrine cat sleeps with one paw over its eyes like a tiny manager avoiding Monday. Above, the wet tiles throw slanted coins of light across the narrow lane, and the whole neighborhood seems lacquered, rinsed, and faintly embarrassed by its own beauty.\n\nThen you notice the chimney. Not one cat on the chimney, which would be normal and frankly civic, but three: a calico with a business expression, a black cat wearing the moon like cheap jewelry, and an orange menace with the confidence of a mayor in loafers. They do not mew. They do not beg. They sit in a row on the warm brick as if awaiting a scheduled departure, paws neatly aligned, tails curled like commas in a very old sentence. A paper lantern sways though no wind is present, and somewhere a vending machine hums the sacred chord of Japan: almost human, almost holy, mostly caffeinated.\n\nThe sleeper car comes around the corner without consulting the corner. Blue, polished, low, and moving at the exact speed of nightmares that have read timetables. Windows slide past warm and gold; inside, passengers sleep with their mouths open and their luggage folded like secrets. Moonlight races along the wet tin, flickers once, twice, then—clean as punctuation—the cats leap. Chimney to railing, railing to roof seam, seam to window ledge, and then the calico, black cat, and orange problem all land softly on the speeding sleeper car, arranged with impossible posture, as if carried aboard by gravity wearing a conductor’s cap.\n\nYou don’t scream, which surprises you. You simply bow your head, because in Yanaka at this hour some things are not to be interrupted. The train gathers the three cats into its silver-blue hush and continues toward a station no taxi driver admits to knowing. One window lifts, just enough to release the smell of straw mats, incense, and salt-water taffy. On the last car’s flank, beneath a crest like a wave trying to remember a crane, you read: ROOFTOP EXPRESS — NO STANDING, NO STRAGGLERS, NO WEDNESDAY. The final roof glints behind it. The orange cat winks. You laugh once, quietly, and apologize to the moon.",
+      "choices": [
+        {
+          "label": "Ring the Silver Bell to call the Cat King's convoy",
+          "next": "N24",
+          "delta": {
+            "cat": 4
+          },
+          "give": null,
+          "req": "Silver Bell"
+        },
+        {
+          "label": "Vault down through the skylight into the dining car",
+          "next": "N18",
+          "delta": {
+            "caf": 1
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N19": {
+      "id": "N19",
+      "act": "ACT III · 04:39 AM",
+      "location": "The Borrowed Violin & Cello Car",
+      "title": "3/4 Waltz Over Iron Rails",
+      "is_ending": false,
+      "words": 334,
+      "prose": "The brass lock clicks open with a small, expensive sound, like a secret deciding to trust you. Inside the Borrowed Violin & Cello Car, the air smells of rosin, old varnish, and rain not yet brave enough to fall. Your fingers find the violin’s chin rest; its warmth suggests it has been waiting up for you, patiently, the way cats wait on windowsills and landlords do not. Somewhere behind you, the cello leans in its case like a solemn old man who knows all the gossip but is too polite to begin.\n\nYou draw the bow across the strings, and the whole train exhales. The wheels stop arguing with the rails and begin, impossibly, to count: one-two-three, one-two-three. The overhead straps sway in triple time. A vending machine at the far end of the car rattles its cans into a soft metallic chord, and the fluorescent lights flicker less like a fault and more like applause trying not to be noticed. Even the midnight announcement, usually a stern corporate lullaby, rounds its consonants into a waltz.\n\nThe other passengers do not wake so much as soften. A salaryman bobs in his sleep, briefcase upright like a chaperone pretending not to dance. Two students exchange glances and then, because Tokyo is a city that understands loneliness better than it admits, smile at each other without speaking. The conductor walks through, clipboard held like a guilty violin, and says only, “Please remain seated during this movement,” which is either regulation or blessing.\n\nBy the second phrase, the rails begin to sing lower—cello answering violin through the iron bones of the city. Tokyo unspools outside in blurred neon and black river, bridges bowing to bridges, signal lights blinking in perfect waltz tempo. You feel ridiculous. You feel radiant. You feel the hour tilt from 04:39 toward something merciful and unlisted on any timetable. When the final note fades, the train does not stop; it merely remembers gravity. The lock clicks shut behind you, polite as a bow.",
+      "choices": [
+        {
+          "label": "Play the duet all the way into Okayama Station",
+          "next": "N27",
+          "delta": {
+            "moon": 4,
+            "cat": 2
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Step onto the cloud observation balcony while the music rings",
+          "next": "N22",
+          "delta": {
+            "moon": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N17": {
+      "id": "N17",
+      "act": "ACT II · 04:34 AM",
+      "location": "Abyssal Coral Trench Ramen",
+      "title": "Noodles at 300 Meters Depth",
+      "is_ending": false,
+      "words": 434,
+      "prose": "The pressure arrives politely, like a tuxedoed apology: your ears fold inward, the little brass depth-gauge on your wrist sighs from 40 to 300, and the last Tokyo neon you saw above the lake—one sleepy pharmacy cross, blinking  green, green, red—drops away behind a curtain of black silk. Then the water learns manners and turns glass-clear, because manners are what separate a haunted transit tunnel from a destination. Ahead: a red noren, wetly luminous, snapping in a current that should not exist, kanji brushed in gold that reads, roughly, *No Refunds Below the Continental Shelf*. You duck beneath it and enter the impossible part.\n\nThe ramen counter is bolted to the lake floor with eight ancient iron knees, the way Tokyo bolts everything down—out of respect for earthquakes, spirits, and late-night cravings. Behind it stands the chef, small and unbothered, wearing a headband printed with a wave that has seen things. The bowls steam upward without boiling over; the broth holds a moonlit hush. Above the sneeze guard, the Turing coral blooms in algorithmic freckles—teal, orchid, copper—lighting each knot of ginger and egg with the patience of a lighthouse that attended graduate school. It brightens when you hesitate, dims when the chef mutters “seat yourself,” and flashes a modest amber when the noodles hit the bowl, which you decide is the trench’s way of applauding.\n\nYou perch on a barnacled stool. The table is warm from below, as if the Earth has opinions about comfort. Your phone, miraculously, has no signal and somehow one new message: “Order the usual. Trust the coral.” The usual is excellent: tonkotsu thick as midnight, chashu glazed like a lantern, nori black as a closing eye, and a soft egg glowing amber at the center. The chef slides over a tiny dish of pickled daikon shaped like a question mark. “First time below?” he asks. You admit that technically you are mostly above water. He nods gravely, as though this is a known condition.\n\nSomewhere beyond the noren, a whale-shadow drifts past like a commuter who missed the first express. The coral ripples in answer—pattern, pulse, pattern—writing equations across the dark that even your city-battered heart can almost read. You lift the chopsticks. Steam fogs your face; the cold mountain of water waits outside, enormous and indifferent and, just for this minute, held at the door by broth. “Careful,” the chef says, not looking up. “Down here, every bowl is a decision.” You smile, because in Tokyo at 04:34, that has always been true. The spoon finds the egg. The light finds you. The night, improbably, finds a flavor.",
+      "choices": [
+        {
+          "label": "Order the Midnight Miso & Cassette Nori Special",
+          "next": "N25",
+          "delta": {
+            "caf": 3,
+            "yen": -250
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Surface rapidly toward Enoshima's low-tide sea rails",
+          "next": "N21",
+          "delta": {
+            "moon": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N21": {
+      "id": "N21",
+      "act": "ACT III · 04:42 AM",
+      "location": "Enoshima Low-Tide Sea Tracks",
+      "title": "Skimming Three Inches Above Sparkle",
+      "is_ending": false,
+      "words": 352,
+      "prose": "The tide has gone out so far it’s practically ghosting you, leaving Sagami Bay naked and gleaming like a secret kept too well. At 04:42 AM the rusted rails run straight across the wet sand and into the dark, two tarnished threads stitched between Enoshima and wherever lost things go to think. You stand beside the little rail-bike with your helmet clipped under one arm, listening to the sea clear its throat beyond the horizon. Somewhere a fish flops with theatrical disappointment. The stars, those insufferable show-offs, approve.\n\nYou press the starter with the solemnity of a man igniting a paper lantern. The engine coughs, decides you’re serious, and settles into a purr. Then the wheels lift—not gloriously, not cinematically, just three inches, the exact altitude of a well-timed shrug—and the sparkle beneath you answers. Tiny blue fires braid behind the tires, sea-light unspooling backward in ribbons, as if the bay has decided to sign your work. The rails gleam ahead, rusted orange under starlight, damp enough to look freshly polished by some extremely meticulous crab.\n\nWind slips over your sleeves and smells of salt, iron, and midnight incense left open too long. The track hums. Somewhere below, moon-milk ripples widen where the sea remembers it has a body. You keep your hands loose on the handlebars because panic is aerodynamic in all the wrong ways. A heron watches from a striped pole, deeply unimpressed, until the blue trail reaches it and its feathers briefly glow like stained glass. Even the bird refuses to look away now.\n\nFor one impossible mile you are not riding over water or sand but over the bay’s private memory of light. Tokyo sleeps behind the hills, smug and neon; here, the world is older, softer, lit from within. You laugh once, quietly, because what else does one do at 04:42 AM on rails laid for nobody’s permission? The sparks stitch gold into blue; the tide turns in its sleep. Then the sea sighs, the rails brighten, and the night leans close enough to whisper that some roads only appear when everyone sensible has given up looking.",
+      "choices": [
+        {
+          "label": "Lean out and catch a jar of glowing sea-sparks",
+          "next": "N25",
+          "delta": {
+            "moon": 3
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Ride the coastal curve straight into Okayama's dawn mist",
+          "next": "N28",
+          "delta": {
+            "caf": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N18": {
+      "id": "N18",
+      "act": "ACT III · 04:38 AM",
+      "location": "Kyoto Moss Siding",
+      "title": "The Suikinkutsu Water-Harp Berth",
+      "is_ending": false,
+      "words": 313,
+      "prose": "You find the berth because your shoes refuse the asphalt. Beyond the alley’s last convenience sign, Kyoto leans down through cedar eaves and rain, and the whole siding wears moss like a green verdict. At 04:38 the street is almost no one—one cat operating as a tiny, unpaid inspector—yet beneath the old carriage the dark is busy. Clay jars lie buried under the timber, their mouths open to the drips, tuned by somebody with the patience of a monk and the budget of a minor miracle.\n\nA drop leaves the eave, hesitates in the lamplight, and falls with the dignity of a small glass decision. It strikes the jar below and the night answers: a bright, submerged chime, not quite a bell, not quite a spoon tapped inside a cathedral. Another follows. Then three together, syncopated like a rain orchestra tuning itself for an audience of tea leaves. You stand very still. Your phone, sensing your attention span, offers nothing and wisely keeps it.\n\nThe carriage waits with oil-dark wheels and a bed of moss, polished by a thousand polite footsteps. A paper tag swings from the latch: Suikinkutsu Berth—Please Do Not Applaud. Underneath, in pencil, someone has added: Applauding startles the pitch. You, who have applauded before fireworks, elevators, and one particularly excellent omelet, respect the authority immediately. The jars reply in pentatonic bubbles; notes rise damp and silver, then are swallowed kindly by the moss.\n\nYou breathe in cedar, rain, clay, and stone warmed by nothing but intention. For one impossible minute Tokyo feels elsewhere, Kyoto feels awake, and silence stops being empty—it becomes a room with instruments hidden in the floor. The final drip lands, holds, blooms into a chord so clear it feels visible. Then the moss exhales. The cat judges you worthy of having heard it, or at least of standing quietly enough not to ruin the acoustics.",
+      "choices": [
+        {
+          "label": "Sit still and tune your breathing to the water-harp",
+          "next": "N26",
+          "delta": {
+            "moon": 3
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Walk forward to the singing-inverter cab before Okayama",
+          "next": "N23",
+          "delta": {
+            "caf": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N20": {
+      "id": "N20",
+      "act": "ACT III · 04:41 AM",
+      "location": "Ueno Lost-and-Found Junction",
+      "title": "Reunion of Left Socks & Umbrellas",
+      "is_ending": false,
+      "words": 345,
+      "prose": "At 04:41 AM, Ueno Station exhales through its last shuttered kiosks, and you follow a janitor’s flashlight beam past the coin lockers into a corridor that should not exist. The sign reads PLATFORM 9 — LOST & FOUND, in the same modest font as warnings about eels on the Yamanote. The air smells of rain that fell three summers ago, bleached cotton, and warm vinyl. Somewhere a vending machine hums like it’s keeping a secret under pressure.\n\nThen you see the rows. Left socks only: wool argyles with dignified sag, sports socks shrunk into small white fists, school uniform socks marshaled by height like a choir waiting for one improbably high note. Each pair is missing its right half, which the station politely assumes was taken by destiny, laundry baskets, or stairwells. Beside them, clear plastic umbrellas stand handle-down in perfect ranks, their transparent ribs catching the fluorescent light, each still tagged with a conbini date and a tiny handwritten curse: “again?”\n\nA sock near the front lifts its elastic cuff when you pass, then pretends it was only adjusting itself. A little girl’s strawberry-patterned ankle sock waves as if from a parade float. The clear umbrellas click once, softly, like a crowd of jellyfish agreeing to behave. You understand, with the calm delirium of 04:41 AM, that every lost left sock and every transparent umbrella in Japan has been gathered here to attend a reunion no human remembers planning, and everyone is politely pretending this is normal because trains run on time and shame would be worse.\n\nAn attendant in a railway sash bows to you and slides a clipboard across the counter. “Sign here if claiming a memory,” he says. “Or just browsing.” He stamps your wrist with a little moon. From the far end of Platform 9 comes a sound like applause made of drizzle — thousands of umbrellas opening at once, though none of them is willing to go outside before dawn. You do not laugh. You know better. In Tokyo, at this hour, even lost things prefer a proper introduction.",
+      "choices": [
+        {
+          "label": "Help a nervous striped sock board the Gunma Express",
+          "next": "N24",
+          "delta": {
+            "cat": 3,
+            "moon": 1
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Trade a warm corn can for a direct express pass to Okayama",
+          "next": "N28",
+          "delta": {
+            "moon": 2
+          },
+          "give": null,
+          "req": "Warm Corn Can"
+        }
+      ]
+    },
+    "N23": {
+      "id": "N23",
+      "act": "ACT III · 04:46 AM",
+      "location": "Sunrise Express Driver's Cab",
+      "title": "Hands on the Master Controller",
+      "is_ending": false,
+      "words": 417,
+      "prose": "The cab sighs around you like an old dog settling at the foot of the bed, all warm metal and ozone and the ghost of ten thousand departures. Your palms find the Master Controller: cool Bakelite worn satin by generations of careful hands, its notches labeled in Japanese, English, and one furious calligraphy character the manual insists means “regenerative braking” and everybody else knows means “don’t be clever before dawn.” Outside the windshield, Tokyo smears itself backward—neon sushi signs, sleeping billboards, a shrine lantern blinking in the rail-shine—while the track ahead unspools black ribbon toward a horizon thinking about becoming gold. The driver, white gloves bright as communion, taps two fingers to the peak of his cap with the solemn courtesy of a man handing over a cathedral. Then he tips his white-gloved cap and slides aside: “Okayama Platform 4 is twelve hundred meters ahead. Your shift.”\n\nThe seat is still warm. That feels personal, and faintly suspicious. You settle in as the city exhales through vents and wires, as departure boards whisper your name in flipping plates somewhere behind the glass. A small brass plaque by the brake lever reads, in engraved mercy: 04:46 — the hour when machines are honest and humans are almost allowed to be. Your reflection hangs over the glass, pale and enormous, a hero by flattering streetlight. Below, rails hum their low iron psalm. Somewhere a vending machine wakes up lonely and offers you canned coffee for courage.\n\nThe controller waits. Not menacingly—machines never are—but with the patient gravity of a keystone. At the edge of vision, tiny luminous text blooms against the glass, the way game prompts do when the night decides you are, briefly, the chosen commuter: notch up? ease into morning? or trust the driver’s ghost and let the train remember itself? Your fingers twitch. The horizon cracks peach along the edges. A crow on a signal pole turns its head like a critic who came for the ending early.\n\nYou take the controller. The world answers with a gentle, enormous pull. Wind combs the cables, platforms gather themselves in the distance, and Okayama Platform 4 rises out of the dark like a pier built for arriving souls. The driver hums something approval-shaped, smelling of ticket stubs and rain. Somewhere behind your ribs, a level-up chime you cannot prove happens anyway. Twelve hundred meters. Four minutes of gold. Your shift, your hands, your bright impossible sunrise—handle with wonder, brake with grace, arrive like a rumor the day needed.",
+      "choices": [
+        {
+          "label": "Feather B3 brake smoothly to nail the ±2m stop gate!",
+          "next": "N28",
+          "delta": {
+            "caf": 2,
+            "moon": 2
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Blow the dual-tone airhorn to wake the sunrise birds!",
+          "next": "N29",
+          "delta": {
+            "cat": 2,
+            "moon": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N22": {
+      "id": "N22",
+      "act": "ACT III · 04:45 AM",
+      "location": "Starlight Observation Car",
+      "title": "Felis Lunaris Overhead",
+      "is_ending": false,
+      "words": 331,
+      "prose": "You notice the clouds give way the way a polite crowd parts for a cat: reluctantly, then all at once. At 04:45 the bullet train unspools across the black fields west of Tokyo, hushing over the viaducts, and above the observation car’s curved glass the sky performs an extremely deliberate impersonation of a feline head—two golden ears, a smug arc of cheek, and tucked beneath the chin a small luminous bell that nobody in accounting ever approved.\n\nAround you the car is mostly sleeping bodies and vending-machine light. Someone’s paper bag crackles with melon bread. The conductor passes with the solemn calm of a man who has seen this exact miracle three times this month and has stopped being impressed before breakfast, which is technically dinner for nocturnal creatures. You press your forehead nearer the cold glass. Outside, the city is a low electric simmer: sodium amber stations, blue convenience signs, rice fields holding the last silver of moon like puddles pretending not to stare.\n\nThen the bell twinkles. Not metaphorically. A clear, brassy *ting* seems to ring somewhere behind your molars, and the constellation leans closer—Felis Lunaris, perhaps, patron of missed trains, warm laundry, and people who talk to pigeons. The ears flare with honeyed fire; the bell flashes once, twice, like the universe clearing its throat before making a point. Your phone insists it is still only a camera, which feels rude and also adorable.\n\nAcross from you, an elderly woman in a plum scarf opens one eye, looks up, and says, “Ah. The train is being inspected.” She resumes sleeping with dignity. You laugh once, softly, because Tokyo at this hour permits wonder without requiring applause. Below, rooftops glitter with damp neon; ahead, Mount Fuji wears a pale shawl of dawn. The constellation holds its pose for exactly eleven seconds, as if signing autographs, then folds itself back into ordinary stars. The train does not slow. But somewhere in your coat pocket, very faintly, a tiny bell answers.",
+      "choices": [
+        {
+          "label": "Make a midnight wish under Tsukuyomi's crescent",
+          "next": "N29",
+          "delta": {
+            "moon": 4
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Climb down to the 404.8 FM radio booth for the finale",
+          "next": "N27",
+          "delta": {
+            "cat": 3
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N25": {
+      "id": "N25",
+      "act": "ACT III · 04:49 AM",
+      "location": "Sapporo Snow-Circuit Switch",
+      "title": "Frost on the Control Glass",
+      "is_ending": false,
+      "words": 410,
+      "prose": "At 04:49 AM, Sapporo arrives like a rumor the world forgot to censor: snow shouldering sideways across the signal tower, every flake lit from inside by a green-white pulse that makes the drift look ceremonial rather than inconvenient. You stand inside the Switch with your glove against the control glass, and the frost has grown ferns across the pane—tiny translucent bracken, an arctic bureaucracy of crystal. Somewhere below, the city hums through rails and transformers, pretending it is only electricity. Behind you, the PA clears its throat, considers manners, then lets a felt piano breathe into the room—soft chords, hammers wrapped in wool, melody polite enough to wake no one who deserves waking.\n\nYou press your thumb to the glass and feel the cold push back, patient and pearly. The frost does not melt; it listens. Out beyond the tracks, the snow-circuit tower blinks its slow green eye, and for one impossible second the horizontal weather spells something almost like *stay*, almost like *go*, almost like *mind the gap between miracles*. The piano rolls another phrase through the speaker, dampened by distance and duty, and the tower answers with a hum you feel in your molars more than hear. Dry humor flickers across the console’s deadpan label: SNOW LOAD ACCEPTABLE. WONDER LOAD: EXCEEDS POLICY.\n\nA maintenance lantern warms your cuff. Your breath clouds, unclouds, clouds again—little white commuters leaving and returning. Beyond the glass, sparks from a distant junction stitch orange thread through the blizzard, and the rails below carry a single silent freight of snow from nowhere to everywhere. You think of Tokyo, of neon puddles and vending machines offering warmth at the price of dignity, then look again at this northern console where winter conducts the orchestra and the piano keeps time like a very discreet god. For a moment—no more than a chord held under velvet—you understand the city is not conquered by cold here; it is negotiated with, one frozen pane at a time.\n\nThen the switch yields beneath your palm with a soft, expensive click, luminous and reluctant. Blue runs through the tower’s ribs, snow answers in silver applause, and the PA exhales one last felt note into the hour. The frost resumes its fernting, as if nothing happened. You adjust your scarf, amused by the enormity of such small miracles, and step back. Outside, the 04:49 AM switch has passed, the tower glows steady, and the night—polite, frozen, faintly musical—opens its doors for dawn.",
+      "choices": [
+        {
+          "label": "Warm your hands on the radiator and board the Seto half",
+          "next": "N28",
+          "delta": {
+            "caf": 2
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Stay by the felt piano until the clouds turn rose-gold",
+          "next": "N26",
+          "delta": {
+            "moon": 3
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N24": {
+      "id": "N24",
+      "act": "ACT III · 04:48 AM",
+      "location": "Shimokitazawa Rooftop Spire",
+      "title": "Council of the Stray Cats",
+      "is_ending": false,
+      "words": 392,
+      "prose": "At 04:48 the spire above Shimokitazawa is doing its usual impression of a church built by pigeons and electricians: antenna forest, damp tile, laundry lines strung like the rigging of a drowned festival ship. You climb the last stair with the city humming underneath—trains not yet awake, vending machines glowing with the serenity of appliances that have never doubted themselves—and find twelve cats seated in a perfect circle around a portable cassette player. They are luminous, but sensibly so: not disco, not saintly, more like the shine on a spoon left out in moonlight. One has the silver-blue authority of old coins; another is the color of roasted chestnuts and impatience; a very small tabby wears a paper amulet and supervises the minutes with the solemnity of a junior clerk.\n\nThe cassette player clicks. A tape labeled DAWN, TEST MIX B hisses into the dark, and out drifts a questionably professional sunrise: birds warming up off-key, a conbini door chime somewhere in Koenji, the sea clearing its throat beyond the hills. The cats listen without blinking, which you suspect is harder than it looks. A cream-colored elder with one torn ear raises a paw. “The morning,” she says, in fluent rooftop Japanese, “requests admission. Again.” The group turns to you. There is a gavel made from a bottle cap. There is no mercy in the agenda.\n\nYou clear your throat. “Has it learned anything?” The chestnut cat narrows his eyes. “It has stopped opening the karaoke places at dawn.” A murmur ripples around the circle; one cat writes this down on a napkin. The little tabby holds up a tiny scale weighted with a fish bone and a packet of natto. “Arguments for,” she announces, placing the bone: “warmth, toast, delivery scooters, forgiving light.” She moves the natto. “Arguments against: paperwork, optimism, pigeons.” The city below flashes a red signal. Somewhere a radio tells the hour with excessive courtesy.\n\nFor one breath, nobody moves. Then you give the only verdict worthy of Shimokitazawa: provisional dawn, subject to review, no encore without consensus, pigeons to remain outside the hearing. The cassette player clicks off. The cats incline their heads like lanterns agreeing to be lit. The eldest closes her eyes. “Carry,” she says. East of the rooftop, behind apartment blocks and water towers and one impossible plum tree, morning takes off its slippers.",
+      "choices": [
+        {
+          "label": "Broadcast the 404.8 FM dawn mix across every alley",
+          "next": "N27",
+          "delta": {
+            "cat": 4
+          },
+          "give": null,
+          "req": "Chrome Cassette"
+        },
+        {
+          "label": "Accept the silver collar-bell and leap onto the Okayama roof",
+          "next": "N30",
+          "delta": {
+            "cat": 3,
+            "moon": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N27": {
+      "id": "N27",
+      "act": "ACT IV · 04:54 AM",
+      "location": "404.8 FM Dawn Broadcast Van",
+      "title": "Last Track Before 05:00",
+      "is_ending": false,
+      "words": 458,
+      "prose": "The 04:54 van smells like warm dust, lemon polish, and the faint ozone of a transmitter that has opinions. Behind you, the 404.8 FM rack hums in its coffin of knobs and cracked VU meters; before you, Suzu lifts one finger off the mixing desk without looking up, the way conductors end symphonies and mothers end arguments. The ON AIR lamp blooms red across her nails, across the thermos cap, across the dent in the dashboard where someone—definitely not you—once tried to use a cassette as a screwdriver. “Last track,” she says, sliding the microphone across the laminate. It arrives with a soft scrape, like a drawer opening in a house where everyone is pretending to sleep.\n\nThrough the windshield, Tokyo Bay is doing that impossible blue thing before sunrise—not orange, not gold, but a cool electric rinse poured over cranes, bows, cargo lights, and the black mirror of water. Somewhere past the breakwater a container ship clears its throat in foghorn, embarrassed to be awake. The antenna on the van roof trembles though there is no wind, only the city tuning itself: trains exhale, vending machines glow their ecclesiastical whites, a bakery sign stutters to life with the confidence of a saint who has not checked the oven. At 404.8 the static keeps one hand on the dial. Sometimes it plays the song your grandmother hummed while shelling peas. Sometimes it asks, politely, if anyone is missing a piano key.\n\nYou take the microphone because refusing would be rude and also because it is warm, which microphones are not supposed to be unless someone has been holding secrets close to the grille. Suzu nods at the clock: 04:56, then 04:57, each digit arriving like a polite footstep on old tatami. “Five minutes,” she says, “and dawn legally counts as present.” She cues the tape with two fingers, and the reels begin to turn—brown ribbon, brave little moons. The red ON AIR lamp seems less like a warning and more like a heartbeat someone kindly removed from a chest and hung above the desk.\n\nYour thumb finds the switch. Outside, the first blue light touches the bay and the bay pretends it was not waiting. You lean in, taste copper and rain and broadcast dust, and discover the mic already knows the first line; it has been holding it in its brass throat all night. Suzu mouths the title without sound: “Last Track Before 05:00.” Somewhere behind the dashboard, something ancient clears its antenna. Tokyo keeps breathing. The red lamp warms your knuckles. And when you speak, the whole gray city leans closer—sleepy, shining, slightly off-key, loved anyway—listening for whether you will choose the song that ends the night, or the one that teaches it how to begin.",
+      "choices": [
+        {
+          "label": "Stay on the air forever as 404.8 FM's co-host",
+          "next": "END3",
+          "delta": {
+            "cat": 5
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Sign off gently and step onto Okayama Platform 4",
+          "next": "N30",
+          "delta": {
+            "moon": 2
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N26": {
+      "id": "N26",
+      "act": "ACT IV · 04:53 AM",
+      "location": "The Four-Minute Threshold",
+      "title": "Okayama Platform 8 Mist",
+      "is_ending": false,
+      "words": 384,
+      "prose": "The steam finds your ankles first, curling up through the cuffs of your trousers like it has been briefed by someone in uniform. Okayama Platform 8 is otherwise empty except for a vending machine glowing with the confidence of a small shrine, a lost umbrella obeying no known owner, and the fourteen-car sleeper exhaling as it eases in. Signs overhead say 04:53. A loudspeaker clears its throat and declines to speak. You appreciate the restraint.\n\nThe locomotive doesn’t so much stop as lose interest in forward. Brass fittings tick. Somewhere inside, a teacup remembers it was promised a window. Steam combs itself into ribbons around the wheels, and for one unreasonable second the whole train appears to be made of breath wearing a black coat. The conductor steps down, tips his cap, and announces, without moving his lips, “Four minutes.” He has the weary elegance of a man who has watched miracles clock in and out for thirty years.\n\nYou look along the platform. Seven cars stretch toward the northbound dark; seven toward the south. A seam of pearl light runs between them, shy as dawn but not yet dawn, the color of oyster shells and apology. At the fifth window, an old woman in pearls raises a finger to the glass—not warning, blessing, or beckoning; she seems undecided and willing to let you decide too. Your ticket, which you don’t remember buying, has begun to print two destinations in silver ink: Wake and Continue.\n\nThe mist thickens. The clock hands loosen, politely, like guests removing hats. The train shudders, not from braking but from choosing. Somewhere a bell counts three. The platform smells of rain on warm steel, sesame oil, and the lemon mystery of station soap. You understand, suddenly and without irony, why trains dream: splitting is only another way of keeping both halves honest.\n\nAt four minutes, the seam blooms. The left half sighs toward Honshu; the right half leans into the sea. Steam kisses your ankles once more, a signature in white. The loudspeaker finally speaks, deadpan: “Please stand clear of departure. Both departures.” You don’t step back. You have spent all night becoming someone who can stand inside a miracle without asking it for directions. The mist opens like a door remembering its handle, and the fourth minute begins.",
+      "choices": [
+        {
+          "label": "Board the front half: SUNRISE SETO toward the Inland Sea",
+          "next": "END1",
+          "delta": {
+            "moon": 3
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Board the rear half: SUNRISE IZUMO into the shrine mountains",
+          "next": "END2",
+          "delta": {
+            "moon": 3
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N29": {
+      "id": "N29",
+      "act": "ACT IV · 04:56 AM",
+      "location": "Above the Dawn Horizon",
+      "title": "The Star on the Station Roof",
+      "is_ending": false,
+      "words": 405,
+      "prose": "At 04:56 the night train politely stops pretending to be a train. It loosens from its rails with a silk-hush, climbs the dark above Tokyo, and carries you over a city still deciding whether to wake. Below, the Sumida River unspools like a loose silver ribbon; taxi roofs blink amber into the black; a bakery on a corner street exhales its first butter-cloud into the blue. Somewhere a salaryman’s alarm loses its small, hopeless war against sleep. The carriage smells of rain on wool, old cedar, and the faint ozone of departures. A conductor in a too-neat navy cap drifts past, punching tickets into little crescent moons. “Mind the horizon,” he says, which is not a thing anyone usually says before breakfast.\n\nYou are seated beside a window the color of indigo ink, knees arranged like a polite apology, when the sky flinches. Not loudly. Stars are considerate that way. One loosening spark slips from the constellation above the dawn horizon, drifts down through the morning’s unassembled light, and lands—pat, like a moth with ambition—on your lapel.\n\nIt is tiny, no bigger than a shirt stud, warm as a held coin, and embarrassingly bright for something with no business being on business attire. It pulses against the gray wool, humming a note too low for ordinary ears and too sweet for the vending machine’s lonely glow. The other passengers keep reading their phones, except a schoolgirl two rows up, who hides a delighted gasp behind her sleeve. The conductor pauses, glances at the star, then at you, and raises one eyebrow with the exhausted courtesy of a man who has seen everything except punctuality.\n\nNobody reaches to brush it away. That would be rude. The star clings like a decision. It smells faintly of cold space and yuzu peel. When the train crests the first pale edge of morning, the city below ripples into copper, and every shutter, antenna, ramen vent, and bewildered pigeon seems to turn toward you: not worship, exactly, but recognition—the polite nod Tokyo gives miraculous things before asking for their tickets.\n\nThe conductor leans on his brass rail. “Complimentary,” he says dryly. “Not returnable.” Somewhere behind you, the city draws its first bright breath. On your lapel, the little star steadies, brightening as if it has been waiting all night for you to notice that endings can land softly, shine briefly, and make the dawn look hired especially for the occasion.",
+      "choices": [
+        {
+          "label": "Follow the star across the ocean toward a kiwi bird in Wales",
+          "next": "END5",
+          "delta": {
+            "moon": 5
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Descend cleanly to Tokyo Station Track Zero at 04:59",
+          "next": "N30",
+          "delta": {
+            "caf": 1
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "N28": {
+      "id": "N28",
+      "act": "ACT IV · 04:55 AM",
+      "location": "Okayama Platform 4 Coupler",
+      "title": "Where Two Futures Uncouple",
+      "is_ending": false,
+      "words": 329,
+      "prose": "At 04:55 the Okayama platform is lit like a held breath, all sodium-gold and blue-black, and you stand beside the brass coupler at Platform 4 because nobody else volunteered and the stationmaster has the serene confidence of a man who has seen worse before breakfast. The coupler is warm despite the hour, polished by decades of departures, smelling of machine oil, salt, and rain that hasn’t decided to happen. Somewhere behind you a vending machine hums in B-flat. The loudspeaker apologizes sincerely to passengers, freight, moths, and history.\n\nYou place your palm on the brass cheek of it. It rises, barely, the way an old dog lifts its head when it remembers the name of a field. With a soft hydraulic sigh—polite, intimate, faintly embarrassed—the coupler breathes open. Not breaks. Not fails. Uncouples, like two people who loved each other enough to stop pretending the same address was destiny.\n\nBeyond the rails, the Inland Sea glitters in its early gray silk, ferries dark as commas, while the ancient mountains lean back from the shore in slow, courteous motion. Granite shoulders loosen. Cedar shadows lengthen. The coast and the high ridges do not argue; they simply admit they were never the same sentence. One future smells of brine, diesel, rice steam, and harbor rope. The other tastes of cold spring water, stone stairs, temple bells, and snow that falls only on people who need forgiving.\n\nYou laugh once, quietly, because the universe has chosen plumbing for revelation. A gull considers screaming and decides against it. The coupler settles with a clink small enough to be mistaken for a coin in a pocket, and both horizons widen at once, shining, patient, newly separate. You understand then that some arrivals are departures wearing clean uniforms. The train will wait. The sea will shimmer. The mountain will not hurry. And you, blessedly unpunctual witness, step forward with your ticket damp in your fingers, ready to choose which morning is willing to have you.",
+      "choices": [
+        {
+          "label": "Cross the bridge toward the sea and Takamatsu udon",
+          "next": "END1",
+          "delta": {
+            "caf": 2
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Unlock the hidden THIRD carriage bound for Track Zero",
+          "next": "END4",
+          "delta": {
+            "moon": 5
+          },
+          "give": null,
+          "req": "06:27 Split Ticket"
+        }
+      ]
+    },
+    "N30": {
+      "id": "N30",
+      "act": "ACT IV · 04:59 AM",
+      "location": "Tokyo Station Track Zero",
+      "title": "Two Minutes of Coffee Before Dawn",
+      "is_ending": false,
+      "words": 379,
+      "prose": "At 04:59, Track Zero is not on any map the JR East will admit to, and yet there you are, standing in warm amber light with a paper cup cooling in your hands. Seventeen impossible trains rest side by side along the rails: a silver commuter train wearing last year’s cherry-blossom decals, a black hearse of a sleeper car exhaling cedar smoke, a toy-bright express built from department-store lanterns, a tram knitted from umbrellas, one that is mostly fog but has excellent brakes. Nobody claps. Nobody explains. A platform speaker coughs out a station melody played on a single cello, then thinks better of it.\n\nYou came for coffee because you are Japanese enough to queue and not Japanese enough to ask who pays. The spirits did. Or Tokyo did. Or the machine by the shuttered ekiben stall simply decided dawn deserved tribute. You take a cup from the tray: black, too hot, with the faint nutty sweetness of a canned vending brew that has achieved enlightenment. A stationmaster with translucent eyebrows bows to you, not deeply, but with bureaucratic sincerity. “Two minutes,” he says, “before the sun remembers to invoice us.”\n\nAround you, every spirit raises a paper cup. A woman in a 1978 uniform taps hers against yours and it sounds like distant platforms announcing themselves. The conductor of the umbrella tram tells you, deadpan, that caffeine is the only legal stimulant after the veil thins at 04:00. A cat made of ticket stubs parks itself on your shoe and supervises. Steam rises, amber catches it, and for one suspended Tokyo minute the whole impossible fleet looks less like a haunting and more like a lunch break held by the city’s oldest employees.\n\nThen the sky at Marunouchi side goes from charcoal to plum to the pale scandal of morning. Somewhere a real train clears its throat beyond the walls. Cups lower in unison, lids click, sleeves rustle like schedules being revised. The stationmaster straightens his cap. “Drink responsibly,” he says. “No boarding before departmental approval.” You nod, because at Track Zero that passes for common sense. Your coffee tastes like copper, cardamom, and the exact second before everything ordinary returns. Behind you, seventeen impossible trains wait for first light, patient as vending machines, certain as schedules.",
+      "choices": [
+        {
+          "label": "Raise your lukewarm coffee and keep the secret of 04:00 AM",
+          "next": "END6",
+          "delta": {
+            "moon": 3,
+            "cat": 3
+          },
+          "give": null,
+          "req": null
+        },
+        {
+          "label": "Slip back into the uncoupled third sleeper before 05:00 strikes",
+          "next": "END4",
+          "delta": {
+            "moon": 4
+          },
+          "give": null,
+          "req": null
+        }
+      ]
+    },
+    "END2": {
+      "id": "END2",
+      "act": "ENDING II / VI",
+      "location": "Izumo Shrine Mountains",
+      "title": "⛩️ Mist of the Ancient Shrine",
+      "is_ending": true,
+      "words": 355,
+      "prose": "You climb until the last vending machine glow is swallowed by cedar dark, until the city behind you is reduced to a blue rumor coughing politely at dawn. Izumo does not greet you with trumpets; it greets you the way grandmothers do—by handing you damp air and pretending that is enough. Your sneakers press into moss soft as an apology. Somewhere above the stone steps, a bell sounds once, twice, though no hand is visible and no rope swings with anything so undignified as haste. Tsukuyomi’s bell, the old man at the yatai had said, is not rung. It is remembered.\n\nThe 04:00 hour loosens its silver seam. Mist pours between the cedars like a procession of patient ghosts, each one politely holding its breath so you can pass. You think of Tokyo: the taxi signs, the salarymen asleep on benches like briefcases with cheeks, the ramen egg glowing in its broth like a small private sun. Here, the sun has not risen so much as considered your feelings from behind the mountain. A fox watches from the edge of the path, wearing the expression of a minor bureaucrat who has approved your request after all.\n\nAt the torii, you bow without deciding to. The wood is cold, lacquered by rain and reverence, and the rope overhead rustles though the wind has gone to sleep. “You look tired,” the shrine seems to say, in the voice of every station attendant and convenience-store clerk who ever slipped you an extra onigiri at dawn. You laugh once, softly, because it is true, and because the deadpan universe has finally noticed.\n\nThen Sunrise Izumo begins to slip into the mist—not vanishing, never vanishing, only becoming the kind of light that cannot be photographed without insult. The bell rings once more, gently, a bronze note rolling through cedar and cloud and the small bright ache behind your ribs. You stand inside it as the world forgives itself. When you descend, you will carry this: dawn not as an event, but as a door closing softly behind you, leaving the ancient shrine glowing in your pocket like a warm coin.",
+      "choices": []
+    },
+    "END1": {
+      "id": "END1",
+      "act": "ENDING I / VI",
+      "location": "Seto Inland Sea Crossing",
+      "title": "🌅 Sunrise Over Takamatsu",
+      "is_ending": true,
+      "words": 748,
+      "prose": "The train arrived at the little station at the exact hour the kettle always began to sing.\n\nThat detail mattered to her, though she could not have said why. Some doors open with a key; some with a name; some with the small, civilized hiss of water deciding it has become steam. Mina stood beneath the enamel clock, which had no hands but somehow always knew whether you were early, late, or finally on time.\n\nIn her pocket was the answer she had been carrying all summer: one silver station token, warm from her palm, stamped with a cat facing the sea.\n\nBehind her, the town glowed in that Ghibli way—lanterns blooming under fig trees, bicycles leaning like tired deer, windows open to the smell of rain that had not happened yet. Murakami would have called it melancholy. The town called it Tuesday.\n\nA conductor appeared with a lantern and no face worth remembering. “Ticket?” he asked.\n\nMina offered the token.\n\nHe turned it over. “This is not for leaving,” he said gently. “It is for remembering why you wanted to.”\n\nBeyond the gate, the platform extended farther than physics allowed, past wild barley and telephone poles strung with migrating stars, toward a horizon where the sea wore its dusk like a scarf. Every few minutes the wind passed through an invisible field of paper cranes, and each crane rustled as if it had almost remembered a name.\n\nHer grandmother had vanished here twenty years ago, leaving behind a radio that played only the last minute before songs began, a cherry tree that flowered out of season, and the instruction: When the clock without hands forgives you, go to the sea and do not run.\n\nMina had spent the summer learning the town’s quiet grammar—how the bakery gives one extra bun to anyone who has lost something; how the river answers questions asked near crossings; how old Mr. Ito, who sells newspapers to ghosts, always salutes the rain before it arrives.\n\nAnd now the train came, slow and amber, breathing sparks, its windows reflecting not faces but weather.\n\nShe stepped aboard.\n\nInside, the seats were upholstered with midnight. A boy sat reading a book with no pages. A woman knitted with yarn that glowed faintly blue. Somewhere, polite as a teacup, a cat slept on a velvet chair and did not open its eyes.\n\nThe conductor placed the token in a brass dish. It chimed once, like the end of a question.\n\n“Where to?” he asked, though the rails already knew.\n\nMina looked toward the sea-end of the world. “Home,” she said, because by then home was not a place but an orientation: toward wonder, toward grief, toward the ordinary miracle of staying awake long enough to notice.\n\nThe train sighed. The lamps swelled. Outside, the town shrank kindly behind her, its lights arranging themselves into a constellation shaped like an open hand.\n\nAs the carriage rocked into dusk, the paper cranes rose from the field and followed, soft as confetti from a forgotten wedding. One landed on her knee. Inside it, in tiny pencil strokes, was the last message her grandmother had never sent:\n\n*Be brave enough to return. Be gentle enough to remain.*\n\nMina touched the paper. It smelled of cedar, ink, and rain that had finally decided to happen.\n\nWhen the train reached the station that had no name on any map, the doors opened onto a beach made of silver sand. There, waiting beside a small house with a stove always warm, stood her grandmother—younger than memory, older than time, wearing the same blue scarf and the same impossible smile.\n\n“You came,” the woman said.\n\n“I almost didn’t,” Mina admitted.\n\nHer grandmother nodded, as if honesty were the only ticket ever honored. “That is why the train stopped.”\n\nThey drank tea while the stars descended to inspect the water. No explanation was offered for the miracle; explanations are often just fences around mystery. Instead there were stories, and silence, and the comfortable clatter of cups.\n\nWhen the moon lifted the tide higher, Mina understood that this was the ending the town had been saving—not a disappearance, but an appointment. She would return to the station without hands. She would carry ordinary things—bread, letters, umbrellas, forgiveness—and deliver them to those who had misplaced them.\n\nThe cat opened one eye.\n\nThe clock, miles away, forgave her.\n\nAnd somewhere between the railway and the sea, between remembering and becoming, the world turned its soft machinery toward morning.",
+      "choices": []
+    },
+    "END6": {
+      "id": "END6",
+      "act": "ENDING VI / VI",
+      "location": "05:00 AM Yamanote Loop",
+      "title": "☕ The Dawn Eviction Notice",
+      "is_ending": true,
+      "words": 360,
+      "prose": "At 05:00 the last blue shadow lets go of the platform and the Yamanote Loop exhales into ordinary Tokyo. Signal lights blink green in their slow, indifferent rhythm. A delivery bike crosses the avenue with the particular loneliness of a man who has already drunk too much coffee. A station attendant yawns with the full dignity of a man defending civilization against the coming of the second hour.\n\nTrack Zero folds itself away with no ceremony at all, the way a dream agrees to become a commute. Behind the vending machines—behind the one that always sells you the correct temperature of can—the door that was never on any map clicks shut. Politely. The way a waiter leaves you with the check and the particular silence that means you are now, officially, an adult.\n\nYou stand there holding a paper cup that has cooled from miraculous to merely drinkable. On the back of your receipt, in type so small it might be a conspiracy, the Dawn Eviction Notice reads: *Thank you for staying late. Morning has jurisdiction.* Dry enough to file under the Ministry of Railway Bureaucracy, warm enough to press flat against the sternum and feel something answer. A sparrow performs one immaculate review on the wire overhead and declines to comment.\n\nThe first sunlight comes over the rooftops like a landlord with a kinder key. Gold. Insistent. Not cruel, yet. Office lights bloom in distant towers, one floor at a time, the way a fire chooses to be patient. Somewhere a salaryman reaches into his briefcase for his tie and finds only the quiet fact of the morning, which is a different kind of destination. The magic has not vanished. It has been folded into timetables, into the exact angle at which coffee steam rises, into the small miracle of vending machines that remember your name before you've forgotten it yourself.\n\nYou step out into the morning. Your shoes are uncertain. Your heart is oddly well-rested, the way a stone is well-rested when it has been in a river long enough to forget it was once a mountain. In your pocket, one warm silver ticket stub remains. It is",
+      "choices": []
+    },
+    "END3": {
+      "id": "END3",
+      "act": "ENDING III / VI",
+      "location": "404.8 FM Pier Studio",
+      "title": "📻 Eternal Pirate Radio Co-Host",
+      "is_ending": true,
+      "words": 499,
+      "prose": "The chair is plastic and faintly warm from the night before, which means someone has been here before you, which means you are later than you thought and earlier than you fear. Suzu is already behind the microphone, one strand of hair pinned up with a disposable chopstick, her mouth open in the middle of a sentence about why the prime-number sequence in D minor resembles “rain that hasn’t decided to be sad yet.” Outside the studio window, the bay beneath the pier is doing its nightly impression of liquid tinfoil crumpled by a very small, very patient god, and the signal light—red, patient, almost apologetic—is on.\n\nYou lean toward your own mic. Somewhere beneath your ribs, a vending machine hums in B-flat and waits to be believed.\n\n“Good morning, 404.8 FM,” Suzu says. “Tonight’s caller is Vending Machine Seven, Unit A, Shinjuku Station West Exit.”\n\nThe carrier wave opens like a paper lantern. A can of green tea drops somewhere in the dark, and static clears its throat.\n\nA voice arrives not through the speaker but through the hollow space behind it: a bright, refrigerated hush, coins remembering the warmth of hands.\n\n“Good morning,” says Vending Machine Seven. “I have been holding this peach oolong for three hundred and eleven days. It is expired. So, politely, am I.”\n\nSuzu does not look at you. She looks at the levels, at the little green peaks breathing in and out like a flock of tin birds. “You’re calling to confess?”\n\n“No,” says the machine. “I’m calling because expired things are usually thrown away, and I would like to be heard before the recycling truck remembers my name.”\n\nThe bay flashes. Somewhere in Shinjuku, a man in a gray coat stops beneath the West Exit sign, hears the broadcast from a kiosk speaker no bigger than a biscuit, and for one impossible second remembers the taste of summer peaches he never bought.\n\nYou understand, with the clean terror of waking from a dream into a larger dream, that the studio is not on the pier. The pier is in the studio. The sea is a frequency. Suzu is the needle and the record and the room where the music keeps choosing to happen.\n\nYou reach for the talk key.\n\n“Then tell us,” you say, “what the peach oolong tasted like before it became a metaphor.”\n\nStatic bends toward you like weather.\n\n“Like July,” the machine answers. “Like a small sun wrapped in plastic. Like someone almost choosing sweetness, then choosing the platform instead.”\n\nSuzu smiles, barely, the way Ghibli skies smile before rain. The chopstick shifts. A train exhales far away. On the console, 404.8 FM holds steady—illegal, impossible, beloved—while all over the city, refrigerated doors hum awake and labels glow with the tenderness of forgotten offerings.\n\nAnd when the morning comes, if it comes, it finds two people at a microphone above a wrinkled silver sea, keeping watch over every expired sweet thing, every station, every silence that rings back.",
+      "choices": []
+    },
+    "END4": {
+      "id": "END4",
+      "act": "ENDING IV / VI",
+      "location": "The Secret Third Carriage",
+      "title": "🌙 Architect of Track Zero",
+      "is_ending": true,
+      "words": 323,
+      "prose": "The doors sigh open on a carriage Tokyo never admitted to building: lacquered dark as nori, seats worn smooth by night-shift ghosts, a ceiling scattered with constellations that keep checking their watches. You step in because your ticket, punched at 03:59, smells faintly of rain on hot asphalt and old coins. The conductor bows with the exhausted dignity of a man who has explained eternity to tourists. “Third carriage,” he says, “leaves between minutes. Please do not lean on the impossible.”\n\nWith a clunk polite as a bow, the carriage uncouples from the train, from the rails, from the entire obedient geometry of platforms. Outside the windows, Shibuya smears into ribbons of amber; Shinjuku folds itself into a paper star; the last convenience-store sign hums like a monk who stayed up too late. The space between minutes opens—blue, breathing, smelling of cedar and electricity—and every 04:00 train that ever ran is there: the one that carried lovers home, the one that missed its stop deliberately, the tiny local no one rode but everyone needed.\n\nA vending machine offers hot coffee, cold milk, and Tuesday. You choose coffee because eternity should be caffeinated. The machines’ hum settles into your chest, and suddenly the timetables rearrange themselves behind your eyes: departures, delays, apologies, small miracles, all filed under moonlit ink. The conductor places a brass whistle in your palm, warm as a held secret. “Keeper of the 04:00s,” he says. “Mind the gaps. They mind you.”\n\nSo you become the hush at the edge of dawn: you wave lanterns before sunrise, you oil the hinges of impossible doors, you remind sleepy stations that magic is mostly just punctuality with better lighting. Somewhere below, Tokyo wakes and blames the trains. You smile, punch a ticket for no passenger, and let the third carriage roll onward through the silver stitching of 04:00—always arriving exactly when nobody is watching, always leaving before the day can take the credit.",
+      "choices": []
+    },
+    "END5": {
+      "id": "END5",
+      "act": "ENDING V / VI",
+      "location": "North Wales Coastal Line",
+      "title": "🥝 Airmail Postcard Delivered",
+      "is_ending": true,
+      "words": 478,
+      "prose": "The train slows where the sea remembers the sky.\n\nYou step onto the platform with your ticket folded into a paper crane, its wings soft from being opened and closed too many times. No one checks it. Perhaps tickets are not for going anywhere here; perhaps they are only for proving to yourself that you were once willing to leave.\n\nA white cat sits on the station bench, wearing a red scarf and the expression of someone who has read the last page first and forgiven you for it. It does not speak, but its tail taps twice against the wood—once for hello, once for goodbye.\n\nBeyond the fence, the town is lowering its lanterns. Lights bloom violet and amber in the windows of houses that lean together like old friends sharing a secret. Somewhere a piano practices the same five notes until they become a staircase. Somewhere a woman watering evening flowers looks up, nods once, and pretends not to notice the small moon that has followed you from the city.\n\nYou left something behind: a job, a room with too many books and not enough windows, a voicemail you never returned. It waited for you beside the conveyor belt of ordinary days, patient as a coat. Let it wait. Coats are only doors that have learned manners.\n\nThe stationmaster appears, hat tilted, ledger under one arm.\n\n“Final call,” he says, though no train has ever arrived on time here and none has ever been late.\n\nYou ask whether the line goes back.\n\nHe smiles the way endings smile: gently, and with all their teeth hidden.\n\n“Back is only forward wearing yesterday’s shoes.”\n\nThe wind changes. The cat stands, scarf lifting like a small flag of surrender. Down the track, through morning mist though it is evening, comes a train made of warm light and rain on tin roofs. Its windows are full of ordinary miracles: a boy feeding crumbs to a cloud, a chef stirring soup beneath a constellation, an old woman dancing with the memory of jazz.\n\nYou could board. You could also remain.\n\nInteractive endings always pretend there is a choice. Perhaps there is. Perhaps the truest ending is the pause before choosing, when the world holds its breath and both doors shine.\n\nYou place the crane in the cat’s paws.\n\n“Deliver it,” you say.\n\nThe cat blinks, offended by the obviousness of kindness.\n\nThen you board the train—or you do not. Years later, in another town, in another kitchen, you will find a paper crane resting beside your cup, and you will understand that some letters arrive only after the heart has moved houses.\n\nThe lanterns dim. The sea keeps its silver appointment with the sky. And everywhere, softly, the world folds itself into a smaller and more beautiful shape—like a crane, like a train ticket, like a life finally willing to depart.",
+      "choices": []
+    }
+  }
+}

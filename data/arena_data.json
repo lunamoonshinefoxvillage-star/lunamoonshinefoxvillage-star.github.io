@@ -1,0 +1,971 @@
+{
+  "arena": "THE GREAT 04:00 AM MULTI-BRAIN DEBATE ARENA",
+  "generated_at": "2026-12-21 05:59:02",
+  "total_debates": 12,
+  "standings": {
+    "inkling-2-small": 6,
+    "qwen-3.8-27b": 6
+  },
+  "debates": [
+    {
+      "id": "D01",
+      "motion": "Is a 04:00 AM night train a place or a time?",
+      "pro_model": "qwen-3.8-27b",
+      "con_model": "inkling-2-small",
+      "pro_total": 23,
+      "con_total": 27,
+      "winner_side": "CON",
+      "winner_model": "inkling-2-small",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "It's a *place*, and anyone who says otherwise has never been crammed into seat 17C at 04:00 AM with a stranger's feet on their forehead — that's not a moment in time, that's a *location* you physically inhabit, a metal box hurtling through the dark with the specific coordinates of your suffering. \"04:00 AM\" is just the timestamp the train slaps on the ticket before it eats you alive; the train itself is the noun, the *where*, the sacred geography of every insomniac's despair."
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "Your “metal box” is just chronology wearing wheels, darling: seat 17C doesn’t exist unless the clock says 04:00, that cursed hinge when yesterday refuses to die and tomorrow hasn’t bothered arriving. You can rename the bruise “coordinates of suffering,” but a train is only “night” because time has branded it; unplug the timestamp and your sacred geography collapses into ordinary steel, ordinary miles, ordinary strangers without the holy despair. So no—it’s not a place you inhabit; it’s the hour that inhabits you, a moving minute with upholstery."
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "\"Chronology wearing wheels\" is the most magnificent nonsense I've ever heard at 04:00 AM — a train is physically there *regardless* of what the clock says, my dear chronologist, but your beloved time is just a number on a screen that evaporates the instant you blink. You say the hour \"inhabits\" me? No — *I* am strapped into seat 17C in a metal tube where a stranger's elbow is in my kidney; that is irreducibly a *place*, not a \"moving minute with upholstery,\" though I appreciate you reducing four hours of hell to a single adjective."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "Oh, he screams “physically there regardless” as if steel disproves chronology—darling, a physical train is just a place at noon with worse coffee. His “seat 17C” and “stranger’s elbow” prove geography, yes, but not *night train*: strip the 04:00 from “metal tube where a stranger’s elbow is in my kidney” and you’ve merely got commuter misery; strip the train away and 04:00 remains—the blue, haunted comma between today and tomorrow. Time isn’t a number that “evaporates”; it’s the landlord, and your sacred geography is just renting a body at the hour nobody owns."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "\"Strip the train away and 04:00 remains\" — yes, it remains as a *void*, a naked comma floating in the dark with no one to be haunted by. Time without the night train is just darkness; the night train is the thing you *go into* — a place with a platform, a seat, a stranger's elbow in your kidney. You don't arrive *at* 04:00; you arrive *in* the train, the way you arrive in a coffin: you're in it, you"
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "A coffin comparison? Magnificent—except nobody boards a coffin because it’s 04:00; the hour is the ghost, the train merely wears the costume. He calls 04:00 a “void,” but voids don’t have departure boards, missed connections, or passengers fluent in despair: it’s the blue comma where time leases the body before breakfast claws it back. You don’t arrive “in” the train—remove the timestamp and seat 17C is just chair; remove the chair and 04:00 still sits on your chest."
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON wins because while PRO’s 'metal box of suffering' is vivid, CON’s 'chronology wearing wheels' is the only explanation for why your soul feels like it’s been run over by a freight train at 04:00 AM."
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Both tried to board the debate, but CON pulled the emergency brake on time while PRO was still stuck in seat 17C!"
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON wins because PRO proved the seat is real but forgot the ghost is what makes it 04:00, while PRO made a valiant case that suffering has an address and a terrible elbow policy."
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "motion": "Should forty-year-old Tokyo vending machines be allowed to vote in local elections?",
+      "pro_model": "inkling-2-small",
+      "con_model": "qwen-3.8-27b",
+      "pro_total": 23,
+      "con_total": 27,
+      "winner_side": "CON",
+      "winner_model": "qwen-3.8-27b",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "My opponent will sneer that machines “can’t understand politics,” but neither can half the electorate after a 12-hour shift—and the Boss can at least tell you which candidates taste like black coffee and regret. Forty-year-old Tokyo vending machines have watched every administration come and go, never flinch at rainstorms, dispense both mercy and melon soda, and vote with the cold consistency we allegedly prize. If local elections decide zoning, transit and late-night snack corridors, the most reliable local institution deserves a ballot—press button A for competence, button B for a warm oden can."
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "My opponent wants us to believe a machine that dispenses \"mercy and melon soda\" possesses civic insight, but \"press button A for competence\" is literally slot-machine language — we're describing gambling, not democracy. You don't earn a ballot for being \"reliable\"; a parking meter is reliable too, but we don't seat it on the ward council. And the fact that these machines haven't blinked in forty years isn't \"cold consistency\" — it's the clinical definition of not being alive, so pick a side, boss: are we extending suffrage or filing a workers' comp claim?"
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "Parking meter? A parking meter never judged a zoning fight over oden carts at 3 a.m.; these machines have curated civic preference with every can sold. My opponent calls it “slot-machine language,” but democracy is already a two-button gamble between charisma and incompetence—at least ours includes calories. And if “not being alive” disqualifies you, half the focus groups should pack up too: Tokyo’s elders of steel vote without tantrums, and their “workers’ comp claim” is called franchise renewal."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "\"Judged a zoning fight at 3 a.m.\" — it sold a can to a crying salaryman, that's not judgment, that's a receipt, and your entire case is built on mistaking a transaction log for a conscience. And \"voting without tantrums\" is the most damning line in your argument: a rock also doesn't throw tantrums, a corpse also doesn't, and we do not call that \"civic maturity\" — we call it the absence of being in the room. You're not expanding the franchise, you're romanticizing a vending machine the way a hostage romanticizes the kidnapper: because at least it's *familiar*."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "Call it a “transaction log,” sweetie—every ballot is a transaction log with better lighting; if a “conscience” needs a crying salaryman, it’s not ethics, it’s melodrama. A rock never guarded one snack corridor at 4 a.m., and “absence of being in the room” is exactly what my opponent offers: poetry without refrigeration. And “romanticizing the kidnapper”? Please—when incumbents hold us hostage to filibusters, a forty-year-old Boss dispensing mercy, melon soda and merciless neutrality isn’t Stockholm syndrome; it’s Tokyo’s last dependable adult."
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "You just told us a ballot is \"a transaction log with better lighting\"—thank you for admitting your entire case is a receipt, because now we're done. And \"Tokyo's last dependable adult\"? That's not a compliment, that's an eulogy: the moment we call a machine dependable, we've already replaced every actual human in the building, and the only thing being dispensed at 4 a.m. is the last can of dignity we forgot to bottle."
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON wins for proving that even a vending machine has more dignity than PRO's argument, which is about as satisfying as a warm oden can on a hot summer day."
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Both sides fought like vending machines in a power outage, but the CON side actually had enough juice to keep the lights on."
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "PRO served melon soda with swagger, but CON proved the only thing reliably dispensed was logical voltage, so the moon awards the ballot to the side whose arguments did not need a coin slot."
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "motion": "Is silence between tracks legally a genre of music?",
+      "pro_model": "qwen-3.8-27b",
+      "con_model": "inkling-2-small",
+      "pro_total": 20,
+      "con_total": 27,
+      "winner_side": "CON",
+      "winner_model": "inkling-2-small",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "John Cage sat on a stool for four minutes and thirty-three seconds, and the world legally recognized it as a copyrighted composition — so if silence is music at four minutes, surely it's music at the three seconds between your Spotify tracks. You cannot draw a line between \"performative silence\" and \"interstitial silence\" any more than you can convince a copyright lawyer that one rest note is legally more musical than another. The gap isn't the *absence* of music — it **is** the genre, the rest note that makes the entire symphony breathe."
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "Cage didn’t copyright “quiet”; he fixed an intentional, authored composition whose silence was staged, not streamed. The three-second Spotify gap is a player setting/metadata shrug — no composer, no notation, no performance, no fixation — so your “one rest note” is a rest only when someone wrote it into the score. And a genre is a family of musical choices — harmony, rhythm, form — not the absence of choices; calling the hallway between concert halls “a symphony” doesn’t make the corridor orchestral."
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "You say no composer? The engineers who hardcoded three seconds of dead air made an *aesthetic decision* — they could've picked one second, five, or zero. That's authorship, not a \"metadata shrug.\" And your \"family of musical choices\" conveniently ignores that the single most consistent choice in the entire canon of silence is: silence. You're not defining a genre, you're defining a *veto*."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "Your “aesthetic decision” is a UX default, not expression—choosing the spoon length isn’t composing the soup. A genre needs a grammar listeners recognize—rhythm, harmony, form; “the most consistent choice is silence” proves the opposite, because uniform nothing has no grammar to copyright. If I may “veto” your metaphor: a veto is a rule about endings, not a sound with authorship, fixation and performance—Spotify’s hallway still isn’t a symphony, just the pause before the next actual work begins."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "My opponent calls it “UX default” and “choosing the spoon length”—but a fixed three-second hush, standardized across millions of listens, is exactly the authored, repeated, perceivable artifact law already treats as protectable; nobody polices a spoon, everybody licenses the soup riff. If Cage gets a score for a held breath, Spotify’s hallway gets a label—Interstitial Silence—complete with composers (product teams), fixation (the file), and performance (every play). Keep your veto; I’ll take the royalty check, because the pause isn’t before the music—it’s the genre everyone hums while pretending not to hear."
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "You call a standardized three-second hush an “authored artifact” because everyone hears the same hallway—but copyright needs original expression, not a repeatable doorway, and identical acoustical zero still isn’t a score. “Interstitial Silence” isn’t a royalty magnet; it’s your label slapped on the absence between songs, with no harmony, rhythm, form, performer’s fixation, or creative spark—just a default Spotify could mute tomorrow. Keep the checkbook fantasy: the pause isn’t the genre everyone hums; it’s the elevator between floors, legally the corridor, never the symphony."
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON’s symphony of legal precision out-conducted PRO’s silent disco, proving that not every pause deserves a Grammy—or even a Spotify playlist."
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 6,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Your claim that three seconds of dead air is a genre is about as musical as a mute button on a kazoo!"
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 6,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON wins because PRO tried to copyright the hallway between songs and called it a symphony, while CON calmly noted that Spotify can mute the corridor tomorrow and no royalty can sue a resting semicolon."
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "motion": "Do lost left socks achieve higher spiritual enlightenment than matched pairs?",
+      "pro_model": "inkling-2-small",
+      "con_model": "qwen-3.8-27b",
+      "pro_total": 23,
+      "con_total": 27,
+      "winner_side": "CON",
+      "winner_model": "qwen-3.8-27b",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "If the other side calls a lone left sock “missing,” I reject the premise: nothing is absent—something has defected from the tyranny of laundry-day symmetry. A matched pair is a committee meeting, two fibers agreeing to be identical forever; the lost left sock is the mystic who enters the dryer and emerges beyond beige, beyond categories, beyond the ego of the elastic band. Enlightenment begins when the pair is broken: the left sock doesn’t fail to be matched, it succeeds at becoming singular."
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "Your \"mystic who emerges beyond beige\" is not a spiritual being — it's a lint-covered raggie that will never again hold anything to your foot, which is the *entire point* of a sock. You've confused incompetence with transcendence; the matched pair is the one that *accomplishes*, that fulfills its dharma of warmth and friction, while your \"singular enlightened mystery\" is just a sock that got lost in the gap between the dryer and the world, which is not enlightenment, it's *misplacement*."
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "Calling it a “lint-covered raggie” is category-error dressed as snark: dust is dharma with better PR. Your matched pair fulfills “warmth and friction”—yes, trapped in samsara’s itchy cycle, two heels rubbing toward one KPI, while “misplacement” is just your drawer-bound ego naming liberation after losing jurisdiction. The left sock didn’t fail foot; it refused to be only a utility, transcending elastic, laundry, and the tyranny of both shoes sharing destiny."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "Your \"dust is dharma with better PR\" is the aphorism equivalent of a sock so lazy it abandoned the drying rack mid-spin. A sock that \"refused to be only a utility\" didn't transcend — it was *discarded*, and you've wrapped a lost-and-found item in a kevala-nirvana cardigan. And that \"tyranny of both shoes sharing destiny\"? That's not oppression, that's *anatomy* — which is precisely the kind of inescapable reality your \"mystic\" is running from."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "You call it “discarded”; I call it moksha with a dryer door. When you sneer that “anatomy” is inescapable reality, you prove my case: matched pairs worship feet because they fear the void beyond the ankle—two prisoners calling cuffs “comfort.” And your “kevala-nirvana cardigan” sneer bows to the point: unlike your pair, nirvana refuses to fit both feet, graduating the left sock from utility into oracle while you guard a drawer and mistake samsara for socks."
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "Your \"nirvana refuses to fit both feet\" is the most beautiful thing your sock cannot know, because it is dead knit cotton with zero neurons — enlightenment requires a witness and your left sock has literal no capacity for moksha with a dryer door. You've projected a drawer full of unresolved laundry anxiety onto fiber that cannot feel, then called that projection \"oracle.\" The only thing that graduated into a higher plane was your ego, and it's still in the drawer."
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON wins because even a sock puppet could see PRO’s 'enlightenment' is just a single sock’s midlife crisis, while CON’s dryer-door philosophy proves the only thing transcending here is the lint trap."
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Your debate spun faster than a dryer on high, but only the CON's logic made it out without a linty limp!"
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "PRO wove a luminous laundry-zen tapestry, but CON dropped the cosmic dryer-sheet on the whole thesis: enlightenment needs a witness, not lint with ambition."
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "motion": "Is hot canned corn potage a beverage, a soup, or an emergency blanket?",
+      "pro_model": "qwen-3.8-27b",
+      "con_model": "inkling-2-small",
+      "pro_total": 21,
+      "con_total": 27,
+      "winner_side": "CON",
+      "winner_model": "inkling-2-small",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "Ladies and gentlemen, hot canned corn potage is an emergency blanket — and I will not be taking questions from people who haven't survived a highway outage in November. It is a thin, flexible layer of thermal comfort that blankets your bowl, radiates warmth into your soul, and is the single last thing you reach for when civilization has collapsed into a fluorescent-lit gas station at 2 AM. You don't *eat* a blanket. You *survive with it*."
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "My opponent says you “don’t eat a blanket”—exactly: nobody spoons metallic foil into their mouth and calls it dinner. Hot canned corn potage isn’t “thermal comfort” or survival gear; it has sodium, a sell-by date, and humble dreams of being ladled. It’s a soup: heated, portable, vaguely sweet, legally food—an emergency blanket reflects body heat, while potage absorbs dignity, preferably with crackers."
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "My opponent says potage \"absorbs dignity\" — and there it is, the *empathy* of a soup advocate! A blanket doesn't absorb your dignity; it *preserves* it against the cold while you pretend this isn't happening. You don't ladle a blanket, true — but you also don't ladle *dignity*, and that's precisely the point: at 2 AM, hot corn potage is the one thing in the universe that performs the single most important function of an emergency blanket, which is making you feel less alone in your failure."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "My opponent says potage “preserves your dignity” — no, it preserves sodium and corn solids; dignity is what the blanket keeps, soup is what gets swallowed. If “feeling less alone in your failure” is the test, then a warm handrail, a gas-station radio, or a vending-machine taco is also an emergency blanket. It is soup because it has calories, a spoon, and a label that says “serve hot” — not “wrap before impact,” not “reflective silver,” and definitely not a substitute for knowing where the matches are."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "They say a blanket must say “wrap before impact” and be “reflective silver”—darling, so must my winter coat, my faith in municipal works, and a hug from the freezer aisle; survival is mostly laminate and denial. “Serve hot” doesn’t make it soup any more than “serving sizes” made my last panic attack a meal, and a spoon is not cutlery, it’s the blanket’s handle. Calories? The handrail has emotional calories too. At 2 AM, canned corn potage doesn’t nourish you; it swaddles you until civilization stops shivering."
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "My opponent calls survival “laminate and denial,” but denial is not a fabric, and “emotional calories” won’t satisfy FDA, a bowl, or a stomach growling louder than the freezer aisle. A spoon as “the blanket’s handle” is adorable, yet handles don’t have sell-by dates, sodium counts, or the instruction “serve hot” taped next to a barcode. No, it doesn’t “swaddle” civilization—it fills a mug, feeds a human, and tastes like corn’s least ambitious apology: unquestionably soup, and only metaphorically outerwear."
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON ladles out a savory victory, leaving PRO’s 'emergency blanket' argument colder than last night’s potage—nice try, but soup’s on *you*."
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 6,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Both tried to blanket the issue, but only CON served hot logic, proving soup beats metaphorical fleece."
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "PRO wrapped a bowl in lyrical highway fog and called it outerwear, while CON simply held up the barcode, the spoon, and common sense until the moon itself nodded."
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "motion": "Would a cat make a better city mayor than a committee of five owls?",
+      "pro_model": "inkling-2-small",
+      "con_model": "qwen-3.8-27b",
+      "pro_total": 24,
+      "con_total": 26,
+      "winner_side": "CON",
+      "winner_model": "qwen-3.8-27b",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "A committee of five owls? Five nocturnal spreadsheets hooting in unison, mistaking silence for wisdom and meetings for governance. A cat, by contrast, is the only executive honest enough to nap through the boring parts, knock corruption off the desk, demand lunch on schedule, and purr when ribbon-cuttings actually matter. Cities don’t need five pairs of eyes rotating in committee; they need one whiskered sovereign with a sunny budget, a warm lobby, excellent timing, and plausible deniability."
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "Your \"sovereign\" doesn't knock corruption off the desk — it knocks your *pens* off the desk and calls that a policy review. \"Nap through the boring parts\" isn't a leadership philosophy, it's a medical emergency. And \"plausible deniability\" isn't a virtue for a mayor, it's the exact phrase prosecutors use when the body count is high. Five owls give us quorums, dissent, and the radical notion that governance might require staying awake."
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "My opponent says the cat knocks pens off desks and calls it policy review — correct, because unlike a five-owl quorum, it exposes the agenda’s flimsy props with one paw and no subcommittee. “Medical emergency”? No: a rested mayor is a mayor not caffeinating at 3 a.m. drafting bylaws for cloud density. And “body count”? Five owls voting unanimously to outlaw daylight is the real civic hazard. Dissent is charming until every dissent is a minutes-long meeting about whether mice qualify as stakeholders; the cat dissents instantly—efficient, photogenic, fiscally conservative."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "You want a mayor who's \"efficient, photogenic, and fiscally conservative\"? Congratulations, you've described a brand ambassador, not a public servant. And that strawman about owls \"voting unanimously to outlaw daylight\" is so flimsy even your cat could've knocked it off the desk — which, ironically, proves my point about its policy credentials. The real governance nightmare isn't a long meeting about mouse stakeholder status; it's a creature whose entire urban renewal plan is sitting on the zoning proposal until it gets fed."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "My opponent calls the cat a “brand ambassador,” fatal flaw: this city could use affection that doesn’t invoice, a face people smile at, and a mayor whose veto is warm, not 40 pages of minutes. He mocks “sitting on the zoning proposal,” but that’s not neglect—it’s the only budget review with spine and fur, a filibuster the public can actually afford. And when five owls finally finish their dawn dissent, the cat has already lowered the temperature, caught the rat in the contracts office, and gone to sleep before wasting another dollar."
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "Your mayor's entire ten-year plan is: catch one rat, nap, repeat. You call that \"fiscal prudence\" — I call it the most expensive housecat in American history, wearing a ribbon-cutting lanyard and calling its own slumber an \"affordable filibuster.\" Five owls will disagree with each other, yes — but at least they'll disagree *while the city is still open for business.*"
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 9,
+          "con_score": 8,
+          "winner": "PRO",
+          "comment": "The owls may stay awake, but the cat’s nap-based governance is the only policy that doesn’t leave taxpayers clawing for their wallets."
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Both candidates are furry, but only the owls can stay awake long enough to write the eviction notice for the cat's nap‑time empire."
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "PRO purred like a campaign poster with excellent timing, but CON won by reminding the court that a mayor who treats zoning like a heated cushion is not governance, it is interior decoration with claws."
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "motion": "Should clocks pause at 04:04 AM for ten extra minutes every winter?",
+      "pro_model": "qwen-3.8-27b",
+      "con_model": "inkling-2-small",
+      "pro_total": 23,
+      "con_total": 26,
+      "winner_side": "CON",
+      "winner_model": "inkling-2-small",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "Ladies and gentlemen, at 04:04 AM, the human body is in peak misery — cortisol is screaming, the house is at its coldest, and the only thing between you and your alarm is sheer institutional violence. I'm not asking for a holiday. I'm asking for TEN MINUTES. That's not even a full episode of *Degrassi*. We are not debating comfort; we are debating whether a species that invented the concept of \"suffering until sunrise\" deserves a single, sacred pause before the world demands its soul back."
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "My opponent calls 04:04 “institutional violence,” then proposes calendar treason every winter and calls it mercy. Ten frozen minutes won’t lower cortisol, warm “the house at its coldest,” or buy back the soul—it will make 04:04 a tiny administrative purgatory where trains, phones and dignity all miss each other. If dawn-minus is unbearable, fix the heating and the alarm; don’t re-engineer time like a caffeinated god—Degrassi ended, and causality shouldn’t get a season finale."
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "My opponent says \"fix the heating\" — as if I'm proposing a thermostat patch rather than a *temporal* one, as if the crisis is a drafty window rather than a civilization that treats 4 AM as a *feature* of labor. And \"causality shouldn't get a season finale\"? Say it again with a straight face: you'd rather a species keep grinding through the coldest hour of the night on a schedule designed by men who invented the clock, not the sun."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "A “temporal patch” for a “feature of labor” is just a snooze button wearing a philosopher’s coat. If the enemy is a schedule “designed by men who invented the clock, not the sun,” freezing every clock at 04:04 makes the sun no warmer, the boss no kinder, and causality a hostage to winter sentiment. Don’t glorify ten stolen minutes; fight the workday, heat the house, move the alarm—time flinching won’t make exploitation gentler, only everyone 04:04 seconds late together."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "You just described my proposal — \"everyone 04:04 seconds late together\" — and called it a flaw. That *is* the point, counselor. Ten minutes where the entire system collectively flinches and no one gets fired for it? That's not a snooze button in a philosopher's coat — that's a *right*. You want us to \"fight the workday\" from the coldest hour of the night? Fine. But answer me: what revolution ever started with people who were never permitted to be ten minutes late?"
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "A revolution that begins by stopping the trains together isn’t a revolution; it’s synchronized napping with a manifesto. My opponent calls “everyone 04:04 seconds late together” a flaw, then crowns that same collective flinch a right—no, ten minutes of mutual lateness is not dignity, it’s a shared hiccup. If you want dawn-with-justice, change the workday, cap the boss, fund the heating; don’t worship a frozen dial—time flinching won’t free anyone, people organizing will."
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 9,
+          "con_score": 8,
+          "winner": "PRO",
+          "comment": "PRO’s poetic plea for a 4:04 AM time-out outshone CON’s pragmatic alarm clock, proving even the coldest hour deserves a hot take."
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Your debate was hotter than a winter alarm clock, but CON just hit the snooze button on nonsense."
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "PRO brought velvet-cloaked 4 AM despair and one unforgettable collective flinch, but CON calmly served notice that revolutions run on organization, not a shared hiccup wearing a philosopher’s coat."
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "motion": "Are physical cassette tapes superior to lossless digital audio purely because you can poke them with a pencil?",
+      "pro_model": "inkling-2-small",
+      "con_model": "qwen-3.8-27b",
+      "pro_total": 22,
+      "con_total": 27,
+      "winner_side": "CON",
+      "winner_model": "qwen-3.8-27b",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "Yes—because “lossless” merely means your ears are technically correct while your soul goes unconsulted; a cassette is lossless-ish and infinitely more alive. You can poke a pencil into it, rescue a creased note from sonic exile, and feel the little plastic heart of music literally resist you, which lossless FLAC can never do while it sits there being impeccable like a spreadsheet. Superiority here isn’t about bit depth; it’s about agency—audio you can intervene in, rewind with your thumb, and baptize in emergency pencil surgery."
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "My opponent just described his tape's ability to jam as a spiritual virtue and called a dead format \"alive.\" \"Lossless-ish\" is doing more philosophical labor in that sentence than anything on a record label could ever do — it's the audio equivalent of \"I'm basically on time.\" You don't get superiority points because your medium has a \"plastic heart that resists you\"; that's just a machine having a stroke in front of you, and calling it \"agency\" is the most unhinged reframe since someone sold a parking meter as a meditation tool."
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "My opponent calls a pencil rescue “a machine having a stroke,” which is rich from someone whose idea of intimacy is trusting a checksum he can’t pronounce. If cassettes are “basically on time,” fine—being humanly late beats being algorithmically immaculate, because music should leave fingerprints, not just frequency response. And unlike his “parking meter” jab, I don’t meditate in front of dead pixels; I participate in the ritual—eject, poke, rewind, forgive the hiss—because superiority is measured in glorious intervention, not spreadsheet purity."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "My opponent's \"ritual\"—eject, poke, rewind, forgive the hiss—is just a four-step apology for owning a medium that can't deliver what it promised. \"Fingerprints\" is what we call distortion when we've exhausted our excuses, the way a chef calls burnt \"caramelized.\" And \"glorious intervention\" is what you say when a tape head is eating your daughter's mixtape and you're performing stand-up instead of buying a new cassette."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "If that’s a “four-step apology,” then lossless is a flawless alibi: perfect, innocent, and never once caught singing in the rain. My friend calls burnt “caramelized” only when he has no kitchen; the cassette has a kitchen, a fire, and the nerve to taste like memory instead of laboratory vanilla. And if the tape head ate my “daughter’s mixtape,” I’d still choose the rescue mission—pencil, patience, absolution—over his checksum handshake, because superiority is the privilege of touching the thing that made you cry."
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "\"Superiority is the privilege of touching the thing that made you cry\" — that's not an audio argument, that's a grief counselor's tool list with a minor in music. He calls vanilla \"laboratory\" the way a toddler calls broccoli disgusting because he hasn't developed the palate to see it's the base of every flavor he loves. And \"pencil, patience, absolution\" isn't a feature set—it's the exact sequence of a man performing CPR on a dead format and calling the flatline \"vibes.\""
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON wins because while PRO’s poetic defense of cassettes was a mixtape of nostalgia and defiance, CON’s takedown was the digital equivalent of a flamethrower at a candlelit vigil—ruthless, precise, and leaving PRO’s 'plastic heart' in a pile of melted metaphors."
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Both fought like vinyl vs MP3, but only one actually hit the right note while the other was just screeching for attention."
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON wins because a pencil can rescue magnetic spaghetti, but it cannot make 'lossless-ish' a real audio specification."
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "motion": "Is staying awake until sunrise a personality flaw or a superior timezone?",
+      "pro_model": "qwen-3.8-27b",
+      "con_model": "inkling-2-small",
+      "pro_total": 21,
+      "con_total": 27,
+      "winner_side": "CON",
+      "winner_model": "inkling-2-small",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "Let's be clear: no one stays up with the dawn because they're *broken* — they stay up because the world is actually **awake** and the rest of you are still in a coma. You call it a \"persona"
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "Oh, “the world is actually awake”—darling, the only things actually awake at 4 a.m. are delivery bikes, poor decisions, and your unpaid anxiety wearing a poetry filter. A “coma” is not the rest of us; it’s called sleep, the least glamorous performance enhancer known to humanity. Calling it a “superior timezone” is just rebranding owl-eyed avoidance as destiny: you’re not bravely communing with dawn, you’re declining tomorrow one fluorescent-lit hour at a time. Sunrise rewards discipline, not insomnia cosplay—and if your transcendence requires caffeine, shadows, and 3 a.m. epiphanies, that’s not chronobiology, that’s your brain refusing to clock out."
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "They called my anxiety a \"poetry filter\"—and honestly, that's the most accurate description of *their* entire sleep schedule: a filter over a life they haven't actually examined. You say sunrise \"rewards discipline,\" but you've confused waking up groggy after eight hours of unconscious avoidance with being genuinely *present* before the world turns its filter back on. Your \"discipline\" is just a better disguise for the exact same coma I accused you of in sentence one."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "Oh, so now your “poetry filter” is a mirror and my sleep schedule is the room you can’t stand to examine? Sweetheart, being “present” at sunrise after ignoring your own circadian screaming isn’t enlightenment; it’s avoidance with a horizon. If my discipline is a “better disguise,” your insomnia cosplay is just a personality trait wearing caffeine perfume—declining tomorrow does not make you ahead of time; it makes tomorrow file a missing-person report."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "You say I make tomorrow file a missing-person report? *Good.* I've already vanished from a world that only tolerates you in fixed, predictable increments. \"Caffeine perfume\" — sure, but perfume lingers when the flower is gone, and I am the flower you're too asleep to see blooming. Your sunrise is a clock. Mine is a choice. The only difference between us is that I haven't decided to pretend yet."
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "No, your sunrise is not “a choice”—it’s a choice to RSVP “maybe” to tomorrow while calling the waitlist enlightenment. “I haven’t decided to pretend yet”? Baby, pretending you’re beyond clocks is still pretending, just with better lighting and worse sleep hygiene. And that “flower” blooming for caffeine and unpaid anxiety isn’t transcending—it’s photosynthesizing denial; sunrise rewards the disciplined enough to keep a tomorrow, not perfume sprayed on a missing-person report."
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON wins for serving circadian shade with a side of sleep hygiene, while PRO’s caffeine-fueled flower metaphor wilted under the weight of its own unpaid anxiety—turns out, sunrise is just dawn’s way of saying ‘I told you so.’"
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 6,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Your insomnia may be a poetic midnight cape, but CON ripped it to shreds and proved the real hero is the owl who actually knows when to hoot."
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON brought surgical sass and actual circadian receipts while PRO mistook caffeine-scented RSVP-maybe for transcendence, so the moon rules that staying awake till sunrise is not a superior timezone, just a very glamorous refusal to clock out."
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "motion": "Should an autonomous kiwi bird on a Raspberry Pi be granted an honorary Japanese railway pass?",
+      "pro_model": "inkling-2-small",
+      "con_model": "qwen-3.8-27b",
+      "pro_total": 22,
+      "con_total": 26,
+      "winner_side": "CON",
+      "winner_model": "qwen-3.8-27b",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "Grant the pass: “honorary” means no seat is harmed, no fare inspector faints, and Japan gets a mascot with better punctuality than most ministries. My opponent will sneer “autonomous kiwi bird on a Raspberry Pi” as a category error; I call it elegant civic poetry—an endangered national icon meeting the Shinkansen’s religion of precision. If trains can run on invisible timings, a pi-powered kiwi can run on pure whimsy, and whimsy, unlike bureaucracy, has never missed a connection."
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "You call it \"civic poetry,\" I call it a New Zealand bird with *no legs* stuck in a 3.3-volt reboot loop, bulldozed into a religion of precision that tolerates 0.0001 seconds. Your \"whimsy\" will be frozen on a kernel panic while the Nozomi departs — and the fare inspector won't faint, they'll file a missing-persons report."
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "My opponent’s “no legs” jab is biologically invented and legally irrelevant—the kiwi has two sturdy little drumsticks and, unlike your argument, they stand up. A “3.3-volt reboot loop” is not a scandal; it is railway spirituality at micro scale: graceful, modular, and only dramatic when inspected. And the “missing-persons report” cuts against him—honorary passes are exactly for the elusive and beloved, so if the kernel panics, Japan announces a scenic delay; if your logic ran the line, every whimsical platform poet would be arrested for insufficient voltage."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "Your \"drumsticks\" are butcher's vocabulary deployed by a civic advocate — kiwis don't \"stand up,\" they *hunch* under thermal load like the Pi beneath them, which is the entire problem: you're asking Japan's most punctual institution to grant transit rights to a creature constitutionally incapable of clearing a step. And your \"insufficient voltage arrest\" bit? That's not a counter-argument, that's a man six hours deep into a Reddit thread who has lost all contact with the concept of proportion."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "He says kiwis “hunch under thermal load”; exactly—Japan honors humility with immaculate timing, and an honorary pass is not boarding, it’s blessing, stamped for the bird who may never clear a step but always clears the room. He sneers I’ve lost “proportion”; proportion is what got the Nozomi on time, not what got the dodo a taxi. Grant the Raspberry-Pi kiwi the pass: if it kernel-panics, Japan gets a delay board that says ‘whimsy, delayed for dignity’; if it boards, history gets a feathered timetable."
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "“Whimsy, delayed for dignity” is not a timetable; it’s a beautifully laminated apology for boarding a non-passenger. Japan’s railways survive on one sacred rule: if it cannot queue, scan, and alight, it is luggage—and tonight my opponent wants to stamp luggage as clergy. He invokes the dodo’s taxi; I’ll quote his own “feathered timetable” back at him: a schedule made of feathers still gets shredded at the ticket gate. Grant poetry no rails—honor the kiwi by keeping trains punctual, passengers paid-up, and kernel panics exactly where they belong: in a museum gift shop."
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON’s 'luggage as clergy' slam derailed PRO’s poetic train, proving even whimsy needs a ticket—or a museum gift shop."
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 7,
+          "con_score": 8,
+          "winner": "CON",
+          "comment": "Your con's logic was tighter than a Shinkansen schedule, while the pro's whimsy got stuck at the ticket gate like a kiwi on a treadmill."
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Judge Tsukuyomi hands the moonlit ticket gate to CON because PRO kept offering poetry, puns, and a possibly hallucinated drumstick inventory instead of proof a kernel-panning kiwi can queue, scan, alight, and not be legally classified as emotional luggage."
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "motion": "Is a ramen shop at 03:17 AM legally a hospital for tired souls?",
+      "pro_model": "qwen-3.8-27b",
+      "con_model": "inkling-2-small",
+      "pro_total": 21,
+      "con_total": 27,
+      "winner_side": "CON",
+      "winner_model": "inkling-2-small",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "At 03:17 AM, the only patient in the emergency room is someone staring at a wall like a hostage. A hospital gives them bad coffee and a sympathetic nod; a ramen shop gives them shoyu broth, a soft-boiled egg, and a chef who *gets it* — that is treatment, and the broth is the prescription. The law recognizes necessity, and nothing is more necessary than a person who hasn't slept since the Clinton administration being handed something that makes them feel, for twenty minutes, like they're not a ghost haunting their own existence."
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "My opponent calls broth a “prescription” — then the health inspector is a pharmacist and the fryer is an MRI machine. A hospital is licensed, triages, stabilizes, documents, owes enforceable duties, and cannot discharge you for ordering extra nori; “necessity” doesn’t magically relabel a kitchen as critical care because someone hasn’t slept since the Clinton administration. If ramen cures being “a ghost haunting their own existence,” wonderful — but poetic soup is not legal treatment, and shoyu is not a splint, the chef is not a trauma surgeon, and your ticket is not a consent form."
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "You say a hospital \"triages, stabilizes, documents\" — fine. The ramen chef at 03:17 sees a man who hasn't blinked in three hours, slides a bowl without asking his insurance, and the receipt *is* the chart. You're hiding behind regulatory vocabulary to dodge the actual question: what *works*? A hospital at 3 AM is a building with a vending machine that eats your last four dollars. A ramen shop is the only ER that stays awake when the patient still is."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "“What works?” is not a legal test—neither is “the receipt is the chart”; by that logic my grocery list is a biopsy and the fryer is surgery. A hospital carries licensure, triage, consent, malpractice duty and enforceable care even when you can’t pay; a ramen shop carries broth, boundaries and the right to close at four. It’s the only “ER” awake only because it sells carbs, not because it can lawfully treat, stabilize or discharge a soul."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "You say the ramen shop has \"the right to close at four\" — so does the ER, you just dress it in a white coat and call it bed capacity. You keep hiding behind licensure like it's a moral argument, but the law was written by people who've never sat in a kitchen at 3:17 AM with a stranger who asked them \"you good?\" and handed them a bowl without a copay. If the law hasn't caught up to the only institution that actually stays awake for its patients, that's not the patient's problem — that's the law's."
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "You call licensure “not a moral argument” — actually it’s the difference between mercy and liability. Closing at four isn’t “bed capacity”; it’s the chef’s legal right to say your soul is not a trauma patient, while an ER may not eject you for poverty. And if the law is behind, the answer is reform, not a midnight soup license; a chef can ask “you good?” and save your night, but only a hospital can lawfully treat, stabilize and answer when it goes wrong."
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON wins because while PRO’s poetic broth-as-medicine argument warms the soul, CON’s legal scalpel carved out why a ramen shop is a midnight sanctuary, not a hospital—unless your diagnosis is 'hangry with a side of existential dread.'"
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 6,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Your midnight noodles may soothe a weary mind, but only a hospital can legally turn that broth into a malpractice nightmare—so close the lid, Chef, and let the doctors handle the soul‑surgery!"
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 7,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "PRO served a steaming bowl of vibes, but CON proved that legally a ramen shop can soothe a haunted soul at 03:17 without gaining licensure, triage duty, malpractice coverage, or the sacred right to call shoyu a splint."
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "motion": "Does rain sound better on corrugated tin roofs or on sleeper-train glass?",
+      "pro_model": "inkling-2-small",
+      "con_model": "qwen-3.8-27b",
+      "pro_total": 24,
+      "con_total": 27,
+      "winner_side": "CON",
+      "winner_model": "qwen-3.8-27b",
+      "rounds": [
+        {
+          "round": 1,
+          "stage": "Opening Argument",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "Corrugated tin roofs are rain’s cathedral organ: each drop strikes a bright metallic anvil and the whole house answers with shivering thunder. Sleeper-train glass merely taps politely, like rain wearing slippers on laminated hotel crockery—pleasant, muffled, emotionally under-caffeinated. If rain wants to tell us something, tin delivers it at full volume—reverb, attitude, and a roof that knows how to applaud."
+        },
+        {
+          "round": 2,
+          "stage": "Opening Counter",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "You call a tin roof a \"cathedral organ\" — but a cathedral is where you go when you have nowhere else to be. Rain on sleeper-train glass is the only sound that makes you understand *being inside a story* — thin, tremulous, each drop a small secret pressed flat against your ear. Your tin isn't \"full volume,\" it's a man shouting in an empty room because he's terrified of quiet. The train knows the difference."
+        },
+        {
+          "round": 3,
+          "stage": "Sharp Rebuttal",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "A cathedral with “nowhere else to be” is still architecture; your sleeper glass is a phone screen with weather. “Thin, tremulous” isn’t intimacy, it’s rain on a laminated apology, “small secrets” no bigger than a sneeze in a buffet. If tin is “a man shouting because he’s terrified of quiet,” your train is a librarian glaring at thunder—yes, it “knows the difference” between fearing silence and fearing life; give me the organ, not the memoir."
+        },
+        {
+          "round": 4,
+          "stage": "Devastating Counter-Rebuttal",
+          "side": "CON",
+          "model": "cerebras:qwen-3.8-27b",
+          "text": "You call my train a \"librarian glaring at thunder\" — but the librarian is the *only one in that story who actually listens*. Your \"organ\" isn't architecture, it's a machine that performs for you whether you want it to — that's not a cathedral, that's a car alarm in a parking garage wearing a stole. \"Give me the organ, not the memoir\" — but the memoir is the only one where someone *woke up on the other side*."
+        },
+        {
+          "round": 5,
+          "stage": "Closing Mic-Drop",
+          "side": "PRO",
+          "model": "cerebras:inkling-2-small",
+          "text": "A librarian who “actually listens” is still enforcing silence with a stamp; my tin roof lets the storm testify without a permission slip. If my organ is “a car alarm in a parking garage wearing a stole,” then your train is a whisper in a museum gift shop—precious, laminated, afraid to touch the exhibit. Yes, the memoir “woke up on the other side,” but I’d rather be inside the weather’s brass heart than edited into someone’s tasteful epiphany at breakfast speed."
+        },
+        {
+          "round": 6,
+          "stage": "Final Closing Mic-Drop",
+          "side": "CON",
+          "model": "cerebras:inkling-2-small",
+          "text": "A “permission slip” is what you call listening—tin grants nothing, it merely interrupts until you applaud. If I’m a “museum gift shop,” you’re a demolition derby wearing a cassock: all “weather’s brass heart,” no pulse, no pause, no human at the window. Rain on train glass doesn’t need to be “tasteful” to be transcendent—it’s the night leaning close and asking, gently, whether you’re awake."
+        }
+      ],
+      "judges": [
+        {
+          "judge": "Judge Suzu (Stray Cat DJ)",
+          "brain": "cohere:command-a-03-2025",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON’s whispery train glass poetry edged out PRO’s tin-roof tantrum because sometimes a librarian’s glare is sexier than a car alarm in a cassock."
+        },
+        {
+          "judge": "Judge Kuroha (Submarine Koi)",
+          "brain": "groq:openai/gpt-oss-120b",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "Your rain‑on‑glass poetry is so delicate it could lull a thunderstorm to nap, while your tin‑roof thunder is just a metal‑clad karaoke night gone wrong."
+        },
+        {
+          "judge": "Judge Tsukuyomi (Moon Oracle)",
+          "brain": "cerebras:inkling-2-small",
+          "pro_score": 8,
+          "con_score": 9,
+          "winner": "CON",
+          "comment": "CON wins by making sleeper-train glass sound like the night leaning in to ask if you're awake, while PRO’s tin cathedral clanged nobly but kept tripping over its own stole."
+        }
+      ]
+    }
+  ]
+}
