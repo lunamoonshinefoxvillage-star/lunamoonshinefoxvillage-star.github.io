@@ -1,0 +1,655 @@
+{
+  "deck": "TSUKUYOMI 04:00 AM MODERN YOKAI ARCANA",
+  "generated_at": "2026-12-21 05:50:29",
+  "total_cards": 36,
+  "cards": [
+    {
+      "num": "00",
+      "name_en": "The Sleepless Bakeneko",
+      "name_jp": "不眠の化け猫",
+      "motif": "cat",
+      "element": "Neon",
+      "palette": [
+        "#12101f",
+        "#d8b36a",
+        "#7cf0ff"
+      ],
+      "lore": "At 04:00 AM it blinks from the convenience-store window ledge, fur dusted with vending-machine blue and the red blink of a cigarette sign nobody sells anymore. If you meet its eyes, it will politely remember your face every night until you finally sleep.",
+      "upright": "A clever, nocturnal intuition is watching the edges of your life and offering you the correct exit. Trust pattern, not panic: the truth arrives softly, with whiskers and timing.",
+      "reversed": "You are romancing the insomnia and calling it spiritual practice. The cat is not enchanted; your caffeine, doomscroll, and unfinished revenge are.",
+      "whisper": "The kettle is purring; do not ask what it has seen.",
+      "lucky_snack": "A warm can of corn potage from a 7-Eleven, cooled just enough to hold",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "01",
+      "name_en": "The Vending Tsukumogami",
+      "name_jp": "自販機付喪神",
+      "motif": "can",
+      "element": "Iron",
+      "palette": [
+        "#17181d",
+        "#c9a24b",
+        "#ff5a3c"
+      ],
+      "lore": "When the last train sighs past the underpass, the old vending machine by the coin locker glows with one impossible drink: hot green tea, out of season, priced at 88 yen. Press nothing; it dispenses only when a lonely wallet is honest.",
+      "upright": "What you discarded for being mundane has become a small, stern god of provision. Give thanks before taking, and the ordinary machine of your life will keep feeding you.",
+      "reversed": "You are feeding quarters into a metal apology and expecting absolution. Read the change slot; it only returns exact amounts, never boundaries.",
+      "whisper": "Cold cans remember every coin refused at dawn.",
+      "lucky_snack": "88-yen hot green tea or a slightly dented can of Georgia Coffee from the 4AM machine",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "02",
+      "name_en": "The 06:27 Split Twin",
+      "name_jp": "分岐双子霊",
+      "motif": "train",
+      "element": "Static",
+      "palette": [
+        "#0d1420",
+        "#e2c879",
+        "#a6ff7a"
+      ],
+      "lore": "On Platform 2 at 04:00 AM, the departure board shows 06:27 twice, once for the city and once for the self you almost became. Board the wrong reflection and the doors close on the version that stayed.",
+      "upright": "Two valid futures are arriving on the same rails; choose deliberately, not dramatically. This card asks for a clean decision before the lights hum and the doors chime.",
+      "reversed": "You have been standing between tracks and calling it depth. The twin is bored of your indecision; even ghosts prefer a timetable.",
+      "whisper": "Choose the platform before the train forgets your name.",
+      "lucky_snack": "A rice ball from the station kiosk, salmon if brave, ume if choosing",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "03",
+      "name_en": "The Submarine Koi",
+      "name_jp": "潜水錦鯉",
+      "motif": "fish",
+      "element": "Rain",
+      "palette": [
+        "#071c2b",
+        "#d4b56a",
+        "#ff8a5c"
+      ],
+      "lore": "It drifts through rain-filled gutters and the neon aquarium of a late ramen shop, sliding under counters with scales bright as soaked lanterns. Steam rises from its gills; the broth tastes briefly of courage.",
+      "upright": "Desire is not drowning you; it is carrying you upstream through pressure and steam. Let appetite mature into direction, and strength into grace.",
+      "reversed": "You are swimming in emotional ramen and calling it destiny. Stop seasoning denial; the fish can smell unfinished apologies.",
+      "whisper": "Koi swim upward through ceiling vents toward unkept promises.",
+      "lucky_snack": "A cup of instant ramen softened with hot water from the Lawson machine, extra nori",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "04",
+      "name_en": "The Moon-Flour Rabbit",
+      "name_jp": "月粉兎",
+      "motif": "moon",
+      "element": "Moonlight",
+      "palette": [
+        "#151022",
+        "#ead089",
+        "#f7f0ff"
+      ],
+      "lore": "At 04:00 AM it sifts pale moon-flour across rooftops, vending-machine tops, and the white line outside the shrine while Tokyo pretends not to watch. Leave one clean mochi wrapper and the powder chooses your dream.",
+      "upright": "Softness is doing the structural work; moon-flour settles what force cannot. Nourish the quiet body, the gentle plan, the ritual before sunrise.",
+      "reversed": "You are dusted with lunar excuses and calling every snack a calling. The rabbit is judging your portion control from the rooftop.",
+      "whisper": "Borrow moon flour gently; the rabbit counts every pinch.",
+      "lucky_snack": "A small bag of kinako-dusted mochi or a kinako latte from a late konbini",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "05",
+      "name_en": "The Arson Lantern Moth",
+      "name_jp": "提灯火蛾",
+      "motif": "lantern",
+      "element": "Neon",
+      "palette": [
+        "#1a0d12",
+        "#d6a34d",
+        "#ff3f2e"
+      ],
+      "lore": "It circles the red paper lantern outside the izakaya at 04:00 AM, wings leaving ash-shaped halos on the steam and rain. When it lands, the flame leans toward it like a dog hearing its name.",
+      "upright": "Passion is allowed to warm you, illuminate you, and refuse the cheap dark. Burn cleanly: tend the flame, mind the shadow, and choose what deserves your heat.",
+      "reversed": "You are calling every spark a mission and every fire an omen. The moth applauds the drama and quietly replaces your smoke detector.",
+      "whisper": "Follow the lantern flame only if your shadow stays polite.",
+      "lucky_snack": "A can of Kirin Hyoketsu or hot oden broth to lower the flame",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "06",
+      "name_en": "The Origami Archivist",
+      "name_jp": "折鶴記録官",
+      "motif": "star",
+      "element": "Moonlight",
+      "palette": [
+        "#101425",
+        "#cdb56f",
+        "#8fb7ff"
+      ],
+      "lore": "Under the broken LED stars of a covered arcade at 04:00 AM, it folds receipts, train tickets, and unsent apologies into cranes. Each crane files your night beside constellations that never agreed to be catalogued.",
+      "upright": "Nothing meaningful is lost when it is named and folded with care. This card blesses memory, records, drafts, and the quiet discipline of preservation.",
+      "reversed": "Your archive is a museum of screenshots pretending to be healing. Fold less nostalgia, send the letter, and stop laminating avoidance.",
+      "whisper": "Fold grief into a crane; archive it under starlight.",
+      "lucky_snack": "A star-shaped senbei or yuzu-flavored Pocky from a late konbini",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "07",
+      "name_en": "The 404.8 FM Signal Ghost",
+      "name_jp": "海賊電波霊",
+      "motif": "cassette",
+      "element": "Static",
+      "palette": [
+        "#0a0f1c",
+        "#c7a95b",
+        "#61ffd4"
+      ],
+      "lore": "Between stations at 04:00 AM, the car radio shivers at 404.8 FM and plays a song that was never released but everyone recognizes. A cassette in the glovebox rewinds itself with the patience of a haunting.",
+      "upright": "The message is garbled because your frequency is changing. Tune beyond the obvious channel, and receive the signal beneath the noise.",
+      "reversed": "You are mistaking interference for intimacy and  static for a sign. Flip the cassette; not every haunted chorus is advice.",
+      "whisper": "Tune between stations and let dead air speak softly.",
+      "lucky_snack": "A cold Milk Coffee or Boss can, shaken once as a tuning ritual",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "08",
+      "name_en": "The Escalator Up-Only",
+      "name_jp": "無限上り階段",
+      "motif": "eye",
+      "element": "Iron",
+      "palette": [
+        "#111318",
+        "#d0ad61",
+        "#b8ff3d"
+      ],
+      "lore": "In the 04:00 AM department-store underpass, one escalator insists on going up though the building above is closed and the eye-shaped sign watches the steps. Commuters who board descend anyway, wearing the calm of the already-elevated.",
+      "upright": "Progress can be a direction, not a destination, and still change your posture. Climb honestly, even if the floor above is unfinished.",
+      "reversed": "You are mistaking motion for meaning on a loop with better lighting. The eye has seen every ambition that refused to ask why it ascends.",
+      "whisper": "Ascend without arriving; bring coins for the toll.",
+      "lucky_snack": "A chilled can of matcha milk or a 100-yen onigiri from the basement food hall",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "09",
+      "name_en": "The Konbini Microwave Oni",
+      "name_jp": "深夜電子鬼",
+      "motif": "lightning",
+      "element": "Static",
+      "palette": [
+        "#120b1f",
+        "#ffd166",
+        "#ff3d8a"
+      ],
+      "lore": "At 04:00 AM the microwave behind the register clears its throat with a blue-white snarl, warming onigiri for customers who never quite cast reflections. The Oni lives in the minute-long hum between beep and silence, collecting apologies from late-night stomachs.",
+      "upright": "A sudden heat is arriving exactly when patience wore thin. Feed the body, finish the task, and let the spark do its lightning work.",
+      "reversed": "Stop nuking that guilt for ninety more seconds and calling it dinner. If the machine screams, you are probably the snack.",
+      "whisper": "The door hums; your hunger answers with warm thunder.",
+      "lucky_snack": "steaming mentaiko onigiri from the 24-hour konbini",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "10",
+      "name_en": "The Lost Left-Sock Tanuki",
+      "name_jp": "片靴下狸",
+      "motif": "moon",
+      "element": "Moonlight",
+      "palette": [
+        "#16122b",
+        "#e8c15a",
+        "#8fd3ff"
+      ],
+      "lore": "Under the vending-machine moon he waddles down gutters in one perfect sock, gathering every stray cotton ghost from laundromats and salary-man briefcases. If you whistle at 04:00 AM, he returns yours only after asking which foot deserves mercy.",
+      "upright": "A misplaced piece is actually a doorway to pairing what was never truly lost. Trust small absurd omens; they are counting your steps home.",
+      "reversed": "You are not cursed, you are just blaming laundry physics on fate. Buy a new pair and stop negotiating with lint.",
+      "whisper": "One missing sock, one moonlit promise to come home.",
+      "lucky_snack": "baumkuchen slice and roasted sweet potato from the FamilyMart counter",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "11",
+      "name_en": "The Siphon Coffee Owl",
+      "name_jp": "珈琲梟",
+      "motif": "eye",
+      "element": "Steam",
+      "palette": [
+        "#1b120c",
+        "#d4a24e",
+        "#c96f2b"
+      ],
+      "lore": "Behind the final kissaten curtain, the siphon rises like a glass moon and the Owl watches through two amber windows. At 04:00 AM she tastes lies in the bloom and serves truth only to those who sit without scrolling.",
+      "upright": "Slow perception beats fast certainty; steep, attend, and let clarity settle. Your question will answer itself when the foam stops performing.",
+      "reversed": "You wanted insight but ordered a triple espresso and a panic spiral. Blink less, caffeinate less, and maybe stop glaring at the grounds.",
+      "whisper": "Sip slowly tonight; the patient eye never blinks first.",
+      "lucky_snack": "siphon-brewed dark roast with a half-melting matcha candy",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "12",
+      "name_en": "The Suikinkutsu Jar Spirit",
+      "name_jp": "水琴窟精",
+      "motif": "wave",
+      "element": "Moonlight",
+      "palette": [
+        "#071d26",
+        "#9ee7ff",
+        "#2fe0b0"
+      ],
+      "lore": "Beneath the rain chain and the old garden jar, water drips into an inverted dark that rings like a chapel under a station platform. At 04:00 AM the Spirit tunes puddles into clear bells and grants quiet to anyone who listens before speaking.",
+      "upright": "Stillness is not absence; it is resonance becoming visible. Listen for the note under noise and act after the echo, not before it.",
+      "reversed": "You called it doom when it was just acoustics and feelings. Stop dripping drama into every jar and expect a symphony.",
+      "whisper": "Drop one coin of silence; hear the jar bloom.",
+      "lucky_snack": "chilled mugicha and a single yuzu senbei by the garden door",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "13",
+      "name_en": "The Tin-Roof Rain Walker",
+      "name_jp": "トタン雨歩",
+      "motif": "cat",
+      "element": "Rain",
+      "palette": [
+        "#0d1620",
+        "#c9b458",
+        "#49f2d4"
+      ],
+      "lore": "Across corrugated roofs above the shotengai he moves soft-footed in a plastic raincoat, leaving paw-print glints on rust and moon. At 04:00 AM his purr is the rhythm of raindrops deciding which gutter deserves tomorrow.",
+      "upright": "Grace arrives through humble coverings, not heroic entrances. Keep walking gently; the wet world rewards those who make no unnecessary thunder.",
+      "reversed": "You are cosplaying mysterious stray while your umbrella has a hole. Fix the roof, feed the cat, and quit stalking vibes.",
+      "whisper": "Walk gently; the roof keeps a soft animal beat.",
+      "lucky_snack": "hot canned corn potage from the vending machine",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "14",
+      "name_en": "The Unplugged CRT Fox",
+      "name_jp": "ブラウン管狐",
+      "motif": "lightning",
+      "element": "Static",
+      "palette": [
+        "#100d16",
+        "#f0c05a",
+        "#b388ff"
+      ],
+      "lore": "In an electronics graveyard behind the recycle shop, a dead television glows with fox-orange static though no cord touches the wall. At 04:00 AM it broadcasts apology dramas from past lives and waits for viewers brave enough to be unplugged themselves.",
+      "upright": "Release the feed that keeps you possessed and choose one honest signal. The screen goes quiet when you finally stop performing for it.",
+      "reversed": "Your glow is not glamour, it is capacitor trauma and bad posture. Unplug, blink like a person, and resist the rerun of your own chaos.",
+      "whisper": "Unplug the ghost; the static still remembers your face.",
+      "lucky_snack": "melon-soda can and buttered toast crusts beside the old TV",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "15",
+      "name_en": "The Ticket-Punch Tengu",
+      "name_jp": "改札天狗",
+      "motif": "train",
+      "element": "Iron",
+      "palette": [
+        "#101820",
+        "#e0b84f",
+        "#ff5a3c"
+      ],
+      "lore": "At the last departure barrier before dawn, a long red nose flashes beneath a stationmaster cap and the punch drops like a judge's small sun. At 04:00 AM he stamps courage into commuters, rejecting excuses with a click sharper than brakes.",
+      "upright": "Commit now, validate once, and board the choice you keep delaying. The gate opens for decisive hearts and politely closes on maybes.",
+      "reversed": "You cannot charm the barrier with vibes, coupons, or a dramatic sigh. Either tap your card or admit you are afraid of the platform.",
+      "whisper": "Punch your courage; the last train waits for no excuse.",
+      "lucky_snack": "eki-ben egg sandwich and hot canned coffee from the platform machine",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "16",
+      "name_en": "The Neon Puddle Kappa",
+      "name_jp": "霓虹水溜河童",
+      "motif": "wave",
+      "element": "Neon",
+      "palette": [
+        "#041a1e",
+        "#45ffd2",
+        "#ff4fd8"
+      ],
+      "lore": "In the crosswalk shallows under pink ramen signs, a small green hand rises from a puddle dyed electric by taxi brake-lights. At 04:00 AM the Kappa collects reflections of pedestrians and returns them slightly braver, slightly damp, and faintly perfumed with rain.",
+      "upright": "Step through distortion without letting it drink your center. What glitters underfoot is a mirror asking you to move with wit and kindness.",
+      "reversed": "No, the glowing puddle is not your soulmate portal. Wear shoes, dodge taxis, and stop feeding neon to your indecision.",
+      "whisper": "Step around the neon tide; it fishes for reflections.",
+      "lucky_snack": "chilled ramune melon soda and salted edamame from the late izakaya",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "17",
+      "name_en": "The 1991 Game Boy Kodama",
+      "name_jp": "液晶木霊",
+      "motif": "star",
+      "element": "Static",
+      "palette": [
+        "#11140b",
+        "#d7e35b",
+        "#7dff6a"
+      ],
+      "lore": "Inside the pawnshop glass case, a pocket screen flickers with a pale tree spirit bouncing between two battery ghosts. At 04:00 AM it hums the soundtrack of every unfinished childhood save and teaches grown-ups to press start again.",
+      "upright": "Play is a sacred reset, not a childish detour from becoming. Wake the small bright world and let wonder recharge your will.",
+      "reversed": "You keep pressing start to avoid finishing literally anything. Save your progress, sleep, and stop farming nostalgia like expired health.",
+      "whisper": "Charge the tiny leaf; stars wake inside green glass.",
+      "lucky_snack": "green tea KitKat and Pocari Sweat in a vending-machine bottle",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "18",
+      "name_en": "The Ramen Steam Tengu",
+      "name_jp": "湯気天狗",
+      "motif": "lantern",
+      "element": "Steam",
+      "palette": [
+        "#1b1210",
+        "#d4a24a",
+        "#ff6b3d"
+      ],
+      "lore": "At 04:00 AM the last shuttered ramen stand breathes a red lantern halo over its broth, and the steam curls into a long-nosed sentinel with wings of condensation. It does not demand tribute, only attention: one bow to the bowl, one exhale, one honest appetite.",
+      "upright": "Appetite becomes guidance when desire is admitted without shame. Feed the body before the spirit argues with the hour.",
+      "reversed": "You are romanticizing hunger until it invoices your dignity. The lantern says nap first, then noodles, in that order.",
+      "whisper": "Breathe the lantern twice; hunger becomes a humble map.",
+      "lucky_snack": "A late-night mini cup of shoyu ramen from a convenience-store hot case",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "19",
+      "name_en": "The Cloud-Sea Shinkansen Dragon",
+      "name_jp": "雲海新幹線龍",
+      "motif": "train",
+      "element": "Iron",
+      "palette": [
+        "#0c1020",
+        "#c9a24b",
+        "#7ee7ff"
+      ],
+      "lore": "Above the mountain tunnels before dawn, cloud-sea churns like a white ocean and the first Shinkansen threads it with silent silver scales. Passengers swear the headlights blink twice, a dragon checking that the city has not overslept its fate.",
+      "upright": "Momentum is sacred when aligned with purpose rather than panic. Board the clean line and let inevitability carry the cargo.",
+      "reversed": "You are calling every delay destiny while avoiding the ticket gate. The dragon is not impressed by your aesthetic hesitation.",
+      "whisper": "Cloud sea bows; let the silver spine carry your deadline.",
+      "lucky_snack": "A cold canned coffee bought from a station vending machine on platform one",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "20",
+      "name_en": "The Borrowed Violin Ghost",
+      "name_jp": "借提琴幽霊",
+      "motif": "flower",
+      "element": "Moonlight",
+      "palette": [
+        "#17111f",
+        "#d8b75a",
+        "#e8a6ff"
+      ],
+      "lore": "In a shuttered practice room near the rainy arcade, a violin case opens by itself and one pale lily leans from the strings. The ghost replays the phrase nobody finished, then waits for someone to return what was only borrowed.",
+      "upright": "Beauty asks for restoration, not ownership. Return the melody, the object, the apology; grace follows the hand that gives back.",
+      "reversed": "You are keeping borrowed joy like a museum thief with good taste. The ghost has your library card and zero patience.",
+      "whisper": "Borrowed music returns; forgive the hand that left the case.",
+      "lucky_snack": "A sakura-flavored milk carton from the family-mart freezer",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "21",
+      "name_en": "The Forgotten Umbrella Kasa-Obake",
+      "name_jp": "忘れ傘お化け",
+      "motif": "wave",
+      "element": "Rain",
+      "palette": [
+        "#0f1b22",
+        "#caa14d",
+        "#4dd2ff"
+      ],
+      "lore": "Under the station awning at 04:00 AM, abandoned umbrellas shiver as if the rain still has a pulse and one bright eye opens above the drain. It hops in small apologetic arcs, guarding everyone who ever left home and meant to come back.",
+      "upright": "Small protections matter when the storm is real and petty. Keep the spare, remember the unreturned, and walk through weather with both hands free.",
+      "reversed": "You forgot the umbrella and now blame the sky for having Tuesday feelings. The yokai suggests waterproofing your pride too.",
+      "whisper": "One step sideways; the umbrella remembers your unreturned hello.",
+      "lucky_snack": "A warm oden daikon cup from a konbini counter",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "22",
+      "name_en": "The 60Hz Transformer Cicada",
+      "name_jp": "変圧器蝉",
+      "motif": "lightning",
+      "element": "Static",
+      "palette": [
+        "#14141c",
+        "#e0b84f",
+        "#f5f64a"
+      ],
+      "lore": "On the utility pole outside the love hotel and the laundromat, a metal cicada sleeps inside the transformer and wakes exactly sixty times per second. Its electric song stitches the block together, one invisible seam of humming light.",
+      "upright": "Your nervous rhythm may be the frequency the neighborhood secretly needs. Stabilize the hum, honor the current, and do not touch what is alive in the wires.",
+      "reversed": "You are mistaking jitter for intuition because the fluorescent lights agree with you. Unplug, hydrate, stop being a haunted surge protector.",
+      "whisper": "Hum at sixty hertz; the block exhales before dawn.",
+      "lucky_snack": "A cold bottle of Pocari Sweat from a glowing vending machine",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "23",
+      "name_en": "The Melted Corn-Soup Spirit",
+      "name_jp": "コーン湯精霊",
+      "motif": "can",
+      "element": "Neon",
+      "palette": [
+        "#191410",
+        "#d0a04a",
+        "#ffe08a"
+      ],
+      "lore": "Inside a vending machine that should have been unplugged decades ago, a can of corn soup glows amber beneath the neon price sticker. At 04:00 AM it exhales sweetness into the empty street, a small hearth disguised as inventory.",
+      "upright": "Comfort is not trivial when it arrives exactly on time. Choose the warm can, the softer boundary, and the gentle no.",
+      "reversed": "You are calling impulse self-care because the label has a smiley corn. The machine dispenses soups, not absolution.",
+      "whisper": "Stir the sweet broth; softness counts as armor tonight.",
+      "lucky_snack": "A hot can of corn potage from the oldest vending machine outside the station",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "24",
+      "name_en": "The Platform Bench Sleeper",
+      "name_jp": "ホーム居眠霊",
+      "motif": "moon",
+      "element": "Moonlight",
+      "palette": [
+        "#101320",
+        "#cdb15b",
+        "#a7b8ff"
+      ],
+      "lore": "On the final platform before first train, a sleeper curls beneath the moon as if the departure board itself had tucked him in. The bench glows faintly whenever someone pretends not to see him; the moon checks the ticket, not the résumé.",
+      "upright": "Rest is permitted, honored, and sometimes heroic. Let the pause be a station, not a verdict, and sleep before solving everything.",
+      "reversed": "You are performing collapse as aesthetic instead of closing your eyes. The bench has seen worse drama and still yawns.",
+      "whisper": "Rest is not surrender; the last train guards your threshold.",
+      "lucky_snack": "A banana and a small carton of roasted green tea from the konbini register",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "25",
+      "name_en": "The Vinyl Crackle Kitsune",
+      "name_jp": "盤面雑音狐",
+      "motif": "cassette",
+      "element": "Static",
+      "palette": [
+        "#1a1016",
+        "#d3a44e",
+        "#ff5ca8"
+      ],
+      "lore": "In the secondhand crate of cassette tapes near the karaoke bar, a fox with seven tails made of tape hiss slips between mixtapes and rental covers. At 04:00 AM it presses play on forgotten summers and laughs through the wow and flutter.",
+      "upright": "Old noise can become a clever guide if you listen past the scratch. Rewind memory, remix regret, and trust the analog ghost.",
+      "reversed": "You are romanticizing the same bad side until it becomes your personality. Even the fox changes cassettes eventually.",
+      "whisper": "Flip the tape; every crackle is an old fox laughing.",
+      "lucky_snack": "A canned highball from a sidewalk drink machine beside the arcade",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "26",
+      "name_en": "The Crosswalk Chirp Sparrow",
+      "name_jp": "信号雀",
+      "motif": "star",
+      "element": "Neon",
+      "palette": [
+        "#0e1620",
+        "#d6b455",
+        "#8affd2"
+      ],
+      "lore": "Above the pedestrian signal at the empty intersection, a tiny sparrow made of green light perches on the buzzer box and counts the seconds between red and blue. At 04:00 AM its chirp is so soft only night-shift workers and lost cats hear it.",
+      "upright": "Patience is a technology older than traffic. Cross when the small star says go, and trust timing over volume.",
+      "reversed": "You keep jaywalking through your own life because the signal takes eight seconds. The sparrow has filed a polite complaint.",
+      "whisper": "Wait for green; the small star counts your crossings.",
+      "lucky_snack": "A bag of shio senbei and a tiny bottle of Calpis Soda",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "27",
+      "name_en": "The Shimokitazawa Alley Cat King",
+      "name_jp": "下北沢猫王",
+      "motif": "cat",
+      "element": "Neon",
+      "palette": [
+        "#17102a",
+        "#d7a84f",
+        "#ff5fb0"
+      ],
+      "lore": "At 04:00 AM he lounges between shuttered vintage shops and glowing vending machines, one paw on a cassette case cracked like a fortune. Every stray in Shimokitazawa bows to his smug silhouette beneath purple arcade haze.",
+      "upright": "You are being invited to rule a small, magnetic kingdom with soft paws and sharper boundaries. Choose the doorway where charm opens naturally and waste no time performing for those who never feed strays.",
+      "reversed": "You are herding raccoons in a cat costume and calling it networking. Stop licking your paws for applause; even the King knows when the alley has gone feral.",
+      "whisper": "Meow is the tax the night collects from every alley.",
+      "lucky_snack": "Grilled mackerel onigiri from a 24-hour konbini, split with one respectful crumb for the King.",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "28",
+      "name_en": "The Cedar Stamp Collector",
+      "name_jp": "駅印収集霊",
+      "motif": "flower",
+      "element": "Rain",
+      "palette": [
+        "#10241f",
+        "#c9a44c",
+        "#8ff0b3"
+      ],
+      "lore": "He appears beside damp station wickets where ink pads breathe like sleeping gardens, cedar bark in his sleeve and petals pressed into a railway notebook. Commuters who ask for the ekiin too politely find their palms briefly flowering.",
+      "upright": "Small rituals are about to become sacred architecture, so collect evidence, stamps, and kindness with devotion. The right token from the right place will unlock a journey you almost talked yourself out of.",
+      "reversed": "You are scrapbooking your own procrastination and calling it pilgrimage. No, seven receipts do not count as spiritual mileage, darling stamp goblin.",
+      "whisper": "Bloom where the stamp lands; the ink remembers kinder stations.",
+      "lucky_snack": "A sakura mochi in wax paper, opened only after the last train sighs away.",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "29",
+      "name_en": "The Blizzard Piano Yuki-Onna",
+      "name_jp": "吹雪鍵盤雪女",
+      "motif": "moon",
+      "element": "Moonlight",
+      "palette": [
+        "#0d1b2e",
+        "#d8c27a",
+        "#9fe8ff"
+      ],
+      "lore": "She slides through the sleeper-car dark playing an upright piano no one admits is there, keys chiming under frost while passengers dream in C-minor white. Her breath turns station lights pale blue at the exact hour the heat fails.",
+      "upright": "Let the cold truth play its melody instead of forcing warmth on command. A tender, precise rest is coming; honor the pause and your heart will thaw with perfect pitch.",
+      "reversed": "You are frosting every conversation and demanding applause for the glacier act. Put down the invisible ivory, babe, nobody asked for blizzard diva encore.",
+      "whisper": "Let the blizzard hold one key; release it before dawn.",
+      "lucky_snack": "Hot canned corn soup from a glowing vending machine, drunk slowly while snow ticks the window.",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "30",
+      "name_en": "The Kiwi Bird of Distant Rails",
+      "name_jp": "遠鉄キウイ鳥",
+      "motif": "train",
+      "element": "Iron",
+      "palette": [
+        "#1b1f16",
+        "#b98d3d",
+        "#a6ff6e"
+      ],
+      "lore": "Beyond the last Enshu corridor signal it nests in a freight rumor, green feathers stitched from timetable margins and rails that hum after midnight. When it calls, lost passengers remember platforms that were never built.",
+      "upright": "A far-off route is calling you beyond comfort, and the strange guide will be feathered, awkward, and correct. Trust the odd vehicle, the late connection, the destination that refuses to trend.",
+      "reversed": "You are romanticizing a commute with no map and calling it destiny. Even a kiwi bird has to know which track goes home before dawn.",
+      "whisper": "Follow the rails that end before breakfast, quietly.",
+      "lucky_snack": "Chilled kiwi-flavored cider and salt rice crackers, toasted to tracks that never arrive.",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "31",
+      "name_en": "The Blank-Button Oracle",
+      "name_jp": "無記名託宣",
+      "motif": "eye",
+      "element": "Static",
+      "palette": [
+        "#120d1f",
+        "#e0b64b",
+        "#b06cff"
+      ],
+      "lore": "It waits on broken ticket machines and silent elevators, one unlabeled key pulsing where choices should be printed. At 04:00 AM pressing nothing becomes louder than asking correctly.",
+      "upright": "The unanswered question is the answer wearing a trench coat. Choose the clean blank over a loud wrong label, and let silence do the paperwork your panic keeps rewriting.",
+      "reversed": "You are interrogating a vending machine like it owes you closure. Stop pressing blank, blank, panic; the oracle is not your customer-service chatbot.",
+      "whisper": "Press the blank choice and the city answers softly.",
+      "lucky_snack": "Plain onigiri with noriben-only restraint, plus canned black coffee unsweetened and unbothered.",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "32",
+      "name_en": "The Midnight Baker's Yeast Spirit",
+      "name_jp": "酵母精霊",
+      "motif": "lantern",
+      "element": "Steam",
+      "palette": [
+        "#241308",
+        "#d0a03f",
+        "#ffb35c"
+      ],
+      "lore": "In bakeries that open before guilt, it rises inside proofing drawers and soda-glass jars, radiating a lantern-soft amber smell of sugar and rain. The first melon bread at 04:00 AM has a pulse if nobody watches too hard.",
+      "upright": "Feed what is quietly fermenting and stop demanding instant bread from midnight dough. Your unseen effort is rising; give it warmth, privacy, and one honest crumb of patience.",
+      "reversed": "You are poking the proofing basket for crumbs of certainty. Step away from the dough, carb-anxious oracle, rising cannot be rushed by mood swings.",
+      "whisper": "Warm dough rises when nobody praises the baker.",
+      "lucky_snack": "A just-steamed anpan from a convenience store, eaten warm beside the neon freezer door.",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "33",
+      "name_en": "The Shamisen Sawari Demon",
+      "name_jp": "さわり鬼",
+      "motif": "lightning",
+      "element": "Static",
+      "palette": [
+        "#1d0f12",
+        "#d9b24a",
+        "#ff3d3d"
+      ],
+      "lore": "It crawls out of old amagasas speakers and rain-split power cables, plucking the sawari buzz until thunder learns a minor key. Delivery riders see its spark in laundromat windows and wisely keep pedaling.",
+      "upright": "Let the rough note ring instead of polishing every jagged feeling smooth. Your friction is instrument-grade; strike cleanly, then ground yourself before the encore shocks everyone.",
+      "reversed": "You are mistaking feedback squeal for revelation and calling the neighbors enemies. Tune the instrument or unplug, storm-chaser, nobody asked for karaoke thunder.",
+      "whisper": "Strike the string, not the listener; thunder owes you change.",
+      "lucky_snack": "Chili-salt edamame and a chilled highball from the last izakaya window before closing.",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "34",
+      "name_en": "The Track-Zero Stationmaster",
+      "name_jp": "零番線駅長",
+      "motif": "star",
+      "element": "Rain",
+      "palette": [
+        "#081624",
+        "#d6b85a",
+        "#6ecbff"
+      ],
+      "lore": "He stands beneath Platform Zero where departure boards show a star instead of a destination, cap dripping with constellations nobody scheduled. Only passengers who travel light are waved past the unstaffed wicket.",
+      "upright": "A once-only threshold is open if you carry less baggage than pride. The missing platform favors the traveler who has packed truth, water, and one impossible ticket.",
+      "reversed": "You are dragging three suitcases of drama through a gate built for ghosts. Check your overstuffed identity luggage; Track Zero does not validate emotional carry-ons.",
+      "whisper": "The zero track boards only passengers who packed light.",
+      "lucky_snack": "A star-shaped salt cookie from a station kiosk and warm barley tea in a paper cup.",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "num": "35",
+      "name_en": "The Dawn Eviction Bell",
+      "name_jp": "夜明退去鈴",
+      "motif": "moon",
+      "element": "Moonlight",
+      "palette": [
+        "#181227",
+        "#cfb15a",
+        "#f4e6ff"
+      ],
+      "lore": "It hangs above closing love hotels and 24-hour karaoke exits, ringing once when the moon surrenders to convenience-store daylight. The room does not empty until guests hear their names folded into the chime.",
+      "upright": "Something must be lovingly evicted at first light: a habit, lease, costume, or tender lie. Leave clean, bow to the threshold, and trust the morning to make honest room.",
+      "reversed": "You are paying peak-hour prices to keep yesterday checked in. The bell already rang twice, babe; stop tipping the room service of expired versions.",
+      "whisper": "Ring once for leaving; twice means you still live here.",
+      "lucky_snack": "Late-afternoon yogurt from the konbini fridge, eaten at dawn like a tiny moon eviction notice.",
+      "brewed_by": "inkling-2-small"
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luna's 16×16 Pixel Cat Sprite & Animation Studio</title>
+<style>
+  :root {
+    --bg: #070a15; --card: #11162b; --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55;
+    --ink: #eef4ff; --muted: #8b99bc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #192145 0%, #070a15 60%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 18px 18px 60px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: 16px; margin-bottom: 18px;
+    background: rgba(13,18,36,0.9); border: 1px solid rgba(110,243,255,0.25);
+  }
+  h1 { font-family: ui-monospace, monospace; font-size: 18px; color: var(--cyan); letter-spacing: 1px; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+  .pill:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .studio {
+    display: grid; grid-template-columns: auto minmax(300px, 1fr); gap: 20px; align-items: start;
+  }
+  @media (max-width: 880px) { .studio { grid-template-columns: 1fr; } }
+
+  .canvas-card {
+    background: var(--card); border: 1px solid rgba(110,243,255,0.26);
+    border-radius: 18px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  #drawCanvas {
+    width: 416px; height: 416px; max-width: 100%; aspect-ratio: 1 / 1;
+    image-rendering: pixelated; cursor: crosshair; border-radius: 10px;
+    border: 2px solid rgba(110,243,255,0.45);
+    background-image: linear-gradient(45deg, #0d1224 25%, transparent 25%),
+      linear-gradient(-45deg, #0d1224 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #0d1224 75%),
+      linear-gradient(-45deg, transparent 75%, #0d1224 75%);
+    background-size: 26px 26px; background-position: 0 0, 0 13px, 13px -13px, -13px 0;
+    background-color: #141b33;
+  }
+  .frame-bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .f-thumb {
+    border: 2px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 4px;
+    background: #0a0e1d; cursor: pointer; text-align: center;
+    font-family: ui-monospace, monospace; font-size: 10px; color: var(--muted);
+  }
+  .f-thumb.active { border-color: var(--pink); color: var(--pink); box-shadow: 0 0 14px rgba(255,92,168,0.4); }
+  .f-thumb canvas { width: 52px; height: 52px; image-rendering: pixelated; display: block; }
+
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .panel {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 15px;
+  }
+  .panel h2 {
+    font-family: ui-monospace, monospace; font-size: 11.5px; letter-spacing: 1.2px;
+    color: var(--amber); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .preview-row { display: flex; align-items: center; gap: 16px; }
+  #prevCanvas {
+    width: 112px; height: 112px; image-rendering: pixelated;
+    border-radius: 12px; border: 2px solid rgba(110,243,255,0.35); background: #070a15;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .btn {
+    background: rgba(255,255,255,0.07); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 9px;
+    padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn.on { background: var(--cyan); color: #050814; border-color: var(--cyan); }
+  .btn.pink { background: linear-gradient(135deg, var(--pink), #b8337a); border: none; color: #fff; }
+
+  .swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 8px; }
+  .sw {
+    aspect-ratio: 1 / 1; border-radius: 7px; cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.18);
+  }
+  .sw.active { border-color: #fff; transform: scale(1.12); box-shadow: 0 0 10px rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🎨 LUNA'S 16×16 PIXEL CAT SPRITE &amp; ANIMATION STUDIO</h1>
+      <div class="sub">4-Frame Animated Pixel Painter · Onion-Skinning, Mirror X, Paint Bucket, Midnight Palettes &amp; 1-Click PNG Spritesheet Export!</div>
+    </div>
+    <div class="pills">
+      <a class="pill" href="./yokai.html">🔮 Yokai Tarot</a>
+      <a class="pill" href="./cartridges.html">🕹️ 1991 Carts</a>
+      <a class="pill" href="./synth.html">🎹 Pocket Synth</a>
+      <a class="pill" href="./index.html">🌙 Hallway</a>
+    </div>
+  </header>
+
+  <div class="studio">
+    <section class="canvas-card">
+      <canvas id="drawCanvas" width="416" height="416"></canvas>
+      <div class="frame-bar" id="frameBar"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <h2>🎬 Live 4-Frame Animation Preview</h2>
+        <div class="preview-row">
+          <canvas id="prevCanvas" width="128" height="128"></canvas>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+            <div class="btn-row">
+              <button class="btn on" id="animBtn">⏸ Playing</button>
+              <button class="btn pink" id="expSheet">⬇ Export Spritesheet PNG</button>
+              <button class="btn" id="expFrame">⬇ Export Frame</button>
+            </div>
+            <label style="font-family:monospace;font-size:11.5px;color:var(--muted)">
+              FPS: <span id="fpsVal">5</span>
+              <input type="range" id="fps" min="1" max="14" value="5" style="width:100%;accent-color:var(--cyan)"/>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>🛠️ Drawing Tools</h2>
+        <div class="btn-row">
+          <button class="btn on" data-tool="pen">✏️ Pen</button>
+          <button class="btn" data-tool="erase">🧽 Eraser</button>
+          <button class="btn" data-tool="fill">🪣 Bucket</button>
+          <button class="btn" id="mirrorBtn">🪞 Mirror X: OFF</button>
+          <button class="btn on" id="onionBtn">🧅 Onion Skin: ON</button>
+          <button class="btn" id="copyPrev">📋 Copy Prev Frame</button>
+          <button class="btn" id="clearFrame">🗑️ Clear Frame</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>🎨 04:00 AM Tokyo Palettes</h2>
+        <div class="btn-row" id="palBtns">
+          <button class="btn on" data-pal="luna">Luna Moon</button>
+          <button class="btn" data-pal="gb">1991 Game Boy</button>
+          <button class="btn" data-pal="neon">Shinjuku Neon</button>
+          <button class="btn" data-pal="riso">Shimokitazawa Riso</button>
+        </div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+
+      <div class="panel">
+        <h2>✨ Pre-Loaded Animated 4-Frame Presets</h2>
+        <div class="btn-row" id="presetBtns">
+          <button class="btn" data-pre="cat">🐱 Blinking Moon Cat</button>
+          <button class="btn" data-pre="ramen">🍜 Steaming Ramen</button>
+          <button class="btn" data-pre="train">🚂 04:00 Night Train</button>
+          <button class="btn" data-pre="cassette">📼 Spinning Cassette</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const SIZE = 16, CELL = 26;
+const PALETTES = {
+  luna: ["#090d1f","#1a2448","#6ef3ff","#a8f8ff","#ff5ca8","#ffbe55","#f4f7ff","#927bff"],
+  gb:   ["#0f380f","#306230","#8bac0f","#9bbc0f","#081820","#346856","#88c070","#e0f8d0"],
+  neon: ["#080614","#23123b","#ff2e97","#00f5ff","#ffd15c","#7dffb3","#ffffff","#b84dff"],
+  riso: ["#102238","#0a9396","#e05263","#e09f3e","#faf5ec","#d3eff0","#5a2a47","#2b4566"],
+};
+
+let frames = Array.from({length: 4}, () => Array(SIZE * SIZE).fill(""));
+let curFrame = 0, tool = "pen", color = PALETTES.luna[2], mirror = false, onion = true, animOn = true, animIdx = 0;
+
+function setPix(f, x, y, c) { if (x>=0 && x<SIZE && y>=0 && y<SIZE) frames[f][y*SIZE+x] = c; }
+function drawMap(f, lines, cmap) {
+  frames[f].fill("");
+  lines.forEach((row, y) => {
+    for (let x = 0; x < Math.min(SIZE, row.length); x++) {
+      const ch = row[x];
+      if (cmap[ch]) setPix(f, x, y, cmap[ch]);
+    }
+  });
+}
+
+function loadPreset(name) {
+  if (name === "cat") {
+    const cm = { "b":"#6ef3ff", "d":"#1a2448", "w":"#f4f7ff", "p":"#ff5ca8", "y":"#ffbe55" };
+    const base = [
+      "................",
+      "...bb......bb...",
+      "..bpb......bpb..",
+      "..bbb......bbb..",
+      "..bbbbbbbbbbbb..",
+      ".bbbbbbbbbbbbbb.",
+      ".bbwdbbbbbbwdbb.",
+      ".bbddbbbbbbddbb.",
+      ".bbbbbbppbbbbbb.",
+      "..bbbbbbbbbbbb..",
+      "...bbbbbbbbbb...",
+      "....dddddddd....",
+      "...ddwwwwwwdd..b",
+      "...ddwwwwwwdd.by",
+      "....dddddddd..b.",
+      "................",
+    ];
+    const blink = [...base];
+    blink[6] = ".bbbbbbbbbbbbbb."; blink[7] = ".bbddbbbbbbddbb.";
+    const ear = [...base];
+    ear[1] = "..bb........bb.."; ear[13] = "...ddwwwwwwddby.";
+    const wag = [...base];
+    wag[12] = "...ddwwwwwwdd..."; wag[13] = "...ddwwwwwwdd..b"; wag[14] = "....dddddddd.by.";
+    drawMap(0, base, cm); drawMap(1, wag, cm); drawMap(2, blink, cm); drawMap(3, ear, cm);
+  } else if (name === "ramen") {
+    const cm = { "s":"#a8f8ff", "r":"#ff5ca8", "y":"#ffbe55", "w":"#f4f7ff", "d":"#1a2448", "g":"#7dffb3" };
+    const mk = (s1, s2) => [
+      `....${s1}....${s2}......`,
+      `.....${s1}....${s2}.....`,
+      `....${s1}....${s2}......`,
+      "................",
+      "....yyggwwyy....",
+      "...yyyywwyyyy...",
+      "..rrrrrrrrrrrr..",
+      "..rdddddddddddr.",
+      "..rrrrrrrrrrrr..",
+      "...rrrrrrrrrr...",
+      "....rrrrrrrr....",
+      ".....dddddd.....",
+      "....dddddddd....",
+      "................",
+      "................",
+      "................",
+    ];
+    drawMap(0, mk("s","."), cm); drawMap(1, mk(".","s"), cm); drawMap(2, mk("s","s"), cm); drawMap(3, mk(".","s"), cm);
+  } else if (name === "train") {
+    const cm = { "c":"#6ef3ff", "d":"#1a2448", "y":"#ffbe55", "p":"#ff5ca8", "w":"#f4f7ff" };
+    for (let f=0; f<4; f++) {
+      const puff = f % 2 === 0 ? "w" : ".";
+      const puff2 = f % 2 === 1 ? "w" : ".";
+      drawMap(f, [
+        `.....${puff}..${puff2}.......`,
+        `....${puff2}..${puff}........`,
+        "................",
+        "................",
+        "..cccccccccccc..",
+        ".cddddddddddddc.",
+        ".cdyyddyyddyycc.",
+        ".cdyyddyyddyycc.",
+        ".cddddddddddddc.",
+        ".cppppppppppppc.",
+        ".cccccccccccccc.",
+        "..dd..dd..dd.dd.",
+        "cccccccccccccccc",
+        "................",
+        "................",
+        "................",
+      ], cm);
+    }
+  } else {
+    const cm = { "d":"#1a2448", "c":"#6ef3ff", "p":"#ff5ca8", "w":"#f4f7ff", "y":"#ffbe55" };
+    const reel = ["y","w","c","p"];
+    for (let f=0; f<4; f++) {
+      const r = reel[f];
+      drawMap(f, [
+        "................",
+        "................",
+        ".cccccccccccccc.",
+        ".cddddddddddddc.",
+        ".cdppppppppppdc.",
+        ".cdppwwwwwwppdc.",
+        ".cdppppppppppdc.",
+        ".cddddddddddddc.",
+        `.cdd${r}wdddd${r}wddc.`,
+        `.cddw${r}ddddw${r}ddc.`,
+        ".cddddddddddddc.",
+        ".ccddddddddddcc.",
+        "..cccccccccccc..",
+        "................",
+        "................",
+        "................",
+      ], cm);
+    }
+  }
+  renderAll();
+}
+
+const dc = document.getElementById("drawCanvas"), dx = dc.getContext("2d");
+const pc = document.getElementById("prevCanvas"), px = pc.getContext("2d");
+
+function renderCanvas() {
+  dx.clearRect(0, 0, dc.width, dc.height);
+  // Onion skin of previous frame!
+  if (onion) {
+    const prev = frames[(curFrame + 3) % 4];
+    dx.globalAlpha = 0.24;
+    for (let i=0;i<SIZE*SIZE;i++) {
+      if (!prev[i]) continue;
+      dx.fillStyle = prev[i];
+      dx.fillRect((i%SIZE)*CELL, Math.floor(i/SIZE)*CELL, CELL, CELL);
+    }
+    dx.globalAlpha = 1.0;
+  }
+  const cur = frames[curFrame];
+  for (let i=0;i<SIZE*SIZE;i++) {
+    if (!cur[i]) continue;
+    dx.fillStyle = cur[i];
+    dx.fillRect((i%SIZE)*CELL, Math.floor(i/SIZE)*CELL, CELL, CELL);
+  }
+  // Crisp pixel grid
+  dx.strokeStyle = "rgba(110,243,255,0.12)"; dx.lineWidth = 1;
+  for (let k=0;k<=SIZE;k++) {
+    dx.beginPath(); dx.moveTo(k*CELL,0); dx.lineTo(k*CELL,dc.height); dx.stroke();
+    dx.beginPath(); dx.moveTo(0,k*CELL); dx.lineTo(dc.width,k*CELL); dx.stroke();
+  }
+  if (mirror) {
+    dx.strokeStyle = "rgba(255,92,168,0.55)"; dx.lineWidth = 2;
+    dx.beginPath(); dx.moveTo(dc.width/2,0); dx.lineTo(dc.width/2,dc.height); dx.stroke();
+  }
+}
+
+function renderFramesBar() {
+  const bar = document.getElementById("frameBar");
+  bar.innerHTML = frames.map((_, i) => `
+    <div class="f-thumb ${i===curFrame?"active":""}" data-fi="${i}">
+      <canvas id="ft-${i}" width="16" height="16"></canvas>
+      <div>F${i+1}</div>
+    </div>
+  `).join("");
+  frames.forEach((fr, fi) => {
+    const c = document.getElementById("ft-"+fi), g = c.getContext("2d");
+    g.clearRect(0,0,16,16);
+    for (let i=0;i<256;i++) if (fr[i]) { g.fillStyle = fr[i]; g.fillRect(i%16, Math.floor(i/16), 1, 1); }
+  });
+  bar.querySelectorAll(".f-thumb").forEach(el => {
+    el.onclick = () => { curFrame = Number(el.dataset.fi); renderAll(); };
+  });
+}
+
+function renderAll() { renderCanvas(); renderFramesBar(); }
+
+function floodFill(x, y, target, rep) {
+  if (target === rep) return;
+  const st = [[x, y]];
+  while (st.length) {
+    const [cx, cy] = st.pop();
+    if (cx<0||cx>=SIZE||cy<0||cy>=SIZE) continue;
+    if (frames[curFrame][cy*SIZE+cx] !== target) continue;
+    frames[curFrame][cy*SIZE+cx] = rep;
+    st.push([cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1]);
+  }
+}
+
+let painting = false;
+function paintAt(e) {
+  const r = dc.getBoundingClientRect();
+  const x = Math.floor(((e.clientX - r.left) / r.width) * SIZE);
+  const y = Math.floor(((e.clientY - r.top) / r.height) * SIZE);
+  if (x<0||x>=SIZE||y<0||y>=SIZE) return;
+  if (tool === "fill") {
+    floodFill(x, y, frames[curFrame][y*SIZE+x], color);
+  } else {
+    const val = tool === "erase" ? "" : color;
+    setPix(curFrame, x, y, val);
+    if (mirror) setPix(curFrame, SIZE - 1 - x, y, val);
+  }
+  renderAll();
+}
+dc.onpointerdown = e => { painting = true; paintAt(e); };
+dc.onpointermove = e => { if (painting && tool !== "fill") paintAt(e); };
+window.onpointerup = () => painting = false;
+
+function renderSwatches(palKey) {
+  const cols = PALETTES[palKey];
+  const el = document.getElementById("swatches");
+  el.innerHTML = cols.map(c => `<div class="sw ${c===color?"active":""}" style="background:${c}" data-c="${c}"></div>`).join("");
+  el.querySelectorAll(".sw").forEach(s => {
+    s.onclick = () => { color = s.dataset.c; tool = "pen"; updateToolBtns(); renderSwatches(palKey); };
+  });
+}
+function updateToolBtns() {
+  document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("on", b.dataset.tool === tool));
+}
+document.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => { tool = b.dataset.tool; updateToolBtns(); });
+document.querySelectorAll("[data-pal]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-pal]").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); color = PALETTES[b.dataset.pal][2]; renderSwatches(b.dataset.pal);
+});
+document.querySelectorAll("[data-pre]").forEach(b => b.onclick = () => loadPreset(b.dataset.pre));
+document.getElementById("mirrorBtn").onclick = e => { mirror = !mirror; e.target.textContent = "🪞 Mirror X: " + (mirror?"ON":"OFF"); e.target.classList.toggle("on", mirror); renderCanvas(); };
+document.getElementById("onionBtn").onclick = e => { onion = !onion; e.target.textContent = "🧅 Onion Skin: " + (onion?"ON":"OFF"); e.target.classList.toggle("on", onion); renderCanvas(); };
+document.getElementById("copyPrev").onclick = () => { frames[curFrame] = [...frames[(curFrame+3)%4]]; renderAll(); };
+document.getElementById("clearFrame").onclick = () => { frames[curFrame].fill(""); renderAll(); };
+
+document.getElementById("animBtn").onclick = e => { animOn = !animOn; e.target.textContent = animOn ? "⏸ Playing" : "▶ Paused"; e.target.classList.toggle("on", animOn); };
+document.getElementById("fps").oninput = e => document.getElementById("fpsVal").textContent = e.target.value;
+
+function downloadCanvas(cnv, fname) {
+  const a = document.createElement("a"); a.download = fname; a.href = cnv.toDataURL("image/png"); a.click();
+}
+document.getElementById("expSheet").onclick = () => {
+  const out = document.createElement("canvas"); out.width = SIZE * 4 * 8; out.height = SIZE * 8;
+  const g = out.getContext("2d");
+  frames.forEach((fr, fi) => {
+    for (let i=0;i<256;i++) if (fr[i]) { g.fillStyle = fr[i]; g.fillRect((fi*SIZE + (i%SIZE))*8, Math.floor(i/SIZE)*8, 8, 8); }
+  });
+  downloadCanvas(out, "luna_pixel_spritesheet.png");
+};
+document.getElementById("expFrame").onclick = () => {
+  const out = document.createElement("canvas"); out.width = SIZE * 16; out.height = SIZE * 16;
+  const g = out.getContext("2d");
+  const fr = frames[curFrame];
+  for (let i=0;i<256;i++) if (fr[i]) { g.fillStyle = fr[i]; g.fillRect((i%SIZE)*16, Math.floor(i/SIZE)*16, 16, 16); }
+  downloadCanvas(out, `luna_sprite_f${curFrame+1}.png`);
+};
+
+let lastTick = 0;
+function animLoop(now) {
+  const fps = Number(document.getElementById("fps").value);
+  if (animOn && now - lastTick > 1000 / fps) {
+    lastTick = now;
+    animIdx = (animIdx + 1) % 4;
+    px.clearRect(0, 0, 128, 128);
+    const fr = frames[animIdx];
+    for (let i=0;i<256;i++) if (fr[i]) { px.fillStyle = fr[i]; px.fillRect((i%SIZE)*8, Math.floor(i/SIZE)*8, 8, 8); }
+  }
+  requestAnimationFrame(animLoop);
+}
+renderSwatches("luna");
+loadPreset("cat");
+requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>

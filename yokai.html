@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TSUKUYOMI 04:00 AM YOKAI ARCANA — 36-Card Midnight Tarot & Grimoire</title>
+<style>
+  :root {
+    --bg: #070612; --card: #121024; --gold: #f5c76b; --cyan: #6ef3ff; --pink: #ff5ca8;
+    --ink: #f4efe4; --muted: #9b95b3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #241840 0%, #090714 58%, #04030a 100%);
+    color: var(--ink);
+    font-family: ui-serif, Georgia, "Hiragino Mincho ProN", serif;
+    padding: 18px 18px 70px;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: 16px; margin-bottom: 18px;
+    background: rgba(14,12,28,0.92); border: 1px solid rgba(245,199,107,0.32);
+    font-family: ui-sans-serif, -apple-system, sans-serif;
+  }
+  h1 { font-size: 18px; color: var(--gold); letter-spacing: 1px; font-weight: 900; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+  .pill:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* 3-Card Midnight Spread Stage */
+  .altar {
+    background: linear-gradient(180deg, rgba(24,18,46,0.9), rgba(11,9,22,0.95));
+    border: 1px solid rgba(245,199,107,0.3); border-radius: 22px; padding: 24px 20px;
+    margin-bottom: 26px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  }
+  .draw-btn {
+    background: linear-gradient(135deg, #f5c76b, #d48928); color: #140d03;
+    border: none; border-radius: 999px; padding: 12px 26px;
+    font-family: ui-sans-serif, sans-serif; font-weight: 900; font-size: 14px;
+    cursor: pointer; box-shadow: 0 0 28px rgba(245,199,107,0.45);
+    transition: transform .14s;
+  }
+  .draw-btn:hover { transform: translateY(-2px); }
+  .spread {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+    margin-top: 22px; text-align: left;
+  }
+  @media (max-width: 820px) { .spread { grid-template-columns: 1fr; } }
+
+  .tcard {
+    background: rgba(12,10,24,0.92); border: 1.5px solid rgba(245,199,107,0.42);
+    border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.5);
+    animation: rise .35s ease;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .pos-lbl {
+    font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 1.5px;
+    color: var(--cyan); text-transform: uppercase; display: flex; justify-content: space-between;
+  }
+  .rev-tag { color: var(--pink); font-weight: 900; }
+  .art-wrap { display: flex; justify-content: center; margin: 4px 0; }
+  .art-wrap.rev svg { transform: rotate(180deg); }
+  .t-name { font-size: 19px; font-weight: 900; color: var(--gold); line-height: 1.2; }
+  .t-jp { font-size: 13px; color: var(--pink); font-family: ui-sans-serif, sans-serif; font-weight: 700; }
+  .t-whisper {
+    font-style: italic; font-size: 13.5px; color: #fff4d6;
+    padding: 8px 11px; border-radius: 9px; background: rgba(245,199,107,0.09);
+    border-left: 3px solid var(--gold);
+  }
+  .t-read { font-size: 13.5px; line-height: 1.6; color: #ded9f0; font-family: ui-sans-serif, sans-serif; }
+  .t-snack { font-family: ui-monospace, monospace; font-size: 11px; color: var(--cyan); margin-top: auto; }
+
+  /* Full 36-Card Grimoire */
+  .sec-title {
+    font-family: ui-monospace, monospace; font-size: 12px; letter-spacing: 1.8px;
+    color: var(--gold); text-transform: uppercase; margin: 22px 0 12px;
+  }
+  .grimoire {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px;
+  }
+  .gcard {
+    background: var(--card); border: 1px solid rgba(245,199,107,0.22);
+    border-radius: 14px; padding: 12px; cursor: pointer; text-align: center;
+    transition: transform .14s, border-color .14s;
+  }
+  .gcard:hover { transform: translateY(-3px); border-color: var(--gold); }
+  .g-num { font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--cyan); }
+  .g-title { font-size: 14px; font-weight: 800; color: var(--gold); margin-top: 4px; }
+  .g-jp { font-size: 11.5px; color: var(--muted); font-family: ui-sans-serif, sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🔮 TSUKUYOMI 04:00 AM MODERN YOKAI ARCANA</h1>
+      <div class="sub">36 Original Nocturnal Tokyo Folklore Tarot Cards · Draw a 3-Card Midnight Spread or Browse the Full Grimoire!</div>
+    </div>
+    <div class="pills">
+      <a class="pill" href="./pixelcat.html">🎨 Pixel Cat Studio</a>
+      <a class="pill" href="./detective.html">🕵️‍♀️ Noir Casebook</a>
+      <a class="pill" href="./bento.html">🍱 Midnight Bento</a>
+      <a class="pill" href="./index.html">🌙 Hallway</a>
+    </div>
+  </header>
+
+  <section class="altar">
+    <div style="font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan);letter-spacing:2px;margin-bottom:8px">PAST · PRESENT · 04:00 AM FATE</div>
+    <button class="draw-btn" id="drawBtn">✨ SHUFFLE &amp; DRAW 3-CARD MIDNIGHT SPREAD</button>
+    <div class="spread" id="spread"></div>
+  </section>
+
+  <div class="sec-title">📖 THE COMPLETE 36-CARD 04:00 AM YOKAI GRIMOIRE (CLICK ANY CARD TO INSPECT IN THE ALTAR)</div>
+  <div class="grimoire" id="grimoire"></div>
+</div>
+
+<script>
+let DECK = [];
+let actx = null;
+function playBell() {
+  try {
+    if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); }
+    if (actx.state === "suspended") actx.resume();
+    [587.33, 880.0, 1318.5].forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, actx.currentTime + i*0.09);
+      g.gain.setValueAtTime(0.06, actx.currentTime + i*0.09);
+      g.gain.exponentialRampToValueAtTime(0.0004, actx.currentTime + 1.3 + i*0.1);
+      o.connect(g); g.connect(actx.destination);
+      o.start(actx.currentTime + i*0.09); o.stop(actx.currentTime + 1.4 + i*0.1);
+    });
+  } catch (_) {}
+}
+
+function esc(s) { return String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+
+function motifPath(m, col) {
+  switch(m) {
+    case "cat": return `<path d="M52 72l8-20 14 14h22l14-14 8 20c4 20-10 34-33 34S48 92 52 72z" fill="none" stroke="${col}" stroke-width="3"/><circle cx="72" cy="80" r="3.5" fill="${col}"/><circle cx="98" cy="80" r="3.5" fill="${col}"/>`;
+    case "train": return `<rect x="46" y="62" width="78" height="44" rx="10" fill="none" stroke="${col}" stroke-width="3"/><rect x="56" y="72" width="24" height="14" rx="3" fill="${col}" opacity="0.8"/><rect x="90" y="72" width="24" height="14" rx="3" fill="${col}" opacity="0.8"/>`;
+    case "can": return `<rect x="58" y="48" width="54" height="72" rx="9" fill="none" stroke="${col}" stroke-width="3"/><line x1="58" y1="90" x2="112" y2="90" stroke="${col}" stroke-width="2.5"/><circle cx="85" cy="70" r="10" fill="${col}" opacity="0.8"/>`;
+    case "fish": return `<path d="M44 84q30-26 62 0-32 26-62 0zm62 0l22-18v36z" fill="none" stroke="${col}" stroke-width="3"/>`;
+    case "lantern": return `<ellipse cx="85" cy="84" rx="24" ry="30" fill="none" stroke="${col}" stroke-width="3"/><line x1="62" y1="74" x2="108" y2="74" stroke="${col}" stroke-width="2"/><line x1="62" y1="94" x2="108" y2="94" stroke="${col}" stroke-width="2"/>`;
+    case "cassette": return `<rect x="44" y="60" width="82" height="48" rx="6" fill="none" stroke="${col}" stroke-width="3"/><circle cx="66" cy="84" r="9" fill="none" stroke="${col}" stroke-width="2.5"/><circle cx="104" cy="84" r="9" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+    case "eye": return `<path d="M40 84q45-30 90 0-45 30-90 0z" fill="none" stroke="${col}" stroke-width="3"/><circle cx="85" cy="84" r="13" fill="${col}" opacity="0.85"/>`;
+    case "lightning": return `<polygon points="92,46 62,88 84,88 76,122 108,76 86,76" fill="${col}" opacity="0.9"/>`;
+    case "wave": return `<path d="M38 92q16-22 32 0t32 0 30-10" fill="none" stroke="${col}" stroke-width="3.5"/><circle cx="85" cy="64" r="10" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+    case "flower": return `<g stroke="${col}" stroke-width="2.5" fill="none"><circle cx="85" cy="64" r="12"/><circle cx="102" cy="78" r="12"/><circle cx="95" cy="98" r="12"/><circle cx="75" cy="98" r="12"/><circle cx="68" cy="78" r="12"/></g><circle cx="85" cy="82" r="7" fill="${col}"/>`;
+    case "star": return `<polygon points="85,46 95,72 122,74 101,91 108,118 85,103 62,118 69,91 48,74 75,72" fill="none" stroke="${col}" stroke-width="3"/>`;
+    default: return `<path d="M92 52 A32 32 0 1 0 108 106 A25 25 0 1 1 92 52 Z" fill="${col}" opacity="0.92"/>`;
+  }
+}
+
+function tarotSVG(c, small=false) {
+  const pal = Array.isArray(c.palette) && c.palette.length>=3 ? c.palette : ["#121029","#f5c76b","#6ef3ff"];
+  const w = small ? 115 : 164, h = small ? 172 : 246;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 170 255" xmlns="http://www.w3.org/2000/svg">
+    <rect x="3" y="3" width="164" height="249" rx="14" fill="${pal[0]}" stroke="${pal[1]}" stroke-width="3"/>
+    <rect x="11" y="11" width="148" height="233" rx="9" fill="none" stroke="${pal[1]}" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="6 3"/>
+    <text x="85" y="32" text-anchor="middle" font-family="Menlo, monospace" font-size="11" font-weight="900" fill="${pal[1]}">ARCANA · ${esc(c.num)}</text>
+    <circle cx="85" cy="84" r="48" fill="${pal[2]}" opacity="0.09"/>
+    ${motifPath(c.motif, pal[2])}
+    <text x="85" y="168" text-anchor="middle" font-family="Hiragino Mincho ProN, serif" font-size="14" font-weight="900" fill="${pal[1]}">${esc((c.name_jp||"").slice(0,8))}</text>
+    <text x="85" y="192" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#ffffff" opacity="0.9">${esc((c.name_en||"").slice(0,24))}</text>
+    <text x="85" y="226" text-anchor="middle" font-family="monospace" font-size="9" fill="${pal[2]}" opacity="0.85">${esc((c.element||"MOON").toUpperCase())} · 04:00</text>
+  </svg>`;
+}
+
+function renderSpread(picks) {
+  const labels = ["I · PAST (MIDNIGHT)", "II · PRESENT (04:00 AM)", "III · FATE (BEFORE DAWN)"];
+  document.getElementById("spread").innerHTML = picks.map(({card, rev}, i) => `
+    <div class="tcard">
+      <div class="pos-lbl"><span>${labels[i]}</span><span class="${rev?"rev-tag":""}">${rev?"↻ REVERSED":"↑ UPRIGHT"}</span></div>
+      <div class="art-wrap ${rev?"rev":""}">${tarotSVG(card, false)}</div>
+      <div class="t-name">${esc(card.name_en)}</div>
+      <div class="t-jp">${esc(card.name_jp)} · ${esc(card.element)}</div>
+      <div class="t-whisper">“${esc(card.whisper)}”</div>
+      <div class="t-read"><strong>Folklore:</strong> ${esc(card.lore)}<br/><br/><strong>Reading:</strong> ${esc(rev ? card.reversed : card.upright)}</div>
+      <div class="t-snack">🍡 Appease with: ${esc(card.lucky_snack)}</div>
+    </div>
+  `).join("");
+}
+
+function drawThree() {
+  if (!DECK.length) return;
+  playBell();
+  const pool = [...DECK].sort(() => Math.random() - 0.5).slice(0, 3);
+  renderSpread(pool.map(card => ({ card, rev: Math.random() < 0.3 })));
+}
+
+function renderGrimoire() {
+  const g = document.getElementById("grimoire");
+  g.innerHTML = DECK.map((c, i) => `
+    <div class="gcard" data-gi="${i}">
+      ${tarotSVG(c, true)}
+      <div class="g-num">#${c.num} · ${esc(c.element)}</div>
+      <div class="g-title">${esc(c.name_en)}</div>
+      <div class="g-jp">${esc(c.name_jp)}</div>
+    </div>
+  `).join("");
+  g.querySelectorAll(".gcard").forEach(el => {
+    el.onclick = () => {
+      const idx = Number(el.dataset.gi);
+      const others = DECK.filter((_, k) => k !== idx).sort(() => Math.random() - 0.5).slice(0, 2);
+      playBell();
+      renderSpread([{card: DECK[idx], rev: false}, {card: others[0], rev: false}, {card: others[1], rev: true}]);
+      window.scrollTo({top: 0, behavior: "smooth"});
+    };
+  });
+}
+
+document.getElementById("drawBtn").onclick = drawThree;
+
+(async () => {
+  for (const url of ["/yokai/yokai_data.json", "./data/yokai_data.json"]) {
+    try { const r = await fetch(url); if (r.ok) { const d = await r.json(); DECK = d.cards || []; break; } } catch(_) {}
+  }
+  if (!DECK.length) return;
+  renderGrimoire();
+  drawThree();
+})();
+</script>
+</body>
+</html>
