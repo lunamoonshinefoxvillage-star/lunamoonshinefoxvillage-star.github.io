@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1991–1996 Lost Midnight Cartridge Museum + Playable DMG-01</title>
+<style>
+  :root {
+    --bg: #080b14;
+    --shell: #c7c9c0;
+    --gb0: #0f380f; --gb1: #306230; --gb2: #8bac0f; --gb3: #9bbc0f;
+    --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55;
+    --ink: #eef4ff; --muted: #8c9bbd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #19213c 0%, #070a13 60%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 18px 18px 60px;
+  }
+  .wrap { max-width: 1260px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: 16px; margin-bottom: 18px;
+    background: rgba(13,17,32,0.9); border: 1px solid rgba(155,188,15,0.35);
+  }
+  h1 { font-family: ui-monospace, monospace; font-size: 18px; color: var(--gb3); letter-spacing: 1px; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+  .pill:hover { border-color: var(--gb3); color: var(--gb3); }
+
+  .stage {
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.95fr);
+    gap: 20px; align-items: start;
+  }
+  @media (max-width: 960px) { .stage { grid-template-columns: 1fr; } }
+
+  /* Cartridge Shelf */
+  .shelf {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;
+  }
+  .cart {
+    background: linear-gradient(180deg, #323952 0%, #20263b 100%);
+    border-radius: 10px 10px 8px 8px; padding: 10px 9px 10px;
+    border: 2px solid #444f72; cursor: pointer;
+    transition: transform .14s, border-color .14s, box-shadow .14s;
+    position: relative;
+  }
+  .cart:hover { transform: translateY(-3px); border-color: var(--gb3); }
+  .cart.active { border-color: var(--cyan); box-shadow: 0 0 22px rgba(110,243,255,0.35); }
+  .cart-ridges { height: 7px; background: repeating-linear-gradient(180deg, rgba(0,0,0,0.4) 0 1px, transparent 1px 3px); margin-bottom: 7px; border-radius: 2px; }
+  .cart-label {
+    border-radius: 6px; padding: 8px 6px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.22); min-height: 112px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  }
+  .cart-title { font-size: 11px; font-weight: 900; line-height: 1.2; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+  .cart-jp { font-size: 10px; opacity: 0.9; font-family: ui-monospace, monospace; }
+  .cart-yr { font-family: ui-monospace, monospace; font-size: 9.5px; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; }
+
+  /* Right Side: DMG-01 Playable Console + Instruction Manual Booklet */
+  .right { display: flex; flex-direction: column; gap: 16px; }
+  .dmg-box {
+    background: linear-gradient(180deg, #d7d8cf 0%, #bdbeb3 100%);
+    border-radius: 16px 16px 46px 16px; padding: 16px 18px 20px;
+    color: #202438; border: 2px solid #96988e;
+    box-shadow: 0 22px 50px rgba(0,0,0,0.6), inset 0 2px 0 rgba(255,255,255,0.6);
+  }
+  .dmg-bezel {
+    background: #5c5e6c; border-radius: 10px 10px 30px 10px; padding: 14px 20px 16px;
+    margin-bottom: 12px;
+  }
+  .dmg-top-line {
+    font-family: ui-monospace, monospace; font-size: 9px; color: #d6d8e4; letter-spacing: 0.8px;
+    display: flex; justify-content: space-between; margin-bottom: 6px;
+  }
+  #gbCanvas {
+    width: 100%; max-width: 320px; height: auto; aspect-ratio: 160 / 144;
+    display: block; margin: 0 auto; image-rendering: pixelated;
+    border: 3px solid #2b3320; background: var(--gb3);
+  }
+  .dmg-ctrl {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; color: #282d46;
+  }
+  .gb-btn {
+    background: #8f1d4c; color: #fff; border: none; border-radius: 999px;
+    padding: 8px 14px; font-weight: 900; font-size: 11.5px; cursor: pointer;
+    box-shadow: 0 3px 0 #59102e;
+  }
+  .gb-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #59102e; }
+  .gb-pad {
+    background: #232630; color: #eee; border: none; border-radius: 6px;
+    padding: 7px 11px; font-weight: 900; cursor: pointer;
+  }
+
+  .manual {
+    background: #f5efe0; color: #192236; border-radius: 14px; padding: 18px 20px;
+    border: 2px solid #d5c8ad; box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+  }
+  .man-code { font-family: ui-monospace, monospace; font-size: 11px; color: #8c2f4b; font-weight: 900; }
+  .man-title { font-size: 21px; font-weight: 900; margin: 3px 0; color: #11182c; }
+  .man-sub { font-size: 12.5px; color: #4d5870; margin-bottom: 12px; font-weight: 700; }
+  .man-p { font-size: 13.5px; line-height: 1.62; margin-bottom: 10px; }
+  .man-box {
+    background: rgba(17,24,44,0.06); border: 1px dashed rgba(17,24,44,0.28);
+    border-radius: 8px; padding: 9px 11px; margin: 10px 0; font-size: 12px;
+    font-family: ui-monospace, monospace;
+  }
+  .famitsu {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #141c33; color: #fff; border-radius: 10px; padding: 10px 13px; margin-top: 10px;
+  }
+  .f-score { font-family: ui-monospace, monospace; font-size: 20px; font-weight: 900; color: var(--amber); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🕹️ 1991–1996 LOST MIDNIGHT CARTRIDGE MUSEUM</h1>
+      <div class="sub">24 Forgotten Late-Night Game Boy &amp; Super Famicom Carts + Real Playable DMG-01 LCD Mini-Game!</div>
+    </div>
+    <div class="pills">
+      <a class="pill" href="./metro.html">🚇 04:00 Metro Map</a>
+      <a class="pill" href="./synth.html">🎹 Pocket Synth</a>
+      <a class="pill" href="./jihanki.html">🥤 Jihanki 404</a>
+      <a class="pill" href="./window.html">🌧️ 404.8 FM</a>
+      <a class="pill" href="./index.html">🌙 Hallway</a>
+    </div>
+  </header>
+
+  <div class="stage">
+    <section class="shelf" id="shelf"></section>
+
+    <aside class="right">
+      <!-- Real Playable 160x144 4-Color DMG-01 Game Boy Mini-Game! -->
+      <div class="dmg-box">
+        <div class="dmg-bezel">
+          <div class="dmg-top-line"><span>● BATTERY · DOT MATRIX WITH STEREO SOUND</span><span id="gbScore">SCORE 000</span></div>
+          <canvas id="gbCanvas" width="160" height="144"></canvas>
+        </div>
+        <div class="dmg-ctrl">
+          <div style="display:flex;gap:5px">
+            <button class="gb-pad" id="gbLeft">◀</button>
+            <button class="gb-pad" id="gbRight">▶</button>
+          </div>
+          <span>VENDING EXORCIST '93 (←/→ + SPACE)</span>
+          <div style="display:flex;gap:6px">
+            <button class="gb-btn" id="gbFire">A ZAP</button>
+            <button class="gb-btn" id="gbStart" style="background:#2e488f;box-shadow:0 3px 0 #1a2a57">START</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="manual" id="manualBox">Select any cartridge on the left to open its translated 1993 instruction booklet!</div>
+    </aside>
+  </div>
+</div>
+
+<script>
+let DATA = null;
+let curIdx = 0;
+
+// Tiny crisp 8x8 pixel-art bitmap icons for cartridge labels!
+const SPRITES = {
+  cat:     ["01000010","01100110","01111110","11011011","11111111","01100110","00111100","00000000"],
+  train:   ["00111100","01111110","11011011","11011011","11111111","11111111","01000010","11111111"],
+  bowl:    ["01010100","00101010","00000000","11111111","11111111","01111110","00111100","01111110"],
+  tape:    ["11111111","10000001","10111101","10000001","10100101","10000001","11111111","00000000"],
+  fish:    ["00011000","00111100","10110110","11111111","10111110","00111100","00011000","00000000"],
+  sock:    ["00111000","00111000","00111000","00111100","00111110","01111110","01111000","00000000"],
+  moon:    ["00111100","01110000","11100000","11100000","11100000","01110000","00111100","00000000"],
+  can:     ["01111110","01000010","01111110","01100110","01111110","01011010","01111110","00000000"],
+  eye:     ["00000000","00111100","01100110","11011011","01100110","00111100","00000000","00000000"],
+  vinyl:   ["00111100","01111110","11100111","11011011","11100111","01111110","00111100","00000000"],
+  music:   ["00011110","00010010","00010010","00010010","01110110","11111110","01100100","00000000"],
+  lantern: ["00011000","00111100","01100110","01111110","01100110","00111100","00011000","00011000"],
+  drop:    ["00010000","00111000","00111000","01111100","01101100","01111100","00111000","00000000"],
+  star:    ["00010000","00111000","11111110","01111100","00111000","01101100","10000010","00000000"],
+};
+
+function spriteSVG(kind, col) {
+  const rows = SPRITES[kind] || SPRITES.star;
+  let rects = "";
+  for (let y=0;y<8;y++) for (let x=0;x<8;x++) if (rows[y][x]==="1")
+    rects += `<rect x="${x*5}" y="${y*5}" width="5" height="5" fill="${col}"/>`;
+  return `<svg width="40" height="40" viewBox="0 0 40 40" style="image-rendering:pixelated">${rects}</svg>`;
+}
+
+function esc(s) { return String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+
+function renderShelf() {
+  const el = document.getElementById("shelf");
+  el.innerHTML = DATA.cartridges.map((c, i) => {
+    const pal = Array.isArray(c.palette) && c.palette.length>=3 ? c.palette : ["#2a314c","#142038","#8bac0f"];
+    return `<div class="cart ${i===curIdx?"active":""}" data-ci="${i}">
+      <div class="cart-ridges"></div>
+      <div class="cart-label" style="background:linear-gradient(160deg, ${pal[1]}, ${pal[0]})">
+        <div class="cart-jp" style="color:${pal[2]}">${esc(c.title_jp)}</div>
+        ${spriteSVG(c.sprite, pal[2])}
+        <div class="cart-title">${esc(c.title_en)}</div>
+      </div>
+      <div class="cart-yr"><span>${c.year}</span><span>${c.console.includes("Super")?"SFC":"DMG"}</span></div>
+    </div>`;
+  }).join("");
+  el.querySelectorAll(".cart").forEach(x => {
+    x.onclick = () => { curIdx = Number(x.dataset.ci); renderShelf(); renderManual(); };
+  });
+}
+
+function renderManual() {
+  const c = DATA.cartridges[curIdx];
+  const sc = Array.isArray(c.famitsu_scores) ? c.famitsu_scores : [9,8,9,9];
+  const tot = sc.reduce((a,b)=>a+Number(b),0);
+  const ctrls = Object.entries(c.controls || {}).map(([k,v]) => `<div><strong>${esc(k)}:</strong> ${esc(v)}</div>`).join("");
+  document.getElementById("manualBox").innerHTML = `
+    <div class="man-code">${esc(c.catalog_code)} · ${esc(c.console)} · ${c.year}</div>
+    <div class="man-title">${esc(c.title_en)}</div>
+    <div class="man-sub">${esc(c.title_jp)} · ${esc(c.studio)} · ${esc(c.genre)}</div>
+    <div class="man-p">${esc(c.manual_story).replace(/\n/g,"<br/><br/>")}</div>
+    <div class="man-box"><div style="font-weight:900;margin-bottom:4px">🎮 CONTROLS</div>${ctrls}</div>
+    <div class="man-box" style="background:rgba(143,29,76,0.08);border-color:rgba(143,29,76,0.35)">
+      <strong>🔑 SECRET TITLE-SCREEN CODE:</strong><br/>${esc(c.secret_code)}
+    </div>
+    <div style="font-style:italic;font-size:12.5px;color:#3d4760;margin-top:8px">💬 Lead Dev (1993): “${esc(c.dev_quote)}”</div>
+    <div class="famitsu">
+      <div>
+        <div style="font-size:10px;color:#8bac0f;font-family:monospace">WEEKLY FAMITSU REVIEW (${sc.join(" / ")})</div>
+        <div style="font-size:12px;margin-top:2px">${esc(c.famitsu_blurb)}</div>
+      </div>
+      <div class="f-score">${tot}/40</div>
+    </div>
+  `;
+}
+
+// --- REAL PLAYABLE 160x144 4-COLOR GAME BOY MINI-GAME: VENDING EXORCIST '93 ---
+const gc = document.getElementById("gbCanvas"), gx = gc.getContext("2d");
+const GB = ["#0f380f", "#306230", "#8bac0f", "#9bbc0f"];
+let actx = null;
+function gbBeep(hz, dur=0.06, type="square") {
+  try {
+    if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); }
+    if (actx.state === "suspended") actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.setValueAtTime(hz, actx.currentTime);
+    g.gain.setValueAtTime(0.06, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur + 0.01);
+  } catch (_) {}
+}
+
+let gb = { running: false, over: false, px: 74, score: 0, hi: Number(localStorage.getItem("gb_exorcist_hi")||0), bolts: [], ghosts: [], keys: {}, tick: 0 };
+function startGB() {
+  gb.running = true; gb.over = false; gb.px = 74; gb.score = 0; gb.bolts = []; gb.ghosts = []; gb.tick = 0;
+  gbBeep(523, 0.08); setTimeout(()=>gbBeep(784, 0.12), 80);
+}
+function fireGB() {
+  if (!gb.running) { startGB(); return; }
+  if (gb.bolts.length < 4) { gb.bolts.push({x: gb.px + 5, y: 120}); gbBeep(880, 0.04); }
+}
+
+window.addEventListener("keydown", e => {
+  gb.keys[e.key] = true;
+  if (e.key === " " && document.activeElement.tagName !== "INPUT") { e.preventDefault(); fireGB(); }
+});
+window.addEventListener("keyup", e => { gb.keys[e.key] = false; });
+document.getElementById("gbStart").onclick = startGB;
+document.getElementById("gbFire").onclick = fireGB;
+const hold = (id, k) => {
+  const el = document.getElementById(id);
+  el.onpointerdown = () => gb.keys[k] = true;
+  el.onpointerup = el.onpointerleave = () => gb.keys[k] = false;
+};
+hold("gbLeft", "ArrowLeft"); hold("gbRight", "ArrowRight");
+
+function drawGB() {
+  gx.fillStyle = GB[3]; gx.fillRect(0, 0, 160, 144);
+  // Subtle scanlines
+  gx.fillStyle = GB[2];
+  for (let y=0;y<144;y+=8) gx.fillRect(0, y, 160, 1);
+
+  if (!gb.running) {
+    gx.fillStyle = GB[0]; gx.font = "bold 10px monospace";
+    gx.fillText("VENDING EXORCIST '93", 18, 44);
+    gx.fillStyle = GB[1]; gx.font = "9px monospace";
+    gx.fillText("ZAP HAUNTED CANS!", 30, 64);
+    gx.fillText("HI-SCORE: " + gb.hi, 42, 84);
+    gx.fillStyle = GB[0];
+    gx.fillText(gb.over ? "GAME OVER! PRESS START" : "PRESS START OR SPACE", 20, 112);
+    requestAnimationFrame(drawGB); return;
+  }
+
+  gb.tick++;
+  if (gb.keys.ArrowLeft || gb.keys.a) gb.px = Math.max(4, gb.px - 2.4);
+  if (gb.keys.ArrowRight || gb.keys.d) gb.px = Math.min(144, gb.px + 2.4);
+
+  if (gb.tick % Math.max(18, 42 - Math.floor(gb.score / 50)) === 0) {
+    gb.ghosts.push({ x: 8 + Math.random()*136, y: 6, sp: 0.75 + Math.random()*0.65 + gb.score*0.0012 });
+  }
+
+  // Update bolts & haunted cans
+  gb.bolts.forEach(b => b.y -= 3.8);
+  gb.bolts = gb.bolts.filter(b => b.y > -6);
+  gb.ghosts.forEach(gh => gh.y += gh.sp);
+
+  for (let i = gb.ghosts.length - 1; i >= 0; i--) {
+    const gh = gb.ghosts[i];
+    let hit = false;
+    for (let j = gb.bolts.length - 1; j >= 0; j--) {
+      const b = gb.bolts[j];
+      if (Math.abs(b.x - (gh.x + 5)) < 8 && Math.abs(b.y - (gh.y + 6)) < 8) {
+        gb.bolts.splice(j, 1); gb.ghosts.splice(i, 1); hit = true;
+        gb.score += 10;
+        if (gb.score > gb.hi) { gb.hi = gb.score; localStorage.setItem("gb_exorcist_hi", gb.hi); }
+        gbBeep(1174, 0.05); break;
+      }
+    }
+    if (!hit && gh.y > 122) {
+      gb.running = false; gb.over = true;
+      gbBeep(180, 0.25, "sawtooth");
+    }
+  }
+
+  // Draw player cat-exorcist (12x10 pixel cat!)
+  gx.fillStyle = GB[0];
+  gx.fillRect(gb.px, 128, 12, 8);
+  gx.fillRect(gb.px, 125, 3, 3); gx.fillRect(gb.px+9, 125, 3, 3); // ears!
+  gx.fillStyle = GB[3]; gx.fillRect(gb.px+3, 130, 2, 2); gx.fillRect(gb.px+7, 130, 2, 2);
+
+  // Draw coin-zaps
+  gx.fillStyle = GB[0];
+  gb.bolts.forEach(b => gx.fillRect(b.x, b.y, 2, 6));
+
+  // Draw haunted floating soda cans
+  gb.ghosts.forEach(gh => {
+    gx.fillStyle = GB[0]; gx.fillRect(gh.x, gh.y, 10, 12);
+    gx.fillStyle = GB[2]; gx.fillRect(gh.x+2, gh.y+2, 6, 4);
+    gx.fillStyle = GB[0]; gx.fillRect(gh.x+3, gh.y+3, 1, 2); gx.fillRect(gh.x+6, gh.y+3, 1, 2);
+  });
+
+  document.getElementById("gbScore").textContent = "SCORE " + String(gb.score).padStart(3, "0");
+  requestAnimationFrame(drawGB);
+}
+requestAnimationFrame(drawGB);
+
+(async () => {
+  for (const url of ["/cartridges/cartridges_data.json", "./data/cartridges_data.json"]) {
+    try { const r = await fetch(url); if (r.ok) { DATA = await r.json(); break; } } catch(_) {}
+  }
+  if (!DATA) return;
+  renderShelf(); renderManual();
+})();
+</script>
+</body>
+</html>

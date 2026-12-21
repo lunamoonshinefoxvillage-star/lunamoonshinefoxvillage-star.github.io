@@ -1,0 +1,679 @@
+{
+  "network": "TOKYO 04:00 IMPOSSIBLE METRO (深夜不可能地下鉄)",
+  "generated_at": "2026-12-21 05:32:52",
+  "total_stations": 32,
+  "lines": [
+    {
+      "id": "M",
+      "name_en": "Moon Line",
+      "name_jp": "月光線",
+      "color": "#6ef3ff",
+      "stations": [
+        {
+          "code": "M01",
+          "name_en": "Tsukuyomi Shrine Gate",
+          "name_jp": "月読鳥居前",
+          "line_id": "M",
+          "line_name": "Moon Line",
+          "line_color": "#6ef3ff",
+          "x": 120,
+          "y": 120,
+          "tile_aesthetic": "black lacquer tiles flecked with silver mica under a low vermilion hum",
+          "dossier": "Stepping off at Tsukuyomi Shrine Gate at 04:00 AM feels like being politely inspected by a moon that owns the platform lease. The tiles drink the last vending-machine glow and return it as antique glare, damp stairs exhaling cedar, salt, and old train perfume.\n\nA torii-shaped exit flickers whenever the last local sighs through. Commuters bow to it by accident, then apologize to the stray cat. If your ticket is stamped with a crescent, do not admire it too loudly; the station dislikes being understood before dawn.",
+          "exits": {
+            "Exit A1": "Moon-Coin Offering, staffed by a polite silence",
+            "Exit B2": "Cedar Stairs to the Shrine That Isn't on Maps",
+            "Exit 0": "Return to Last Tuesday"
+          },
+          "resident_cat": "Kaguya, a smoke-grey sphinx-eared tabby who accepts compliments only as formal bows and punishes eye contact with paperwork.",
+          "vending_special": "Tsukuyomi Midnight Amazake, non-alcoholic, legally lunar",
+          "warning": "Do not toss coins into the platform grate; it returns change with opinions."
+        },
+        {
+          "code": "M02",
+          "name_en": "Silver Bell Crossing",
+          "name_jp": "銀鈴踏切",
+          "line_id": "M",
+          "line_name": "Moon Line",
+          "line_color": "#6ef3ff",
+          "x": 240,
+          "y": 140,
+          "tile_aesthetic": "cream ceramic grid with black diagonal railway stripes and one humming amber strip",
+          "dossier": "Silver Bell Crossing rings even when no train passes, mostly to remind the night it is still employed. The tiles are laid like a chessboard for ghosts, cool under sneakers, faintly sticky with caramel and rain from yesterday that refused to leave.\n\nAt 04:00 AM the crossing gate lowers for nobody and everyone. A far-off bell counts pedestrians who only crossed in dreams. Wait for the second chime before boarding; the first is ceremonial, the second is the station admitting you exist.",
+          "exits": {
+            "Exit A1": "Zebra Markings Toward the Bakery That Opens Tomorrow",
+            "Exit B2": "Bell Tower for Lost Umbrella Souls",
+            "Exit 0": "Level Crossing to a Street Repeating Its Name"
+          },
+          "resident_cat": "Kin, a brass-button orange who sleeps on the tactile paving and bites any shoe that improvises rhythm.",
+          "vending_special": "Ginrin Bell Soda, carbonated with four ceremonial dings",
+          "warning": "If the bell rings three times, freeze; the platform is clearing a path for nothing."
+        },
+        {
+          "code": "M03",
+          "name_en": "Tin Roof Promenade",
+          "name_jp": "トタン屋根通",
+          "line_id": "M",
+          "line_name": "Moon Line",
+          "line_color": "#6ef3ff",
+          "x": 370,
+          "y": 175,
+          "tile_aesthetic": "corrugated tin ceiling, rust-red grout, and fluorescent tubes the color of weak tea",
+          "dossier": "Tin Roof Promenade ticks like a bicycle shed having memories. The platform smells of zinc, fry oil, laundry steam, and somebody's grandmother frying fish four floors above nowhere. Light buckles across the tiles in soft waves whenever a train exhales beneath the roof.\n\nAt dawn-adjacent hours, vending machines gossip in compressors and the tin roof applauds every crow. Keep your umbrella collapsed; this station considers open umbrellas an accusation. If you hear applause overhead, applaud back once, politely, then proceed toward the escalators before the roof gets ideas.",
+          "exits": {
+            "Exit A1": "Laundry Line Alley, socks included in fare",
+            "Exit B2": "Fish-Fry Mezzanine, strictly nocturnal",
+            "Exit 0": "Corrugated Memory Lane, do not tap the ceiling"
+          },
+          "resident_cat": "Sabishi, a calico with one torn ear who patrols the promenade and files noise complaints against pigeons.",
+          "vending_special": "Totan Ginger Ale, brewed under corrugated supervision",
+          "warning": "Avoid leaning on the tin wall; it remembers being a roof and tests loyalty."
+        },
+        {
+          "code": "M04",
+          "name_en": "404.8 FM Pier",
+          "name_jp": "海賊桟橋",
+          "line_id": "M",
+          "line_name": "Moon Line",
+          "line_color": "#6ef3ff",
+          "x": 500,
+          "y": 220,
+          "tile_aesthetic": "navy salt-haze tiles, brass porthole light fixtures, and a tide-marked line above the benches",
+          "dossier": "404.8 FM Pier is not by water, which makes it the most honest pier in Tokyo. At 04:00 AM the tiles shine like a deck after midnight rain, and a radio somewhere broadcasts static with the confidence of a ship captain who knows the frequency is wrong.\n\nThe platform rocks gently though anchored in concrete. Seagulls are absent but their opinions are piped in. If you hear your name in the static, do not answer; simply purchase something salted and let the station finish its transmission.",
+          "exits": {
+            "Exit A1": "Gangway to the Harbor That Forgot to Exist",
+            "Exit B2": "Salt-Stained Stairs for Radio Pirates",
+            "Exit 0": "Frequency Void, keep change ready"
+          },
+          "resident_cat": "Neru, a wet-looking grey fisher who yowls at static and inspects every ankle for contraband sardines.",
+          "vending_special": "404.8 Salted Marine Cola, slightly haunted by buoyage",
+          "warning": "Do not tune your phone to 404.8 FM; the pier may tune back."
+        },
+        {
+          "code": "M05",
+          "name_en": "Okayama Split Hub",
+          "name_jp": "岡山分岐駅",
+          "line_id": "M",
+          "line_name": "Moon Line",
+          "line_color": "#6ef3ff",
+          "x": 630,
+          "y": 260,
+          "tile_aesthetic": "split-tone mint and persimmon tiles, arrows pointing every direction including inward",
+          "dossier": "Okayama Split Hub divides commuters by destiny and occasionally by breakfast preference. The tiles alternate mint and persimmon like a warning label for indecision. Fluorescents buzz in four-part harmony, then deliberately detune to keep you alert.\n\nAt 04:00 AM the signs disagree about where Okayama ends and the Moon Line begins. Announcements apologize in advance for all routes. Stand under the central arrow and breathe; the hub appreciates travelers who do not panic-pick a platform while still half asleep.",
+          "exits": {
+            "Exit A1": "Peach Prefecture Bureau of Departures",
+            "Exit B2": "Persimmon Shortcut to Questionable Noodles",
+            "Exit 0": "Inward Transfer, passengers return to themselves"
+          },
+          "resident_cat": "Momo, a peach-mitted tabby who sits exactly where routes diverge and judges choices without moving.",
+          "vending_special": "Okayama Peach-Persimmon Split Tea, half sweet, half argument",
+          "warning": "If all signs point to you, take another train; this station is practicing prophecy."
+        },
+        {
+          "code": "M06",
+          "name_en": "Cloud-Sea Viaduct",
+          "name_jp": "雲海高架",
+          "line_id": "M",
+          "line_name": "Moon Line",
+          "line_color": "#6ef3ff",
+          "x": 760,
+          "y": 225,
+          "tile_aesthetic": "cloud-white enamel tiles with thunder-blue grout under pale high-pressure dusk lamps",
+          "dossier": "Cloud-Sea Viaduct hangs above a city of fog that never quite arrives. Up here the tiles are polished by wind, prayer, and umbrellas forgotten by people who trusted the sky too much. The lights are high, modest, and humming at the pitch of a held breath.\n\nAt 04:00 AM the rail viaduct creaks like an old ship deciding whether to float. Below, tower blocks appear as reefs in a milk ocean. Do not lean over the parapet seeking scenery; the clouds may mistake you for weather with anxiety.",
+          "exits": {
+            "Exit A1": "Stratus Overlook, visibility polite but poor",
+            "Exit B2": "Nimbus Maintenance Stairs, authorized to dream",
+            "Exit 0": "Cumulonimbus Platform, do not enter during feelings"
+          },
+          "resident_cat": "Mikazuki, a white longhair who vanishes into fog banks and reappears demanding the exact same salmon.",
+          "vending_special": "Unkai Cumulus Sparkling Water, tastes like altitude and paper",
+          "warning": "If the platform goes quiet, descend immediately; the cloud-sea is collecting reflections."
+        },
+        {
+          "code": "M07",
+          "name_en": "Moss Water-Harp",
+          "name_jp": "苔水琴窟",
+          "line_id": "M",
+          "line_name": "Moon Line",
+          "line_color": "#6ef3ff",
+          "x": 880,
+          "y": 170,
+          "tile_aesthetic": "moss-green stone tiles, drip-dark arches, and warm green lamps like submerged lanterns",
+          "dossier": "Moss Water-Harp turns every footstep into a soft note someone forgot to tune. The platform is cool, fern-scented, and faintly biblical, with water ticking through hidden caverns beneath the tiles. Fluorescents here are green as bottle glass and twice as patient.\n\nAt 04:00 AM the station hums scales when the last train passes. Commuters walk softer without realizing, ashamed before melody. If a tone follows you, it is not a curse; it is the harp checking whether you are carrying enough silence for the next transfer.",
+          "exits": {
+            "Exit A1": "Resonance Grotto, whispers arrive on key",
+            "Exit B2": "Moss Choir Stairs, shoes off for harmony",
+            "Exit 0": "Drip Chord Passage, absolutely no humming"
+          },
+          "resident_cat": "Suikinkutsu, a moss-dark tortoiseshell who strolls to hidden drips and refuses to explain the chord progression.",
+          "vending_special": "Koke Suikinkutsu Herbal Tonic, mossy, minty, mildly choral",
+          "warning": "Do not hum along; the water-harp records enthusiasm and grades it."
+        },
+        {
+          "code": "M08",
+          "name_en": "Dawn Eviction Terminus",
+          "name_jp": "夜明終点",
+          "line_id": "M",
+          "line_name": "Moon Line",
+          "line_color": "#6ef3ff",
+          "x": 990,
+          "y": 125,
+          "tile_aesthetic": "pale porcelain tiles warming from indigo to barley-gold as the doors refuse dawn",
+          "dossier": "Dawn Eviction Terminus politely throws the night out at 04:00 AM, though dawn keeps missing the appointment. The tiles are scrubbed porcelain, still blue near the rails and suspiciously golden at the edges, as if sunlight were undercover.\n\nHere the announcements yawn and apologize for continuing. Pigeons practice sunrise on the canopy. Buy a final coffee, stand where the last headlight dies, and do not plead with the station to extend the night; Dawn Eviction Terminus is kind, but legally cannot negotiate with morning.",
+          "exits": {
+            "Exit A1": "Barley-Gold Street, technically morning by decree",
+            "Exit B2": "Pigeon Sunrise Terrace, crumbs prohibited",
+            "Exit 0": "Night Eviction Gate, final warning with toast"
+          },
+          "resident_cat": "Asahi, a cream-and-charcoal senior who supervises sunrise from the ticket gate and evicts sleepers with professional courtesy.",
+          "vending_special": "Yoake Eviction Coffee, black, stern, legally breakfast",
+          "warning": "Last train has spiritually departed; remaining passengers are now scenery."
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name_en": "Cassette Line",
+      "name_jp": "録音線",
+      "color": "#ff5ca8",
+      "stations": [
+        {
+          "code": "C01",
+          "name_en": "Shimokitazawa Side-A",
+          "name_jp": "下北沢A面",
+          "line_id": "C",
+          "line_name": "Cassette Line",
+          "line_color": "#ff5ca8",
+          "x": 140,
+          "y": 420,
+          "tile_aesthetic": "Oxidized coral-orange ceramic tiles with a 1978 grain; fluorescent tubes humming at a B-flat that matches the pitch of a tuning fork dropped in a well",
+          "dossier": "The doors open onto a platform that smells like warm tape reels and someone's grandmother's closet. A man in a corduroy jacket is already sitting on the bench, facing the wrong wall, listening to a portable radio that has no station. He nods at you as if you've been expecting each other for decades. The tile grout is slightly damp, the way a sock left in a drawer is damp, and the overhead sign flickers between 'Shimokitazawa' and a kanji for 'side' that shouldn't exist in any JIS standard. You realize you are on the A side and that there is a B side you will never be allowed to reach.",
+          "exits": {
+            "Exit A1": "Surface (probable, 94%)",
+            "Exit B7": "The B Side (restricted, do not ask)",
+            "Exit 0": "1987, a Tuesday, you were wearing red"
+          },
+          "resident_cat": "Mr. Nakata — has not blinked since 1993 and claims to be 'in the middle of something' when you approach",
+          "vending_special": "Warm Bitter Lemon (served at 42°C, described on the label as 'a decision you'll regret by noon')",
+          "warning": "The A-side loop does not end. If you hear the same station announcement three times, you have already passed it. Walk the other way."
+        },
+        {
+          "code": "C02",
+          "name_en": "Tape Hiss Arcade",
+          "name_jp": "磁気雑音街",
+          "line_id": "C",
+          "line_name": "Cassette Line",
+          "line_color": "#ff5ca8",
+          "x": 265,
+          "y": 360,
+          "tile_aesthetic": "White acoustic foam tiles replacing glass, with a 12kHz hiss baked into the grout line; no visible lighting, just the sound of light",
+          "dossier": "You step off and the silence is immediately wrong. The platform is lined with acoustic panels that have absorbed every echo, every footstep, every word anyone has ever said here for forty years. A woman in a hospital gown is pressing her palm flat against the wall, mouthing words you can't hear because the wall has already taken them. Your own breath makes a sound like a VHS tracking error. The fluorescent tubes are off but the hum continues, which is the first thing you should have noticed. The first thing you will notice is that your phone has replaced its notification sound with a 2-second burst of white noise, and it has been doing this for six minutes and you did not realize until now.",
+          "exits": {
+            "Exit A3": "Silence (no refunds)",
+            "Exit C9": "The Recording Booth (staff only, you are not staff, the door is not locked, this is a problem)",
+            "Exit ∞": "Static (one-way, the other way back is called 'clarity' and it doesn't exist here)"
+          },
+          "resident_cat": "Hissu — a grey tabby that purrs at exactly the frequency of the platform hum and is technically not a cat but a recording of a cat that has learned to eat on its own",
+          "vending_special": "Dehydration Potion (label reads 'you will not get thirsty, you will simply stop noticing')",
+          "warning": "Do not press your ear against the tiles. The hiss is not ambient. It is archival. It is listening back."
+        },
+        {
+          "code": "C03",
+          "name_en": "Jazu Kissa Basement",
+          "name_jp": "地下ジャズ喫茶",
+          "line_id": "C",
+          "line_name": "Cassette Line",
+          "line_color": "#ff5ca8",
+          "x": 390,
+          "y": 300,
+          "tile_aesthetic": "Black marble with faint gold veining like a crack in a vinyl record; dim amber downlights at 12 lumens, the exact brightness of a jazz kissa in 1968",
+          "dossier": "The train arrives the way a saxophone enters a quiet room: not all at once, but in a slow, reluctant swell of tone. The platform is smaller than it should be. The black marble is warm under your feet, which is unsettling in the 1 AM cold that follows you in from the tunnel. A small round table sits in the exact center with two chairs and a cup that is either full or empty depending on which chair you sit in. A man in a pork pie hat plays a trumpet into a towel. He does not look up. The air tastes like cold coffee and cigarette smoke from a cigarette that has not been lit, which is worse. You will sit. You will drink the coffee. It will be the best coffee you have ever had and the worst thing you have ever done.",
+          "exits": {
+            "Exit A2": "The Kissa (always open, always full, the chairs are warm)",
+            "Exit B1": "The Backstage (a corridor that smells of rosin and decisions)",
+            "Exit ♭": "The B-flat (a room that is exactly one semitone quieter than the last room you were in)"
+          },
+          "resident_cat": "Brick — a black cat with one white paw, reportedly named after a Charlie Parker record, sleeps on the table with such dignity that you consider sitting on the floor instead",
+          "vending_special": "Espresso, Double, No Sugar (dispensed at 63°C, the label says 'this is not a metaphor, this is the temperature at which grief becomes bearable')",
+          "warning": "The trumpet player is not playing to you. If you feel heard, you have misfiled the experience. Log it under 'platform acoustics' and move on."
+        },
+        {
+          "code": "C04",
+          "name_en": "404.8 FM Pier (Transfer)",
+          "name_jp": "海賊桟橋乗換",
+          "line_id": "C",
+          "line_name": "Cassette Line",
+          "line_color": "#ff5ca8",
+          "x": 500,
+          "y": 220,
+          "tile_aesthetic": "Wet concrete with a thin film of brine; the tiles are actually small square pieces of sea glass, each one a different shade of impossible blue",
+          "dossier": "The transfer walkway here is 40 meters long and the wind comes from the left, which is the only direction that exists on this platform. The sea glass tiles are slick and cold and when you walk across them you can hear, faintly, the sound of a radio tuning between stations — a voice saying a name you almost recognize, a song from a country that abolished itself in 1983, a weather report for a city that is now under two meters of silt. The transfer sign says 'Line 404.8 FM' in a font that looks like it was painted by hand by someone who was not fully committed to the idea of legibility. A seagull sits on the platform edge. It is not a seagull. It is a seagull-shaped absence in the shape of where a seagull would be.",
+          "exits": {
+            "Exit A4": "The Pier (the water is 4°C and the current is heading toward a frequency, not a place)",
+            "Exit F9": "The Broadcast Booth (the microphone is live, you are not on air, but the red light is on, and it has been on since 1971)",
+            "Exit 0.404": "Interference (you will arrive at a station that is not on the map, the map will not have been updated, this is not a bug)"
+          },
+          "resident_cat": "Admiral — a one-eared orange cat who walks the platform edge like a captain on a ship, and when it meows the wind changes direction",
+          "vending_special": "Seawater (filtered, carbonated, 12% salt, label reads 'for those who have forgotten what the ocean tastes like from the inside')",
+          "warning": "The transfer is not a transfer. You are not changing lines. You are changing frequency. If the platform hums at a different pitch on your second pass, you have already changed. Do not go back to check."
+        },
+        {
+          "code": "C05",
+          "name_en": "1991 Shibuya Pixel",
+          "name_jp": "渋谷ドット絵",
+          "line_id": "C",
+          "line_name": "Cassette Line",
+          "line_color": "#ff5ca8",
+          "x": 620,
+          "y": 145,
+          "tile_aesthetic": "Pixelated ceramic tiles in a 16-color palette frozen in 1991; the grout lines form a grid that is slightly too regular, like a screen door made of stone",
+          "dossier": "The platform is rendered in 256 colors and you can see the individual pixels if you squint, which you should not do because the pixels are looking back and they are not blinking because they do not have eyelids. A vending machine is glitching, cycling through its product list in a loop: 'Milk, Milk, Milk, 1991, Milk, 404, Milk, DO NOT RESTART.' The overhead display shows the next train as 'ETA: 1991' and the time stamps are all stuck at a single frame, which gives the whole station the quality of a screensaver. A child is jumping on the platform, but the child is not moving forward, only up, like a sprite with a broken collision map. You want to tell them. You do not tell them. You are in 1991. You have been in 1991 for a while.",
+          "exits": {
+            "Exit A5": "The Surface (1991, the sky is the exact blue of a Game Boy screen at 80% brightness)",
+            "Exit C0": "The Loading Screen (it says 'please wait' and there is no progress bar and there never will be)",
+            "Exit 0x7F": "The Pixel (a room with no walls, only resolution, you will be 8 bits tall and this will feel like freedom for exactly four seconds)"
+          },
+          "resident_cat": "Sprite — an orange tabby that moves in 12fps, not because it is slow but because the frame rate of reality here is capped, and it has accepted this with the quiet dignity of a well-optimized game",
+          "vending_special": "Bubble Tea (1991 formula, the pearls are made of a material that does not exist in any current molecular database, it tastes like the color yellow)",
+          "warning": "Do not look at the overhead display for more than 6.5 seconds. The frame is not frozen. You are frozen. The display is the only thing still playing."
+        },
+        {
+          "code": "C06",
+          "name_en": "Bossa Bakery Oven",
+          "name_jp": "深夜パン窯",
+          "line_id": "C",
+          "line_name": "Cassette Line",
+          "line_color": "#ff5ca8",
+          "x": 745,
+          "y": 110,
+          "tile_aesthetic": "Cream-colored tiles with a faint browning pattern that looks like a cross-section of sourdough; warm yellow lighting at 2700K, the exact color of an oven at 220°C",
+          "dossier": "The platform is warm. Not the warm of a heated room, but the warm of a kitchen at 4 AM when the oven has been on for six hours and the dough in the proofing baskets has expanded beyond what the baskets can contain. The smell is so thick you can see it, a golden haze that rises in slow columns from the grout lines. A baker in a white apron is not baking. The baker is listening to the bread. The baker has a stethoscope pressed to the side of a proofing box and is shaking her head, disappointed, the way a doctor shakes their head at a reading that is slightly wrong. The train doors close behind you and the sound is muffled, soft, like closing a lid on a jar of warm honey. You are going to eat something here. You do not know what. It will be the best thing you have eaten and you will not remember it by morning, which is the point.",
+          "exits": {
+            "Exit A6": "The Oven Room (the door is warm, the air inside is 8°C above the platform, a man in a nightcap is sleeping on a counter and does not want to be woken for another 3 hours)",
+            "Exit B3": "The Proofing Cellar (the steps go down, the smell gets stronger, the light gets warmer, you will hear breathing that is not yours and is not a man)",
+            "Exit ♪": "The Bossa Lounge (a small room with one lamp, one chair, one radio playing João Gilberto, the bread here is not bread, it is a shape that bread used to be)"
+          },
+          "resident_cat": "Croissant — a cream-colored cat that is permanently warm to the touch and curls up on the platform bench with the exact posture of dough rising, expanding slowly, silently, with a patience that borders on the geological",
+          "vending_special": "Yeast Water (not carbonated, not flavored, just the liquid byproduct of a sourdough starter that has been alive for 34 years, tastes like time, mildly sour, the label says 'do not refrigerate, do not discard, do not understand')",
+          "warning": "The warmth is not from the oven. The oven has been off for two days. The warmth is from the bread. The bread is not food. Do not eat the bread. (You will eat the bread.)"
+        },
+        {
+          "code": "C07",
+          "name_en": "Shamisen Alley",
+          "name_jp": "三味線横丁",
+          "line_id": "C",
+          "line_name": "Cassette Line",
+          "line_color": "#ff5ca8",
+          "x": 870,
+          "y": 290,
+          "tile_aesthetic": "Dark walnut wood tiles with a lacquer finish that has been worn smooth in one specific spot; a single bare bulb at 40 watts, the color of a candle in a room with no windows",
+          "dossier": "The platform is narrow. You can touch both walls if you stretch your arms out and the walls are warm, the way a wall is warm when someone has been leaning against it for a long time, and someone has been leaning against this wall for a very long time, and the warm spot on the floor where they stood is slightly discolored, a brownish ring like a cup left on a table by a window. A shamisen is playing. No one is playing it. The strings are vibrating in a pattern that is not a rhythm, not a melody, but something in between, something that is the sound a string makes when it is deciding whether to continue. The air is still. Not calm. Still. The way a held breath is still. You will stand here for the length of one phrase. When the phrase ends, the train will be waiting, and it will have been waiting the whole time, and you will not have noticed because the waiting was the point.",
+          "exits": {
+            "Exit A7": "The Alley (narrow, wooden, the lanterns are lit but there is no electricity, the sound of a shamisen comes from a door that is closed and has no handle on the inside)",
+            "Exit B2": "The String (a corridor that is exactly as long as a shamisen string, 98.5 cm, you will walk to the end and find a tuning peg, if you turn it the platform will change key)",
+            "Exit ♭3": "The Third Fret (a small room, one bench, a cup of tea that is cold, a window that looks out onto a field that is not a field, it is a note that has been held for so long it has become a landscape)"
+          },
+          "resident_cat": "Bōjō — a thin black cat with a long tail that moves like a shamisen mizuchi, it does not purr, it vibrates, and when you sit near it the floor hums at a frequency that makes your molars tingle in a way that is almost, but not quite, pleasure",
+          "vending_special": "Warm Tea (the specific green of a 1987 matcha tin, the label is blank except for a single character: 聴, 'listen', the tea is not hot, it is not cold, it is the temperature of a room that has been listening)",
+          "warning": "The shamisen is not playing to you. If you feel like you are being played, this is correct. You are the instrument. The phrase will end. You will not remember the key."
+        },
+        {
+          "code": "C08",
+          "name_en": "Chrome Bias Depot",
+          "name_jp": "クローム車庫",
+          "line_id": "C",
+          "line_name": "Cassette Line",
+          "line_color": "#ff5ca8",
+          "x": 980,
+          "y": 380,
+          "tile_aesthetic": "Polished chrome tiles that reflect nothing; the lighting is a single white point source with no visible fixture, the hum is at 0 Hz, which is the absence of sound, which is a sound",
+          "dossier": "The terminal. The train stops and the doors open and the platform is empty in a way that is not peaceful but architectural, the way a room is empty after a concert when the last sound has already left and you are hearing the shape of the silence the sound made. The chrome tiles are perfect. No grout. No seams. A single reflection that is not yours, standing three meters behind you, wearing a coat you do not own. The vending machine is off. The cat is gone. The exit signs are blank. You stand on the platform and you understand, with the specific clarity that only exists at 4:00 AM in a place that is not on any map, that this is where the Cassette Line ends, which is not where it stops, which is not where it goes, which is where it was always going, and you will board the next train and the train will take you to C01 and you will not remember this platform and the cat will not remember you and the chrome will keep its single reflection for the next person who steps off at 4:00 AM and thinks they are the first.",
+          "exits": {
+            "Exit A8": "The Depot (the trains are here, the trains are not running, the trains are waiting for a frequency that was never broadcast, a man in a chrome coat is asleep in the driver's seat of train 0400 and his eyes are open and he is not breathing and this is normal)",
+            "Exit B0": "The Loop (a corridor that leads to C01, the walk takes 4 minutes, the walk takes 40 minutes, the walk takes the length of one A-side, the walk is the same as the walk you are about to take)",
+            "Exit ∅": "The End (the door is open, outside is not the surface, outside is the space between stations, the space between tracks, the space between the hum and the silence, you can stand here for as long as you need, the next train is already arriving, you have always already boarded)"
+          },
+          "resident_cat": "Chrome — a cat made of light that is the reflection of every cat that has ever lived on this line, it has no name, it has all names, it will not be here when you return, it has never been here, it is the shape the platform makes when no one is looking",
+          "vending_special": "Nothing (the machine is off, the slot is empty, the label is a single word in a font that will not render: 'END', you will not purchase it, you will not need to, you already have it)",
+          "warning": "This is the last station. This is not the last station. The warning is the same either way: do not look at your reflection in the chrome. It is not ready for you yet. Nobody is. Not yet."
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "name_en": "Submarine Line",
+      "name_jp": "潜水鯉線",
+      "color": "#ffbe55",
+      "stations": [
+        {
+          "code": "S01",
+          "name_en": "Lake Biwa Periscope",
+          "name_jp": "琵琶湖潜望鏡",
+          "line_id": "S",
+          "line_name": "Submarine Line",
+          "line_color": "#ffbe55",
+          "x": 115,
+          "y": 270,
+          "tile_aesthetic": "mother-of-pearl koi scales, slate-blue grout, one honeyed fluorescent at 58 Hz",
+          "dossier": "At 04:00 the train exhales and the platform smells of rain held back since the Heian court. The periscope above the gates does not look at the street; it looks at Lake Biwa, where eels are presumably voting. A damp stair descends into the station like a throat clearing before polite excuses.\n\nMind the reflected moon on the ticket hall floor. It is not a puddle. It is a timetable from a lake that never agreed to be drained, and if it winks, keep your transfer ticket inside your chest pocket where the carp cannot reach it.",
+          "exits": {
+            "Exit A1": "Surface, but only on clear Thursdays",
+            "Exit B2": "Biwa Mirror, shoes optional",
+            "Exit 0": "No Exit; ceremonial drowning door"
+          },
+          "resident_cat": "Commodore Whisk: a salt-streaked tabby who inspects commuters for seaworthy collars and yawns at landlubbers.",
+          "vending_special": "Periscope Barley Soda with a floating tide chart",
+          "warning": "Do not feed the reflection; reflections file complaints."
+        },
+        {
+          "code": "S02",
+          "name_en": "Koi Ballast Yard",
+          "name_jp": "錦鯉バラスト",
+          "line_id": "S",
+          "line_name": "Submarine Line",
+          "line_color": "#ffbe55",
+          "x": 245,
+          "y": 255,
+          "tile_aesthetic": "porcelain ballast bricks, ochre safety lines, humming like a kettle learning opera",
+          "dossier": "You step off into a yard of stacked stones painted by optimistic koi. Each ballast block is stamped with a fish that has achieved tenure. The fluorescents flicker in increments of one held breath, and the vending machines glow with the confidence of departments nobody audits.\n\nAt this hour the rails tick against their berths like old sailors resetting bones. Do not rearrange the stones for luck. The yard keeps its own accounts, and an off-kilter koi can downgrade your fortune from merely inconvenienced to aquatic.",
+          "exits": {
+            "Exit A1": "Koi Customs, scales not emotions",
+            "Exit C3": "Ballast Prayer Steps",
+            "Exit 0": "Subbasement of Weighing"
+          },
+          "resident_cat": "Major Scales: a brindled lady who sits on ballast and judges cargo by vibe.",
+          "vending_special": "Nishikigoi Electrolyte Plum Cola",
+          "warning": "Standing on ballast voids your destiny and possibly your shoes."
+        },
+        {
+          "code": "S03",
+          "name_en": "Oden Steam Tunnel",
+          "name_jp": "おでん蒸気隧道",
+          "line_id": "S",
+          "line_name": "Submarine Line",
+          "line_color": "#ffbe55",
+          "x": 375,
+          "y": 295,
+          "tile_aesthetic": "steam-glazed black tiles, miso-amber grout, lamps simmering at 41 Hz",
+          "dossier": "The oven-like breath of the tunnel meets you before the sign does. This is not oden; this is oden as civic infrastructure, simmering under the city since before the concept of breakfast. Lanterns sweat. The tracks gleam with broth-adjacent respect.\n\nAt 04:00 even the rats queue with napkins. If the station announces a delayed daikon, accept the prophecy calmly. The steam knows which exits are merciful, which stairs are merely moist, and which departing passengers will smell like dashi until Tuesday.",
+          "exits": {
+            "Exit A1": "Dashi Stair, descend tasting",
+            "Exit D4": "Daikon Concourse, quiet hours",
+            "Exit 0": "Soup Return, do not board"
+          },
+          "resident_cat": "Katsuobushi General: a ginger commander who scents every pocket for dried fish and forgiveness.",
+          "vending_special": "Midnight Kombu Espresso, unsettlingly restorative",
+          "warning": "If you hear broth humming, it is already too late for shoes."
+        },
+        {
+          "code": "S04",
+          "name_en": "Okayama Split Hub (Transfer)",
+          "name_jp": "岡山分岐乗換",
+          "line_id": "S",
+          "line_name": "Submarine Line",
+          "line_color": "#ffbe55",
+          "x": 630,
+          "y": 260,
+          "tile_aesthetic": "split-brain chessboard tiles, vermilion and ink-white, transfer bells slightly flat",
+          "dossier": "Okayama Split Hub is where one station politely argues with itself. Half the tiles face Tokyo; half face the sea; both halves refuse to admit the map is a rumor. The transfer gates click like a mahjong parlor remembering ancient decisions.\n\nAt 04:00 the loudspeakers announce departures from platforms that have not been built, then apologize in a lower register. Choose a direction by the dampness of your socks. Left is bureaucratic, right is nautical, middle is where the vending machine keeps the emergency umbrella of undecided fate.",
+          "exits": {
+            "Exit A1": "Okayama Proper, receipts available",
+            "Exit B2": "The Other Okayama, no refunds",
+            "Exit 0": "Forked Stair to Unresolved Destinations"
+          },
+          "resident_cat": "Pivot: a calico diplomat who naps exactly on the boundary line and calls it union.",
+          "vending_special": "Split Decision Peach Tea, two straws, one fate",
+          "warning": "Do not ask the sign which way is forward; it is unionized against you."
+        },
+        {
+          "code": "S05",
+          "name_en": "Abyssal Coral Reef",
+          "name_jp": "深海珊瑚礁",
+          "line_id": "S",
+          "line_name": "Submarine Line",
+          "line_color": "#ffbe55",
+          "x": 515,
+          "y": 355,
+          "tile_aesthetic": "coral-pink enamel, abyssal teal accents, lights pulsing like polite jellyfish",
+          "dossier": "The air pressure changes first, then your opinions. Abyssal Coral Reef station blooms under the track bed in colors the municipal office calls decorative and the ocean calls evidence. Stairs are furred with velvet darkness, and the fluorescents keep time with something breathing far below.\n\nAt 04:00 the platform is technically legal but emotionally marine. Keep elbows close. The reef applauds quietly when trains arrive, and a loose ticket may be mistaken for a drowning butterfly worth investigating.",
+          "exits": {
+            "Exit A1": "Anemone Gate, soft-touch only",
+            "Exit E5": "Pressure Garden, inhale once",
+            "Exit 0": "Trench Overlook, no leaning"
+          },
+          "resident_cat": "Anemone: a smoke-grey oddball who hides in coral shadows and pretends to be tide-certified.",
+          "vending_special": "Abyss Citrus Kelp Spark, served cold and mildly judgmental",
+          "warning": "Bioluminescent confidence is not a boarding pass."
+        },
+        {
+          "code": "S06",
+          "name_en": "Corn Potage Boiler",
+          "name_jp": "コーン湯ボイラー",
+          "line_id": "S",
+          "line_name": "Submarine Line",
+          "line_color": "#ffbe55",
+          "x": 650,
+          "y": 395,
+          "tile_aesthetic": "warm corn-yellow tiles, steampipe ribs, a boiler hum in B-flat with butter",
+          "dossier": "Step off and the boiler room clears its throat in creamy syllables. Corn Potage Boiler does not heat trains; it persuades them to leave softer. The walls sweat golden patience, and the fluorescent hum tastes faintly of comfort if you are brave enough to admit it.\n\nAt 04:00 the night staff ladle steam into the rails and read pressure gauges engraved with grandmotherly warnings. If the pipes sigh, it means the station is content. If they whistle, your transfer may be buttery but not punctual.",
+          "exits": {
+            "Exit A1": "Cream Valve Arcade",
+            "Exit F6": "Butter Catwalk, mind the drip",
+            "Exit 0": "Puree Shaft, ceremonial only"
+          },
+          "resident_cat": "Veloute: a cream-colored bruiser who adores warm pipes and distrusts crusty strangers.",
+          "vending_special": "Corn Potage Sparkling Milk, soup in name only",
+          "warning": "Do not tap the boiler for luck; luck is non-Newtonian here."
+        },
+        {
+          "code": "S07",
+          "name_en": "Lantern Moth Dock",
+          "name_jp": "提灯蛾埠頭",
+          "line_id": "S",
+          "line_name": "Submarine Line",
+          "line_color": "#ffbe55",
+          "x": 785,
+          "y": 420,
+          "tile_aesthetic": "paper-lantern amber tiles, wing-grey shadows, light trembling at candle-flicker",
+          "dossier": "Lantern Moth Dock smells of wax, salt, and errands no one admits to. The lamps sway though there is no wind, only wings. Exits glow like wishes hung on a shipping pier, and the damp stairs are sticky with nectar and mild regret.\n\nAt 04:00 the moths arrive wearing receipts. They are not pests; they are couriers for the dark, delivering folded moonlight to commuters who slept too little. Blink slowly or you will be assigned luggage duty for winged mail.",
+          "exits": {
+            "Exit A1": "Lantern Quay, moths first",
+            "Exit G7": "Wax Beacon Walk",
+            "Exit 0": "Wing Gate, fragile cargo sleeping"
+          },
+          "resident_cat": "Suzuri: a soot-black huntress who negotiates treaties between moths and commuters over pilfered crumbs.",
+          "vending_special": "Moth Nectar Yuzu Soda, shimmering and faintly ceremonial",
+          "warning": "Do not chase the lights; they unionize faster than you can run."
+        },
+        {
+          "code": "S08",
+          "name_en": "Trench Ramen Counter",
+          "name_jp": "海溝ラーメン",
+          "line_id": "S",
+          "line_name": "Submarine Line",
+          "line_color": "#ffbe55",
+          "x": 930,
+          "y": 465,
+          "tile_aesthetic": "deep-sea indigo tiles, sodium-gold counter glow, fluorescent buzz like bamboo over broth",
+          "dossier": "The final descent ends at a counter with no seats and too many stories. Trench Ramen Counter is where the deepest water comes up tasting of pork, kelp, and administrative consequence. Tiles are dark as a withheld opinion, lit low enough to make every slurp ceremonial.\n\nAt 04:00 the chef is either a legend or a vending machine with tenure. Do not order the off-menu trench bowl unless you have signed the waiver written on steam. The last train leaves when the broth reaches enlightenment, which is never announced but always felt.",
+          "exits": {
+            "Exit A1": "Ramen Ascension, bowl first",
+            "Exit H8": "Broth Signal Stair",
+            "Exit 0": "The Trench, no substitute spoons"
+          },
+          "resident_cat": "Tonkotsu Baron: a tuxedo philosopher who waits for pork fumes and dispenses silent mercy.",
+          "vending_special": "Trench Seaweed Cola with black sesame foam",
+          "warning": "If your shadow orders extra noodles, pay before dawn."
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "name_en": "Lost-Sock Loop",
+      "name_jp": "片方靴下環状線",
+      "color": "#c98bff",
+      "stations": [
+        {
+          "code": "L01",
+          "name_en": "Dryer Lint Gate",
+          "name_jp": "乾燥機門",
+          "line_id": "L",
+          "line_name": "Lost-Sock Loop",
+          "line_color": "#c98bff",
+          "x": 350,
+          "y": 80,
+          "tile_aesthetic": "Lint-grey porcelain tiles with one warm amber lamp humming a flat B-flat",
+          "dossier": "Step off at 04:00 and the platform exhales dryer warmth, a smell like sheep, static, and other people's Mondays. The gate arch is padded with decades of lint compressed into a soft fossil, and the floor squeaks underfoot with the confidence of unmatched laundry. A token machine coughs up a cotton ball instead of change, which conductors call exact change.\n\nDo not lean into the hum. It is not ventilation; it is the Dryer Lint Gate remembering every sock it has swallowed and refusing, politely, to name names. If your left shoe feels lighter than your right, you have been accepted into the fold.",
+          "exits": {
+            "Exit A1": "To Domestic Sorting District, Mind the Static",
+            "Exit B2": "To Wool District by Way of Nostalgia",
+            "Exit Lint": "Emergency Exit for People who Overloaded the Machine"
+          },
+          "resident_cat": "Mote, a silver cat who curls only inside baskets labeled Do Not Wash and trusts everyone except fitted sheets",
+          "vending_special": "Warm Wool Water, unflavoured, bottled beside a dryer vent, legal in 7 prefectures",
+          "warning": "04:00 advisory: lint doors close before they open; keep one sock in your pocket as identification"
+        },
+        {
+          "code": "L02",
+          "name_en": "Unmatched Earphone",
+          "name_jp": "片耳イヤホン",
+          "line_id": "L",
+          "line_name": "Lost-Sock Loop",
+          "line_color": "#c98bff",
+          "x": 510,
+          "y": 88,
+          "tile_aesthetic": "Left-ear ivory tiles under a clinical white hum, one speaker always missing",
+          "dossier": "This platform is tuned to the left ear of the city, which means announcements arrive half-finished and half-believed. The tiles are ivory, faintly greasy, printed with tiny headphone jacks that never quite align. Somewhere a chime repeats: one-two, one-two, never arriving at three.\n\nAt 04:00 the vending machines play a dial tone that sounds almost like your ex calling from inside a pocket fuzz. Passengers queue politely for a train that may only have boarding rights for the abandoned side of your playlist. Hold your earphones loosely; this station collects what you loved and lost casually.",
+          "exits": {
+            "Exit A1": "Mono Concourse, Single-Channel Passage Only",
+            "Exit B9": "To the Right-Ear Taxi Rank, Currently Silent",
+            "Exit 0.5": "Half Exit for Half a Track"
+          },
+          "resident_cat": "Pikku, a one-eared tabby with perfect hearing for ignored voicemails and no interest in your podcast recommendations",
+          "vending_special": "Mono Melon Soda, stereo betrayal free since 1994",
+          "warning": "04:00 advisory: do not answer the chime; it is not boarding, it is a duet missing one singer"
+        },
+        {
+          "code": "L03",
+          "name_en": "Forgotten Umbrella",
+          "name_jp": "忘れ傘口",
+          "line_id": "L",
+          "line_name": "Lost-Sock Loop",
+          "line_color": "#c98bff",
+          "x": 675,
+          "y": 150,
+          "tile_aesthetic": "Rain-black mosaic with pearl umbrella stands and a blue flicker above the departure board",
+          "dossier": "Forgotten Umbrella smells like wet cedar and civic regret. Every tile is a small black scale, and each umbrella stand blooms with lost domes, some still dripping from a storm that ended three stations ago. The fluorescent hum is low and apologetic, like rain trying not to wake the neighborhood.\n\nAt 04:00 AM the canopies twitch when the wind changes its mind. Pick one up and you may inherit someone's rainy errands: a dentist appointment, a secret, a grandmother's pear orchard. Bring your own intention. This station is chivalrous but not generous.",
+          "exits": {
+            "Exit A1": "Drizzle Arcade, Towel Counter at End",
+            "Exit B4": "Lost-Property Promenade, Umbrella Amnesty Bin",
+            "Exit 0mm": "Exit to Dry Skies, For Optimists Only"
+          },
+          "resident_cat": "Kasame, a damp-coated calico who sleeps under any umbrella that was loved before being abandoned",
+          "vending_special": "Typhoon Plum Tea, caffeinated enough to file a claim",
+          "warning": "04:00 advisory: borrowed umbrellas must be returned before they develop opinions and walk home alone"
+        },
+        {
+          "code": "L04",
+          "name_en": "Jihanki 404 Corner",
+          "name_jp": "自販機404角",
+          "line_id": "L",
+          "line_name": "Lost-Sock Loop",
+          "line_color": "#c98bff",
+          "x": 720,
+          "y": 320,
+          "tile_aesthetic": "Chromed vending-machine silver tiles with red error-light glow and a 50-hertz purr",
+          "dossier": "Here the platform is less station and more shrine to the drink that does not exist. Rows of vending machines stand shoulder to shoulder, each screen politely displaying 404 where the third row should be. The tiles are brushed steel; the lighting blinks in apologetic Morse.\n\nAt 04:00 the corner hum rises half an octave, as if every machine is clearing its throat to announce a beverage that was never manufactured. Regulars press buttons anyway, out of faith or boredom. Sometimes a can drops. It is always warm, always labeled Almost.",
+          "exits": {
+            "Exit A1": "Error Concourse, Do Not Refresh the Air",
+            "Exit B404": "To Undefined Beverage District, Closed for Maintenance",
+            "Exit C": "Cold-Canned Corridor, Feel Something"
+          },
+          "resident_cat": "Denpa, a smoky grey cat who patrols the coin return and purrs in corrupted JPEG",
+          "vending_special": "Almost Coffee, status: eternally loading, taste: brave",
+          "warning": "04:00 advisory: if the machine apologizes in kanji, step back and admire the craftsmanship"
+        },
+        {
+          "code": "L05",
+          "name_en": "Escalator Up-Only",
+          "name_jp": "上り専用階段",
+          "line_id": "L",
+          "line_name": "Lost-Sock Loop",
+          "line_color": "#c98bff",
+          "x": 575,
+          "y": 455,
+          "tile_aesthetic": "Uphill terracotta tiles angled subtly toward heaven, fluorescents humming a stubborn C-sharp",
+          "dossier": "Escalator Up-Only is exactly what it promises and nothing you need. The tiles tilt like a sunrise with a union contract, and every step keeps faith with ascent. Descending is not forbidden; it is simply impossible, like folding laundry on a moving train.\n\nAt 04:00 the fluorescents buzz in a key associated with gym teachers and lighthouse keepers. Sleepers are gently lifted toward the mezzanine whether they came for work or were merely loitering. If you miss the top, congratulations: you have become architecture.",
+          "exits": {
+            "Exit Up-1": "Sunrise Mezzanine, Legs Welcome but Optional",
+            "Exit Up-2": "To Enlightenment via Baggage Claim",
+            "Exit Not-Down": "Sign Marked Do Not Look Down, Legally Accurate"
+          },
+          "resident_cat": "Agari, an orange monarch who climbs only upward and judges sitters with imperial patience",
+          "vending_special": "Leg-Day Lemonade, carbonated with upward ambition",
+          "warning": "04:00 advisory: descent requests are processed by wishful thinking, not hydraulics"
+        },
+        {
+          "code": "L06",
+          "name_en": "Ticket Stub Meadow",
+          "name_jp": "切符草原",
+          "line_id": "L",
+          "line_name": "Lost-Sock Loop",
+          "line_color": "#c98bff",
+          "x": 425,
+          "y": 460,
+          "tile_aesthetic": "Ticket-stub beige tiles flecked with pink and green perforations, hum soft as paper at dusk",
+          "dossier": "Ticket Stub Meadow is a field wearing platform clothing. The tiles mimic punched cardboard under a buttery fluorescent wash, and the wind carries the sweet dust of old dates, cancelled reunions, and farewells bought in haste. Do not expect grass; expect evidence.\n\nAt 04:00 the departures board shuffles like seed heads in August. Little stubs skitter across the tracks and settle in tidy rows, each one a tiny biography with the price missing. Step carefully. The meadow remembers every journey you almost took and forgives most of them.",
+          "exits": {
+            "Exit A1": "Perforated Path to Last Trains Never Taken",
+            "Exit B2": "Meadow Reading Room, Admission: One Confession",
+            "Exit Stub": "Compost Exit for Expired Journeys"
+          },
+          "resident_cat": "Kippu, a calico archivist who collects shiny stubs and sneezes whenever a gate opens",
+          "vending_special": "Perforated Peach Cider, snaps crisply into two halves of doubt",
+          "warning": "04:00 advisory: do not feed the stubs; they multiply when complimented"
+        },
+        {
+          "code": "L07",
+          "name_en": "Paper Crane Vault",
+          "name_jp": "折鶴保管庫",
+          "line_id": "L",
+          "line_name": "Lost-Sock Loop",
+          "line_color": "#c98bff",
+          "x": 275,
+          "y": 435,
+          "tile_aesthetic": "Crane-white lacquer tiles with gold seam lines and a high glass-bell ring in the lights",
+          "dossier": "Paper Crane Vault is quieter than a library and sterner than a temple gift shop. The tiles are white with gold kintsugi seams, and the light rings so faintly you may think the station is a struck glass. Everything folded here is taken seriously: apologies, wishes, apologias, love letters with wings.\n\nAt 04:00 the vault exhales creased courage. Thousands of cranes hang above the tracks, turning one precise degree per train. If one stares at you, it knows the promise you made and the one you meant. Bring patience; paper outlives embarrassment.",
+          "exits": {
+            "Exit A1": "Origami Gallery of Unfinished Wishes",
+            "Exit B7": "Vault Reading Hall, No Sharpie Allowed",
+            "Exit Fold": "Emergency Exit for Overfolded Feelings"
+          },
+          "resident_cat": "Ori, a snow-white cat who bats exactly one crane per hour and considers it administration",
+          "vending_special": "Wishbone Barley Soda, folds into a wish if shaken thrice",
+          "warning": "04:00 advisory: cranes are load-bearing; do not applaud during the silent hour"
+        },
+        {
+          "code": "L08",
+          "name_en": "Sock Reunion Plaza",
+          "name_jp": "靴下再会広場",
+          "line_id": "L",
+          "line_name": "Lost-Sock Loop",
+          "line_color": "#c98bff",
+          "x": 215,
+          "y": 195,
+          "tile_aesthetic": "Sock-pair rainbow tiles fading toward dawn, fluorescents humming a warm resolved octave",
+          "dossier": "After the loops and losses, Sock Reunion Plaza arrives like a forgiving sunrise. The tiles are paired rainbow rows softened by years of footsteps, and the hum resolves into a chord that makes strangers nod without knowing why. This is the only platform where left and right feel equally lucky.\n\nAt 04:00 the air smells like detergent and small miracles. Somewhere a dryer door opens in another ward and two travelers recognize each other across the concourse. Do not cry near the turnstiles; porters say it causes matching.",
+          "exits": {
+            "Exit A1": "Pairing Promenade, Matching Counter at End",
+            "Exit B2": "Homeward Laundry Hall, Doors Open at Dawn",
+            "Exit Pair": "Reunion Gates for the Happily Matched"
+          },
+          "resident_cat": "Awase, a tortoiseshell diplomat who naps between paired shoes and brokers peace between odd socks",
+          "vending_special": "Complete Breakfast, guaranteed two servings, tastes like being found",
+          "warning": "04:00 advisory: if your reflection waves with two hands, do not panic; that is standard procedure"
+        }
+      ]
+    }
+  ]
+}

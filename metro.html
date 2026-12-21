@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>深夜不可能地下鉄 — 04:00 AM Tokyo Impossible Subway Map (32 Stations)</title>
+<style>
+  :root {
+    --bg: #050814; --panel: rgba(12,16,32,0.92);
+    --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55; --violet: #c98bff;
+    --ink: #eef4ff; --muted: #8a99bc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #151c3c 0%, #050814 60%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 18px 18px 60px;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: 16px; margin-bottom: 16px;
+    background: var(--panel); border: 1px solid rgba(110,243,255,0.25);
+  }
+  h1 { font-family: ui-monospace, monospace; font-size: 18px; color: var(--cyan); letter-spacing: 1px; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+  .pill:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+  .leg-chip {
+    display: flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+    background: rgba(15,20,38,0.85); border: 1px solid rgba(255,255,255,0.12);
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+
+  .grid {
+    display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(330px, 0.85fr);
+    gap: 18px; align-items: start;
+  }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+
+  .map-box {
+    background: linear-gradient(180deg, #0b1024 0%, #070a18 100%);
+    border: 1px solid rgba(110,243,255,0.25); border-radius: 18px; padding: 14px;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.6);
+    overflow-x: auto;
+  }
+  #metroSvg { width: 100%; height: auto; display: block; min-width: 680px; }
+  .st-node { cursor: pointer; transition: transform .15s; }
+  .st-node:hover circle.outer { stroke-width: 4.5; }
+
+  .dossier {
+    background: var(--panel); border: 1px solid rgba(110,243,255,0.24);
+    border-radius: 18px; padding: 20px; position: sticky; top: 18px;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.5);
+  }
+  .d-code {
+    display: inline-block; font-family: ui-monospace, monospace; font-weight: 900; font-size: 12px;
+    padding: 3px 10px; border-radius: 999px; color: #050814; margin-bottom: 8px;
+  }
+  .d-title { font-size: 22px; font-weight: 900; line-height: 1.2; }
+  .d-jp { font-size: 14px; color: var(--pink); font-weight: 700; margin: 2px 0 10px; }
+  .d-tile {
+    font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--amber);
+    padding: 7px 10px; border-radius: 8px; background: rgba(255,190,85,0.08);
+    border-left: 3px solid var(--amber); margin-bottom: 12px;
+  }
+  .d-prose { font-size: 13.5px; line-height: 1.65; color: #d8e2fa; margin-bottom: 14px; }
+  .d-sec {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 11px; padding: 10px 12px; margin-bottom: 10px; font-size: 12.5px;
+  }
+  .d-lbl { font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--cyan); font-weight: 800; letter-spacing: 0.8px; margin-bottom: 4px; }
+  .d-warn {
+    padding: 9px 12px; border-radius: 10px; background: rgba(255,92,168,0.10);
+    border-left: 3px solid var(--pink); font-size: 12px; color: #ffd9ec;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🚇 深夜不可能地下鉄 // TOKYO 04:00 AM IMPOSSIBLE METRO MAP</h1>
+      <div class="sub">32 Secret Midnight Stations Across 4 Neon Lines · Click Any Glowing Station to Read Its 04:00 AM Field Dossier &amp; Resident Stray Cat!</div>
+    </div>
+    <div class="pills">
+      <button class="pill" id="randSt">🎲 Random Station</button>
+      <a class="pill" href="./cartridges.html">🕹️ 1991 Carts</a>
+      <a class="pill" href="./night-train-sim.html">🚂 Train Sim</a>
+      <a class="pill" href="./trains.html">📖 Night Trains</a>
+      <a class="pill" href="./window.html">🌧️ 404.8 FM</a>
+      <a class="pill" href="./index.html">🌙 Hallway</a>
+    </div>
+  </header>
+
+  <div class="legend" id="legend"></div>
+
+  <div class="grid">
+    <section class="map-box">
+      <svg id="metroSvg" viewBox="0 0 1100 540" xmlns="http://www.w3.org/2000/svg"></svg>
+    </section>
+    <aside class="dossier" id="dossier">Click any station on the glowing 04:00 AM subway diagram...</aside>
+  </div>
+</div>
+
+<script>
+let DATA = null;
+let selectedCode = "M04";
+let allStations = [];
+
+function esc(s) { return String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+
+function renderMap() {
+  const svg = document.getElementById("metroSvg");
+  let out = `
+    <defs>
+      <filter id="neonGlow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <!-- Subtle Tokyo midnight grid -->
+    <g stroke="rgba(110,243,255,0.05)" stroke-width="1">
+      ${Array.from({length:22},(_,i)=>`<line x1="${i*55}" y1="0" x2="${i*55}" y2="540"/>`).join("")}
+      ${Array.from({length:10},(_,i)=>`<line x1="0" y1="${i*55}" x2="1100" y2="${i*55}"/>`).join("")}
+    </g>
+    <text x="24" y="34" font-family="Menlo, monospace" font-size="12" fill="rgba(110,243,255,0.45)">04:00 AM UNDERGROUND NETWORK · DO NOT BOARD TRAINS FROM YESTERDAY</text>
+  `;
+
+  // Draw glowing subway tracks
+  for (const line of DATA.lines) {
+    const pts = line.stations.map(s => `${s.x},${s.y}`);
+    if (line.id === "L") pts.push(pts[0]); // Closed Lost-Sock Loop!
+    const d = "M " + pts.join(" L ");
+    out += `<path d="${d}" fill="none" stroke="${line.color}" stroke-width="7" stroke-opacity="0.22" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlow)"/>`;
+    out += `<path d="${d}" fill="none" stroke="${line.color}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+
+  // Draw interactive station nodes
+  for (const s of allStations) {
+    const isSel = s.code === selectedCode;
+    const r = isSel ? 11 : 7.5;
+    out += `<g class="st-node" data-code="${s.code}">
+      ${isSel ? `<circle cx="${s.x}" cy="${s.y}" r="18" fill="${s.line_color}" opacity="0.22"/>` : ""}
+      <circle class="outer" cx="${s.x}" cy="${s.y}" r="${r}" fill="#070a18" stroke="${s.line_color}" stroke-width="${isSel ? 4 : 2.8}"/>
+      <text x="${s.x}" y="${s.y - 13}" text-anchor="middle" font-family="Menlo, monospace" font-size="9.5" font-weight="800" fill="${isSel ? "#ffffff" : "#b8c7e8"}">${s.code}</text>
+      <text x="${s.x}" y="${s.y + 21}" text-anchor="middle" font-family="sans-serif" font-size="9" fill="${isSel ? s.line_color : "#7e90b8"}">${esc(s.name_en.split(" ")[0])}</text>
+    </g>`;
+  }
+  svg.innerHTML = out;
+  svg.querySelectorAll(".st-node").forEach(n => {
+    n.onclick = () => { selectedCode = n.dataset.code; renderMap(); renderDossier(); };
+  });
+}
+
+function renderDossier() {
+  const s = allStations.find(x => x.code === selectedCode) || allStations[0];
+  if (!s) return;
+  const exits = Object.entries(s.exits || {}).map(([k,v]) => `<div><strong>${esc(k)}:</strong> ${esc(v)}</div>`).join("");
+  document.getElementById("dossier").innerHTML = `
+    <span class="d-code" style="background:${s.line_color}">${s.code} · ${esc(s.line_name)}</span>
+    <div class="d-title">${esc(s.name_en)}</div>
+    <div class="d-jp">${esc(s.name_jp)}</div>
+    <div class="d-tile">🏛️ ${esc(s.tile_aesthetic)}</div>
+    <div class="d-prose">${esc(s.dossier).replace(/\n/g, "<br/><br/>")}</div>
+    <div class="d-sec"><div class="d-lbl">🚪 STATION EXITS</div>${exits}</div>
+    <div class="d-sec"><div class="d-lbl">🐱 RESIDENT STRAY CAT</div>${esc(s.resident_cat)}</div>
+    <div class="d-sec"><div class="d-lbl">🥤 PLATFORM VENDING SPECIAL</div>${esc(s.vending_special)}</div>
+    <div class="d-warn">⚠️ <strong>04:00 AM ADVISORY:</strong> ${esc(s.warning)}</div>
+  `;
+}
+
+(async () => {
+  for (const url of ["/metro/metro_data.json", "./data/metro_data.json"]) {
+    try { const r = await fetch(url); if (r.ok) { DATA = await r.json(); break; } } catch(_) {}
+  }
+  if (!DATA) return;
+  allStations = DATA.lines.flatMap(l => l.stations);
+  document.getElementById("legend").innerHTML = DATA.lines.map(l =>
+    `<div class="leg-chip" data-lid="${l.id}"><span class="dot" style="background:${l.color}"></span><span>${esc(l.name_en)} (${esc(l.name_jp)}) · ${l.stations.length} stops</span></div>`
+  ).join("");
+  document.querySelectorAll(".leg-chip").forEach(c => {
+    c.onclick = () => {
+      const line = DATA.lines.find(l => l.id === c.dataset.lid);
+      if (line && line.stations.length) { selectedCode = line.stations[0].code; renderMap(); renderDossier(); }
+    };
+  });
+  document.getElementById("randSt").onclick = () => {
+    selectedCode = allStations[Math.floor(Math.random() * allStations.length)].code;
+    renderMap(); renderDossier();
+  };
+  renderMap();
+  renderDossier();
+})();
+</script>
+</body>
+</html>

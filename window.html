@@ -142,7 +142,7 @@
 
 <div class="drawer" id="trackDrawer">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-    <strong style="color:var(--cyan);font-size:13px;letter-spacing:1px">404.8 FM DOUBLE LP (16 TRACKS)</strong>
+    <strong style="color:var(--cyan);font-size:13px;letter-spacing:1px">404.8 FM TRIPLE LP (24 TRACKS)</strong>
     <button class="pill" id="closeDrawer" style="padding:3px 10px">✕</button>
   </div>
   <div id="trackList"></div>
@@ -156,7 +156,7 @@
       <span class="hint">Click glass to ripple & chime</span>
     </div>
     <div class="nav-pills">
-      <button class="pill" id="tracksBtn">📼 16 Tracks</button>
+      <button class="pill" id="tracksBtn">📼 24 Tracks</button>
       <button class="pill active" id="radioToggle">📻 Pirate Radio</button>
       <button class="pill" id="hudHideBtn">👁️ Zen Glass</button>
       <a class="pill" href="./jihanki.html">🥤 Jihanki 404</a>
@@ -227,6 +227,14 @@ const TRACKS = [
   { file: "14_cloud_sea_bullet_train.mp3", title: "14. Bullet Train Through Cloud Sea", vol: "VOL. 2 · NEON RAIN & SHAMISEN", cover: "cover_vol2.png", tag: "Juno Chorus Synthwave 118 BPM" },
   { file: "15_two_cats_tin_roof_waltz.mp3", title: "15. Two Cats on a Warm Tin Roof", vol: "VOL. 2 · NEON RAIN & SHAMISEN", cover: "cover_vol2.png", tag: "3/4 Music Box & Bowed Violin" },
   { file: "16_dawn_eviction_anthem.mp3", title: "16. Dawn Eviction Notice (Finale)", vol: "VOL. 2 · NEON RAIN & SHAMISEN", cover: "cover_vol2.png", tag: "Full Ensemble + Sunrise Birds" },
+  { file: "17_cyber_koto_acid_arp.mp3", title: "17. Cyber-Koto Acid Arp (TB-303)", vol: "VOL. 3 · MIDNIGHT STARLIGHT", cover: "cover_vol3.png", tag: "Resonant SVF Acid + Koto 126 BPM" },
+  { file: "18_kyoto_rain_taiko_thunder.mp3", title: "18. Kyoto Rain & Taiko Thunder", vol: "VOL. 3 · MIDNIGHT STARLIGHT", cover: "cover_vol3.png", tag: "O-Daiko Membrane + Shakuhachi" },
+  { file: "19_vaporwave_mallsoft_0404.mp3", title: "19. 04:04 AM Vaporwave Mallsoft", vol: "VOL. 3 · MIDNIGHT STARLIGHT", cover: "cover_vol3.png", tag: "72 BPM Slowed DX7 Chorus Hall" },
+  { file: "20_starlight_harp_music_box.mp3", title: "20. Starlight Harp & Music Box", vol: "VOL. 3 · MIDNIGHT STARLIGHT", cover: "cover_vol3.png", tag: "Stereo Harp Glissando Lullaby" },
+  { file: "21_akihabara_pinball_funk.mp3", title: "21. Akihabara Pinball Funk", vol: "VOL. 3 · MIDNIGHT STARLIGHT", cover: "cover_vol3.png", tag: "Slap Bass + Clavinet + FM Brass" },
+  { file: "22_sapporo_blizzard_felt_piano.mp3", title: "22. Sapporo Blizzard Felt Piano", vol: "VOL. 3 · MIDNIGHT STARLIGHT", cover: "cover_vol3.png", tag: "Hammered Felt Piano in Snow Wind" },
+  { file: "23_kiwi_bird_train_across_wales.mp3", title: "23. The Kiwi Bird's Train Across Wales", vol: "VOL. 3 · MIDNIGHT STARLIGHT", cover: "cover_vol3.png", tag: "Celtic Pennywhistle + Bodhrán + Rail" },
+  { file: "24_tsukuyomi_starlight_lullaby.mp3", title: "24. Tsukuyomi's Starlight Lullaby", vol: "VOL. 3 · MIDNIGHT STARLIGHT", cover: "cover_vol3.png", tag: "Cello + Violin Duet + Water-Harp" },
 ];
 
 // Detect local server (/ep/) vs static GitHub Pages (./ep/)
@@ -294,7 +302,7 @@ function renderTrackList() {
   const el = document.getElementById("trackList");
   el.innerHTML = TRACKS.map((t, i) => `
     <div class="tr-item ${i === trIdx ? "now" : ""}" data-ti="${i}">
-      <div class="tr-num">${t.vol.includes("VOL. 2") ? "VOL 2" : "VOL 1"}</div>
+      <div class="tr-num">${t.vol.includes("VOL. 3") ? "VOL 3" : t.vol.includes("VOL. 2") ? "VOL 2" : "VOL 1"}</div>
       <div class="tr-name">${t.title}</div>
       <div class="tr-tag">${t.tag}</div>
     </div>

@@ -1,0 +1,799 @@
+{
+  "museum": "LUNA'S 1991–1996 LOST MIDNIGHT CARTRIDGE MUSEUM",
+  "generated_at": "2026-12-21 05:32:46",
+  "total": 24,
+  "cartridges": [
+    {
+      "id": "chrono-corn-potage-sfc",
+      "title_en": "Chrono Corn Potage",
+      "title_jp": "クロノコーン湯",
+      "year": 1994,
+      "console": "Super Famicom (SFC · 1992–1995)",
+      "sprite": "can",
+      "studio": "Hinode Stewworks",
+      "catalog_code": "SHVC-CORN-JPN",
+      "genre": "Nocturnal Soup Action-RPG",
+      "palette": [
+        "#3b2a1e",
+        "#f2c14e",
+        "#7a1f1f"
+      ],
+      "manual_story": "Beloved Super Famicom cartridge-owner, the year is not yet decided. Steam rises from the Chrono Corn Caldera, a soup so temporally unstable that every sip forks your save file into either a brighter childhood or a regrettable konbini wedding. Guide Chef Ren through the Ladle District, where time-warping kernels demand to be seasoned, interviewed, and occasionally apologized to.\n\nWhen the Black Broth King melts the moon into dinner, only a perfectly reduced potage can restore the 1994 timeline. Learn the three Spoon Stances, fear the microwave shrine, and remember: if your soup whispers your password, you are not going crazy. You are simply not done leveling.",
+      "controls": {
+        "A Button": "Sip-with-Intent",
+        "B Button": "Season Regret",
+        "Select": "Open Emergency Ladle Diary"
+      },
+      "secret_code": "On the title screen enter UP, DOWN, UP, B, A, START to unlock 'Midnight Decaf Mode' with golden spoons and no caffeine-induced time paradoxes.",
+      "dev_quote": "We balanced the soup by feel, the timeline by spreadsheet, and the QA lab by soup temperature. Mostly soup temperature decided everything.",
+      "famitsu_scores": [
+        8,
+        9,
+        7,
+        9
+      ],
+      "famitsu_blurb": "A hearty, buttery paradox: half late-night supper, half temporal courtroom drama.",
+      "batch": "SUPER_FAMICOM_A",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "shadow-platform-404-sfc",
+      "title_en": "Shadow Platform 4:04",
+      "title_jp": "影の四番線",
+      "year": 1995,
+      "console": "Super Famicom (SFC · 1992–1995)",
+      "sprite": "eye",
+      "studio": "Kuroda Light Ministry",
+      "catalog_code": "SHVC-404A-JPN",
+      "genre": "Ghostly Railway Suspense Adventure",
+      "palette": [
+        "#10131a",
+        "#2c3340",
+        "#d8c86a"
+      ],
+      "manual_story": "Dear passenger, do not board if the destination board shows only a blinking eye and the words 'almost home.' Shadow Platform 4:04 is the track that appears after the last train, when umbrellas fold themselves and the vending machines hum one note too low. You are Station Inspector Mio, armed with a flashlight, a stamp, and a ticket punch that answers questions with small tragedies.\n\nEvery carriage is a memory that missed its stop. Collect lost names, stamp polite regrets, and never meet the eye beneath the schedule board. If the loudspeaker says your own childhood nickname, press START to forget it beautifully.",
+      "controls": {
+        "A Button": "Stamp Fate",
+        "B Button": "Look Away Calmly",
+        "Select": "Inspect Mysterious Announcement Card"
+      },
+      "secret_code": "At the password prompt, type EYE-4:04-LAST and the conductor reveals the Rooftop Lantern Ending with free moonlight and one extra ghostly commute.",
+      "dev_quote": "Our bug tracker had three columns: fixed, haunted, and train-shaped. Most issues became train-shaped after midnight.",
+      "famitsu_scores": [
+        9,
+        8,
+        9,
+        8
+      ],
+      "famitsu_blurb": "A platform so polite its horror wears a stationmaster cap and asks you to queue correctly.",
+      "batch": "SUPER_FAMICOM_A",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "tokyo-jazz-kissa-manager-sfc",
+      "title_en": "Tokyo Jazz Kissa Manager",
+      "title_jp": "ジャズ喫茶物語",
+      "year": 1993,
+      "console": "Super Famicom (SFC · 1992–1995)",
+      "sprite": "vinyl",
+      "studio": "Blue Note Biscuit Lab",
+      "catalog_code": "SHVC-JAZZ-JPN",
+      "genre": "Smoky Vinyl Business Simulation",
+      "palette": [
+        "#21140f",
+        "#6d3b2a",
+        "#e7b77a"
+      ],
+      "manual_story": "Congratulations, owner. You inherited Kissa Blue Teacup, a Tokyo jazz kissa where the regulars speak exclusively in bass lines and the espresso machine remembers every heartbreak since 1968. Your job is to keep the lights low, the records lower, and the arguments about Coltrane softer than the velvet seats.\n\nOrder beans before the rain, seat the poet near the radiator, and never let a salesman request bright pop music unless he has brought his own guilt. Win the neighborhood by Thursday, or learn the ancient owner's final lesson: sometimes the best turntable is the one nobody touches.",
+      "controls": {
+        "A Button": "Pour and Nod",
+        "B Button": "Shush With Respect",
+        "Select": "Catalog Mysterious LP Collection"
+      },
+      "secret_code": "Enter LEFT, RIGHT, LEFT, RIGHT, A, B on the ledger screen to unlock 'Rainy Vinyl Encore,' where a cat DJs and reviews arrive pre-tearful.",
+      "dev_quote": "We simulated customer satisfaction using three variables: coffee heat, silence quality, and whether someone cried without apologizing.",
+      "famitsu_scores": [
+        8,
+        8,
+        9,
+        7
+      ],
+      "famitsu_blurb": "A managerial masterpiece where the spreadsheet has soul and the soul refuses coasters.",
+      "batch": "SUPER_FAMICOM_A",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "origami-conspiracy-files-sfc",
+      "title_en": "Origami Conspiracy Files",
+      "title_jp": "折鶴陰謀録",
+      "year": 1994,
+      "console": "Super Famicom (SFC · 1992–1995)",
+      "sprite": "star",
+      "studio": "Paper Moon Investigations",
+      "catalog_code": "SHVC-ORIG-JPN",
+      "genre": "Fold-and-Follow Espionage Puzzle RPG",
+      "palette": [
+        "#1b2a4a",
+        "#e8e4d8",
+        "#c94f4f"
+      ],
+      "manual_story": "Agent Tsuki, your briefcase is a crane, your badge is a crease, and your enemy is a paper star that photocopied itself into Parliament. The Origami Conspiracy Files tracks the Vanishing Fold, a scheme to replace every important document in Tokyo with a perfectly decorative bird.\n\nInterview calligraphers, decode crease angles, and remember that a star with too many points is never just festive. If the tea room folds first, the city follows. Save often, crease gently, and trust no envelope that breathes.",
+      "controls": {
+        "A Button": "Unfold Truth",
+        "B Button": "Fold Alibi",
+        "Select": "Open Classified Crane Pocket"
+      },
+      "secret_code": "On the case-file screen hold SELECT and tap UP-UP-DOWN-UP-B to unlock 'Golden Crane Clearance' with glittery evidence and bureaucracy allergic to logic.",
+      "dev_quote": "The AI opponent folds better than our intern, worse than our producer, and exactly as dangerously as a city hall memo.",
+      "famitsu_scores": [
+        7,
+        9,
+        8,
+        8
+      ],
+      "famitsu_blurb": "A spy thriller folded into triangles, stamped by nervous bureaucrats, and ruled by one extremely suspicious crane.",
+      "batch": "SUPER_FAMICOM_A",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "shibuya-rain-chiptune-composer-sfc",
+      "title_en": "Shibuya Rain Chiptune Composer",
+      "title_jp": "渋谷雨音工房",
+      "year": 1992,
+      "console": "Super Famicom (SFC · 1992–1995)",
+      "sprite": "music",
+      "studio": "Neon Umbrella Beatworks",
+      "catalog_code": "SHVC-RAIN-JPN",
+      "genre": "Umbrella-Driven Music Creation RPG",
+      "palette": [
+        "#17202e",
+        "#4a6fa5",
+        "#ff8fb1"
+      ],
+      "manual_story": "Welcome to Shibuya Rain Chiptune Composer, where every puddle is a sequencer and every crosswalk is one key away from becoming a smash hit nobody asked for. You are Yui, a young arranger with a pocket harmonium, a suspicious umbrella, and a destiny coded in square waves.\n\nCapture rain rhythms from taxi roofs, translate neon signs into basslines, and battle the Silence Bureau before the city forgets melody. The final concert must be performed entirely under a drizzle-compatible copyright license.",
+      "controls": {
+        "A Button": "Strike Square Wave",
+        "B Button": "Mute With Feeling",
+        "Select": "Tune Umbrella Resonance"
+      },
+      "secret_code": "During the title jingle, input DOWN, DOWN, LEFT, RIGHT, START to enable 'Neon Drizzle 16th-Note Mode' and unlock the forbidden bubblegum techno route.",
+      "dev_quote": "We made the rain a note, the note a feeling, and the feeling a cartridge that still smells faintly of convenience-store umbrellas.",
+      "famitsu_scores": [
+        9,
+        7,
+        8,
+        9
+      ],
+      "famitsu_blurb": "A love letter to wet pavement, bleepy destiny, and the kind of ambition only a rainy crosswalk can inspire.",
+      "batch": "SUPER_FAMICOM_A",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "umbrella-lost-and-found-rpg-sfc",
+      "title_en": "The Umbrella Lost & Found RPG",
+      "title_jp": "忘れ傘RPG",
+      "year": 1995,
+      "console": "Super Famicom (SFC · 1992–1995)",
+      "sprite": "drop",
+      "studio": "Tiny Tansu Tactics",
+      "catalog_code": "SHVC-UMBR-JPN",
+      "genre": "Sentimental Umbrella Quest Epic",
+      "palette": [
+        "#2f3a2f",
+        "#d7d2b8",
+        "#4f8fbf"
+      ],
+      "manual_story": "Comrade of forgotten 柄, listen closely. Every train station in Japan is hiding one umbrella that misses its owner with heroic determination. The Umbrella Lost & Found RPG begins at a counter labeled LOST, where an elderly keeper hands you a damp tag and says, 'This one has been waiting too long.'\n\nTravel from rainy shrines to pachinko arcades, learn each umbrella's tragic handle design, and return them before Typhoon Season turns nostalgia into structural damage. The final umbrella is not lost. It is guarding the door of your own memory.",
+      "controls": {
+        "A Button": "Reunite Handle",
+        "B Button": "Offer Warm Tea",
+        "Select": "Stamp Lost Property Ledger"
+      },
+      "secret_code": "At the counter, press A, B, A, START while the rain loop is playing to unlock 'Phantom Patron Ending' with a mysterious black umbrella and infinite biscuits.",
+      "dev_quote": "The hardest boss was not a monster; it was the umbrella returned to the wrong tired salaryman.",
+      "famitsu_scores": [
+        8,
+        9,
+        8,
+        10
+      ],
+      "famitsu_blurb": "A devastatingly polite farewell simulator where every forgotten umbrella deserves a credited comeback.",
+      "batch": "SUPER_FAMICOM_A",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "vending-machine-exorcist-93",
+      "title_en": "Vending Machine Exorcist '93",
+      "title_jp": "自販機退魔録93",
+      "year": 1993,
+      "console": "Game Boy (DMG-01 · 1991–1994)",
+      "sprite": "cat",
+      "studio": "Moonbeam Soft Tokyo",
+      "catalog_code": "DMG-VMX93-JPN",
+      "genre": "Refrigerated Folklore Beat-'Em-Up",
+      "palette": [
+        "#2b2b2b",
+        "#f4e9c8",
+        "#d94f30"
+      ],
+      "manual_story": "It is the summer of the Showa-Heisei hangover, and every Boss Coffee slot within four rail-straight kilometers has begun whispering ledger entries from hell. You are Akira Kainou, part-time convenience store clerk, part-time salt-swinging exorcist, wholly full-time victim of a hornet vending machine that dispenses only warm oolong and karmic debt. Your training cat, Senbei, has seen the coils rotate backward and knows this cannot end with merely one (1) correct coin insertion.\n\nTravel from Shibuya to the haunted salaryman vending corridor, align the spirit coin with the red arrow, and strike when the neon blessing shivers. Defeat the Tobacco Demon of Platform 2, appease the Cans of Eternal Change, and never, under any circumstances, select the glowing green button labeled FREE SAMPLE. The manual reminds you that batteries are sold separately and purification is not a substitute for reading refund policy.",
+      "controls": {
+        "A Button": "Swing salt handkerchief; hold for ceremonial side-eye",
+        "B Button": "Insert correct 100-yen coin; mash to panic-exorcise",
+        "Select": "Cat commentary; Senbei rates your fear from 1 to furious"
+      },
+      "secret_code": "At the title screen press UP, UP, DOWN, LEFT, RIGHT, B, A, START while the moon icon flickers: unlocks Onigiri Mode, where every exorcism grants a triangular rice cake and the final boss cries because of lunch nostalgia.",
+      "dev_quote": "We tested this on a train for three weeks. The train won, but only morally.",
+      "famitsu_scores": [
+        9,
+        8,
+        10,
+        7
+      ],
+      "famitsu_blurb": "A lantern-lit fever dream about canned coffee, purification, and one extremely judgmental cat.",
+      "batch": "GAME_BOY_DMG",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "midnight-ramen-tycoon-dx",
+      "title_en": "Midnight Ramen Tycoon DX",
+      "title_jp": "深夜屋台DX",
+      "year": 1992,
+      "console": "Game Boy (DMG-01 · 1991–1994)",
+      "sprite": "bowl",
+      "studio": "Kero Microsystems Osaka",
+      "catalog_code": "DMG-RAMDX-JPN",
+      "genre": "Nocturnal Soup Logistics Saga",
+      "palette": [
+        "#1d2a32",
+        "#f2d8a7",
+        "#b03a2e"
+      ],
+      "manual_story": "The last train has gone, the neon sign over your cart buzzes like a dying dragonfly, and one salaryman remains: broke, damp, and absolutely certain he deserves extra chashu. Welcome to Midnight Ramen Tycoon DX, where the stock market is measured in broth opacity and every customer hides a tiny financial tragedy behind polite slurping.\n\nManage tonkotsu futures, negotiate with the squid supplier who only accepts bus tickets and gossip, and expand from one steaming lantern to a legendary late-night empire. Should the rain hit Level 7, your noodles gain sentience. Should the health inspector appear as a smiling silhouette, serve nothing but honesty and a single perfect egg. DX includes new Broth Depth sliders, additional sighing customers, and a password system written entirely in soup metaphors.",
+      "controls": {
+        "A Button": "Ladle with conviction; hold to add one existential pork slice",
+        "B Button": "Wave off customers politely; secretly refund crying poets",
+        "Select": "Open ledger; balance broth, rent, regret, and sesame oil"
+      },
+      "secret_code": "On the cart screen enter LEFT, RIGHT, LEFT, RIGHT, A, B, B, START: unlocks Black Garlic Ascension, a golden ladle that turns every reviewer into a philosophical man with damp eyebrows.",
+      "dev_quote": "Balance was achieved when the soup looked at us and we looked back respectfully.",
+      "famitsu_scores": [
+        8,
+        9,
+        8,
+        10
+      ],
+      "famitsu_blurb": "Capitalism, pork bone, and insomnia served steaming in a gray DMG shell.",
+      "batch": "GAME_BOY_DMG",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "okayama-0627-split-simulator",
+      "title_en": "Okayama 06:27 Split Simulator",
+      "title_jp": "岡山分離鉄",
+      "year": 1994,
+      "console": "Game Boy (DMG-01 · 1991–1994)",
+      "sprite": "train",
+      "studio": "Seiren Bit Laboratory",
+      "catalog_code": "DMG-OKY06-JPN",
+      "genre": "Morning Detachment Railway Mysticism",
+      "palette": [
+        "#22313f",
+        "#e8e1cf",
+        "#2f8f83"
+      ],
+      "manual_story": "At 06:27, beneath the pale Okayama sky, the local commuter train develops opinions. Your mission is not to drive it, for the train already knows the route better than the conductor, but to conduct a flawless ceremonial split: front carriage toward brisk civic purpose, rear carriage toward mysterious orchards and unsent postcards.\n\nRead the wind. Interpret the vending machine sighs. Align the coupling sigil exactly between tofu aroma and rain on timetable glass. A perfect separation earns a polite chime and seven years of uneventful commuting. A poor separation makes the rear carriage elope to Shikoku and leaves everyone holding excellent coffee but terrible closure. This simulator is approved for calming anxious railway spirits and nervous salarymen alike.",
+      "controls": {
+        "A Button": "Confirm split with folded newspaper authority",
+        "B Button": "Apologize to couplings; increases railway trust by 4%",
+        "Select": "Inspect timetable; discover one destiny disguised as platform delay"
+      },
+      "secret_code": "Hold SELECT and press UP, DOWN, UP, DOWN, A, START at the station clock: unlocks Pear-Tree Express, a ghost car that arrives before departure and apologizes in two languages.",
+      "dev_quote": "The railway did not cooperate, so we made cooperation the core mechanic.",
+      "famitsu_scores": [
+        7,
+        10,
+        8,
+        9
+      ],
+      "famitsu_blurb": "A quiet masterpiece about trains, separation, and the trauma of 6:27 a.m.",
+      "batch": "GAME_BOY_DMG",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "left-sock-odyssey",
+      "title_en": "Left Sock Odyssey",
+      "title_jp": "片方靴下伝説",
+      "year": 1991,
+      "console": "Game Boy (DMG-01 · 1991–1994)",
+      "sprite": "sock",
+      "studio": "Hikari Hearthware Soft",
+      "catalog_code": "DMG-SOCK-JPN",
+      "genre": "Laundry Myth Platform Adventure",
+      "palette": [
+        "#3a3a3a",
+        "#f7f0d9",
+        "#7aa7c7"
+      ],
+      "manual_story": "Somewhere between the washing machine and the elusive floorboard, the Left Sock has awakened from its nap and discovered destiny. It is small, fuzzy, mildly damp, and aware that no legend ever began with pairing up properly. Armed with lint courage and the sacred Elastic, it must cross the Baseboard Wastes and outrun the villainous Dust Bunny Syndicate.\n\nJourney through the Hall of Lost Buttons, the Drawer of Mismatched Promises, and the Dryer of Thunderous Warmth. Collect Left-Only relics, befriend a suspicious clothespin, and defeat the Right Sock at the Summit of Folding. Remember: every great quest begins with one (1) missing item and far too much optimism.",
+      "controls": {
+        "A Button": "Hop heroically; double-hop if emotionally under-shrunk",
+        "B Button": "Use lint sword; slash cobwebs, doubt, and dryer lint",
+        "Select": "Consult sock memory; recall where the other went"
+      },
+      "secret_code": "Enter A, A, B, B, UP, DOWN, SELECT, START on the title screen: unlocks Fuzzen Knight Mode, granting sparkle attacks and immunity to laundry-day melancholy.",
+      "dev_quote": "We wanted a hero everyone recognizes but nobody can keep track of.",
+      "famitsu_scores": [
+        9,
+        9,
+        7,
+        10
+      ],
+      "famitsu_blurb": "A tiny damp epic proving destiny fits one foot and zero pairs.",
+      "batch": "GAME_BOY_DMG",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "4048-fm-pirate-radio-panic",
+      "title_en": "404.8 FM Pirate Radio Panic",
+      "title_jp": "海賊電波404",
+      "year": 1993,
+      "console": "Game Boy (DMG-01 · 1991–1994)",
+      "sprite": "tape",
+      "studio": "Static Lantern Interactive",
+      "catalog_code": "DMG-4048FM-JPN",
+      "genre": "Illegal Frequency Survival Puzzle",
+      "palette": [
+        "#161616",
+        "#d9d2b0",
+        "#e0a030"
+      ],
+      "manual_story": "At 404.8 megahertz, beneath legal static and above parental authority, your pirate broadcast begins. You are not merely DJing; you are threading a city-sized antenna through rice fields, rooftops, karaoke bars, and one extremely confused temple bell. Tonight's setlist includes synth pop, fish forecasts, and messages from listeners who may or may not exist.\n\nTune the dial before the Signal Enforcement Van triangulates your emotional frequency. Trigger the neon jingle, avoid the weather balloons, and keep the audience humming long enough to summon the legendary Midnight Caller. If the tower goes silent, the whole prefecture forgets how to dance. If it shines, tomorrow's newspapers will call it a weather anomaly with chorus hooks.",
+      "controls": {
+        "A Button": "Burst static into anthem; hold for illegal key change",
+        "B Button": "Duck transmission; pretend to be normal television repair",
+        "Select": "Open cassette log; rewind fate and 1989 gossip"
+      },
+      "secret_code": "At the broadcast screen press RIGHT, LEFT, RIGHT, LEFT, B, A, START, SELECT: unlocks Ghost Sponsor Mode, where every ad break sells invisible vitamins to the moon.",
+      "dev_quote": "Legal asked us to include a warning. We included the wrong frequency.",
+      "famitsu_scores": [
+        8,
+        7,
+        10,
+        9
+      ],
+      "famitsu_blurb": "An electrified bedroom rebellion broadcasting straight into Famitsu's soul.",
+      "batch": "GAME_BOY_DMG",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "submarine-koi-tactics",
+      "title_en": "Submarine Koi Tactics",
+      "title_jp": "鯉潜水艦戦記",
+      "year": 1992,
+      "console": "Game Boy (DMG-01 · 1991–1994)",
+      "sprite": "fish",
+      "studio": "Asahi Pond Works",
+      "catalog_code": "DMG-KOI92-JPN",
+      "genre": "Ornamental Depths Naval Strategy",
+      "palette": [
+        "#1f3a4a",
+        "#cfe8d8",
+        "#d66a2a"
+      ],
+      "manual_story": "In the imperial koi pond's darkest hour, the carp have fitted tiny periscopes beneath their scales and achieved naval readiness. Commander Hikari must defend the lotus lanes, outmaneuver the rival carp of the eastern basin, and prevent the Goldfish Admiral from annexing the sacred feeding stepping stones.\n\nDeploy bubble mines, orchestrate graceful sideways flanking, and read the reeds like sonar. Victory brings honor, algae, and a ceremonial snack. Defeat means being relocated to the gift-shop aquarium, where tourists tap the glass and whisper about strategy. Bring patience, kelp maps, and absolutely no bread crumbs.",
+      "controls": {
+        "A Button": "Fire polite bubble torpedo; splash if morally justified",
+        "B Button": "Evasive tail flourish; confuses lily pads and enemies",
+        "Select": "Open pond charts; reveal currents, rival glitter, and destiny"
+      },
+      "secret_code": "Press DOWN, UP, DOWN, UP, B, A, B, A at the lily menu: unlocks Koi Phantom Admiral, a midnight fleet that rows backward and wins by elegance.",
+      "dev_quote": "We simulated strategy, hydrodynamics, and the exact glare of an unimpressed koi.",
+      "famitsu_scores": [
+        10,
+        8,
+        9,
+        7
+      ],
+      "famitsu_blurb": "Underwater grand strategy with whiskers, bubbles, and unbearable dignity.",
+      "batch": "GAME_BOY_DMG",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "suikinkutsu-garden-tuning",
+      "title_en": "Suikinkutsu Garden Tuning",
+      "title_jp": "水琴窟調律",
+      "year": 1995,
+      "console": "Game Boy Pocket / Late Night (1994–1996)",
+      "sprite": "drop",
+      "studio": "Moss & Resonance Denkyu",
+      "catalog_code": "DMG-DROP-JPN",
+      "genre": "Zen Sound-Wave Calibration Adventure",
+      "palette": [
+        "#2f3b35",
+        "#d8d2b8",
+        "#7aa37a"
+      ],
+      "manual_story": "Long after the last snail has filed its commuting paperwork, the Suikinkutsu under Mrs. Umenaga's moss garden begins clearing its throat. You are Hikari, apprentice resonance keeper, sent below the veranda with one tuning fork, one lantern, and a strict warning from the neighborhood association: do not let the underground water orchestra learn jazz.\n\nEach droplet must be coaxed into the ancient pitch of moss, bamboo, and well-earned silence. Miss by a quarter-tone and the frog council will boo from the koi pond; strike true and the garden will remember why Edo-period gardeners never trusted a dry drum.",
+      "controls": {
+        "A Button": "Pluck one heroic water droplet",
+        "B Button": "Listen politely to the old echo",
+        "Select": "Open pocket score for damp feelings"
+      },
+      "secret_code": "On the title screen press UP, DOWN, B, B, A, START, hold SELECT until the cartridge smells like rain — unlocks 'Frog Encore Mode' where every pond boos in perfect harmony.",
+      "dev_quote": "We recorded the well at 3:12 a.m. because that is when water is most honest.",
+      "famitsu_scores": [
+        9,
+        8,
+        10,
+        7
+      ],
+      "famitsu_blurb": "A trembling masterpiece for players who think reverb is a personality.",
+      "batch": "GAME_BOY_COLOR_POCKET",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "shimokitazawa-cassette-quest",
+      "title_en": "Shimokitazawa Cassette Quest",
+      "title_jp": "下北沢録音旅",
+      "year": 1994,
+      "console": "Game Boy Pocket / Late Night (1994–1996)",
+      "sprite": "tape",
+      "studio": "Velvet Circuit Banana",
+      "catalog_code": "DMG-TAPE-JPN",
+      "genre": "Indie Tape-Hunting Dungeon Crawler",
+      "palette": [
+        "#4a2c2a",
+        "#e8c96a",
+        "#c95f4a"
+      ],
+      "manual_story": "The basement clubs of Shimokitazawa have hidden the final analog mixtape beneath three vintage record shops, two suspiciously sincere cafes, and one clothing rack that is definitely just jackets. You are DJ Nodoka, carrying a Walkman with a loose battery door and the moral fiber of a late train.\n\nRewind side A to restore punk history, fast-forward side B to dodge copyright ghosts, and never, ever trust a demo labeled 'final_final2.' If the tape hisses at midnight, that means the city is singing back.",
+      "controls": {
+        "A Button": "Insert cassette with theatrical courage",
+        "B Button": "Rewind regret",
+        "Select": "Swap mixtape between velvet and doom"
+      },
+      "secret_code": "At the title screen enter LEFT, RIGHT, A, B, LEFT, START, down-down-up — unlocks 'Hissy Ghost Session,' featuring every B-side that was lost to a bicycle spoke.",
+      "dev_quote": "The city gave us four songs and one eviction notice; that is basically a soundtrack.",
+      "famitsu_scores": [
+        8,
+        9,
+        7,
+        10
+      ],
+      "famitsu_blurb": "Fuzzy, sweaty, and somehow the most romantic map screen ever drawn.",
+      "batch": "GAME_BOY_COLOR_POCKET",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "moon-rabbit-bakery-rush",
+      "title_en": "Moon Rabbit Bakery Rush",
+      "title_jp": "月兎パン工場",
+      "year": 1995,
+      "console": "Game Boy Pocket / Late Night (1994–1996)",
+      "sprite": "moon",
+      "studio": "Kagami Flour Lab",
+      "catalog_code": "DMG-MOON-JPN",
+      "genre": "Lunar Pastry Time-Attack Simulator",
+      "palette": [
+        "#1f2747",
+        "#f2e6b3",
+        "#d8a0d0"
+      ],
+      "manual_story": "On the bright side of the moon, where the rabbits unionized generations ago, the celestial bakery must feed eleven thousand starving constellations before sunrise. You are Bunnosuke, junior oven-tender, armed with mochi-flour, moon sugar, and a thermometer that only believes in vibes.\n\nBake croissants for Gemini, melon pan for Orion's shoelaces, and lunar curry buns for the indecisive comet. If the bread rises in perfect crescents, the tide behaves. If it collapses, Earth gets one very confusing Tuesday.",
+      "controls": {
+        "A Button": "Slide tray into sacred moon oven",
+        "B Button": "Bonk lazy dough into loyalty",
+        "Select": "Consult the lunar crumb ledger"
+      },
+      "secret_code": "Type M-O-O-N, press A while staring at the moon, then hold B for 10 seconds — unlocks 'Comet Loyal Customer Mode' where every order is curry bun.",
+      "dev_quote": "Gravity was negotiated by the bakery union. We only provide flour.",
+      "famitsu_scores": [
+        9,
+        7,
+        9,
+        8
+      ],
+      "famitsu_blurb": "Smells imaginary, aches real, and rises better than most sequels.",
+      "batch": "GAME_BOY_COLOR_POCKET",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "insomniac-shinkansen-conductor",
+      "title_en": "Insomniac Shinkansen Conductor",
+      "title_jp": "不眠新幹線",
+      "year": 1996,
+      "console": "Game Boy Pocket / Late Night (1994–1996)",
+      "sprite": "train",
+      "studio": "Sleepy Rail Interactive",
+      "catalog_code": "DMG-NOKO-JPN",
+      "genre": "Sleepless Railway Logistics Drama",
+      "palette": [
+        "#20313d",
+        "#d7dde0",
+        "#e4572e"
+      ],
+      "manual_story": "The last Shinkansen never truly arrives; it merely pauses between stations to collect forgotten bento, unresolved dreams, and passengers who forgot their stop three prefectures ago. You are Conductor Mayama, eyes open by force, timetable by destiny, whistle tuned to a key that annoys ghosts.\n\nSignal green for the sleepers in car four, yellow for the man practicing trumpet near the buffet, red for destiny itself. Arrive late and the city lights forgive you. Arrive early and the moon asks for your ticket stub.",
+      "controls": {
+        "A Button": "Stamp ticket with exhausted authority",
+        "B Button": "Announce vague station of feelings",
+        "Select": "Check pocket timetable of impossible Tuesday"
+      },
+      "secret_code": "On title screen do UP, UP, DOWN, LEFT, RIGHT, B, A, START, then whistle twice — unlocks 'Platformless Overtime,' the ending where the train becomes a star.",
+      "dev_quote": "We did not make a railway sim; we made a poem with a punctual schedule.",
+      "famitsu_scores": [
+        7,
+        9,
+        8,
+        9
+      ],
+      "famitsu_blurb": "A 3 a.m. fever dream with excellent braking distance.",
+      "batch": "GAME_BOY_COLOR_POCKET",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "tin-roof-cat-waltz",
+      "title_en": "Tin Roof Cat Waltz",
+      "title_jp": "屋根猫円舞曲",
+      "year": 1994,
+      "console": "Game Boy Pocket / Late Night (1994–1996)",
+      "sprite": "cat",
+      "studio": "Kona Umbrella Soft",
+      "catalog_code": "DMG-NYAN-JPN",
+      "genre": "Rooftop Feline Ballroom Platformer",
+      "palette": [
+        "#3d2f4a",
+        "#f0d9c0",
+        "#e39bb4"
+      ],
+      "manual_story": "Every tin roof in the old shopping street becomes a ballroom at moonrise, and every cat is required to attend wearing one (1) dramatic sash. You are Momo the calico, late for the waltz, pursued by a pigeon with aristocratic posture and absolutely no respect for boundaries.\n\nLeap from antenna to awning, curtsy off the laundry line, and keep three beats per measure unless the rain starts. If you trip the gutter cymbal, the whole neighborhood will pretend not to notice while noticing completely.",
+      "controls": {
+        "A Button": "Waltz-step over suspicious laundry",
+        "B Button": "Arch back in operatic disapproval",
+        "Select": "Adjust sash and emotional tempo"
+      },
+      "secret_code": "Enter CATWALTZ on the title using D-pad letters, then press A on the moon — unlocks 'Pigeon Diplomatic Ending,' with one (1) polite apology.",
+      "dev_quote": "The cats tested level design better than any focus group we could afford.",
+      "famitsu_scores": [
+        10,
+        8,
+        8,
+        9
+      ],
+      "famitsu_blurb": "Elegant paws, clanging roofs, zero mercy for pigeons.",
+      "batch": "GAME_BOY_COLOR_POCKET",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "paper-lantern-moth-racing",
+      "title_en": "Paper Lantern Moth Racing",
+      "title_jp": "提灯蛾グランプリ",
+      "year": 1995,
+      "console": "Game Boy Pocket / Late Night (1994–1996)",
+      "sprite": "lantern",
+      "studio": "Hikari Glow Garage",
+      "catalog_code": "DMG-MOTH-JPN",
+      "genre": "Festival Insect Grand Prix",
+      "palette": [
+        "#352033",
+        "#ffd9a0",
+        "#ff8c66"
+      ],
+      "manual_story": "When the summer festival strings its paper lanterns across the river, the moths hold the only race with rules, ribbons, and mildly illegal snack booths. You are Hinode, a lantern-chasing champion with dusty wings, a racing number, and a tragic love for warm bulbs.\n\nSkim the bon odori drummers, draft behind fireworks, and never touch the decorative lantern marked with a family crest. Finish first and you get one jar of nectar. Finish last and you still get photographed for the local paper.",
+      "controls": {
+        "A Button": "Flutter with reckless festival spirit",
+        "B Button": "Brake by politely hovering",
+        "Select": "Study lantern map of doomed romance"
+      },
+      "secret_code": "At title press RIGHT, A, LEFT, B, RIGHT, A, B, START — unlocks 'Lantern Overdrive Grand Prix,' where every light is 20% warmer and 80% legally binding.",
+      "dev_quote": "Our physics engine is powered by attraction, confusion, and one very warm bulb.",
+      "famitsu_scores": [
+        9,
+        10,
+        7,
+        8
+      ],
+      "famitsu_blurb": "A glowing, fluttering argument for letting insects have sponsors.",
+      "batch": "GAME_BOY_COLOR_POCKET",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "tsukuyomi-shrine-sweeper",
+      "title_en": "Tsukuyomi Shrine Sweeper",
+      "title_jp": "月読神社掃除",
+      "year": 1993,
+      "console": "Super Famicom Rare Late-Night Carts (1993–1996)",
+      "sprite": "moon",
+      "studio": "Moonbeam Soft Tokyo",
+      "catalog_code": "SHVC-LUNA-JPN",
+      "genre": "Nocturnal Shrine-Hoover Action-RPG",
+      "palette": [
+        "#2B1E3F",
+        "#F4E7C1",
+        "#C9A227"
+      ],
+      "manual_story": "It is 2:17 AM at Tsukuyomi Shrine, where the lanterns burn out of politeness and the gravel rearranges itself when nobody is looking. You are Shinobu Broomhand, seventeen years old, armed with a sacred bamboo broom and one (1) questionable rice cracker, hired by the moon priest because the previous sweeper was promoted to Cloud Forecasting and never returned.\n\nSweep the torii, chase the paper-flap yokai, appease the vending machine spirit behind the east hall, and remember: if the moon winks, do not wink back. Pressing A near a moss spirit grants purification; pressing A near a vending machine grants soup. The shrine opens at dawn, but your shift ends only when every leaf confesses.",
+      "controls": {
+        "A Button": "Sacred Sweep / Respectful Nod",
+        "B Button": "Summon Broom Spin (uses stamina and dignity)",
+        "Select": "Check Offering Ledger / Panic Quietly"
+      },
+      "secret_code": "At title screen hold L+R and enter UP UP DOWN DOWN LEFT RIGHT LEFT RIGHT X Y, then shout 'Tsuki wa saiteimasu' to unlock Mochi Moon Mode, where every broom is sentient and judges your posture.",
+      "dev_quote": "We wanted a cleaning simulator, but the moon committee said it needed more swords, so now the broom is legally a sword.",
+      "famitsu_scores": [
+        8,
+        9,
+        7,
+        10
+      ],
+      "famitsu_blurb": "A broomstick RPG about sweeping your soul before the vending machine wakes up.",
+      "batch": "SUPER_FAMICOM_B",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "neon-alleyway-delivery-cat",
+      "title_en": "Neon Alleyway Delivery Cat",
+      "title_jp": "霓虹配達猫",
+      "year": 1995,
+      "console": "Super Famicom Rare Late-Night Carts (1993–1996)",
+      "sprite": "cat",
+      "studio": "Electric Paw Gekken",
+      "catalog_code": "SHVC-NEKO-JPN",
+      "genre": "Rainy Alley Courier Platformer",
+      "palette": [
+        "#111827",
+        "#FF2BD6",
+        "#00F0FF"
+      ],
+      "manual_story": "Welcome to Kanda Neon Alleyway Block 9, where the signs hum in B-flat and every stray cat works freelance for a ramen empire nobody can legally name. You are Miso, a tabby courier with chrome sunglasses, delivering soup parcels between karaoke bars, pachinko basements, and one suspiciously holy laundromat.\n\nEach package must arrive hot, intact, and emotionally neutral. Rival feral scooters will attempt to intercept your parcels; politely yowl, then body-block them into a puddle of chili oil. If a delivery is late, the client does not yell. Instead, the client purrs once, and somehow that is worse.",
+      "controls": {
+        "A Button": "Carry/Drop Parcel / Casual Menace Meow",
+        "B Button": "Alley Dash (leaves neon paw prints)",
+        "Select": "Toggle Cat-Eye Traffic Lens"
+      },
+      "secret_code": "On the CONTINUE screen press DOWN L UP R A B X Y rapidly, then choose 'Neko Express Midnight' to unlock Infinite Ramen Time Trial and the tuxedo courier sprite of the forbidden nine-tailed boss.",
+      "dev_quote": "The cat AI was too smart, so we added taxes; now he panics at menu screens like a freelancer.",
+      "famitsu_scores": [
+        9,
+        8,
+        10,
+        8
+      ],
+      "famitsu_blurb": "A turquoise-and-pink courier fable where every rooftop smells like broth and danger.",
+      "batch": "SUPER_FAMICOM_B",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "kiwi-bird-express-wales-edition",
+      "title_en": "Kiwi Bird Express: Wales Edition",
+      "title_jp": "キウイ鉄道",
+      "year": 1996,
+      "console": "Super Famicom Rare Late-Night Carts (1993–1996)",
+      "sprite": "train",
+      "studio": "Cymric Kiwi Hikari Works",
+      "catalog_code": "SHVC-KIWI-JPN",
+      "genre": "Nocturnal Bird Rail Strategy-Sim",
+      "palette": [
+        "#1F3D2B",
+        "#EDE3B8",
+        "#7A5C2E"
+      ],
+      "manual_story": "The Kiwi Bird Express is the last rail line in all of Greater Wales to accept passengers, feathers, biscuits, and small haunted teacups. You are the new night dispatcher of Llanfair-Kiwi Junction, a station built inside a sleeping kiwi bird and maintained by miners who insist the tunnels are technically a sandwich.\n\nSchedule the 00:40 Kiwi Sprinter, avoid the Welsh fog that eats timetables, and never assign freight class 3 to the Express if the conductor is dreaming. Passengers pay in coins, crumbs, or apologies. Success means all stops are reached; failure means the bird wakes up, and frankly nobody wants that before tea.",
+      "controls": {
+        "A Button": "Stamp Ticket / Soothe Bird Throat Hum",
+        "B Button": "Emergency Whistle (legal in Wales, probably)",
+        "Select": "Open Timetable of Questionable Sincerity"
+      },
+      "secret_code": "At the title screen enter SELECT SELECT START UP LEFT DOWN RIGHT X, then say 'kiwi ni modorou' to unlock Dragon Depot Route, a bonus track beyond the fog where tea is currency and rails are wool.",
+      "dev_quote": "We asked the rail authority for permission and they sent us a sandwich, so legally the project is lunch.",
+      "famitsu_scores": [
+        7,
+        9,
+        8,
+        9
+      ],
+      "famitsu_blurb": "A sleepy railway opera inside a giant fruit, and somehow the most sensible game of 1996.",
+      "batch": "SUPER_FAMICOM_B",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "kawa-shamisen-rhythm-master",
+      "title_en": "Kawa Shamisen Rhythm Master",
+      "title_jp": "三味線道場",
+      "year": 1994,
+      "console": "Super Famicom Rare Late-Night Carts (1993–1996)",
+      "sprite": "music",
+      "studio": "Riverstring Dojang Kanagawa",
+      "catalog_code": "SHVC-SAMI-JPN",
+      "genre": "Riverbank Shamisen Battle Rhythm",
+      "palette": [
+        "#3A0D12",
+        "#F6D6A8",
+        "#D64520"
+      ],
+      "manual_story": "Beneath the old bridge where the river smells like coins and cedar, the Kawa Shamisen Dojo waits for young hands with calloused hearts. You arrive at midnight carrying a practice instrument wrapped in newspaper and a dream of becoming the loudest humble man in Kanagawa.\n\nStrike strings on the beat. Defeat river-demons who hate harmony. Impress the ferryman with a perfect triple tremolo while maintaining eye contact with a carp. Every song is a negotiation with water; every miss adds one frog to the audience, and the frogs are merciless critics.",
+      "controls": {
+        "A Button": "Play Koto-Shamisen Twang",
+        "B Button": "Glare at River / Minor Key Flourish",
+        "Select": "Tune by Listening to Frogs"
+      },
+      "secret_code": "At the dojo menu press DOWN DOWN UP UP B A X Y L R, then whisper 'kawa no oto ga naru' to unlock Midnight Carp Ballad, a secret mode where the river itself keeps tempo and occasionally applauds.",
+      "dev_quote": "Rhythm games are easy: just ask the river what time it is and deny all responsibility when it answers.",
+      "famitsu_scores": [
+        8,
+        7,
+        10,
+        9
+      ],
+      "famitsu_blurb": "A fiery bridge-side rhythm duel where the frogs keep perfect score and zero mercy.",
+      "batch": "SUPER_FAMICOM_B",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "escalator-to-nowhere-95",
+      "title_en": "Escalator To Nowhere '95",
+      "title_jp": "無限階段95",
+      "year": 1995,
+      "console": "Super Famicom Rare Late-Night Carts (1993–1996)",
+      "sprite": "eye",
+      "studio": "InfiniteStep Interactive",
+      "catalog_code": "SHVC-404A-JPN",
+      "genre": "Liminal Department-Store Horror-RPG",
+      "palette": [
+        "#20242B",
+        "#B8BEC7",
+        "#FF3B3B"
+      ],
+      "manual_story": "Level B7 of the Hikari Grand Department Store does not exist on any elevator directory, yet the escalator descends there every night at 11:59 PM. You are a night auditor with a flashlight, a name tag, and a laminated map that becomes less accurate the more you stare at it.\n\nRide between floors of sale racks, mannequin families, and corridors that politely refuse to end. The eyes in the ceiling are not cameras; they are appraisal staff. Collect receipts, avoid the bargain god, and if the escalator whispers your employee number, smile once and keep walking.",
+      "controls": {
+        "A Button": "Inspect Item / Stammer Receipt",
+        "B Button": "Flashlight Jerk (scare bargain spirits)",
+        "Select": "Open Map That Lies Lovingly"
+      },
+      "secret_code": "At the password screen enter L L R R A B X Y START SELECT, then type 'BASU WA ITSUMO KOKO NI' to unlock Red Sale Protocol, where all prices become eyes and the final floor sells silence in bulk.",
+      "dev_quote": "We wanted infinite stairs, but the hardware only allowed two hundred sprites, so the rest is your imagination and one ominous fan sound.",
+      "famitsu_scores": [
+        9,
+        10,
+        8,
+        7
+      ],
+      "famitsu_blurb": "A fluorescent nightmare about shopping forever, politely, under the watchful price tags.",
+      "batch": "SUPER_FAMICOM_B",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "dawn-eviction-final-sleeper",
+      "title_en": "Dawn Eviction: Final Sleeper",
+      "title_jp": "夜明終電録",
+      "year": 1996,
+      "console": "Super Famicom Rare Late-Night Carts (1993–1996)",
+      "sprite": "star",
+      "studio": "LastTrain Morning Society",
+      "catalog_code": "SHVC-YOAKE-JPN",
+      "genre": "Last-Train Dream Eviction Puzzle-Adventure",
+      "palette": [
+        "#0B1026",
+        "#F7F3E8",
+        "#F2B134"
+      ],
+      "manual_story": "Every night at 4:58 AM, the last sleeper train rolls through dreams of people who forgot to set alarms. You are the Final Sleeper, a lantern-carrying conductor tasked with evicting dawn from carriages that prefer moonlight, blankets, and impossible luggage.\n\nKnock on berth doors gently. Collect surrendered dreams before sunrise files paperwork. Convince the star-shaped ticket inspector that today is technically optional. If the sun catches you asleep on the job, you will be reassigned to Morning Announcer, a fate worse than caffeine.",
+      "controls": {
+        "A Button": "Knock Softly / Stamp Dawn Eviction",
+        "B Button": "Lantern Blink (gentle alarm attack)",
+        "Select": "Read Dream Manifest / Whisper 'one more stop'"
+      },
+      "secret_code": "At the title star enter UP RIGHT DOWN LEFT L R X X Y Y A B, then press START while humming 'shuuden no hoshi' to unlock Reverse Midnight, where the sun begs for extra minutes and the sleeper becomes conductor of stars.",
+      "dev_quote": "Sleep is just a boss battle with blankets; we simply gave it a timetable and bad coffee.",
+      "famitsu_scores": [
+        10,
+        9,
+        8,
+        9
+      ],
+      "famitsu_blurb": "A tender final-train puzzle about outrunning sunrise before your own eyelids win.",
+      "batch": "SUPER_FAMICOM_B",
+      "brewed_by": "inkling-2-small"
+    }
+  ]
+}
