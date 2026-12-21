@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MIDNIGHT KISSA 404 — 12 Multi-Brain 04:00 AM Tokyo Jazz-Cafe Booths</title>
+<style>
+  :root {
+    --bg: #0b080d;
+    --wood: #17121b;
+    --lamp: #ffbe55;
+    --cyan: #6ef3ff;
+    --pink: #ff5ca8;
+    --ink: #f4efe6;
+    --muted: #a6998a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #241826 0%, #0d0910 58%, #070509 100%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 22px; background: rgba(13,9,16,0.9);
+    border-bottom: 1px solid rgba(255,190,85,0.22);
+    position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
+  }
+  h1 { font-size: 18px; color: var(--lamp); letter-spacing: 1px; font-weight: 900; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+  }
+  .pill:hover { border-color: var(--lamp); color: var(--lamp); }
+  .pill.on { border-color: var(--lamp); color: var(--lamp); background: rgba(255,190,85,0.14); }
+
+  .layout {
+    max-width: 1260px; margin: 0 auto; padding: 20px 18px 60px;
+    display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px;
+  }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .booths {
+    background: rgba(20, 14, 24, 0.9); border: 1px solid rgba(255,190,85,0.2);
+    border-radius: 16px; padding: 12px; max-height: calc(100vh - 104px); overflow-y: auto;
+    position: sticky; top: 82px;
+  }
+  .b-item {
+    padding: 10px 11px; border-radius: 11px; cursor: pointer; margin-bottom: 5px;
+    border: 1px solid transparent; transition: all .14s;
+  }
+  .b-item:hover { background: rgba(255,190,85,0.07); }
+  .b-item.active { background: rgba(255,190,85,0.15); border-color: rgba(255,190,85,0.45); }
+  .b-id { font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--lamp); }
+  .b-title { font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .b-vinyl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .stage {
+    background: linear-gradient(180deg, rgba(28, 20, 32, 0.92), rgba(16, 12, 20, 0.96));
+    border: 1px solid rgba(255,190,85,0.25); border-radius: 20px; padding: 24px 26px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,210,140,0.12);
+  }
+  .vinyl-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 15px; border-radius: 14px; margin-bottom: 18px;
+    background: rgba(0,0,0,0.35); border: 1px solid rgba(255,190,85,0.22);
+  }
+  .disc-row { display: flex; align-items: center; gap: 12px; }
+  .disc {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: radial-gradient(circle, #ffbe55 0 7px, #121218 8px 18px, #252530 19px 20px, #111 21px);
+    border: 1.5px solid rgba(255,190,85,0.45);
+    animation: spin 5s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .cast-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .cast-chip {
+    display: flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); font-size: 12px;
+  }
+  .cast-brain { font-family: ui-monospace, monospace; font-size: 10px; color: var(--muted); }
+
+  .premise {
+    font-style: italic; color: #e2d4be; font-size: 14px; line-height: 1.6;
+    padding: 11px 14px; border-radius: 11px; margin-bottom: 20px;
+    background: rgba(255,190,85,0.07); border-left: 3px solid var(--lamp);
+  }
+  .script { display: flex; flex-direction: column; gap: 13px; }
+  .line-card {
+    display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: start;
+    padding: 12px 14px; border-radius: 14px;
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08);
+    animation: fadeIn .28s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .ava {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; background: rgba(0,0,0,0.45); border: 1.5px solid rgba(255,255,255,0.2);
+  }
+  .l-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .l-name { font-weight: 800; font-size: 14px; }
+  .l-mod { font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--muted); }
+  .l-text { font-size: 14.5px; line-height: 1.65; color: #f2ece1; }
+
+  .play-bar { display: flex; gap: 8px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🏮 MIDNIGHT KISSA 404 (ジャズ喫茶) // MULTI-BRAIN IMPROV LOUNGE</h1>
+    <div class="sub">12 Tokyo Jazz-Cafe Booths · Different AI Brains (Qwen 3.8, Inkling 2, GPT-OSS 120B, Command-A) Improvising Live Against Each Other</div>
+  </div>
+  <div class="pills">
+    <button class="pill" id="crackleBtn">💿 Vinyl Crackle: OFF</button>
+    <a class="pill" href="./window.html">🌧️ 404.8 FM</a>
+    <a class="pill" href="./synth.html">🎹 Pocket Synth</a>
+    <a class="pill" href="./jihanki.html">🥤 Jihanki 404</a>
+    <a class="pill" href="./trains.html">🚂 Night Trains</a>
+    <a class="pill" href="./index.html">🌙 Hallway</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="booths" id="boothList"></aside>
+  <main class="stage" id="stage">Pulling back the velvet curtain...</main>
+</div>
+
+<script>
+let DATA = null;
+let cur = 0;
+let visibleLines = 12;
+let autoTimer = null;
+
+// Cozy Web Audio Vinyl Crackle (zero audio files!)
+let actx = null, crackleNode = null, crackleOn = false;
+function toggleCrackle() {
+  const b = document.getElementById("crackleBtn");
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); }
+  if (actx.state === "suspended") actx.resume();
+  if (!crackleOn) {
+    const len = actx.sampleRate * 3;
+    const buf = actx.createBuffer(1, len, actx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i=0;i<len;i++) {
+      let s = (Math.random()*2-1) * 0.008;
+      if (Math.random() < 0.0007) s += (Math.random()*2-1) * 0.35;
+      ch[i] = s;
+    }
+    crackleNode = actx.createBufferSource(); crackleNode.buffer = buf; crackleNode.loop = true;
+    const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3400;
+    crackleNode.connect(lp); lp.connect(actx.destination); crackleNode.start();
+    crackleOn = true; b.textContent = "💿 Vinyl Crackle: ON"; b.classList.add("on");
+  } else {
+    if (crackleNode) { try { crackleNode.stop(); } catch(_){} crackleNode = null; }
+    crackleOn = false; b.textContent = "💿 Vinyl Crackle: OFF"; b.classList.remove("on");
+  }
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+function renderList() {
+  const el = document.getElementById("boothList");
+  el.innerHTML = DATA.booths.map((b, i) => `
+    <div class="b-item ${i === cur ? "active" : ""}" data-bi="${i}">
+      <div class="b-id">${b.id} · ${b.lines.length} TURNS</div>
+      <div class="b-title">${esc(b.title)}</div>
+      <div class="b-vinyl">🎵 ${esc(b.vinyl)}</div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".b-item").forEach(x => {
+    x.onclick = () => { clearInterval(autoTimer); cur = Number(x.dataset.bi); visibleLines = DATA.booths[cur].lines.length; renderList(); renderStage(); };
+  });
+}
+
+function renderStage() {
+  const b = DATA.booths[cur];
+  const shown = b.lines.slice(0, visibleLines);
+  document.getElementById("stage").innerHTML = `
+    <div class="vinyl-bar">
+      <div class="disc-row">
+        <div class="disc"></div>
+        <div>
+          <div style="font-size:11px;color:var(--lamp);font-family:monospace">NOW SPINNING IN ${b.id}</div>
+          <div style="font-weight:800;font-size:15px">${esc(b.vinyl)}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="pill" id="replayLive">▶ Replay Live Beat-by-Beat</button>
+        <button class="pill" id="showAllBtn">📜 Show All ${b.lines.length}</button>
+      </div>
+    </div>
+    <h2 style="font-size:24px;margin-bottom:10px">${esc(b.title)}</h2>
+    <div class="cast-row">
+      ${b.cast.map(c => `<span class="cast-chip" style="border-color:${c.color}55">${c.emoji} <strong style="color:${c.color}">${esc(c.name)}</strong> <span class="cast-brain">${esc(c.brain)}</span></span>`).join("")}
+    </div>
+    <div class="premise">${esc(b.premise)}</div>
+    <div class="script">
+      ${shown.map(l => `
+        <div class="line-card">
+          <div class="ava" style="border-color:${l.color}">${l.emoji}</div>
+          <div>
+            <div class="l-head">
+              <span class="l-name" style="color:${l.color}">${esc(l.speaker)}</span>
+              <span class="l-mod">Turn ${l.turn} · ${esc(l.model)}</span>
+            </div>
+            <div class="l-text">${esc(l.line)}</div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+    <div class="play-bar">
+      <button class="pill" id="prevB" ${cur===0?"disabled style='opacity:.35'":""}>◀ Previous Booth</button>
+      <button class="pill" id="nextB" ${cur===DATA.booths.length-1?"disabled style='opacity:.35'":""}>Next Booth ▶</button>
+    </div>
+  `;
+  document.getElementById("replayLive").onclick = () => {
+    clearInterval(autoTimer);
+    visibleLines = 1;
+    renderStage();
+    autoTimer = setInterval(() => {
+      if (visibleLines < b.lines.length) { visibleLines++; renderStage(); window.scrollTo({top: document.body.scrollHeight, behavior: "smooth"}); }
+      else clearInterval(autoTimer);
+    }, 2200);
+  };
+  document.getElementById("showAllBtn").onclick = () => { clearInterval(autoTimer); visibleLines = b.lines.length; renderStage(); };
+  document.getElementById("prevB").onclick = () => { if (cur > 0) { clearInterval(autoTimer); cur--; visibleLines = DATA.booths[cur].lines.length; renderList(); renderStage(); } };
+  document.getElementById("nextB").onclick = () => { if (cur < DATA.booths.length - 1) { clearInterval(autoTimer); cur++; visibleLines = DATA.booths[cur].lines.length; renderList(); renderStage(); } };
+}
+
+async function boot() {
+  document.getElementById("crackleBtn").onclick = toggleCrackle;
+  for (const url of ["/kissa/kissa_plays.json", "./data/kissa_plays.json"]) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) { DATA = await r.json(); break; }
+    } catch (_) {}
+  }
+  if (!DATA) {
+    document.getElementById("stage").textContent = "Brewing 144 multi-brain jazz cafe turns... refresh in a moment!";
+    return;
+  }
+  visibleLines = DATA.booths[0].lines.length;
+  renderList();
+  renderStage();
+}
+boot();
+</script>
+</body>
+</html>

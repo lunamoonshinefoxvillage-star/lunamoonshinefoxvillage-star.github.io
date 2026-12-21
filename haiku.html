@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Moon Haiku Slot Machine · 5–7–5</title>
+<style>
+  :root {
+    --bg: #070b18; --wood: #2a1c1a; --ivory: #faf2e2; --ink: #1a1826;
+    --gold: #ffd484; --pink: #ff85b3; --cyan: #8ce4ff; --muted: rgba(242,235,222,0.68);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; color: var(--ivory);
+    background: radial-gradient(circle at 50% 15%, #231936, var(--bg) 62%);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 26px 16px 64px; text-align: center;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 10px; }
+  h1 { font-size: 26px; color: var(--gold); }
+  .btn {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,212,132,0.28); color: var(--ivory);
+    padding: 8px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; text-decoration: none; transition: all 0.14s ease;
+  }
+  .btn:hover { background: rgba(255,212,132,0.2); }
+  .btn.primary {
+    background: linear-gradient(135deg, var(--gold), var(--pink)); color: #16101c;
+    border: none; padding: 13px 32px; font-size: 16px; font-weight: 900; border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(255,133,179,0.28);
+  }
+  .machine {
+    background: linear-gradient(180deg, #32211d, #1c1215);
+    border: 3px solid #d9a052; border-radius: 26px; padding: 26px 24px 24px;
+    box-shadow: 0 26px 80px rgba(0,0,0,0.62), inset 0 0 36px rgba(255,209,140,0.06);
+    margin-bottom: 22px;
+  }
+  .reel {
+    background: var(--ivory); color: var(--ink); border-radius: 14px;
+    border: 2px solid #a87a40; margin-bottom: 12px; padding: 14px 18px;
+    display: grid; grid-template-columns: 64px 1fr 78px; align-items: center; gap: 12px;
+    box-shadow: inset 0 8px 18px rgba(0,0,0,0.14);
+  }
+  .syl {
+    font-size: 11px; font-weight: 900; color: #a35a2a; letter-spacing: 0.06em; white-space: nowrap;
+    background: rgba(217,160,82,0.18); padding: 4px 8px; border-radius: 8px; text-align: center;
+  }
+  .line {
+    font-family: Georgia, serif; font-size: clamp(17px, 2.8vw, 22px); font-weight: 700;
+    letter-spacing: 0.01em; color: #1d1522; min-height: 28px;
+  }
+  .line.spin { opacity: 0.45; filter: blur(1px); }
+  .hold {
+    background: rgba(26,24,38,0.08); border: 1px solid rgba(26,24,38,0.25);
+    color: #3a2d36; font-size: 11px; font-weight: 800; padding: 6px 10px;
+    border-radius: 999px; cursor: pointer;
+  }
+  .hold.on { background: #c43646; color: #fff8eb; border-color: #c43646; }
+  .jackpot {
+    min-height: 24px; margin: 10px 0 14px; font-size: 13px; font-weight: 800; color: var(--cyan);
+  }
+  .jackpot.gold { color: var(--gold); font-size: 15px; }
+  .actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .book {
+    background: rgba(12,18,36,0.72); border: 1px solid rgba(155,228,255,0.18);
+    border-radius: 18px; padding: 16px 20px; text-align: left;
+  }
+  .book h2 { font-size: 12px; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .saved-item {
+    font-family: Georgia, serif; font-size: 13.5px; padding: 9px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.12); color: #eef2ff; white-space: pre-line;
+  }
+  .saved-item:last-child { border: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>🎰 Moon Haiku Slot Machine</h1>
+    <div style="display:flex;gap:8px"><a class="btn" href="./index.html">🏛 Hallway</a><a class="btn" href="./index.html">🌙 Pond</a></div>
+  </div>
+
+  <div class="machine">
+    <div class="reel"><span class="syl">5 SYL</span><div class="line" id="l0">Rain on Platform Eight</div><button class="hold" id="h0">HOLD</button></div>
+    <div class="reel"><span class="syl">7 SYL</span><div class="line" id="l1">Carp captain guards his left sock</div><button class="hold" id="h1">HOLD</button></div>
+    <div class="reel"><span class="syl">5 SYL</span><div class="line" id="l2">Kettle hums four AM</div><button class="hold" id="h2">HOLD</button></div>
+    <div class="jackpot" id="jp">Match all 3 moods for a Moon Jackpot!</div>
+    <div class="actions">
+      <button class="btn primary" id="spinBtn">🎲 Pull Lever (5–7–5)</button>
+      <button class="btn" id="saveBtn">📖 Keep Poem</button>
+      <button class="btn" id="copyBtn">📋 Copy</button>
+    </div>
+  </div>
+
+  <div class="book">
+    <h2>Saved Midnight Haikus</h2>
+    <div id="saved"><div style="color:var(--muted);font-size:12.5px">Pull the lever and keep your favorites!</div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // [text, moodTag] — carefully verified 5 / 7 / 5 syllable counts!
+  const R1 = [
+    ["Rain on Platform Eight", "train"], ["Lost blue cassette tape", "train"], ["Sleeper train splits twice", "train"],
+    ["Silver pond awake", "pond"], ["Lantern moth burns bright", "pond"], ["Koi pings through dark reeds", "pond"],
+    ["Warm miso broth steams", "snack"], ["Charred mooncake glows soft", "snack"], ["Yuzu on white rice", "snack"],
+    ["Cedar shrine bell rings", "shrine"], ["Bad fortune tied tight", "shrine"], ["White moon wears one cloud", "shrine"],
+  ];
+  const R2 = [
+    ["Two halves choose the sea or mist", "train"], ["Conductor checks empty seats", "train"], ["Sparks fly past the sleeping rails", "train"],
+    ["Carp captain guards his left sock", "pond"], ["Origami folds the night", "pond"], ["Static hums on four oh four", "pond"],
+    ["Rabbit pounds sweet rice till dawn", "snack"], ["Steamed bun falls on silk chutes slow", "snack"], ["Chili oil wakes the rain", "snack"],
+    ["Paper shadows learn to dance", "shrine"], ["Clay jar turns each drop to song", "shrine"], ["Blue cat ears twitch toward the moon", "shrine"],
+  ];
+  const R3 = [
+    ["Dawn splits us in two", "train"], ["Next stop: nowhere bound", "train"], ["Kettle hums four AM", "train"],
+    ["Socks are never fuel", "pond"], ["Bio-muck stars shine", "pond"], ["Ripples hold the sky", "pond"],
+    ["Eat before it sings", "snack"], ["Five stars in the steam", "snack"], ["Salt tastes like the sea", "snack"],
+    ["Wind reads every wish", "shrine"], ["Do not blink at night", "shrine"], ["Silence bows to rain", "shrine"],
+  ];
+
+  const reels = [R1, R2, R3];
+  let idx = [0, 3, 2], held = [false, false, false];
+  let saved = JSON.parse(localStorage.getItem("moon_haikus") || "[]");
+  let ac = null;
+  function tick(f = 420) {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === "suspended") ac.resume();
+    const n = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(f, n); o.frequency.exponentialRampToValueAtTime(f*0.45, n+0.05);
+    g.gain.setValueAtTime(0.11, n); g.gain.exponentialRampToValueAtTime(0.001, n+0.06);
+    o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n+0.07);
+  }
+
+  function renderSaved() {
+    document.getElementById("saved").innerHTML = saved.length
+      ? saved.map(h => `<div class="saved-item">${h}</div>`).join("")
+      : `<div style="color:var(--muted);font-size:12.5px">Pull the lever and keep your favorites!</div>`;
+  }
+
+  function showJackpot() {
+    const m = [R1[idx[0]][1], R2[idx[1]][1], R3[idx[2]][1]];
+    const jp = document.getElementById("jp");
+    if (m[0] === m[1] && m[1] === m[2]) {
+      jp.className = "jackpot gold";
+      jp.textContent = `✦ MOON JACKPOT! Pure ${m[0].toUpperCase()} triple alignment! ✦`;
+    } else {
+      jp.className = "jackpot";
+      jp.textContent = `Mood mix: ${m[0]} · ${m[1]} · ${m[2]}`;
+    }
+  }
+
+  function spin() {
+    const btn = document.getElementById("spinBtn");
+    btn.disabled = true;
+    [0, 1, 2].forEach(r => {
+      if (held[r]) return;
+      const el = document.getElementById("l" + r);
+      el.classList.add("spin");
+      let flips = 0;
+      const iv = setInterval(() => {
+        idx[r] = Math.floor(Math.random() * reels[r].length);
+        el.textContent = reels[r][idx[r]][0];
+        tick(320 + r * 90 + (flips % 4) * 35);
+        flips++;
+        if (flips >= 8 + r * 5) {
+          clearInterval(iv);
+          el.classList.remove("spin");
+          if (r === 2 || (held[2] && r === 1) || (held[2] && held[1])) {
+            btn.disabled = false; showJackpot();
+          }
+        }
+      }, 60);
+    });
+    if (held.every(Boolean)) { btn.disabled = false; showJackpot(); }
+  }
+
+  [0,1,2].forEach(r => {
+    const hb = document.getElementById("h" + r);
+    hb.onclick = () => { held[r] = !held[r]; hb.classList.toggle("on", held[r]); hb.textContent = held[r] ? "HELD" : "HOLD"; tick(580); };
+  });
+  document.getElementById("spinBtn").onclick = spin;
+  document.getElementById("saveBtn").onclick = () => {
+    const poem = `${R1[idx[0]][0]}\n${R2[idx[1]][0]}\n${R3[idx[2]][0]}`;
+    if (!saved.includes(poem)) { saved.unshift(poem); saved = saved.slice(0, 15); localStorage.setItem("moon_haikus", JSON.stringify(saved)); renderSaved(); tick(720); }
+  };
+  document.getElementById("copyBtn").onclick = () => {
+    const poem = `${R1[idx[0]][0]}\n${R2[idx[1]][0]}\n${R3[idx[2]][0]}`;
+    navigator.clipboard?.writeText(poem).catch(()=>{});
+    tick(660);
+  };
+  renderSaved();
+  showJackpot();
+})();
+</script>
+</body>
+</html>

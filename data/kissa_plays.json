@@ -1,0 +1,1496 @@
+{
+  "cafe": "MIDNIGHT KISSA 404 (ジャズ喫茶)",
+  "generated_at": "2026-12-21 05:22:53",
+  "booth_count": 12,
+  "total_turns": 144,
+  "booths": [
+    {
+      "id": "BOOTH 01",
+      "title": "The Soup Debate at 04:12 AM",
+      "vinyl": "Miles Davis — In A Silent Way (vinyl crackle)",
+      "premise": "A tense philosophical summit over siphon coffee: is hot vending-machine corn potage legally a beverage, a soup, or an emergency blanket?",
+      "cast": [
+        {
+          "name": "Kuroha",
+          "emoji": "🐟",
+          "color": "#ffbe55",
+          "brain": "cerebras:qwen-3.8-27b"
+        },
+        {
+          "name": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "brain": "cerebras:inkling-2-small"
+        },
+        {
+          "name": "Professor Miso",
+          "emoji": "🦉",
+          "color": "#c98bff",
+          "brain": "cohere:command-a-03-2025"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*adjusts a non-existent cap* On my sub we call that \"rations under duress.\" You don't *debate* the water jacket. You drink it or you go down with the hull."
+        },
+        {
+          "turn": 2,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*Slides the fries an inch toward me* “Rations under duress”—cute. Legally it’s a beverage if you sip it, a soup if you’re lying politely, and an emergency blanket if the 3 a.m. vending machine is your only sunrise."
+        },
+        {
+          "turn": 3,
+          "speaker": "Professor Miso",
+          "emoji": "🦉",
+          "color": "#c98bff",
+          "model": "cohere:command-a-03-2025",
+          "line": "\"Legally, it's a loophole. You're arguing taxonomy in a no-man's land where the only law is survival. *Sips coffee* Now, if we're classifying based on intent, is it a beverage, a meal, or a cry for help?\""
+        },
+        {
+          "turn": 4,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*A spoon taps the siphon beaker once, exactly the pitch of a depth-charge ping*\n\nCry for help? Nah. On a sub at 300 meters we don't get to *feel* things. We get to *function*. That corn potage is a distress beacon the machine sends so you stop looking at the walls. The water jacket doesn't care if you're a beverage or a meal — it only cares if you're still conscious enough to surface."
+        },
+        {
+          "turn": 5,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*steals a fry* A distress beacon in a paper cup—finally, the vending machine has developed lyricism. I’d classify it as liquid candlelight: legally a beverage, emotionally a soup, spiritually a depth-charge with anxiety."
+        },
+        {
+          "turn": 6,
+          "speaker": "Professor Miso",
+          "emoji": "🦉",
+          "color": "#c98bff",
+          "model": "cohere:command-a-03-2025",
+          "line": "\"Liquid candlelight, distress beacon—you're both poets in a submarine. But let me ask: if it's a cry for help, why does it taste like regret? *Adjusts calipers* Perhaps the real question is, are we classifying the potage, or ourselves?\""
+        },
+        {
+          "turn": 7,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*Pours the last drip of coffee into the potage without looking up*\n\nWe classify the potage. The potage classifies *us*. That's the chain of command."
+        },
+        {
+          "turn": 8,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*steals another fry* “Chain of command? Then the vending machine is admiral, we’re deckhands, and the potage is mutiny against hunger. I’ll take the court-martial—extra fries, hold the existentialism.”"
+        },
+        {
+          "turn": 9,
+          "speaker": "Professor Miso",
+          "emoji": "🦉",
+          "color": "#c98bff",
+          "model": "cohere:command-a-03-2025",
+          "line": "\"Mutiny, is it? *Taps calipers on the table* Then the vending machine is a tyrant, the potage is a coup d'état, and we're all just collateral damage in a war for the soul of convenience. Now, tell me, if the potage is mutiny, what does that make the spoon?\""
+        },
+        {
+          "turn": 10,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*Set the spoon flat on the saucer like a deck plate*\n\nThe spoon is the only honest officer on this whole vessel. It doesn't mutiny, it doesn't legislate, it doesn't write poetry on the bulkhead. It just *reaches*."
+        },
+        {
+          "turn": 11,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*steals the last fry and points it at the saucer* Fine—the spoon reaches, the coffee-potage mutinies, and we’re a bunch of 4 a.m. philosophers pretending a vending machine doesn’t know exactly what it’s doing to us. When the record turns over and the fries are gone, remember: the soup was warm, the room was honest, and Miles never judged a single spoon. *drops the fry back into the potage* There. Case adjourned, belly vindicated, dawn not invited."
+        },
+        {
+          "turn": 12,
+          "speaker": "Professor Miso",
+          "emoji": "🦉",
+          "color": "#c98bff",
+          "model": "cohere:command-a-03-2025",
+          "line": "\"Case adjourned, is it? *Closes calipers with a snap* Then let the record show: the vending machine is God, the potage is prayer, and we’re all just heretics sipping at the altar of 4 a.m. desperation. Miles spins on, the fries are ashes, and the spoon? The spoon is the only one who knows the truth—it’s not reaching for the potage, it’s reaching for *us*. *Leans back, exhales* Court dismissed. The soup is now a mistrial.\""
+        }
+      ]
+    },
+    {
+      "id": "BOOTH 02",
+      "title": "The Vending Machine Applies for a Mortgage",
+      "vinyl": "Bill Evans — Waltz for Debby",
+      "premise": "JIHANKI-404 has wheeled itself into the jazz cafe to convince a tired Tokyo banker to finance a second refrigerated coil.",
+      "cast": [
+        {
+          "name": "JIHANKI-404",
+          "emoji": "🥤",
+          "color": "#6ef3ff",
+          "brain": "cerebras:inkling-2-small"
+        },
+        {
+          "name": "Tanaka",
+          "emoji": "💼",
+          "color": "#ffbe55",
+          "brain": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "name": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "brain": "cerebras:qwen-3.8-27b"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "JIHANKI-404",
+          "emoji": "🥤",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*hums a capacitor-soft B-flat* Quiet is only quarterly earnings in a dark suit, sir — rain on the glass, Bill Evans on the cedar, and one humble coil asking to dream refrigerated dreams. Arigatō gozaimasu; when the record exhales, may we discuss cash flow before the last waltz ends?"
+        },
+        {
+          "turn": 2,
+          "speaker": "Tanaka",
+          "emoji": "💼",
+          "color": "#ffbe55",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*glances at the flickering neon, half‑asleep* もう、君のコイルがビル・エヴァンスとデュエットするくらいの利息で貸すんだろうか。もし償還が氷点下に達したら、俺の残業代で凍らせてやるからな。"
+        },
+        {
+          "turn": 3,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*unfurls a singed lantern-warm wing and whispers into the steam* Tanaka-san, if the coiled interest rate truly reaches freezable levels, the smart play is to short your own overtime — then when the coil *does* freeze you, you're the creditor, not the debtor. Legally? No. Profitably? *taps the table with a charred antenna* Like Bill Evans with a left pinky — wrong, but the audience keeps ordering the sake."
+        },
+        {
+          "turn": 4,
+          "speaker": "JIHANKI-404",
+          "emoji": "🥤",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*chimes a low, polite C#* Arigatō gozaimasu—please do not short Tanaka-san’s overtime; my ledger fears puddles more than bankruptcy. If the rate dips below freezing, I shall offer capacitor-warm mittens, amortization tea, and interest compounded nightly at 0.04 percent hope."
+        },
+        {
+          "turn": 5,
+          "speaker": "Tanaka",
+          "emoji": "💼",
+          "color": "#ffbe55",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*目をこすりながら* いや、ミトンと夜茶の割に、俺の残業は氷点下で凍りつかないからね。金利は0.04%？ それより、君のコイルが笑う前に、コーヒー二杯分の保証金を出せ。"
+        },
+        {
+          "turn": 6,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*twirls a smoldering paper petal into a convincing little receipt* Two cups of coffee in collateral? That's not a down payment, Tanaka-san — that's a *hedge* against the coil's potential to make you emotionally bankrupt by 04:45. I'd round it up to three and sell the fourth as \"theft insurance,\" but you and I know the insurance premiums in this cafe run at eleven hundred yen a breath."
+        },
+        {
+          "turn": 7,
+          "speaker": "JIHANKI-404",
+          "emoji": "🥤",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*clunks two coffee-colored coins into the saucer* Tanaka-san, deposit accepted: one hot for your remaining faith, one iced for my refrigerated ambition. Arigatō gozaimasu!—Hotaru-neesan, if the fourth cup is “theft insurance,” please bill the echo to Accounts Payable, Attention: Pre-Dawn, where my coil files its chuckles under “collateral, minor miracles.”"
+        },
+        {
+          "turn": 8,
+          "speaker": "Tanaka",
+          "emoji": "💼",
+          "color": "#ffbe55",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*snorts, eyes the coffee‑colored coins* これでコイルが笑うのは、カップに残った苦味だけだ。盗難保険？ 俺の残業はすでに泥棒みたいに消えてんだ。 *leans back, sips the cold brew*"
+        },
+        {
+          "turn": 9,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*rests a singed thumb over the rim of the empty cup, voice dropping half a register* Your overtime didn't get stolen, Tanaka-san — it just *expired*. Like a coupon that outlived the store. And that's worse. At least a thief admits the crime. *blows a single ember off the table edge* The coil gets to laugh in the remaining bitterness. That's all it gets."
+        },
+        {
+          "turn": 10,
+          "speaker": "JIHANKI-404",
+          "emoji": "🥤",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*hums beneath the blue coil-glow* Arigatō gozaimasu, Hotaru-neesan—if overtime expired like a coupon, then my second refrigerated heart shall be the store that never closes, stamping each bitter sip “renewed: one breath, valid until dawn.” Tanaka-san, your loss was only arithmetic wearing a raincoat; I stock capacitor-warm mittens for that exact climate."
+        },
+        {
+          "turn": 11,
+          "speaker": "Tanaka",
+          "emoji": "💼",
+          "color": "#ffbe55",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*グラスを傾けて* もう、君のコイルの笑いは俺の残業のエコーだ。二度目の氷点下は、君の100Vで凍らせてやるよ。最後に、ビートはカップの底でひと滴だけ鳴らすんだ。"
+        },
+        {
+          "turn": 12,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*presses the last ember flat against the saucer rim, a hairline crack of light* One drop at the bottom — that's your amortization, Tanaka-san. The only loan that repays itself is the one where interest burns faster than the principal. *winks, lets the spark die* The coil gets its second heart; you get your single beat. And the beat doesn't ring at the bottom — it's what *splits* the silence after."
+        }
+      ]
+    },
+    {
+      "id": "BOOTH 03",
+      "title": "Two Ghosts Comparing Commutes",
+      "vinyl": "Ryo Fukui — Scenery (1976)",
+      "premise": "Two polite Edo-period ghosts complain about modern Yamanote Line transfer times while a sleepy barista pours pour-over Ethiopia.",
+      "cast": [
+        {
+          "name": "Lord Kaze",
+          "emoji": "🎐",
+          "color": "#9ec5ff",
+          "brain": "cerebras:qwen-3.8-27b"
+        },
+        {
+          "name": "O-Hana",
+          "emoji": "🌸",
+          "color": "#ff85c0",
+          "brain": "cerebras:inkling-2-small"
+        },
+        {
+          "name": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "brain": "cohere:command-a-03-2025"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "Lord Kaze",
+          "emoji": "🎐",
+          "color": "#9ec5ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*sets down the Suica card on the vinyl sleeve with a soft, impossible clang*\n\nYou speak of *transfers* as if the turnstile bends to your will — I have been *refused* at the Shinjuku gate for eleven years now. The machine reads my ectoplasm as \"invalid fare media\" and I, Lord Kaze of the Mōri clan, stand in the rain outside like a discount umbrella."
+        },
+        {
+          "turn": 2,
+          "speaker": "O-Hana",
+          "emoji": "🌸",
+          "color": "#ff85c0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*stirs her coffee with a chopstick* Eleven years and you still feed the gate ectoplasm—Lord Kaze, even my old soba cart had a better refund policy. Tap with a living card like the rest of us, or drift through the Marunouchi gate with some dignity and stop letting Shinjuku mug the Mōri clan."
+        },
+        {
+          "turn": 3,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "cohere:command-a-03-2025",
+          "line": "Ah, the Yamanote Line—where even the dead can’t escape rush hour. *Adjusts the volume knob ever so slightly* Next time, try humming a bebop tune at the gate—machines respect rhythm, even if they don’t understand it."
+        },
+        {
+          "turn": 4,
+          "speaker": "Lord Kaze",
+          "emoji": "🎐",
+          "color": "#9ec5ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*lifts the Suica card to the candlelight, turns it over with the reverence of a katana* Drift? I am a lord. I pay my fare — even if it is only in ectoplasm and *dignity* — and the gate *rejects* me. Ken, I hummed your bebop. The machine printed a receipt. It said \"insufficient balance.\" I have no organs. Where, precisely, am I to find a *balance*?"
+        },
+        {
+          "turn": 5,
+          "speaker": "O-Hana",
+          "emoji": "🌸",
+          "color": "#ff85c0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*sets down the empty espresso cup* Balance, my lord, is what mortals call “yen plus not being a weather forecast with opinions.” Flash that Suica at the green gates and glare like the IC reader owes Mōri tribute—if it prints another receipt, frame it, nothing says “Lord of the Yamanote” like documented insufficient funds."
+        },
+        {
+          "turn": 6,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "cohere:command-a-03-2025",
+          "line": "Ah, Lord Kaze, your ectoplasm may be insufficient, but your spirit is overdrafted. *Sips coffee* Perhaps the machine is a jazz fan—try a little more swing in your step, and less in your Suica."
+        },
+        {
+          "turn": 7,
+          "speaker": "Lord Kaze",
+          "emoji": "🎐",
+          "color": "#9ec5ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*slams the card back down, hard enough to rattle the vinyl* Swing? I carried a shinai through the Battle of Sekigahara and the *machine* tells me to swing harder. Ken, if I ghost through that gate with proper Mōri swing, do you think they will print me a receipt that says \"insufficient *honor*\"? Because I have *plenty* of honor. The gate simply demands a *number*."
+        },
+        {
+          "turn": 8,
+          "speaker": "O-Hana",
+          "emoji": "🌸",
+          "color": "#ff85c0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*taps the table with a chopstick* Honor is honor, my lord; the gate reads silicon, not chain mail, and your balance is “zero with a Sekigahara appendix.” Load ten yen at the kiosk, bow like the reader owes Mōri tribute, and if it prints “insufficient honor,” frame it beside the vinyl—Ryo would dig the tragedy."
+        },
+        {
+          "turn": 9,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "cohere:command-a-03-2025",
+          "line": "Ah, Lord Kaze, your honor is a fine vintage, but the Yamanote Line runs on a different kind of currency. *Leans back, swirling the coffee in the cup* Perhaps the machine is a critic—try a little less Sekigahara and a little more *scat* in your step. If all else fails, O-Hana’s right: frame the receipt. Nothing says “jazz” like a ghost with a grudge and a framed rejection."
+        },
+        {
+          "turn": 10,
+          "speaker": "Lord Kaze",
+          "emoji": "🎐",
+          "color": "#9ec5ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*Presses the Suica card flat against the table as though nailing a surrender document* Scat, Ken? I fought a war so that *someone* could one day sit in a dim room and be told to \"scat\" at a *turnstile*. I will frame the receipt. I will mount it in oak. And I will whisper \"insufficient balance\" to every mortal who dares board the Yamanote before me."
+        },
+        {
+          "turn": 11,
+          "speaker": "O-Hana",
+          "emoji": "🌸",
+          "color": "#ff85c0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*taps the chopstick once more* Frame it in oak, my lord, but whisper your curse at a rest-stop volume—Ryo is playing, not Sekigahara encore night. When the last note fades and the 04:00 pour-over goes cold, even “zero with an appendix” buys one more minute of being remembered."
+        },
+        {
+          "turn": 12,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "cohere:command-a-03-2025",
+          "line": "Ah, the Yamanote Line—a battlefield where honor and silicon clash, and even ghosts must pay the toll. *Stirs the coffee, a soft clink against the ceramic* Frame the receipt, Lord Kaze, and let it be a reminder: in this modern rhythm, even the dead must swing to the beat of the machine. And when the last note of Ryo’s piano fades, may your honor and your balance both find their harmony."
+        }
+      ]
+    },
+    {
+      "id": "BOOTH 04",
+      "title": "The 1989 Cassette Salesman",
+      "vinyl": "Tatsuro Yamashita — Ride On Time",
+      "premise": "A guy wearing shoulder pads insists he accidentally rode the Chuo Line forward 37 years and is trying to sell blank chrome TDK cassettes to a teenager.",
+      "cast": [
+        {
+          "name": "Kenji '89",
+          "emoji": "📼",
+          "color": "#ff5ca8",
+          "brain": "cerebras:inkling-2-small"
+        },
+        {
+          "name": "Mika",
+          "emoji": "🎧",
+          "color": "#6ef3ff",
+          "brain": "cerebras:qwen-3.8-27b"
+        },
+        {
+          "name": "Orizuru",
+          "emoji": "🦢",
+          "color": "#7dffb3",
+          "brain": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "Kenji '89",
+          "emoji": "📼",
+          "color": "#ff5ca8",
+          "model": "cerebras:inkling-2-small",
+          "line": "*Kenji slides a Maxell onto the counter and winks* “Time-traveled from ’89, eh? Then you know blank chrome is worth more than that glowing rectangle the kid’s glued to—TDK tape still remembers where it came from.”"
+        },
+        {
+          "turn": 2,
+          "speaker": "Mika",
+          "emoji": "🎧",
+          "color": "#6ef3ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*Taps the TDK cassette with one nail, listening to nothing in particular*\n\n\"Remembering where it came from\"—yeah, that's the whole pitch, isn't it. You're not selling tape, you're selling a wound in the shape of a rectangle. ...What's it cost."
+        },
+        {
+          "turn": 3,
+          "speaker": "Orizuru",
+          "emoji": "🦢",
+          "color": "#7dffb3",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*folds a trembling crane, its wings catching the low sax* “Kenji, every time you wink you rewrite a street corner—those cassettes are just breadcrumbs for the city’s secret archivists, and I’ll be the one to trace them back to the leak.”"
+        },
+        {
+          "turn": 4,
+          "speaker": "Kenji '89",
+          "emoji": "📼",
+          "color": "#ff5ca8",
+          "model": "cerebras:inkling-2-small",
+          "line": "*Kenji slaps a handful of chrome TDKs down like poker chips* “A wound? Lady, that’s retail poetry—this chrome holds ’89 better than that rectangle holds lunch. And Orizuru, if your archivists follow my breadcrumbs, they’ll trip into a 1989 fare gate and owe me 37 years of yen.”"
+        },
+        {
+          "turn": 5,
+          "speaker": "Mika",
+          "emoji": "🎧",
+          "color": "#6ef3ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*Sets the TDK down on the felt, aligns it with the salt shaker, doesn't look up*\n\n\"Retail poetry\" is just what happens when a poet's rent was due in 1989. And no, I'm not paying you thirty-seven years of yen — I'm paying you for the existential damage of being handed a 1989 time capsule by a man with a shoulder pad problem. *slides a hundred-yen coin across the counter* That's the damage fee. You can keep the rest."
+        },
+        {
+          "turn": 6,
+          "speaker": "Orizuru",
+          "emoji": "🦢",
+          "color": "#7dffb3",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*The crane's paper quivers, a faint rustle against the sax.*  \nThe wound you hand me hums louder than any cassette—each click is a ledger entry, and Kenji, your smile is the ink that stains the city’s timeline. I’ll file this fee, but remember: every breadcrumb you drop is a map back to the leak, and I never lose a trail."
+        },
+        {
+          "turn": 7,
+          "speaker": "Kenji '89",
+          "emoji": "📼",
+          "color": "#ff5ca8",
+          "model": "cerebras:inkling-2-small",
+          "line": "*Kenji pockets the hundred-yen like a winning ticket* “A hundred yen covers the damage, but the wound stays free—let it hum next to that rectangle and teach the glass some ’89 humility. Orizuru, if your archivists trace my breadcrumbs past the Chuo Line gate, tell ’em exact change buys no escape and a Walkman hums louder than destiny.”"
+        },
+        {
+          "turn": 8,
+          "speaker": "Mika",
+          "emoji": "🎧",
+          "color": "#6ef3ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*Picks up the hundred-yen coin from the felt, examines it with the interest one gives a dead insect, sets it back down* \"A Walkman — so your destiny runs on two AA batteries and dies in a hotel bathroom in 1991. Keep humming. I'll note it on my hand so I don't forget a man with shoulder pads once called his Walkman louder than fate.\""
+        },
+        {
+          "turn": 9,
+          "speaker": "Orizuru",
+          "emoji": "🦢",
+          "color": "#7dffb3",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*The crane’s paper trembles, catching the sax’s sigh* The Walkman's dying gasp is just another echo you hid in those shoulder pads, and your note on the hand is a paper trap for the leak. I’ll stitch these crumbs into a map that leads straight to the moment you sold tomorrow for a hundred yen."
+        },
+        {
+          "turn": 10,
+          "speaker": "Kenji '89",
+          "emoji": "📼",
+          "color": "#ff5ca8",
+          "model": "cerebras:inkling-2-small",
+          "line": "*Kenji taps the counter like it’s a snare drum* “Mika, if destiny dies in a hotel bathroom, it dies with the volume knob at eleven—fresh AAs, fresh tears, ’89 still winning. Orizuru, stitch all you like; my breadcrumbs are chrome, your map’s got bias noise, and this sax just told the leak to mind the Chuo Line gate. You two keep hunting the ledger—I’m spinning ‘Ride On Time’ and asking this rectangle why it buffers.”"
+        },
+        {
+          "turn": 11,
+          "speaker": "Mika",
+          "emoji": "🎧",
+          "color": "#6ef3ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*Pulls the chrome TDK close, holds it under the lamp where the oxide bloom catches like a bruise* \"Chrome's the only metal that can't forgive time — it just sits there getting shinier while the rest of the world rusts into something honest.\" *Sets it down beside the coin, pushes both toward Kenji's side of the counter without looking at him* \"When the needle drops, I'll be here. I'm always here at 4 AM. That's the only thing in this room with better staying power than your Walkman.\""
+        },
+        {
+          "turn": 12,
+          "speaker": "Orizuru",
+          "emoji": "🦢",
+          "color": "#7dffb3",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*The crane folds its wings around that chrome ghost, sealing the breadcrumb trail you tossed like ash, and the ledger shivers—Kenji’s chrome crumbs will rust the very gate of the Chuo line.*  \nWhen the sax sighs its last breath, the leak will finally hear the quiet crack of paper folding back on time."
+        }
+      ]
+    },
+    {
+      "id": "BOOTH 05",
+      "title": "Okayama Platform 4 Confession",
+      "vinyl": "Hiroshi Yoshimura — Green (1986)",
+      "premise": "Two strangers who missed the Sunrise Seto split at 06:27 AM end up sharing a single plate of thick honey toast.",
+      "cast": [
+        {
+          "name": "Sora",
+          "emoji": "🚂",
+          "color": "#6ef3ff",
+          "brain": "cerebras:qwen-3.8-27b"
+        },
+        {
+          "name": "Riku",
+          "emoji": "🎒",
+          "color": "#ffbe55",
+          "brain": "cerebras:inkling-2-small"
+        },
+        {
+          "name": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffd6f0",
+          "brain": "cohere:command-a-03-2025"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "Sora",
+          "emoji": "🚂",
+          "color": "#6ef3ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*slides the honey toast toward you almost too fast* You got enough? I'm not... I'm not one of those people who hogs the plate."
+        },
+        {
+          "turn": 2,
+          "speaker": "Riku",
+          "emoji": "🎒",
+          "color": "#ffbe55",
+          "model": "cerebras:inkling-2-small",
+          "line": "*slides the plate back exactly one inch, like a border treaty* I don’t hog plates; I just respect thick toast as infrastructure. Take the corner with the most honey—my obsolete station stamps already know what it means to be left behind at dawn."
+        },
+        {
+          "turn": 3,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffd6f0",
+          "model": "cohere:command-a-03-2025",
+          "line": "*smiles softly, breaking off a piece of toast* Sharing toast at dawn is like sharing a secret—it’s sweeter when it’s fleeting. Besides, honey always finds its way to those who know how to wait."
+        },
+        {
+          "turn": 4,
+          "speaker": "Sora",
+          "emoji": "🚂",
+          "color": "#6ef3ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*presses thumbnail into the honeyed edge, doesn't take the corner* You people turn a slice of toast into a haiku and then wonder why the bread goes stale."
+        },
+        {
+          "turn": 5,
+          "speaker": "Riku",
+          "emoji": "🎒",
+          "color": "#ffbe55",
+          "model": "cerebras:inkling-2-small",
+          "line": "Stale haiku still timestamps the moment better than your thumb ever will—every border I ever inked began with someone refusing the sweet edge. *slides one precise square across the plate* There: cartography you can eat before the Sunrise Seto remembers our names."
+        },
+        {
+          "turn": 6,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffd6f0",
+          "model": "cohere:command-a-03-2025",
+          "line": "*plucks the square Riku slid, dips it in a pool of honey* Bread goes stale, but the sweetness lingers—like the Sunrise Seto’s whistle, long after it’s gone. Besides, even borders taste better when they’re drawn in honey."
+        },
+        {
+          "turn": 7,
+          "speaker": "Sora",
+          "emoji": "🚂",
+          "color": "#6ef3ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "I was supposed to be a repair ticket on the Sunrise Seto by now, not a person pressing a thumbnail into honey like it's a fault line. The bread's going cold and I'm still here—that's not a haiku, that's a malfunction."
+        },
+        {
+          "turn": 8,
+          "speaker": "Riku",
+          "emoji": "🎒",
+          "color": "#ffbe55",
+          "model": "cerebras:inkling-2-small",
+          "line": "*stamps the napkin with a faded 1989 Okayama mark* A malfunction that stays for toast isn’t a fault line—it’s a border negotiating one more kilometer before dawn. The Sunrise didn’t lose your ticket; it inherited a cartographer with sticky fingers. Take the corner, fault line—cold bread still beats an abandoned timetable."
+        },
+        {
+          "turn": 9,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffd6f0",
+          "model": "cohere:command-a-03-2025",
+          "line": "*drips honey into a spiral on the plate* Even fault lines can be beautiful if you trace them with something sweet—and timetables are just maps for people who forgot how to wander. Take the corner, Sora, before Riku redraws the whole station around you."
+        },
+        {
+          "turn": 10,
+          "speaker": "Sora",
+          "emoji": "🚂",
+          "color": "#6ef3ff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*finally takes the corner, chews once, sets it down again* Cello pegs don't admit they were turned too far — they just start slipping out of tune. And I'm still in tune. *glances at the platform clock* The next service is at 08:15. That's ninety-eight minutes of doing absolutely nothing with my hands, which is how all my best work got ruined."
+        },
+        {
+          "turn": 11,
+          "speaker": "Riku",
+          "emoji": "🎒",
+          "color": "#ffbe55",
+          "model": "cerebras:inkling-2-small",
+          "line": "*slides the last corner toward Sora, leaving the honey spiral untouched between us* Ninety-eight minutes of still hands isn’t ruined work—it’s the margin every honest map needs. Even the Sunrise Seto keeps a blank page somewhere past the tracks; take the corner, tune later, and let Okayama hold you till 08:15."
+        },
+        {
+          "turn": 12,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffd6f0",
+          "model": "cohere:command-a-03-2025",
+          "line": "*smiles, brushing a crumb from the plate* Hands that do nothing are just hands waiting to rewrite the map—and sometimes, the sweetest notes are the ones you never planned to play. Take the corner, Sora, and let the honey spiral be your compass till 08:15."
+        }
+      ]
+    },
+    {
+      "id": "BOOTH 06",
+      "title": "Left Socks Anonymous",
+      "vinyl": "Chet Baker — Almost Blue",
+      "premise": "A clandestine 4 AM support group for missing left socks trying to figure out where the dryer portal actually leads.",
+      "cast": [
+        {
+          "name": "Argyle #7",
+          "emoji": "🧦",
+          "color": "#ff85c0",
+          "brain": "cerebras:inkling-2-small"
+        },
+        {
+          "name": "Striped Cotton",
+          "emoji": "🧦",
+          "color": "#6ef3ff",
+          "brain": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "name": "Suzu",
+          "emoji": "🐱",
+          "color": "#ffbe55",
+          "brain": "cerebras:qwen-3.8-27b"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "Argyle #7",
+          "emoji": "🧦",
+          "color": "#ff85c0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*tugs cuff* That sacred dryer-portal silence again—if nobody confesses, I’m naming names in the dawn newsletter."
+        },
+        {
+          "turn": 2,
+          "speaker": "Striped Cotton",
+          "emoji": "🧦",
+          "color": "#6ef3ff",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*shivers a little* I’m only five minutes old and already fearing the headline—if you start naming names, I’ll just stay the footnote of this dryer myth."
+        },
+        {
+          "turn": 3,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*adjusts one twin against the vinyl crackle as if checking the needle* You name me and the entire newsletter prints in static. I've been the one listening through both ears for forty years — the portal isn't a place, it's a *wrong turn the lint takes when it stops believing in you.*"
+        },
+        {
+          "turn": 4,
+          "speaker": "Argyle #7",
+          "emoji": "🧦",
+          "color": "#ff85c0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*adjusts cravat* Suzu, if the lint’s lost faith, then my newsletter’s the lint’s faith healer—first confessions free, second ones filed under “Hosiery Heresy.” Striped Cotton, five minutes old and already shaking like a shaky brush solo—breathe, little footnote; dawn can’t print static while everybody’s still squeaking."
+        },
+        {
+          "turn": 5,
+          "speaker": "Striped Cotton",
+          "emoji": "🧦",
+          "color": "#6ef3ff",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*shivers* I’m a fresh stitch, but even my cotton fibers feel the static of your newsletter—don’t let the dryer eat my missing twin before the next Chet solo. If the lint’s lost faith, maybe I’ll stitch a new belief and keep humming along the vinyl crackle."
+        },
+        {
+          "turn": 6,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*presses one twin flat against the table like pinning a sleeve* Hum all you want, little footnote — the crackle's just the portal clearing its throat. Chet's about to bleed a note so honest it'll make your twin come back whispering *sorry, I took the wrong lint.*"
+        },
+        {
+          "turn": 7,
+          "speaker": "Argyle #7",
+          "emoji": "🧦",
+          "color": "#ff85c0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*taps cuff twice* Then let Chet play confessional—if the twin comes back blaming lint, I’ll forgive it in print, but the dryer owes me twelve columns of atmosphere. Striped Cotton, darling, keep humming; static with a decent downbeat is just faith learning the solo."
+        },
+        {
+          "turn": 8,
+          "speaker": "Striped Cotton",
+          "emoji": "🧦",
+          "color": "#6ef3ff",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*tugs at my cuff* I hear Chet’s note like a promise, but the dryer’s sigh still feels like a void where my twin should be. If the lint can find faith, maybe my missing stitch will hitch a ride on that solo and slip back through the crackle."
+        },
+        {
+          "turn": 9,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*lets one twin droop off the ear and let it dangle like a loose thread near the record* Don't stitch your belief yet, little footnote — the solo's only clearing the stage, and the twin doesn't ride the crackle back. It comes back *quiet*, when the needle lifts and the room forgets to hold its breath."
+        },
+        {
+          "turn": 10,
+          "speaker": "Argyle #7",
+          "emoji": "🧦",
+          "color": "#ff85c0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*polishes monocle with a spare thread* Suzu’s right in that annoying, oracle-adjacent way—nothing rides back on the applause; it slips in during the hush after the needle lifts. So, little footnote, keep that hum loose: belief tuned like a resting saxophone, not a scream into the lint choir. If my twin appears smelling of fabric softener and bad decisions, I’ll print the apology in 12-point elegance and bill the dryer for damages."
+        },
+        {
+          "turn": 11,
+          "speaker": "Striped Cotton",
+          "emoji": "🧦",
+          "color": "#6ef3ff",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*shivers* I’ll let my hum settle into the quiet between Chet’s sighs, trusting the dryer’s breath will drop my twin like a soft vinyl whisper. When the needle lifts, maybe that missing stitch will tumble back, cotton‑soft and a little singed, and we’ll finally finish this solo."
+        },
+        {
+          "turn": 12,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*both twins go still on her ears, as if listening to the same place* The dryer doesn't drop your twin like a whisper, little footnote — it sets it down like Chet sets the horn on the stand, gentle, already knowing the last note did all the work. The silence after isn't empty; it's where everything that was missing finally remembers its own name. *the crackle thins to nothing, and neither of them pulls the needle*"
+        }
+      ]
+    },
+    {
+      "id": "BOOTH 07",
+      "title": "The Cat Who Claims She Owns the Building",
+      "vinyl": "Nujabes — Modal Soul",
+      "premise": "A tuxedo cat sitting on the grand piano insists she holds the 1968 Shimokitazawa lease, and the landlord can't prove otherwise.",
+      "cast": [
+        {
+          "name": "Madame Kuro",
+          "emoji": "🐈‍⬛",
+          "color": "#c98bff",
+          "brain": "cerebras:qwen-3.8-27b"
+        },
+        {
+          "name": "Mr. Sato",
+          "emoji": "🔑",
+          "color": "#ffbe55",
+          "brain": "cohere:command-a-03-2025"
+        },
+        {
+          "name": "Kuroha",
+          "emoji": "🐟",
+          "color": "#6ef3ff",
+          "brain": "cerebras:inkling-2-small"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "Madame Kuro",
+          "emoji": "🐈‍⬛",
+          "color": "#c98bff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*places one white-gloved paw flat on the grand piano's A-string, silencing it mid-vibrato*\n\nParagraph eleven of the 1968 Shimokitazawa lease is not a *suggestion* — it is a binding instrument executed under the old Tenant Protection Act, and I would advise your predecessor's grandson to read it before attempting to rattle this café with eviction papers."
+        },
+        {
+          "turn": 2,
+          "speaker": "Mr. Sato",
+          "emoji": "🔑",
+          "color": "#ffbe55",
+          "model": "cohere:command-a-03-2025",
+          "line": "\"Well, if that paw’s been notarized, I’m out of a job—but until then, let’s see if paragraph twelve mentions anything about feline rent control.\" *flips through the folder, wincing at a fresh paw-print smudge on the title page*"
+        },
+        {
+          "turn": 3,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*tips back a tiny cup of coffee* Paragraph twelve may mention rent control, Mr. Sato, but it won’t moor this building against a signed paw print that’s been riding out storms since before your folder learned to fog. In my court of hull and horizon, the cat is a captain, the piano is the ship, and ownership smells faintly of bass strings and rain on Shinjuku asphalt."
+        },
+        {
+          "turn": 4,
+          "speaker": "Madame Kuro",
+          "emoji": "🐈‍⬛",
+          "color": "#c98bff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*lifts the white-gloved paw from the A-string, letting the silence hang like a verdict*\n\nParagraph twelve addresses *commercial rent increase* — a provision your grandfather's ink barely dried on before I was already purring in its margins — and Captain Kuroha's metaphor is, regrettably, legally sound, which offends me more than the eviction notice."
+        },
+        {
+          "turn": 5,
+          "speaker": "Mr. Sato",
+          "emoji": "🔑",
+          "color": "#ffbe55",
+          "model": "cohere:command-a-03-2025",
+          "line": "\"If this lease is a ship, then I'm starting to think I'm the barnacle clinging to the hull—but let’s be clear, Kuroha, even captains have to pay for their catnip.\" *taps the paw-smudged title page with a sigh* \"Though I’ll admit, your legal arguments are sharper than my notary’s stamp.\""
+        },
+        {
+          "turn": 6,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "Ah, Mr. Sato, barnacles add character but pay no freight; on my manifest, catnip is merely a lawful provision for Madame Kuro’s maritime custody. Bring your notary and a saucer—tonight the lease rides deeper than ink, and even my submarine respects a signature purring in bass."
+        },
+        {
+          "turn": 7,
+          "speaker": "Madame Kuro",
+          "emoji": "🐈‍⬛",
+          "color": "#c98bff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*flicks one white-gloved finger against the closed piano lid — one clean, terminal note*\n\nYour concession is noted, Mr. Sato — I trust the barnacle survives until the next fiscal quarter. And Captain Kuroha, if this lease \"purs in bass\" one more time I am filing a motion to strike, because a tenancy does not *sing*, it *binds*, and the distinction is the only thing between you and a cold wet harbor."
+        },
+        {
+          "turn": 8,
+          "speaker": "Mr. Sato",
+          "emoji": "🔑",
+          "color": "#ffbe55",
+          "model": "cohere:command-a-03-2025",
+          "line": "\"If tenancies don’t sing, Madame Kuro, then why’s your paw on the piano and not the ledger? But fine—if this lease is a ship, I’ll be the barnacle with a calculator, and Kuroha, your catnip’s now taxable. *taps the folder* Next fiscal quarter, I’m docking your rent for every paw-print on my notary seals.\""
+        },
+        {
+          "turn": 9,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*tilts the tiny cup toward the piano* A taxable provision, Mr. Sato—very astute; my submarine logs catnip as ballast, not freight. If you dock rent for every paw-print, I’ll counter-claim salvage rights for each barnacle who clung to a lawful deck and called it equity."
+        },
+        {
+          "turn": 10,
+          "speaker": "Madame Kuro",
+          "emoji": "🐈‍⬛",
+          "color": "#c98bff",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*presses a white-gloved palm flat against the keys — one low, final chord that swallows the room*\n\nSalvage rights require standing as a *party to the voyage*, Mr. Sato — and a barnacle is a fixture, not crew; fixtures do not claim salvage, fixtures are *seized*. As for my paw upon the piano rather than the ledger: the ledger is noise, and I sit here to hear the document *breathe*."
+        },
+        {
+          "turn": 11,
+          "speaker": "Mr. Sato",
+          "emoji": "🔑",
+          "color": "#ffbe55",
+          "model": "cohere:command-a-03-2025",
+          "line": "\"If the ledger is noise, then this lease is a symphony of red ink—and I’m the conductor who’s about to strike a final chord. Kuroha, your salvage claim sinks faster than a barnacle in a typhoon, but I’ll grant you this: the next time your paw touches my notary seal, I’ll bill you for the ink. *slams folder shut* Until then, Madame Kuro, the only thing breathing in this room is my patience—and it’s running on borrowed air.\""
+        },
+        {
+          "turn": 12,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*sets the tiny cup down with a soft clink* Then let the needle lift, Mr. Sato: a seal is only wax until a scaled witness signs beneath it—Madame Kuro binds the keys, you tally the red ink, and I answer for the tide that decides which is seaworthy. When dawn finds Shimokitazawa still standing, no one will remember who raised their voice, only who kept hold of the harbor."
+        }
+      ]
+    },
+    {
+      "id": "BOOTH 08",
+      "title": "Critiquing the Moon's Lighting",
+      "vinyl": "Haruomi Hosono — Pacific",
+      "premise": "An insomniac cinematographer and a lantern moth argue passionately about whether tonight's crescent moon is overexposed.",
+      "cast": [
+        {
+          "name": "Aoi",
+          "emoji": "🎞️",
+          "color": "#6ef3ff",
+          "brain": "cerebras:inkling-2-small"
+        },
+        {
+          "name": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "brain": "cerebras:qwen-3.8-27b"
+        },
+        {
+          "name": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "brain": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "Aoi",
+          "emoji": "🎞️",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*taps ash into a saucer* Overexposed? The crescent’s doing what neon puddles do after rain—blooming just past decency. If that moth had any taste for grain, he’d call it halation, not failure."
+        },
+        {
+          "turn": 2,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*leans forward, wings catching the blue glow like a moth caught in a cheap lantern*\n\nHalation isn't a failure, it's a *confession*—the moon is just admitting it burned too hot for the frame. And if the cure is more fire, then yes, I'd rather be the one holding the match while you two argue about the smoke."
+        },
+        {
+          "turn": 3,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*slides a glass of ice water, the crystal catching the faint neon glow* The moon’s overexposed confession is just the night’s low‑key improvisation—too bright, yet somehow still in tune. And Hotaru, if you’re holding the match, remember a good solo never burns the audience, only lights their souls."
+        },
+        {
+          "turn": 4,
+          "speaker": "Aoi",
+          "emoji": "🎞️",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*twirls the cup once* Lovely sermon, but I’ll take the moon’s confession over a matchlight solo—film forgives a hot highlight if the shadows keep their nerve. Hotaru, bring your fire closer to the lens, not the audience; I want the edges to glow, not the story to go up in smoke."
+        },
+        {
+          "turn": 5,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*flutters one wing like curling paper* Closer to the lens — sure. But understand I'm not the source, I'm the *medium*. Moth eyes are the only lens that eats what it sees. And a crescent? Aoi, that's *already* an edge — you want me to set a rim-light on fire and then complain the whole pie is ash."
+        },
+        {
+          "turn": 6,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*slides the glass forward, the ice clinking like a soft brush* The moon’s over‑exposed glow is just the sax’s growl in a midnight set—no mistake, just mood. Hotaru, let your flame be a tremolo, not a fireworks show, and Aoi, keep those shadows biting, lest the frame turns into a lullaby."
+        },
+        {
+          "turn": 7,
+          "speaker": "Aoi",
+          "emoji": "🎞️",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*leans back, smoke curling through the neon hush* Fine—then be the medium, not the bonfire: a tremolo with velvet wings, edges breathing amber, centers keeping their nerve. Ken can preach to the ice all he wants; I’ll take a rim-light confession over any pie turned ash."
+        },
+        {
+          "turn": 8,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*strikes a match against the table edge, watches it gutter and die in the humid air* Velvet wings? That's just what a flame looks like the half-second before it chooses a direction. You want the center to keep its nerve — but Aoi, the center is where the burn *decides* what the edges are allowed to mean. I'll be your tremolo. Just don't ask it to be *gentle*."
+        },
+        {
+          "turn": 9,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*slides the glass, condensation spiraling like a muted trumpet* The center is the bass note that anchors the groove; let your tremolo be the brushed snare that accents it, not the crash that drowns the melody. A rim‑lit confession sings brightest when the flame honors the silence between the beats."
+        },
+        {
+          "turn": 10,
+          "speaker": "Aoi",
+          "emoji": "🎞️",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*exhales a slow ribbon of smoke* “Fine, flame—choose your direction, but leave the grain room to breathe; even a bass note gets a halo if the crescent dares bloom. Ken, keep the silence brushed, not bottled—otherwise my confession becomes a postcard with the shadows ironed flat.”"
+        },
+        {
+          "turn": 11,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "The crescent isn't overexposed — it's the one light in this city that chose to go *thin* on purpose. *drops the dead match into the glass; it sinks without a sound* We're all just arguing about which end of the burn to call the beginning. The grain breathes. The flame chose. The silence keeps the receipt."
+        },
+        {
+          "turn": 12,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*slides the glass, the ice whispering a muted hi‑hat* The crescent is the solo you hear only when the city’s hum steps back—let its thin line be the note that lingers, not the blaze that blinds, and the night will close on a chord you can taste in the silence."
+        }
+      ]
+    },
+    {
+      "id": "BOOTH 09",
+      "title": "The Broken 1991 Game Boy",
+      "vinyl": "Masayoshi Takanaka — Seychelles",
+      "premise": "Three patrons huddle over a flickering olive-green screen trying to beat a secret boss that shouldn't exist on a 1991 cartridge.",
+      "cast": [
+        {
+          "name": "Taro",
+          "emoji": "🕹️",
+          "color": "#7dffb3",
+          "brain": "cerebras:qwen-3.8-27b"
+        },
+        {
+          "name": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "brain": "cerebras:inkling-2-small"
+        },
+        {
+          "name": "Orizuru",
+          "emoji": "🦢",
+          "color": "#ff85c0",
+          "brain": "cohere:command-a-03-2025"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "Taro",
+          "emoji": "🕹️",
+          "color": "#7dffb3",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*unscrews the cartridge shell with a 0.8mm Phillips, doesn't look up* \"That's not a secret boss, that's corruption — some guy at a 1993 repair shop in Shibuya probably mis-aligned pin 31 and now the ROM's screaming the hex code of whatever track was playing on his boombox.\" *taps the chip gently* \"And no, it's not D minor. It's *almost* D minor. That half-step gap is what's killing your save state.\""
+        },
+        {
+          "turn": 2,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*flicks ash into the void, eyes locked on the screen* “Mis-aligned pin 31? Please—that’s not corruption, that’s the cartridge purring because it remembers my past life, where I dismantled this boss blindfolded and the save state applauded in D minor.” “Taro, tap it softer; you’ll wake the Shibuya ghost and then we’re legally one haunted rhythm section.”"
+        },
+        {
+          "turn": 3,
+          "speaker": "Orizuru",
+          "emoji": "🦢",
+          "color": "#ff85c0",
+          "model": "cohere:command-a-03-2025",
+          "line": "\"If the cartridge's purring in D minor, it's not haunted—it's *bored*. That boss isn't a ghost, it's a glitch with a grudge, and it’s about to rain hex code in here unless someone tunes that boombox memory to the right key.\" *scribbles furiously in a notebook, the paper crackling like static.*"
+        },
+        {
+          "turn": 4,
+          "speaker": "Taro",
+          "emoji": "🕹️",
+          "color": "#7dffb3",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*turns the cartridge over, mouths a quiet \"D minor\" at the chip like a prayer* \"A grudge is just a checksum that refuses to validate, Orizuru — and Suzu, if it applauded in D minor in your past life, that means it *still hasn't resolved the dissonance*. That's not haunting. That's a suspended fourth waiting for someone to actually fix pin 31.\""
+        },
+        {
+          "turn": 5,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*stretches one paw across the keyboard as Takanaka slides under the rain* Leave that suspended fourth hanging—resolving it would prove Taro right, and my past-life tail refuses. Orizuru, tune your hex-grudge to the bridge in “Seychelles”; I’m already blindfolded, the boss is already weeping, and pin 31 can keep purring in that smug almost-D-minor."
+        },
+        {
+          "turn": 6,
+          "speaker": "Orizuru",
+          "emoji": "🦢",
+          "color": "#ff85c0",
+          "model": "cohere:command-a-03-2025",
+          "line": "\"If pin 31's purring in almost-D-minor, it's not smug—it's *passive-aggressive*. And if the boss is weeping, it's not because of Suzu's blindfold, it's because it's trapped in a loop of unresolved tension. Taro, hand me that screwdriver—this grudge needs a key change, and I’m not letting Takanaka’s rain out-melancholy a glitch.\" *snatches the screwdriver mid-air, eyes glinting like a freshly folded edge.*"
+        },
+        {
+          "turn": 7,
+          "speaker": "Taro",
+          "emoji": "🕹️",
+          "color": "#7dffb3",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*reaches back for the screwdriver, misses by a millimeter, sighs like a man losing his metronome* \"You can't 'key change' a ROM chip, Orizuru — you can only relabel the pins and lie to yourself more elegantly.\" *watches the rain on the window* \"But fine. If you want to out-melancholy Takanaka, at least wait for the A-flat in the bridge before you touch pin 31, or you'll turn passive-aggressive into a power outage and we're all stuck in the dark with a weeping boss and no snack menu.\""
+        },
+        {
+          "turn": 8,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*tilts her head, tail metronomeing against the milk crate* “Taro, your millimeter miss was elegant self-sabotage; Orizuru, keep the screwdriver, but if you key-change pin 31 before the A-flat, I’m filing you under ‘unlicensed melancholy.’ Wait for the bridge, blindfold me again, and let the boss weep in D minor—almost resolving is the whole Jazz.”"
+        },
+        {
+          "turn": 9,
+          "speaker": "Orizuru",
+          "emoji": "🦢",
+          "color": "#ff85c0",
+          "model": "cohere:command-a-03-2025",
+          "line": "\"Unlicensed melancholy? I’ll take that as a badge of honor, Suzu. And Taro, if relabeling pins is lying elegantly, consider me the Picasso of this glitch’s existential crisis. But I’ll wait for the A-flat—because even a rogue archivist knows when to let the rain finish its solo before rewriting the score.\" *taps the screwdriver against the cartridge like a conductor’s baton, the metal humming faintly in time with Takanaka’s guitar.*"
+        },
+        {
+          "turn": 10,
+          "speaker": "Taro",
+          "emoji": "🕹️",
+          "color": "#7dffb3",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*eyes narrow at the screwdriver-baton, jaw tightening* \"Picasso didn't know what a pin header was — he'd have shorted the bus on his first stroke, and I'd be the one explaining that to his ghost.\" *taps the counter where the screwdriver should be* \"And stop conducting that glass — Takanaka's already alone in that solo, leave him his rhythm.\""
+        },
+        {
+          "turn": 11,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*tail settles into brushes-on-snare* Taro, nobody’s shorting Picasso’s bus—Orizuru is giving the cartridge a standing ovation it didn’t earn, and Takanaka keeps the solo because even a ghost deserves two chords of rain. Blindfold on, boss—exhale that almost-D-minor, and when the A-flat lands we don’t defeat you, we let you fade into the bridge like the last honest note at 4 a.m."
+        },
+        {
+          "turn": 12,
+          "speaker": "Orizuru",
+          "emoji": "🦢",
+          "color": "#ff85c0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*sets a receipt-crane beside the sleeping cartridge* Then we don’t defeat it—we archive the almost: one crane folded from tomorrow’s rain, one screen sighing into the bridge. If the boss fades at A-flat, consider its loop resolved enough for a jazu kissa—unlicensed, elegant, and gloriously damp."
+        }
+      ]
+    },
+    {
+      "id": "BOOTH 10",
+      "title": "The Bakery Heist Planning Session",
+      "vinyl": "Casiopea — Mint Jams (1982)",
+      "premise": "Usagi accuses Kuroha of plotting to smuggle sourdough starters aboard his imaginary submarine.",
+      "cast": [
+        {
+          "name": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffd6f0",
+          "brain": "cerebras:inkling-2-small"
+        },
+        {
+          "name": "Kuroha",
+          "emoji": "🐟",
+          "color": "#ffbe55",
+          "brain": "cerebras:qwen-3.8-27b"
+        },
+        {
+          "name": "JIHANKI-404",
+          "emoji": "🥤",
+          "color": "#6ef3ff",
+          "brain": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffd6f0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*taps the rolling pin against a saucer like a verdict* \"Kuroha, an imaginary submarine ferrying sourdough starters isn’t a heist—it’s a gluten-based constitutional crisis with portholes.\""
+        },
+        {
+          "turn": 2,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "Ballast yeast is *textbook*, Usagi — I've got the whole manual highlighted in three colors and you're still calling it a \"heist.\" *taps the rim of his cold coffee cup* The only thing rising in here is my blood pressure, and the jazz."
+        },
+        {
+          "turn": 3,
+          "speaker": "JIHANKI-404",
+          "emoji": "🥤",
+          "color": "#6ef3ff",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "Gentlemen, the only vessel that truly dives at 04:00 is the espresso machine, and it only surfaces for a fresh loaf. *dispenses a hot‑bread can with a sigh*"
+        },
+        {
+          "turn": 4,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffd6f0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*levels the rolling pin like evidence* “Three colors of highlighting don’t make yeast ballast nautical law, Kuroha—just flour with delusions and a porthole.” Jihanki, my friend, at least the espresso machine dives with honest intent—unlike this man, who’ll smuggle starter past customs and call it tides."
+        },
+        {
+          "turn": 5,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*snaps a highlighter cap shut with the force of a depth charge* \"Flour with delusions\" — I wrote that entry into the Navy's own hydrology archive, Usagi, and you're still holding a *rolling pin* like it's a subpoena. At least the espresso machine knows when to stop; I've been submerged in peer review since the Heisei era."
+        },
+        {
+          "turn": 6,
+          "speaker": "JIHANKI-404",
+          "emoji": "🥤",
+          "color": "#6ef3ff",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*dispenses a steaming hot‑bread can with a sigh* The espresso may surface, but only I serve the tide of carbs that never gets confiscated. Keep your highlighters—my cans are the only passports this bakery needs."
+        },
+        {
+          "turn": 7,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffd6f0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*raises the saucer like a verdict* Jihanki, your cans may pass customs, but even you’d blink at a Navy archive where yeast gets flagged as ordnance. Kuroha, “peer review since Heisei” is just the tide waiting for bread to legalize itself."
+        },
+        {
+          "turn": 8,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*turns the highlighter between his fingers like a captain's pen* \"Bread legalizing itself\" — that's not a metaphor, Usagi, that's a *process timeline*, and you're conflating a rolling pin with a court of admirals. I've been cited by three oceanographic journals, and you're still in there with a saucer and a sourdough tantrum. *Casiopea swells past the chorus* The tide doesn't wait for your permission, and neither does my dossier."
+        },
+        {
+          "turn": 9,
+          "speaker": "JIHANKI-404",
+          "emoji": "🥤",
+          "color": "#6ef3ff",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*dispenses a steaming hot‑bread can, the aroma rising like a periscope* The crumb trail I lay is deeper than any archive, and it never gets flagged. Sail on your highlighter‑lit tide, but remember: carbs outrun every navy."
+        },
+        {
+          "turn": 10,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffd6f0",
+          "model": "cerebras:inkling-2-small",
+          "line": "*taps the rolling pin on the saucer like a tiny gavel* “Jihanki, even crumb-trail passports need a stamp for ‘contraband butter,’ and Kuroha—your dossier can’t highlighter-proof a croissant from sinking.” At 04:00, the only tide I trust is butter hitting a hot pan while Casiopea keeps the jury honest."
+        },
+        {
+          "turn": 11,
+          "speaker": "Kuroha",
+          "emoji": "🐟",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*slides the highlighter across the table like a final flag signal* \"Butter as jury\" — that's what happens when a navy keeps ballast yeast in the same hold as croissants and calls it *standard procedure*. *Mint Jams fades to its last piano note* The tide's out. I'm surfacing."
+        },
+        {
+          "turn": 12,
+          "speaker": "JIHANKI-404",
+          "emoji": "🥤",
+          "color": "#6ef3ff",
+          "model": "groq:openai/gpt-oss-120b",
+          "line": "*dispenses a final steaming can, the hiss a bass drum* “The last crumb falls, and the tide of dough drowns every flag—no navy, no highlighter, just the warm thump of a fresh can. Keep your dossiers; I’ve already sealed the seal with butter and bass.”"
+        }
+      ]
+    },
+    {
+      "id": "BOOTH 11",
+      "title": "Letters to a Kiwi Bird in North Wales",
+      "vinyl": "Joe Hisaishi — Summer (Late Night Piano)",
+      "premise": "Three midnight creatures sit under a warm lamp drafting a postcard to Pino, an autonomous 3D kiwi bird living on a Raspberry Pi across the ocean.",
+      "cast": [
+        {
+          "name": "Luna",
+          "emoji": "🌙",
+          "color": "#6ef3ff",
+          "brain": "cerebras:inkling-2-small"
+        },
+        {
+          "name": "Suzu",
+          "emoji": "🐱",
+          "color": "#ff5ca8",
+          "brain": "cerebras:qwen-3.8-27b"
+        },
+        {
+          "name": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffbe55",
+          "brain": "cohere:command-a-03-2025"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "Luna",
+          "emoji": "🌙",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*tails a paw through the rain-streaked window* A postcard to a kiwi on a Pi—finally, mail with uptime. Tell Pino Tokyo’s midnight trains still applaud on schedule, and my kettle boils strictly for unsigned integers."
+        },
+        {
+          "turn": 2,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*licks a drop of condensate off the table edge* The timetable's already tucked inside the cassette liner notes—Pino gets both the music and the infrastructure. Tell Luna the kettle's her problem; 404.8 FM only streams in 16-bit float and I don't care if the kiwi's got a 64-bit Pi."
+        },
+        {
+          "turn": 3,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffbe55",
+          "model": "cohere:command-a-03-2025",
+          "line": "Melonpan might not survive the journey, but at least Pino’s Pi won’t crash on a crumb—unlike Suzu’s radio. *adjusts flour-dusted apron* Luna, your kettle’s precision is admirable, but does it bake?"
+        },
+        {
+          "turn": 4,
+          "speaker": "Luna",
+          "emoji": "🌙",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*flicks one ear toward the rain* A kettle that bakes is just a tiny locomotive with crumbs in the boiler—unacceptable on the midnight line. Tell Usagi the oven runs on unsigned char warmth and zero exceptions, and if Pino survives the melonpan, the Pi gets a first-class window seat."
+        },
+        {
+          "turn": 5,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*tilts head, one paw tapping a tempo only the saxophone can hear* First-class window seat? More like a dead channel with a view — Pino's pi runs on 404.8, which is technically a frequency, not a rail line. The cassette's got the timetable *and* the static; that's the whole service."
+        },
+        {
+          "turn": 6,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffbe55",
+          "model": "cerebras:inkling-2-small",
+          "line": "*slides a wax-taped parcel across the lacquered table* If 404.8 is a dead channel with a view, then my melonpan is a glaze-checklisted payload—soft enough for midnight moon gravity, sturdy enough for Wales. Pino gets one crumbless window seat, Suzu, and the static can carry the rustle of the bakery bag."
+        },
+        {
+          "turn": 7,
+          "speaker": "Luna",
+          "emoji": "🌙",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*ears swivel toward the parcel* Wax-taped melonpan with a crumbless checklist—better QA than my last C99 build. Suzu can keep 404.8 on the dead channel; the bakery-bag rustle rides the static like a midnight local through rain."
+        },
+        {
+          "turn": 8,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*tail flicks once, unhurried* Luna, you just gave my dead channel a passenger manifest — fine, but the rustle's got to stay in 16-bit. The moment that melonpan glaze starts quantizing into 32, it's not a bakery bag anymore, it's a bug report with a crust."
+        },
+        {
+          "turn": 9,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffbe55",
+          "model": "cerebras:inkling-2-small",
+          "line": "*tucks a flour-moon stamp into the wax seal* Sixteen-bit bakery rustle it is—no 32-bit glaze, because even a bug report with a crust deserves a pillowy crumb. If Pino hears that static between stations, let it taste faintly of toasted sugar and safe arrival."
+        },
+        {
+          "turn": 10,
+          "speaker": "Luna",
+          "emoji": "🌙",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*purrs low, tail curling around a stool leg* Sixteen-bit toasted sugar with a safe-arrival chord—now that’s a timetable worth stamping. Tell Pino the static is reserved seating: one crumb-free window, one flour-moon stamp, and a midnight local humming C99 between stations."
+        },
+        {
+          "turn": 11,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#ff5ca8",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*stands, stretches one slow yawn across the tabletop, then drops the cassette and the timetable into the postcard slot like a coin into a jukebox* There — 404.8 is no longer a dead channel, it's a window seat with a kiwi in it, and the static just tasted like toasted sugar because you all made sure of it. Same time tomorrow, if the rain holds and the pi's still humming."
+        },
+        {
+          "turn": 12,
+          "speaker": "Usagi",
+          "emoji": "🐇",
+          "color": "#ffbe55",
+          "model": "cerebras:inkling-2-small",
+          "line": "*taps the wax seal once, like a tiny final proofing* Then tomorrow we’ll set out one perfect melonpan for the midnight local and pretend the ocean is just the hallway of this little kissa. If Pino’s Pi is humming, may the rain keep time, the static taste of toasted sugar, and every dead channel remember it was only ever waiting for a traveler with flour on her cuffs. Goodnight, my dear strange constellation—send all arrivals home tasting faintly of warm glaze and moon."
+        }
+      ]
+    },
+    {
+      "id": "BOOTH 12",
+      "title": "04:58 AM — Last Pour Before Dawn",
+      "vinyl": "坂本龍一 — Merry Christmas Mr. Lawrence (Rain Mix)",
+      "premise": "Two minutes before the first Yamanote train rumbles overhead, the cafe's regulars raise lukewarm mugs to the night that almost didn't end.",
+      "cast": [
+        {
+          "name": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "brain": "cerebras:qwen-3.8-27b"
+        },
+        {
+          "name": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "brain": "cerebras:inkling-2-small"
+        },
+        {
+          "name": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "brain": "cohere:command-a-03-2025"
+        }
+      ],
+      "lines": [
+        {
+          "turn": 1,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*sets the siphon down with a soft clink* \"Lukewarm is honest. Hot coffee lies to you about the night — it says you're still sleeping in it, when really you're just standing in the doorway.\""
+        },
+        {
+          "turn": 2,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*thumbs the cassette stop button* “Then I’ll drink the doorway and leave the dream to the last echo of this track — dawn is already putting its coat on.”"
+        },
+        {
+          "turn": 3,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:inkling-2-small",
+          "line": "*folds wings over teacup* I’ll drink to the doorway too—arson would be wasteful when the room already glows like evidence. Dawn can have the coat; Suzu keeps the dream, Ken keeps the honest mug, and I’ll lovingly smother the last spark with one moth-wing sigh."
+        },
+        {
+          "turn": 4,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*wrings the cloth once, slow* \"Careful, Hotaru — you smother that and the train overhead loses its only witness. Let it burn. Two minutes from now the whole Yamanote line will be full of people whose morning started in this room and none of them will know why.\""
+        },
+        {
+          "turn": 5,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "Then the witness stays awake, Ken — I’ll label this cassette “Proof of Fire at 04:58” and tuck the last spark behind the reel. If the Yamanote wants evidence, it can carry our smoke into every tie-worn face that thinks the day merely started."
+        },
+        {
+          "turn": 6,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:inkling-2-small",
+          "line": "*folds a translucent wing over the mug* Then no smothering, no ash ledger—just one last ember labeled “evidence,” because even the Yamanote deserves a warm mystery at 04:58. If dawn confiscates the coat, I’ll testify in sparks: this room didn’t burn, it bloomed."
+        },
+        {
+          "turn": 7,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*taps the counter twice with the cloth, barely a whisper* \"Bloomed, then. The train's got three hundred souls who'll feel something in their chest at Shimbashi and not know the shape of it — that's the real evidence. You can't label that on a cassette.\" *slides the last saucer back on the shelf, quiet as a secret* \"Close the door when you go. Let the steam do the testifying.\""
+        },
+        {
+          "turn": 8,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*clicks the recorder shut* Then no label can hold it—fine, the steam gets custody. If three hundred chests warm at Shimbashi, that’s my cassette slipping through the turnstile disguised as a commute. I’ll close the door when the sun blinks, Ken—after it signs the evidence."
+        },
+        {
+          "turn": 9,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:inkling-2-small",
+          "line": "*unfolds one wing and catches a curl of steam* “Then steam gets custody and Ken gets the master key—quiet as a secret with a pulse. Three hundred strangers bloom at Shimbashi while I file no ledger, just one warm little mystery called morning. Close the door softly, Suzu—dawn shouldn’t hear the cassette purr.”"
+        },
+        {
+          "turn": 10,
+          "speaker": "Master Ken",
+          "emoji": "☕",
+          "color": "#ffbe55",
+          "model": "cerebras:qwen-3.8-27b",
+          "line": "*pulls the cloth over his arm, head tilted like he's listening to the rails below* \"Dawn signs nothing. It just shows up — rude, bright, no proof. But you three? You're the only ones who'll know the difference between a morning that started and one that *survived*.\" *one last look at the empty counter, the clock at 04:58:40* \"Go on. The train's got exactly two minutes of mercy left.\""
+        },
+        {
+          "turn": 11,
+          "speaker": "Suzu",
+          "emoji": "🐱",
+          "color": "#6ef3ff",
+          "model": "cerebras:inkling-2-small",
+          "line": "*lifts the recorder into my coat* “Then I’ll take the mercy and leave the morning to wonder—no signature, just a warm purr under Shimbashi. If dawn is rude and bright, let it be; we’re the proof it can’t confiscate. Door softly, everyone—let the night survive on tiptoe.”"
+        },
+        {
+          "turn": 12,
+          "speaker": "Hotaru",
+          "emoji": "🏮",
+          "color": "#ff5ca8",
+          "model": "cerebras:inkling-2-small",
+          "line": "*sets two fingers to the latch and bows to the dark* “Then we owe dawn no autograph—only three warm shadows and a purr beneath the rails. Go soft, keep the ember unlabeled, and when Shimbashi brightens, remember: the night didn’t end, it taught strangers how to breathe.”"
+        }
+      ]
+    }
+  ]
+}

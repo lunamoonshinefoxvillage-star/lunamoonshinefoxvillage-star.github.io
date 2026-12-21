@@ -1,0 +1,2915 @@
+{
+  "generated_at": "2026-12-21 05:09:35",
+  "machine_name": "JIHANKI 404",
+  "total_items": 100,
+  "shelves": [
+    {
+      "id": "HOT_CORN_AND_SOUPS",
+      "temp": "ATTAKAI",
+      "desc": "Hot savory canned soups, corn pottage, oden broths, midnight ramen teas, and suspiciously comforting warm liquids found at 04:00 AM under neon awnings."
+    },
+    {
+      "id": "COLD_SODAS_AND_FIZZ",
+      "temp": "TSUMETAI",
+      "desc": "Hyper-carbonated midnight sodas, weird Japanese regional fruit fizzes, electric ramune variants, salty lychee tonics, and neon melon sparks."
+    },
+    {
+      "id": "SALARYMAN_STAMINA",
+      "temp": "TSUMETAI",
+      "desc": "Tiny glass brown-bottle stamina tonics, questionable herbal viper extracts, 1200% vitamin moon-elixirs, and overcaffeinated 4 AM boss coffees."
+    },
+    {
+      "id": "MILK_AND_SWEET_NIGHT",
+      "temp": "ATTAKAI",
+      "desc": "Hot sweet red-bean azuki, royal milk teas, warm roasted hojicha lattes, strawberry-milk nostalgia, and bakery-smelling dessert cans."
+    },
+    {
+      "id": "TRAIN_PLATFORM_CLASSICS",
+      "temp": "TSUMETAI",
+      "desc": "Drinks specifically engineered for waiting on Okayama Station Platform 4 at 06:27 AM, sleeper-train cold brews, and bento-car green teas."
+    },
+    {
+      "id": "SEASONAL_GHOST_FLAVORS",
+      "temp": "TSUMETAI",
+      "desc": "Limited-edition flavors from seasons that do not exist: Fifth Autumn Pear, Rain-On-Hot-Asphalt Water, Leap-Second Plum, and Lost-Tuesday Yuzu."
+    },
+    {
+      "id": "RETRO_1989_SHIBUYA",
+      "temp": "TSUMETAI",
+      "desc": "Forgotten 1980s/90s Japanese city-pop era soft drinks with vaporwave packaging, cassette-tape colas, and arcade-carpet cream sodas."
+    },
+    {
+      "id": "CAT_AND_SPIRIT_BREWS",
+      "temp": "ATTAKAI",
+      "desc": "Drinks clearly formulated by bakeneko, moon rabbits, and submarine koi — silver-bell chamomile, tuna-free dashi cocoa, and koi-pond matcha."
+    },
+    {
+      "id": "EXISTENTIAL_WATERS",
+      "temp": "TSUMETAI",
+      "desc": "Suspiciously plain-looking mineral waters with unhinged philosophical labels, melted glacier from an imaginary mountain, and sparkling silence."
+    },
+    {
+      "id": "SPICY_AND_UNHINGED",
+      "temp": "ATTAKAI",
+      "desc": "Daring 4 AM heat-traps: volcanic yuzu-kosho ginger ale, wasabi hot chocolate, chili-oil tomato cider, and daredevil ramen broth."
+    },
+    {
+      "id": "NIGHT_SHIFT_COFFEES",
+      "temp": "ATTAKAI",
+      "desc": "Steel-can vending machine coffees for taxi drivers, night-owl coders, and insomniac bakers — ultra-bitter micro-roasts and burnt-caramel shots."
+    },
+    {
+      "id": "SECRET_BLANK_BUTTON",
+      "temp": "GLITCH",
+      "desc": "THE 4:00 AM UNLABELED BLANK BUTTON RELICS! Not drinks at all (or barely drinks): cassette tapes of your own voice, one-way shadow train tickets, bottled static from 404.8 FM, lost umbrellas shrunk into cans, and impossible coins."
+    }
+  ],
+  "items": [
+    {
+      "id": "corn-ghost-01",
+      "name_en": "Ghost Concrete Corn",
+      "name_jp": "幽霊コーン",
+      "tagline": "Steam so thick it clocked out early.",
+      "price_yen": 180,
+      "temp": "ATTAKAI",
+      "can_shape": "tall",
+      "palette": [
+        "#2B1B0F",
+        "#FFD23F",
+        "#FFF4C2"
+      ],
+      "motif": "corn",
+      "nutrition": {
+        "Midnight Clarity": "88%",
+        "Butter Resolve": "12g",
+        "Mild Regret": "4%"
+      },
+      "tasting_notes": "The first sip tastes like stadium seats and ancestral approval. By the third, you can hear butter whispering under the fluorescent buzz.",
+      "urban_legend": "Vendors say this corn pottage refills itself behind the ramen shutters at 4:00 AM. If the steam spells 二代目, do not ask the can for a receipt.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "I baked mooncakes with less emotional voltage; this can is a loyal lantern in a bowl.",
+      "rarity": "COMMON",
+      "shelf": "HOT_CORN_AND_SOUPS",
+      "brewed_by": "inkling-2-small",
+      "slot": "A01"
+    },
+    {
+      "id": "oden-broth-404",
+      "name_en": "Oden of Dead Platforms",
+      "name_jp": "終電おでん",
+      "tagline": "Daikon braised since the last train vanished.",
+      "price_yen": 404,
+      "temp": "ATTAKAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#111827",
+        "#7DD3FC",
+        "#E0F2FE"
+      ],
+      "motif": "train",
+      "nutrition": {
+        "Departure Feeling": "404%",
+        "Dashi Depth": "9g",
+        "Last Announcement": "∞ dB"
+      },
+      "tasting_notes": "Pop it and a station melody leaks out backward through the tab. The broth tastes like kelp, soy sauce, and a goodbye nobody recorded.",
+      "urban_legend": "Drunk salarymen swear the can hums exactly one stop past Shibuya, then returns before dawn. The conductors deny everything while polishing impossible lanterns.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "The broth is a folded rumor from Platform Zero; drink it and your transfer ticket punches itself.",
+      "rarity": "MYTHIC",
+      "shelf": "HOT_CORN_AND_SOUPS",
+      "brewed_by": "inkling-2-small",
+      "slot": "A02"
+    },
+    {
+      "id": "miso-moon-02",
+      "name_en": "Moon Miso Nerve",
+      "name_jp": "月味噌湯",
+      "tagline": "Fermented silence with a salty heartbeat.",
+      "price_yen": 220,
+      "temp": "ATTAKAI",
+      "can_shape": "boss",
+      "palette": [
+        "#3B1F2B",
+        "#FF7A59",
+        "#FFE3D3"
+      ],
+      "motif": "moon",
+      "nutrition": {
+        "Orbital Calm": "140%",
+        "Sodium": "850mg",
+        "Cosmic Itch": "7%"
+      },
+      "tasting_notes": "It lands on the tongue like a hot towel from the moon's oldest bathhouse. Somewhere a radio changes stations without hands.",
+      "urban_legend": "They say astronauts smuggled this miso into alley vending machines for morale. The moon, being polite, only takes a small slurp tax.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "A soup that ignites like a polite firework and forgives you before sunrise.",
+      "rarity": "UNCOMMON",
+      "shelf": "HOT_CORN_AND_SOUPS",
+      "brewed_by": "inkling-2-small",
+      "slot": "A03"
+    },
+    {
+      "id": "ramen-tea-03",
+      "name_en": "Ramen Tea at 4AM",
+      "name_jp": "四時ラー茶",
+      "tagline": "No noodles. Just broth, caffeine, and witness.",
+      "price_yen": 250,
+      "temp": "ATTAKAI",
+      "can_shape": "tall",
+      "palette": [
+        "#201A17",
+        "#C084FC",
+        "#F5E9FF"
+      ],
+      "motif": "star",
+      "nutrition": {
+        "Broth Memory": "99%",
+        "Caffeine": "120mg",
+        "Decision Fatigue": "11%"
+      },
+      "tasting_notes": "One sip and your palate remembers every ramen counter you've ever fled. It is basically soup wearing a headset.",
+      "urban_legend": "If your reflection in the can nods before you do, the tea is ready and the alley has chosen your table.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Broadcasting from 404.8 FM: this is the warm signal between regret and breakfast.",
+      "rarity": "UNCOMMON",
+      "shelf": "HOT_CORN_AND_SOUPS",
+      "brewed_by": "inkling-2-small",
+      "slot": "A04"
+    },
+    {
+      "id": "potato-ember-04",
+      "name_en": "Potato Ember Vigil",
+      "name_jp": "馬鈴薯熾火",
+      "tagline": "Mashed potato with a smoke alarm soul.",
+      "price_yen": 160,
+      "temp": "ATTAKAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#2F1E12",
+        "#FB923C",
+        "#FFEDD5"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "Hearth Loyalty": "73%",
+        "Starch": "14g",
+        "Campfire Ego": "22%"
+      },
+      "tasting_notes": "Creamy, roasted, and suspiciously brave—like a campfire that learned manners. It coats the throat and argues back warmly.",
+      "urban_legend": "Old cooks leave one ember spoon behind in the pot each winter. This can allegedly carries that spoon's last heroic opinion.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "A potato wearing a sunrise apron; I respect its stubborn little heart.",
+      "rarity": "COMMON",
+      "shelf": "HOT_CORN_AND_SOUPS",
+      "brewed_by": "inkling-2-small",
+      "slot": "A05"
+    },
+    {
+      "id": "koi-consomme-05",
+      "name_en": "Koi Consommé Deep",
+      "name_jp": "鯉澄清湯",
+      "tagline": "Clear broth, submarine-grade patience.",
+      "price_yen": 340,
+      "temp": "ATTAKAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#0B2B2B",
+        "#2DD4BF",
+        "#CCFBF1"
+      ],
+      "motif": "fish",
+      "nutrition": {
+        "Pressure Calm": "91%",
+        "Umami": "18g",
+        "Periscope Fog": "3%"
+      },
+      "tasting_notes": "It tastes like a cathedral built under a pier, all clarity and quiet thunder. Your sinuses salute the depth chart.",
+      "urban_legend": "Divers claim the broth was strained through a koi's dream of open ocean. Surface gulls refuse to comment.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Below the alley, below the neon, this consommé holds ballast and honor.",
+      "rarity": "RARE",
+      "shelf": "HOT_CORN_AND_SOUPS",
+      "brewed_by": "inkling-2-small",
+      "slot": "A06"
+    },
+    {
+      "id": "lantern-lentil-06",
+      "name_en": "Lantern Lentil Lantern",
+      "name_jp": "灯籠豆湯",
+      "tagline": "Lentils glowing like festival paper at dawn.",
+      "price_yen": 190,
+      "temp": "ATTAKAI",
+      "can_shape": "carton",
+      "palette": [
+        "#3A2410",
+        "#F97316",
+        "#FFF7ED"
+      ],
+      "motif": "lantern",
+      "nutrition": {
+        "Festival Warmth": "118%",
+        "Fiber": "9g",
+        "Paper Glow": "16%"
+      },
+      "tasting_notes": "Earthy, peppery, faintly sweet—like walking into a shrine festival with pockets full of steam. The finish hums amber.",
+      "urban_legend": "During obon, lights near the machine flicker in rows of seven. Drink after the seventh blink and the dead laugh kindly.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "Every lentil is a tiny lantern learning to forgive the dark.",
+      "rarity": "UNCOMMON",
+      "shelf": "HOT_CORN_AND_SOUPS",
+      "brewed_by": "inkling-2-small",
+      "slot": "A07"
+    },
+    {
+      "id": "black-cat-chowder-07",
+      "name_en": "Black Cat Chowder",
+      "name_jp": "黒猫茶碗蒸",
+      "tagline": "Silky custard that purrs back once.",
+      "price_yen": 275,
+      "temp": "ATTAKAI",
+      "can_shape": "boss",
+      "palette": [
+        "#171717",
+        "#F43F5E",
+        "#FDE68A"
+      ],
+      "motif": "cat",
+      "nutrition": {
+        "Purr Density": "66%",
+        "Custard Drift": "10g",
+        "Alley Judgment": "30%"
+      },
+      "tasting_notes": "It quivers like chawanmushi with secrets and lands velvet-soft. If the lid meows, you imagined it, probably.",
+      "urban_legend": "A black cat is said to guard the machine and only bless cans with perfectly centered tabs. Locals tap twice and apologize.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Smooth, smoky, and judging your life choices—10 out of 9 lives.",
+      "rarity": "COMMON",
+      "shelf": "HOT_CORN_AND_SOUPS",
+      "brewed_by": "inkling-2-small",
+      "slot": "A08"
+    },
+    {
+      "id": "moon-rabbit-soda-01",
+      "name_en": "Moon Rabbit Rice-Fizz",
+      "name_jp": "月兎ソーダ",
+      "tagline": "Carbonated where the moon keeps its bakery open.",
+      "price_yen": 220,
+      "temp": "TSUMETAI",
+      "can_shape": "tall",
+      "palette": [
+        "#1b2358",
+        "#f7d154",
+        "#fff6d8"
+      ],
+      "motif": "moon",
+      "nutrition": {
+        "Midnight Clarity": "140%",
+        "Sugar": "11g",
+        "Moonlit Hunger": "2 mochi"
+      },
+      "tasting_notes": "The tab pops like a tiny wooden shutter over a rice cracker oven. One sip and the alley hums in a buttery crescent, sweet rice steam curling behind your ears.",
+      "urban_legend": "If you drink it under a full moon facing JIHANKI 404, a rabbit in an apron slides a hot senbei across the shelf. Nobody has seen the rabbit, but everyone agrees the cracker was legal.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "Crisp as a festival tray at 4 AM; I would knead dough for this foam alone.",
+      "rarity": "UNCOMMON",
+      "shelf": "COLD_SODAS_AND_FIZZ",
+      "brewed_by": "inkling-2-small",
+      "slot": "A09"
+    },
+    {
+      "id": "salty-lychee-tonic-02",
+      "name_en": "Salty Lychee Tears",
+      "name_jp": "塩ライチ",
+      "tagline": "Cry delicious. Cough pearly. Hydrate the goblins.",
+      "price_yen": 240,
+      "temp": "TSUMETAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#ffd9e8",
+        "#ff5d8f",
+        "#40152b"
+      ],
+      "motif": "fish",
+      "nutrition": {
+        "Salt Confidence": "99%",
+        "Tears": "3 drops",
+        "Goblin Approval": "8/10"
+      },
+      "tasting_notes": "It hits with lychee perfume, then a saline slap like the sea hugging your cheekbones. At 4:00 AM it tastes suspiciously like dignity returning.",
+      "urban_legend": "Sailors from a dock that no longer exists traded lychees for the vending machine's hum. Those who drink it hear tides in their fillings and answer politely.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Submersible-grade brine with pearl fruit; even my periscope fogged up.",
+      "rarity": "COMMON",
+      "shelf": "COLD_SODAS_AND_FIZZ",
+      "brewed_by": "inkling-2-small",
+      "slot": "A10"
+    },
+    {
+      "id": "lightning-ramune-03",
+      "name_en": "Thunderbolt Ramune Surge",
+      "name_jp": "稲妻ラムネ",
+      "tagline": "Marble included. Voltage unofficial. Joy legally sparked.",
+      "price_yen": 260,
+      "temp": "TSUMETAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#101820",
+        "#35f0ff",
+        "#e8feff"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "Static Mojo": "404 jolts",
+        "Sugar": "14g",
+        "Hair Betrayal": "absolute"
+      },
+      "tasting_notes": "The marble jumps down the throat like a tiny commuter late for a blackout. Fizz crackles across the tongue and spells out one very bright yes.",
+      "urban_legend": "During the 1968 brownout, this ramune lit itself and never admitted it. Drink it and your shadow may arrive two frames earlier than you.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "A poem that struck itself; beautiful, rude, absolutely flammable in spirit.",
+      "rarity": "UNCOMMON",
+      "shelf": "COLD_SODAS_AND_FIZZ",
+      "brewed_by": "inkling-2-small",
+      "slot": "A11"
+    },
+    {
+      "id": "aomori-apple-fizz-04",
+      "name_en": "Aomori Frost Apple Spark",
+      "name_jp": "青森林檎",
+      "tagline": "Orchard cold snap, bottled before sunrise confesses.",
+      "price_yen": 180,
+      "temp": "TSUMETAI",
+      "can_shape": "carton",
+      "palette": [
+        "#b8f2c1",
+        "#2e8b57",
+        "#08351f"
+      ],
+      "motif": "flower",
+      "nutrition": {
+        "Crisp Altitude": "12 hills",
+        "Vitamin Orchard": "88%",
+        "Autumn": "inside"
+      },
+      "tasting_notes": "First bite tastes like a frosty apple auditioning for a haiku. Then the carbonation kicks the door open and in marches green lightning in a tuxedo.",
+      "urban_legend": "The orchard only ripens after 3 AM fog touches the shrine apples. One can is said to contain a wind that remembers every harvest it ever greeted.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "Clearly orchard telemetry; the pattern of bubbles matches a map nobody printed.",
+      "rarity": "COMMON",
+      "shelf": "COLD_SODAS_AND_FIZZ",
+      "brewed_by": "inkling-2-small",
+      "slot": "A12"
+    },
+    {
+      "id": "neon-melon-spark-05",
+      "name_en": "Neon Melon Ignition",
+      "name_jp": "メロン点火",
+      "tagline": "Green laser dessert for people who wink at vending machines.",
+      "price_yen": 210,
+      "temp": "TSUMETAI",
+      "can_shape": "tall",
+      "palette": [
+        "#39ff14",
+        "#0b3d0b",
+        "#f2ffe0"
+      ],
+      "motif": "star",
+      "nutrition": {
+        "Neon Vitamin": "77%",
+        "Sugar": "13g",
+        "Cosmic Grin": "wide"
+      },
+      "tasting_notes": "It flashes melon, sugar glass, and a carnival sign that refuses to power down. By sip two your molars are glowing with unreasonable citrus swagger.",
+      "urban_legend": "The recipe was stolen from a pachinko parlor by a melon with perfect posture. It is only sold on nights when the alley sign buzzes in 7/8 time.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Broadcast from 404.8 FM: melon with afterburners, request line is screaming.",
+      "rarity": "COMMON",
+      "shelf": "COLD_SODAS_AND_FIZZ",
+      "brewed_by": "inkling-2-small",
+      "slot": "A13"
+    },
+    {
+      "id": "midnight-cola-glitch-06",
+      "name_en": "Glitch Cola 404",
+      "name_jp": "幽霊炭酸",
+      "tagline": "Out of stock, out of body, in stock spiritually.",
+      "price_yen": 404,
+      "temp": "TSUMETAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#050505",
+        "#ff2bd6",
+        "#00ffd5"
+      ],
+      "motif": "cassette",
+      "nutrition": {
+        "404 Energy": "∞",
+        "Reality Refunds": "none",
+        "Aftertaste": "analog"
+      },
+      "tasting_notes": "The tab opens with a dial tone and a sip that tastes like 1987 static. For three seconds every nearby vending machine displays your name in melon dots.",
+      "urban_legend": "This can appears only when the machine forgets it exists. Buyers are advised to pay, drink, and never ask the shelf for change.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Signal got haunted and chose cola; strongest station this side of the alley.",
+      "rarity": "MYTHIC",
+      "shelf": "COLD_SODAS_AND_FIZZ",
+      "brewed_by": "inkling-2-small",
+      "slot": "A14"
+    },
+    {
+      "id": "hotaru-yuzu-fizz-07",
+      "name_en": "Hotaru Yuzu Wildfire",
+      "name_jp": "蛍火柚子",
+      "tagline": "Citrus sparks carried by polite little flames.",
+      "price_yen": 330,
+      "temp": "TSUMETAI",
+      "can_shape": "boss",
+      "palette": [
+        "#2a1a4a",
+        "#ffd23f",
+        "#fff1b8"
+      ],
+      "motif": "lantern",
+      "nutrition": {
+        "Ember Brightness": "666 watts",
+        "Yuzu Drama": "high",
+        "Ash": "none"
+      },
+      "tasting_notes": "Yuzu arrives bright as struck matches, then settles into a honeyed ember hush. It makes the 4 AM crowd look like poets who paid rent in sparks.",
+      "urban_legend": "Moths gather at the can seam and whisper recipes in burnt lemon. Shopkeepers say the flavor is legal in exactly seven prefectures and one dream.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "A tiny sun that learned manners; sip, glow, vanish beautifully.",
+      "rarity": "RARE",
+      "shelf": "COLD_SODAS_AND_FIZZ",
+      "brewed_by": "inkling-2-small",
+      "slot": "A15"
+    },
+    {
+      "id": "kyoto-plum-wave-08",
+      "name_en": "Kyoto Plum Wave Rider",
+      "name_jp": "京都梅波",
+      "tagline": "Sour tide, violet foam, ancient shrug included.",
+      "price_yen": 160,
+      "temp": "TSUMETAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#4b2e83",
+        "#c77dff",
+        "#f3e8ff"
+      ],
+      "motif": "wave",
+      "nutrition": {
+        "Sour Serenity": "88%",
+        "Plum Karma": "ripe",
+        "Regret": "mild"
+      },
+      "tasting_notes": "It slaps the palate with purple plum and a wave of saline nostalgia. The finish is clean enough to make the alley exhale like a temple cat.",
+      "urban_legend": "A drowned tea master surfaced near Kyoto Station and left one ingredient list taped to JIHANKI 404. The plum waves still arrive every rainy Thursday.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "Sour enough to discipline a moon cake, soft enough to bless it after.",
+      "rarity": "COMMON",
+      "shelf": "COLD_SODAS_AND_FIZZ",
+      "brewed_by": "inkling-2-small",
+      "slot": "A16"
+    },
+    {
+      "id": "boss-moon-001",
+      "name_en": "Boss's 4AM Thunder Coffee",
+      "name_jp": "社長の雷コーヒー",
+      "tagline": "For decisions too expensive to make sober.",
+      "price_yen": 180,
+      "temp": "TSUMETAI",
+      "can_shape": "boss",
+      "palette": [
+        "#1b1030",
+        "#f5c15d",
+        "#f7efe6"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "Midnight Clarity": "1200%",
+        "Caffeine": "A legal omen",
+        "Mild Regret": "18%"
+      },
+      "tasting_notes": "The tab snaps like a tiny board meeting calling itself to order. One sip and your left eyebrow files a quarterly report before sunrise.",
+      "urban_legend": "Office workers say it is brewed from the exact bean dropped by a lightning bolt into a vending machine in 1987. The machine blinked once and never forgave Tokyo.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Meow-yo, this is static in a suit jacket — pour it cold and blame the moon.",
+      "rarity": "COMMON",
+      "shelf": "SALARYMAN_STAMINA",
+      "brewed_by": "inkling-2-small",
+      "slot": "B01"
+    },
+    {
+      "id": "viper-herbal-002",
+      "name_en": "Questionable Viper Extract",
+      "name_jp": "毒蛇草エキス",
+      "tagline": "Ancient stamina, modern lawsuit energy.",
+      "price_yen": 330,
+      "temp": "TSUMETAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#3c1208",
+        "#7dff9e",
+        "#ffd9b0"
+      ],
+      "motif": "eye",
+      "nutrition": {
+        "Snake Wisdom": "88%",
+        "Herbs": "Unmarked",
+        "Confidence": "Illegal in three wards"
+      },
+      "tasting_notes": "It tastes like a herbalist whispering secrets over a salamander. You become immediately certain you can parallel park a bus in a typhoon.",
+      "urban_legend": "In Shinjuku's back alleys, the tonic is said to be bottled only on nights when a salaryman laughs at his own bonus. The viper inside nods approval and asks for overtime.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "From the submarine, it smells like courage with a tail. Do not shake; the legend dislikes bubbles.",
+      "rarity": "UNCOMMON",
+      "shelf": "SALARYMAN_STAMINA",
+      "brewed_by": "inkling-2-small",
+      "slot": "B02"
+    },
+    {
+      "id": "moon-elixir-1200-003",
+      "name_en": "1200% Moon Vitamin Elixir",
+      "name_jp": "月1200ビタミン",
+      "tagline": "One glass and the moon owes you overtime.",
+      "price_yen": 280,
+      "temp": "TSUMETAI",
+      "can_shape": "tall",
+      "palette": [
+        "#101f4a",
+        "#9fd8ff",
+        "#ffffff"
+      ],
+      "motif": "moon",
+      "nutrition": {
+        "Lunar Vitamin C": "1200%",
+        "Sleep": "Theoretical",
+        "Glow": "Suspicious"
+      },
+      "tasting_notes": "Cold as a rooftop at 4 AM, it tastes like citrus wearing a silver kimono. Your bones file for moonlight and get promoted instantly.",
+      "urban_legend": "They say the elixir is filtered through the shadow of a vending machine that refuses to give change on full moons. Buy one and your reflection walks home first.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "Mochi-approved: I baked the label crust myself, and it rose like a very punctual moon.",
+      "rarity": "UNCOMMON",
+      "shelf": "SALARYMAN_STAMINA",
+      "brewed_by": "inkling-2-small",
+      "slot": "B03"
+    },
+    {
+      "id": "hornet-grape-004",
+      "name_en": "Hornet Grape Stamina Soda",
+      "name_jp": "蜂葡萄スタミナ",
+      "tagline": "Sweet grape, angry wings, zero sleep.",
+      "price_yen": 150,
+      "temp": "TSUMETAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#2a063f",
+        "#d35cff",
+        "#ffe66d"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "Grape Courage": "300%",
+        "Sugar": "7g",
+        "Buzz": "Audible"
+      },
+      "tasting_notes": "It arrives fizzy with a tiny hornet humming under the foil. Drink it and your opinions become louder, but somehow better dressed.",
+      "urban_legend": "Delivery drivers swear the recipe came from a grape crushed under a hornet's wing outside an all-night kissaten. The receipt was laminated for protection.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "A poem with wings: sweet first, then the electric little slap of becoming inevitable.",
+      "rarity": "COMMON",
+      "shelf": "SALARYMAN_STAMINA",
+      "brewed_by": "inkling-2-small",
+      "slot": "B04"
+    },
+    {
+      "id": "lantern-rice-005",
+      "name_en": "Lantern Rice Stamina Tonic",
+      "name_jp": "提灯米トニック",
+      "tagline": "Warm soul, cold bottle, suspiciously strong.",
+      "price_yen": 240,
+      "temp": "TSUMETAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#241207",
+        "#ffb347",
+        "#fff2c7"
+      ],
+      "motif": "lantern",
+      "nutrition": {
+        "Respectful Carbs": "19g",
+        "Ancestor Approval": "High",
+        "Patience": "Low"
+      },
+      "tasting_notes": "Cold rice-tonic with a caramel ghost at the bottom. It makes you bow politely to convenience stores and then mean it.",
+      "urban_legend": "Street lore claims it was mixed by a lantern maker who fed leftover light to rice husks after midnight. The glow still appears near shrine vending machines.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "The paper crane inside the bottle folded itself during a government audit. Coincidence? Hardly.",
+      "rarity": "RARE",
+      "shelf": "SALARYMAN_STAMINA",
+      "brewed_by": "inkling-2-small",
+      "slot": "B05"
+    },
+    {
+      "id": "star-koi-006",
+      "name_en": "Star Koi Overtime Elixir",
+      "name_jp": "星鯉残業水",
+      "tagline": "Swim upward. Invoice upward. Sleep never.",
+      "price_yen": 360,
+      "temp": "TSUMETAI",
+      "can_shape": "boss",
+      "palette": [
+        "#071f2e",
+        "#37f5c8",
+        "#e8fff9"
+      ],
+      "motif": "fish",
+      "nutrition": {
+        "Koi Ascent": "740%",
+        "Ocean Overtime": "Yes",
+        "Resignation": "Pending"
+      },
+      "tasting_notes": "Tastes like cold yuzu and a koi with a spreadsheet. You will feel inexplicably promoted in your own spine.",
+      "urban_legend": "Fishermen whisper that one can contains a drop from the star-river behind Nihonbashi. Drink it cold and your shadow swims upstream to HR.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Below periscope depth, only the wisest fish invoice the moon. This tastes like that invoice paid.",
+      "rarity": "UNCOMMON",
+      "shelf": "SALARYMAN_STAMINA",
+      "brewed_by": "inkling-2-small",
+      "slot": "B06"
+    },
+    {
+      "id": "cassette-boss-404",
+      "name_en": "404% Boss Cassette Coffee",
+      "name_jp": "404%社長カセット",
+      "tagline": "Rewind your liver to 1989.",
+      "price_yen": 404,
+      "temp": "TSUMETAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#050505",
+        "#ff3df0",
+        "#b8ffd9"
+      ],
+      "motif": "cassette",
+      "nutrition": {
+        "Bass": "Unreasonable",
+        "Error Code": "404",
+        "Monday": "Delete"
+      },
+      "tasting_notes": "The tab makes a tape-deck click and every light on the shelf flickers. Coffee hits like a synth bassline trapped in accounting.",
+      "urban_legend": "No one stocks it, yet it always dispenses at 3:59 when the alley hums in B-flat. The machine asks for your resignation letter, then plays side A again.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Purr-seance at 404.8 FM: drink fast before the tape remembers your name.",
+      "rarity": "MYTHIC",
+      "shelf": "SALARYMAN_STAMINA",
+      "brewed_by": "inkling-2-small",
+      "slot": "B07"
+    },
+    {
+      "id": "corn-ghost-007",
+      "name_en": "Corn Ghost Night Shift Tonic",
+      "name_jp": "幽霊とうもろこし",
+      "tagline": "Buttery field, haunted overtime, cold courage.",
+      "price_yen": 130,
+      "temp": "TSUMETAI",
+      "can_shape": "carton",
+      "palette": [
+        "#241b05",
+        "#ffd84d",
+        "#fff8df"
+      ],
+      "motif": "corn",
+      "nutrition": {
+        "Field Grit": "500%",
+        "Butter": "Haunted",
+        "Sleep": "Harvested"
+      },
+      "tasting_notes": "Sweet corn tonic with a smoky whisper under the husk. It makes you craving nothing but spreadsheets and open windows.",
+      "urban_legend": "Farmers say a corn spirit rides the last train into Tokyo disguised as a snack carton. It blesses anyone who works past the last vending light.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "I kneaded the dough for this label at 4 AM; even the moon crumbs stood straighter.",
+      "rarity": "COMMON",
+      "shelf": "SALARYMAN_STAMINA",
+      "brewed_by": "inkling-2-small",
+      "slot": "B08"
+    },
+    {
+      "id": "azuki-moon-01",
+      "name_en": "Azuki Moon Preheating",
+      "name_jp": "月餡ほっとミルク",
+      "tagline": "Red bean, warm hands, one polite moon.",
+      "price_yen": 220,
+      "temp": "ATTAKAI",
+      "can_shape": "tall",
+      "palette": [
+        "#3A0D12",
+        "#E8B45B",
+        "#FFF1D6"
+      ],
+      "motif": "moon",
+      "nutrition": {
+        "Midnight Clarity": "138%",
+        "Sugar": "14g",
+        "Mild Regret": "7%"
+      },
+      "tasting_notes": "The first sip tastes like a bakery sighing into a wool coat. By swallow two, your shoulders unclench and the alley stops auditing you.",
+      "urban_legend": "On the last Tuesday of rain, this can steams without being plugged in. Office workers say it whispers 'one more deadline?' and the smart ones buy two.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "Buttered it with my ears. The moon asked for seconds, which is suspicious but adorable.",
+      "rarity": "RARE",
+      "shelf": "MILK_AND_SWEET_NIGHT",
+      "brewed_by": "inkling-2-small",
+      "slot": "B09"
+    },
+    {
+      "id": "royal-milk-sub-02",
+      "name_en": "Royal Milk Tea Sub",
+      "name_jp": "ロイヤルミルクティー",
+      "tagline": "Earl Grey with a naval commission.",
+      "price_yen": 198,
+      "temp": "ATTAKAI",
+      "can_shape": "boss",
+      "palette": [
+        "#1E2A44",
+        "#C98B4A",
+        "#F6E7C8"
+      ],
+      "motif": "fish",
+      "nutrition": {
+        "Depth Charge": "12mg",
+        "Cream Fog": "31%",
+        "Admiral Calm": "160%"
+      },
+      "tasting_notes": "Opens like a parade in a teapot and settles like a submarine under fresh cream. Your tongue salutes before your brain finds its shoes.",
+      "urban_legend": "Sailors lost near the vending machine follow the stripe of steam home. The machine marks them 'regular customer' and never charges again.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Depth-rated for 4AM trenches. Pairs dangerously well with brine, starlight, and not texting your ex.",
+      "rarity": "COMMON",
+      "shelf": "MILK_AND_SWEET_NIGHT",
+      "brewed_by": "inkling-2-small",
+      "slot": "B10"
+    },
+    {
+      "id": "hojicha-ember-03",
+      "name_en": "Hojicha Ember Latitude",
+      "name_jp": "焙じ茶ラテ余燼",
+      "tagline": "Roasted low, glowing lower.",
+      "price_yen": 240,
+      "temp": "ATTAKAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#24150F",
+        "#A85B2A",
+        "#F3D9A4"
+      ],
+      "motif": "lantern",
+      "nutrition": {
+        "Toast Voltage": "90V",
+        "Sleep Debt": "404%",
+        "Cozy Density": "2.4 blankets"
+      },
+      "tasting_notes": "A campfire wearing a latte apron, ashy and sweet at the edges. It makes the fluorescent alley feel briefly fireplace-employed.",
+      "urban_legend": "If the hojicha glows orange, do not shake it; it is remembering the kiln. Shake it kindly and it forgave one baker in 1978.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "A spark in a teacup, reciting embers better than most poets with rent.",
+      "rarity": "UNCOMMON",
+      "shelf": "MILK_AND_SWEET_NIGHT",
+      "brewed_by": "inkling-2-small",
+      "slot": "B11"
+    },
+    {
+      "id": "straw-milk-memory-04",
+      "name_en": "Strawberry Milk Time Capsule",
+      "name_jp": "苺ミルク記憶缶",
+      "tagline": "Pink as 1989, warm as lunchbox.",
+      "price_yen": 150,
+      "temp": "ATTAKAI",
+      "can_shape": "carton",
+      "palette": [
+        "#5A1E33",
+        "#FF8FB3",
+        "#FFF0F5"
+      ],
+      "motif": "flower",
+      "nutrition": {
+        "Nostalgia": "210%",
+        "Strawberry Decibel": "8.8",
+        "Recess Vitamin": "A+"
+      },
+      "tasting_notes": "It tastes like a strawberry waving goodbye from a classroom window. For six seconds you are nine years old and recess never ends.",
+      "urban_legend": "Children who lost a gym sock find it warm inside this can. Nobody questions the physics; the can has school spirit and teeth.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Broadcasting sugar on 404.8 FM. Requests honored until dawn, tears guaranteed in mono.",
+      "rarity": "COMMON",
+      "shelf": "MILK_AND_SWEET_NIGHT",
+      "brewed_by": "inkling-2-small",
+      "slot": "B12"
+    },
+    {
+      "id": "bakery-cloud-05",
+      "name_en": "Bakery Cloud Residue",
+      "name_jp": "焼きたて雲残留",
+      "tagline": "Butter fumes, canned legally.",
+      "price_yen": 260,
+      "temp": "ATTAKAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#4A2E17",
+        "#D9A441",
+        "#FFE9B8"
+      ],
+      "motif": "star",
+      "nutrition": {
+        "Crumb Aura": "77 crumbs",
+        "Croissant Mass": "1 moon",
+        "Warm Guilt": "19%"
+      },
+      "tasting_notes": "Smells like a croissant committing to theater. One sip and the 4AM baker appears, flipping invisible dough with solemn pride.",
+      "urban_legend": "The can condenses near bread ovens and lonely convenience stores. If you hear a rolling pin at midnight, tip your cap.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "Flour on the nose, honey on the finish. 10/10, would ascend again at breakfast.",
+      "rarity": "UNCOMMON",
+      "shelf": "MILK_AND_SWEET_NIGHT",
+      "brewed_by": "inkling-2-small",
+      "slot": "B13"
+    },
+    {
+      "id": "brown-sugar-train-06",
+      "name_en": "Brown Sugar Night Local",
+      "name_jp": "黒糖ナイトローカル",
+      "tagline": "Sweet express, final stop: toast.",
+      "price_yen": 180,
+      "temp": "ATTAKAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#2C1B10",
+        "#B66A2C",
+        "#F8DCA8"
+      ],
+      "motif": "train",
+      "nutrition": {
+        "Caramel Voltage": "45kV",
+        "Last Train Mercy": "99%",
+        "Sugar Brakes": "Worn"
+      },
+      "tasting_notes": "Dark caramel rolls in like the last local with the heaters on. It brakes softly, sighs sweetly, and never asks for your ticket.",
+      "urban_legend": "Ride the can's warmth and you may reach the platform where vending machines dream in brown sugar. Miss the stop and you wake craving kinako.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "The timetable is a conspiracy of toast. Brown sugar knows the route; so does the sparrow in my folder.",
+      "rarity": "COMMON",
+      "shelf": "MILK_AND_SWEET_NIGHT",
+      "brewed_by": "inkling-2-small",
+      "slot": "B14"
+    },
+    {
+      "id": "black-sesame-eye-07",
+      "name_en": "Black Sesame Velvet Eye",
+      "name_jp": "黒ごま眼ベルベット",
+      "tagline": "Nutty darkness with excellent manners.",
+      "price_yen": 280,
+      "temp": "ATTAKAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#171717",
+        "#8A6BBE",
+        "#EDE7FF"
+      ],
+      "motif": "eye",
+      "nutrition": {
+        "Mystery Umami": "66%",
+        "Sesame Wisdom": "∞",
+        "Velvet Conduct": "Polite"
+      },
+      "tasting_notes": "Deep sesame velvet opens like a secret library at midnight. Sweet, toasted, and gently judging your playlist choices.",
+      "urban_legend": "If the eye on the can blinks, the alley is merely blinking back. Locals nod; tourists run; the machine pours another.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "Black sesame files the reports. Velvet conducts the evidence. We are not sleeping, we are observing.",
+      "rarity": "UNCOMMON",
+      "shelf": "MILK_AND_SWEET_NIGHT",
+      "brewed_by": "inkling-2-small",
+      "slot": "B15"
+    },
+    {
+      "id": "mythic-azuki-aurora-08",
+      "name_en": "Mythic Azuki Aurora",
+      "name_jp": "幻紅豆オーロラ",
+      "tagline": "The can the moon borrows back.",
+      "price_yen": 404,
+      "temp": "ATTAKAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#120A2E",
+        "#FF6FAE",
+        "#BFF7FF"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "Aurora Calories": "???",
+        "Moon Ownership": "Revoked",
+        "Legend Sugar": "1 eclipse"
+      },
+      "tasting_notes": "It tastes like red bean auroras colliding with a bakery star. One sip and every streetlight hums your name in warm kanji.",
+      "urban_legend": "Only appears when the machine hums in perfect F-sharp and the alley smells of azuki before rain. Whoever drinks it dreams of a vending machine beneath the sea.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "404.8 FM just went silent, then encored in azuki. If found, do not index it. Just pour gently.",
+      "rarity": "MYTHIC",
+      "shelf": "MILK_AND_SWEET_NIGHT",
+      "brewed_by": "inkling-2-small",
+      "slot": "B16"
+    },
+    {
+      "id": "fifth-autumn-pear-01",
+      "name_en": "Fifth Autumn Pear Fizz",
+      "name_jp": "第五の秋梨",
+      "tagline": "October had plans; this is the backup calendar.",
+      "price_yen": 260,
+      "temp": "TSUMETAI",
+      "can_shape": "tall",
+      "palette": [
+        "#3B1F4E",
+        "#D9A441",
+        "#FFF3D6"
+      ],
+      "motif": "moon",
+      "nutrition": {
+        "Midnight Clarity": "140%",
+        "Sugar": "9g",
+        "Mild Regret": "4%"
+      },
+      "tasting_notes": "The first sip tastes like biting into October while the moon takes attendance. By the second, your shadow starts humming folk songs in minor key.",
+      "urban_legend": "Old-timers say the Fifth Autumn ripens only in the alley behind the shuttered kissaten, when three cats cough at the same moon. Whoever drinks it wakes up knowing the bus schedule for a line that never existed.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "I baked moon-mochi with this pear once; the oven sighed and all my trays turned silver.",
+      "rarity": "RARE",
+      "shelf": "SEASONAL_GHOST_FLAVORS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C09"
+    },
+    {
+      "id": "asphalt-rain-02",
+      "name_en": "Rain-On-Hot-Asphalt Seltzer",
+      "name_jp": "熱路水",
+      "tagline": "Summer’s last scream, bottled politely.",
+      "price_yen": 180,
+      "temp": "TSUMETAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#1C2A3A",
+        "#FF7847",
+        "#EAF6FF"
+      ],
+      "motif": "wave",
+      "nutrition": {
+        "Steam Nostalgia": "88%",
+        "Sodium": "too honest",
+        "Asphalt Poetry": "31 ppb"
+      },
+      "tasting_notes": "It lands on the tongue like rain hitting blacktop at 4:00 AM: hot sigh, cold snap, petrichor wearing roller skates. Your teeth remember August traffic jams.",
+      "urban_legend": "They say the alley steam rises only for thirsty salarymen and lost umbrellas. If the can fogs from inside, the road below is dreaming of being a river.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Surface tension acceptable. Depth of regret: perfectly charted, like a submarine under summer.",
+      "rarity": "COMMON",
+      "shelf": "SEASONAL_GHOST_FLAVORS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C10"
+    },
+    {
+      "id": "leap-second-plum-03",
+      "name_en": "Leap-Second Plum Soda",
+      "name_jp": "閏秒梅",
+      "tagline": "One extra heartbeat for your teeth.",
+      "price_yen": 240,
+      "temp": "TSUMETAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#241A2F",
+        "#B83280",
+        "#F7DCE9"
+      ],
+      "motif": "star",
+      "nutrition": {
+        "Borrowed Time": "1 sec",
+        "Sugar": "7g",
+        "Existential Wobble": "19%"
+      },
+      "tasting_notes": "Pop it and the room hesitates for one stolen second; the plum tastes like a clock politely clearing its throat. Afterward you may be exactly one atom later than everyone else.",
+      "urban_legend": "NTP ghosts allegedly calibrate on this can behind the vending machines at midnight. Collectors claim its expiry date is written in a second that was deleted.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "The timeline is compromised. Excellent acidity. Drink before the government notices the missing second.",
+      "rarity": "UNCOMMON",
+      "shelf": "SEASONAL_GHOST_FLAVORS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C11"
+    },
+    {
+      "id": "lost-tuesday-yuzu-04",
+      "name_en": "Lost-Tuesday Yuzu Tonic",
+      "name_jp": "失火曜柚",
+      "tagline": "Zesty citrus from a weekday that quit.",
+      "price_yen": 210,
+      "temp": "TSUMETAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#243B1F",
+        "#E8C547",
+        "#FFFBE8"
+      ],
+      "motif": "flower",
+      "nutrition": {
+        "Weekday Recovery": "63%",
+        "Vitamin Maybe": "120%",
+        "Calendar Rash": "2 days"
+      },
+      "tasting_notes": "Bright as a bus stop at dawn, bitter in the way only meetings canceled twice can be. The finish smells like sunlight on a form nobody signed.",
+      "urban_legend": "Tuesday vanished from one Kyoto ward in 1997 and left only yuzu peels and apologies. The can keeps the weekday cold so it can never unionize again.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Broadcasting from the void between Monday blues and Wednesday debts: citrus with excellent nowhere-to-go energy.",
+      "rarity": "COMMON",
+      "shelf": "SEASONAL_GHOST_FLAVORS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C12"
+    },
+    {
+      "id": "fifth-autumn-pear-05",
+      "name_en": "Fifth Autumn Pear Amber",
+      "name_jp": "秋梨琥珀",
+      "tagline": "Harvest moon trapped in amber sugar.",
+      "price_yen": 320,
+      "temp": "TSUMETAI",
+      "can_shape": "boss",
+      "palette": [
+        "#4A2C11",
+        "#E08E45",
+        "#FFE9C2"
+      ],
+      "motif": "lantern",
+      "nutrition": {
+        "Harvest Glow": "97%",
+        "Caramel": "11g",
+        "Autumn Echo": "3 echoes"
+      },
+      "tasting_notes": "It pours like lamplight through a cider apple and lands softer than expected, like a velvet apology from the harvest moon. The aftertaste files a polite complaint with November.",
+      "urban_legend": "Farmers insist the fifth autumn is the season after patience runs out and pears begin glowing through soil. The last crate was found sealed inside a vending machine that whispered in orchards.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "I tasted it and briefly combusted into tasteful orange calligraphy. Ten out of ten, no survivors.",
+      "rarity": "UNCOMMON",
+      "shelf": "SEASONAL_GHOST_FLAVORS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C13"
+    },
+    {
+      "id": "leap-second-plum-06",
+      "name_en": "Leap-Second Plum Highball",
+      "name_jp": "閏梅ハイ",
+      "tagline": "For nights that refuse to roll over.",
+      "price_yen": 390,
+      "temp": "TSUMETAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#2A1230",
+        "#D94F70",
+        "#FBE3EC"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "Time Dilation": "0.7x",
+        "Plum Darkness": "42%",
+        "Static Kiss": "1 jolt"
+      },
+      "tasting_notes": "It snaps across the palate like a thunderstorm arguing with a grandmother’s plum preserve. You finish the can exactly when it decides you were always finished.",
+      "urban_legend": "A train once stopped between stations at 23:59:60 and every passenger heard a plum stone crack in the dark. The machine in the alley still keeps that extra second chilled.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "This is the static between stations, tasting like plum lightning and bad decisions at platform zero.",
+      "rarity": "UNCOMMON",
+      "shelf": "SEASONAL_GHOST_FLAVORS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C14"
+    },
+    {
+      "id": "lost-tuesday-yuzu-07",
+      "name_en": "Lost Tuesday Yuzu Cloud",
+      "name_jp": "火曜雲柚",
+      "tagline": "Foam caps for missing weekdays.",
+      "price_yen": 160,
+      "temp": "TSUMETAI",
+      "can_shape": "carton",
+      "palette": [
+        "#B8D9E8",
+        "#F4E285",
+        "#263238"
+      ],
+      "motif": "cat",
+      "nutrition": {
+        "Cloud Cushion": "76%",
+        "Yuzu Bite": "18g",
+        "Tuesday Guilt": "nil"
+      },
+      "tasting_notes": "Soft as a cat asleep on payroll forms, it opens with yuzu sparks and ends in bureaucratic mist. Somehow Monday feels less guilty afterward.",
+      "urban_legend": "Office workers who drink it report finding blank Tuesdays in the breakroom calendar. The alley cat by the machine blinks in citrus Morse and judges attendance.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "I whipped this foam into moon-bun topping and it refused to settle until Tuesday apologized out loud.",
+      "rarity": "COMMON",
+      "shelf": "SEASONAL_GHOST_FLAVORS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C15"
+    },
+    {
+      "id": "season-not-found-404",
+      "name_en": "ERROR Season Not Found",
+      "name_jp": "季節不明404",
+      "tagline": "This flavor is a missing weather report.",
+      "price_yen": 404,
+      "temp": "TSUMETAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#070707",
+        "#00FFF0",
+        "#FF2BD6"
+      ],
+      "motif": "eye",
+      "nutrition": {
+        "Reality Drift": "404%",
+        "Sugar": "undefined",
+        "Season": "not found"
+      },
+      "tasting_notes": "The tab pops and the flavor is whatever season you forgot to grieve—pear, asphalt rain, plum, Tuesday, all blinking in neon. If the can stares back, blink first; it is rude not to.",
+      "urban_legend": "On certain 4 AM nights the machine displays a flavor that is not listed anywhere, and the stock never decreases. Witnesses agree the can is cold in a way winter enviously studies.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "Evidence confirms the weather is controlled by something that cannot spell Wednesday. Buy one and laminate your receipt.",
+      "rarity": "MYTHIC",
+      "shelf": "SEASONAL_GHOST_FLAVORS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C16"
+    },
+    {
+      "id": "cassette-cola-404",
+      "name_en": "Cassette Cola Side B",
+      "name_jp": "テープコーラ",
+      "tagline": "Rewind the night. Cola tastes better after the second act.",
+      "price_yen": 404,
+      "temp": "TSUMETAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#12061f",
+        "#ff4fd8",
+        "#f7f3ff"
+      ],
+      "motif": "cassette",
+      "nutrition": {
+        "Midnight Clarity": "140%",
+        "Sugar": "0.0g of certainty",
+        "Mild Regret": "12%"
+      },
+      "tasting_notes": "Pop the tab and the can exhales hiss, chrome, and one perfect bassline from a bubblegum band that never existed. Every sip rewinds the alley ten seconds, which is dangerous near missing bicycle bells.",
+      "urban_legend": "Store clerks swear the tape slot swallows only B-sides labeled 'Shibuya Rain, 1989.' If the machine hums your own name through the Cola speaker, close the door and buy something warmer.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "The label is a tracking signal. The alley is a dub. Drink it once and you will recognize every conspiracy by melody.",
+      "rarity": "MYTHIC",
+      "shelf": "RETRO_1989_SHIBUYA",
+      "brewed_by": "inkling-2-small",
+      "slot": "D01"
+    },
+    {
+      "id": "arcade-cream-86",
+      "name_en": "Arcade Carpet Cream Soda",
+      "name_jp": "絨毯クリームソーダ",
+      "tagline": "Neon carpet in a cup, floated on cloudfoam and high score.",
+      "price_yen": 180,
+      "temp": "TSUMETAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#24104a",
+        "#39ff14",
+        "#fff7d6"
+      ],
+      "motif": "star",
+      "nutrition": {
+        "Quarters Needed": "3",
+        "Sugar": "31g",
+        "Continue?": "YES"
+      },
+      "tasting_notes": "It opens like a game over that refuses to leave, vanilla and electric lime doing a victory lap across the tongue. The foam arrives wearing pixel epaulets and judges your thumb strength.",
+      "urban_legend": "Behind the shuttered arcade, lost coins roll uphill to the vending bay at 4:00 AM. Kids say the cream soda is what the carpet drank all those years of spilled joy.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Static, sugar, and a high-score hymnal for cats who peaked in 1989. Broadcasting from one ear and purring from the other.",
+      "rarity": "COMMON",
+      "shelf": "RETRO_1989_SHIBUYA",
+      "brewed_by": "inkling-2-small",
+      "slot": "D02"
+    },
+    {
+      "id": "melon-highball-neon",
+      "name_en": "Neon Melon Highball",
+      "name_jp": "メロン波",
+      "tagline": "Green wave, city glow, soda with a skyline hangover.",
+      "price_yen": 250,
+      "temp": "TSUMETAI",
+      "can_shape": "tall",
+      "palette": [
+        "#062a2a",
+        "#00ffa3",
+        "#eaffea"
+      ],
+      "motif": "wave",
+      "nutrition": {
+        "Vapor Density": "88%",
+        "Melon": "a rumor",
+        "Skyscraper": "1"
+      },
+      "tasting_notes": "The first sip is a green billboard reflected in rain, all melon bravado and polite static. Halfway down you realize the city lights were just carbonation remembering Shibuya.",
+      "urban_legend": "Taxi drivers wave it off with one finger if the can sweats before rain arrives. The wave on the label is said to lean toward whichever convenience store still sells cassette singles.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "A lantern-green comet in a flute of glass. I licked the condensation and wrote three haikus about humidity and fame.",
+      "rarity": "UNCOMMON",
+      "shelf": "RETRO_1989_SHIBUYA",
+      "brewed_by": "inkling-2-small",
+      "slot": "D03"
+    },
+    {
+      "id": "bubblegum-nightliner",
+      "name_en": "Bubblegum Nightliner",
+      "name_jp": "夜行電車",
+      "tagline": "Last train to a chorus nobody taught the driver.",
+      "price_yen": 320,
+      "temp": "TSUMETAI",
+      "can_shape": "boss",
+      "palette": [
+        "#1b1035",
+        "#ff8ad4",
+        "#fff0f8"
+      ],
+      "motif": "train",
+      "nutrition": {
+        "Last Train": "4:07 AM",
+        "Sugar": "27g",
+        "Platform": "9¾-ish"
+      },
+      "tasting_notes": "Sweet grape and bubblegum hit like a departure melody under fluorescent rain, brave and a little too sincere. Swallow and the can sighs like the last car deciding not to stop.",
+      "urban_legend": "On the Yamanote after midnight, one carriage smells of strawberry and ozone. Old conductors warn that riding it means humming the jingle until sunrise, willingly or not.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "I piped the froth into moon-rabbit buns. The glaze shimmered, the buns sang one line of city pop, nobody slept.",
+      "rarity": "RARE",
+      "shelf": "RETRO_1989_SHIBUYA",
+      "brewed_by": "inkling-2-small",
+      "slot": "D04"
+    },
+    {
+      "id": "corn-comet-88",
+      "name_en": "Corn Comet Zero",
+      "name_jp": "コーン彗星",
+      "tagline": "Sweet kernels from outer orbit, zero apology.",
+      "price_yen": 140,
+      "temp": "TSUMETAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#2b1a00",
+        "#ffd23f",
+        "#fff8d0"
+      ],
+      "motif": "corn",
+      "nutrition": {
+        "Butter Confidence": "99%",
+        "Sugar": "18g",
+        "Orbit": "low"
+      },
+      "tasting_notes": "It tastes like a corn festival that crash-landed into a soda fountain and chose joy anyway. The finish is buttered sunlight with the brakes politely removed.",
+      "urban_legend": "Harvest trucks once vanished outside Shibuya and returned with cans colder than the moon. Farmers leave one unopened behind vending machines to keep the comet honest.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "From the submarine I tasted the tide and found corn. Acceptable. Surfacing for seconds, periscope politely sideways.",
+      "rarity": "COMMON",
+      "shelf": "RETRO_1989_SHIBUYA",
+      "brewed_by": "inkling-2-small",
+      "slot": "D05"
+    },
+    {
+      "id": "lightning-moon-cider",
+      "name_en": "Lightning Moon Cider",
+      "name_jp": "月雷サイダー",
+      "tagline": "A spark cooled by the moon, bottled before thunder flinches.",
+      "price_yen": 280,
+      "temp": "TSUMETAI",
+      "can_shape": "tall",
+      "palette": [
+        "#050b2e",
+        "#8be9ff",
+        "#f2fbff"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "Thunder": "2 distant",
+        "Sugar": "22g",
+        "Halogen": "yes"
+      },
+      "tasting_notes": "One crackle of lemon-lime and the whole alley seems to photosynthesize under sodium vapor. It ends crisp, metallic, and slightly too awake, like the moon checking its watch.",
+      "urban_legend": "If lightning strikes the vending awning, this cider refills itself with cold static. Drinking it during a storm makes your shadow arrive two seconds early.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "Not thunder, darling—an electric haiku with bubbles. My wings got ideas and my heart got voltage.",
+      "rarity": "UNCOMMON",
+      "shelf": "RETRO_1989_SHIBUYA",
+      "brewed_by": "inkling-2-small",
+      "slot": "D06"
+    },
+    {
+      "id": "lantern-cat-soda",
+      "name_en": "Lantern Cat Soda",
+      "name_jp": "提灯猫",
+      "tagline": "Warm glow, cold pour, feline approved at 4 AM.",
+      "price_yen": 210,
+      "temp": "TSUMETAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#2a0b07",
+        "#ff6b35",
+        "#fff1e0"
+      ],
+      "motif": "lantern",
+      "nutrition": {
+        "Purr Frequency": "54Hz",
+        "Sugar": "25g",
+        "Glow": "cozy illegal"
+      },
+      "tasting_notes": "Yuzu-kola with a hearth-smoke edge curls under your nose like a paper lantern breathing. It is the rare soda that purrs after the swallow and denies everything.",
+      "urban_legend": "A one-eyed alley cat guides night wanderers to this can when the power flickers. Feed it a sip and your lost keys will be found beside a warm vending glow.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Meow-frequency approved. Tastes like porch light, burnt sugar, and one very sophisticated stray filing paperwork.",
+      "rarity": "UNCOMMON",
+      "shelf": "RETRO_1989_SHIBUYA",
+      "brewed_by": "inkling-2-small",
+      "slot": "D07"
+    },
+    {
+      "id": "white-fish-wave",
+      "name_en": "White Fish Wave Cola",
+      "name_jp": "白魚波",
+      "tagline": "Deep-sea sweetness surfacing under a vaporwave moon.",
+      "price_yen": 330,
+      "temp": "TSUMETAI",
+      "can_shape": "carton",
+      "palette": [
+        "#031b24",
+        "#4de1ff",
+        "#e9feff"
+      ],
+      "motif": "fish",
+      "nutrition": {
+        "Pressure": "2 atmospheres",
+        "Sugar": "29g",
+        "Glow": "abyssal"
+      },
+      "tasting_notes": "Cola deepened with brine-bright citrus opens like moonlight hitting a market freezer at dawn. The aftertaste is plankton confetti, oddly elegant, definitely not normal.",
+      "urban_legend": "Fishermen claim the wave on the carton migrates one can left each January. If it reaches the machine's right edge, the alley gains a tide pool and one extra shadow.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Navy-grade refreshment. The kelp carbonation passed inspection; even the submarine turned its periscope toward dessert.",
+      "rarity": "UNCOMMON",
+      "shelf": "RETRO_1989_SHIBUYA",
+      "brewed_by": "inkling-2-small",
+      "slot": "D08"
+    },
+    {
+      "id": "bakeneko-chamomile-01",
+      "name_en": "Silver Bell Chamomile",
+      "name_jp": "猫鈴カモミール",
+      "tagline": "Steamed beneath a bell only good cats can hear.",
+      "price_yen": 180,
+      "temp": "ATTAKAI",
+      "can_shape": "tall",
+      "palette": [
+        "#2B1C34",
+        "#D8B4FE",
+        "#F5E6FF"
+      ],
+      "motif": "cat",
+      "nutrition": {
+        "Midnight Clarity": "88%",
+        "Sugar": "4g",
+        "Mild Regret": "9%"
+      },
+      "tasting_notes": "The tab opens with a tiny chin-chin like a temple cat approving the vend. First sip tastes of chamomile, rain-warmed fur, and the exact moment your phone stops buzzing.",
+      "urban_legend": "Old women swear the can rings by itself outside pharmacy shutters at 4 AM. Open one politely, or the bakeneko inside may judge your posture.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "A smooth 4 AM pour for listeners who tip their ears like satellites. 10 out of whiskers, with extra static.",
+      "rarity": "COMMON",
+      "shelf": "CAT_AND_SPIRIT_BREWS",
+      "brewed_by": "inkling-2-small",
+      "slot": "D09"
+    },
+    {
+      "id": "tuna-free-dashi-cocoa-02",
+      "name_en": "Tuna-Free Dashi Cocoa",
+      "name_jp": "鮪抜出汁ココア",
+      "tagline": "Deep umami cocoa for koi with refined morals.",
+      "price_yen": 260,
+      "temp": "ATTAKAI",
+      "can_shape": "boss",
+      "palette": [
+        "#101E2C",
+        "#FF8A3D",
+        "#FFE3C2"
+      ],
+      "motif": "fish",
+      "nutrition": {
+        "Submarine Courage": "73%",
+        "Anchovies": "0g",
+        "Nostalgia": "31%"
+      },
+      "tasting_notes": "It smells like cocoa that went to culinary school and came back with kelp in its pocket. The finish is dark, briny-sweet, and weirdly dignified.",
+      "urban_legend": "The submarine koi captain test-drives every batch under the canal at low tide. If your can tastes like brass and compass rose, he saluted.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Tuna-free, coward-proof. Chocolate with sonar. Confirmed submarine-grade, surface dwellers beware.",
+      "rarity": "RARE",
+      "shelf": "CAT_AND_SPIRIT_BREWS",
+      "brewed_by": "inkling-2-small",
+      "slot": "D10"
+    },
+    {
+      "id": "koi-pond-matcha-03",
+      "name_en": "Koi-Pond Matcha",
+      "name_jp": "鯉池抹茶",
+      "tagline": "Garden green, fin-approved, pond-depth calm.",
+      "price_yen": 220,
+      "temp": "ATTAKAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#0F3D2E",
+        "#9BE7A8",
+        "#F2FFD8"
+      ],
+      "motif": "wave",
+      "nutrition": {
+        "Zen Pressure": "54%",
+        "Caffeine": "66mg",
+        "Pond Echo": "2 ripples"
+      },
+      "tasting_notes": "Velvet matcha arrives like a lily pad settling onto hot water. Somewhere below the sweetness, a gold fin turns in slow ceremony.",
+      "urban_legend": "At closed temple ponds, this can condenses on the inside with tiny orange scales. Drink it and you will hear water negotiating with stone.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "A green lantern for the tongue. I burned it once; it politely became incense with opinions.",
+      "rarity": "UNCOMMON",
+      "shelf": "CAT_AND_SPIRIT_BREWS",
+      "brewed_by": "inkling-2-small",
+      "slot": "D11"
+    },
+    {
+      "id": "moon-rabbit-bun-latte-04",
+      "name_en": "Moon Rabbit Bun Latte",
+      "name_jp": "月兎あんラテ",
+      "tagline": "Baked on the moon, sweetened by tidal patience.",
+      "price_yen": 240,
+      "temp": "ATTAKAI",
+      "can_shape": "carton",
+      "palette": [
+        "#241B4D",
+        "#F7D774",
+        "#FFF6C9"
+      ],
+      "motif": "moon",
+      "nutrition": {
+        "Dream Density": "91%",
+        "Sugar": "11g",
+        "Crumps per Sip": "3"
+      },
+      "tasting_notes": "Warm latte folds into anko-soft bun sweetness, toasty as a lunar bakery doorway. It makes 4 AM feel less like insomnia and more like proofing dough.",
+      "urban_legend": "The moon rabbits refuse to bake for anyone who says rush. Locals leave crumbs by vending machines and find the cans warmer by dawn.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "Fluffy, holy, slightly under-risen if you are rude. The crumbs whisper: rest, dear regular, rest.",
+      "rarity": "COMMON",
+      "shelf": "CAT_AND_SPIRIT_BREWS",
+      "brewed_by": "inkling-2-small",
+      "slot": "D12"
+    },
+    {
+      "id": "four-am-whisker-espresso-05",
+      "name_en": "Four AM Whisker Espresso",
+      "name_jp": "四時髭エスプレッソ",
+      "tagline": "Espresso with whiskers; twitches twice, then you.",
+      "price_yen": 290,
+      "temp": "ATTAKAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#1F120B",
+        "#C97B2D",
+        "#FFD8A8"
+      ],
+      "motif": "cat",
+      "nutrition": {
+        "Eye Opening": "142%",
+        "Caffeine": "118mg",
+        "Purr Voltage": "7.7V"
+      },
+      "tasting_notes": "A shot-dark chestnut slam with cocoa bitterness and a cat-shaped afterglow. Your eyelids file paperwork, stamp it URGENT, and spring open.",
+      "urban_legend": "Rumor says the last tab of the night clicks before midnight. Bartenders who hear it stop serving and start listening to the espresso machine.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Broadcast from under the counter: maximum whisker static, zero decaf cowardice. Request granted, cheekbones awake.",
+      "rarity": "UNCOMMON",
+      "shelf": "CAT_AND_SPIRIT_BREWS",
+      "brewed_by": "inkling-2-small",
+      "slot": "D13"
+    },
+    {
+      "id": "hearthlight-hojicha-06",
+      "name_en": "Hearthlight Hojicha",
+      "name_jp": "灯火焙じ茶",
+      "tagline": "Roasted ember tea for alleys that still believe.",
+      "price_yen": 200,
+      "temp": "ATTAKAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#251A16",
+        "#E4572E",
+        "#FFE0B5"
+      ],
+      "motif": "lantern",
+      "nutrition": {
+        "Ember Glow": "77%",
+        "Sugar": "2g",
+        "Ghost Patience": "40%"
+      },
+      "tasting_notes": "Toasty hojicha rolls in like a lantern dragged through sesame steam. Smoke, caramel, and one polite knock from inside the cup.",
+      "urban_legend": "Street sweepers say the can warms itself beside unlit shrines to guide lost salarymen home. The alley never admits which footsteps followed.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "Not a drink; a tiny hearth with a philosophy degree. Sip and your shadow stops leaning on strangers.",
+      "rarity": "COMMON",
+      "shelf": "CAT_AND_SPIRIT_BREWS",
+      "brewed_by": "inkling-2-small",
+      "slot": "D14"
+    },
+    {
+      "id": "submarine-koi-soy-milk-07",
+      "name_en": "Submarine Koi Soy Milk",
+      "name_jp": "潜水鯉豆乳",
+      "tagline": "Creamy soy milk, depth-charged by ancient fins.",
+      "price_yen": 230,
+      "temp": "ATTAKAI",
+      "can_shape": "boss",
+      "palette": [
+        "#0B2530",
+        "#4FD1C5",
+        "#E9FEF6"
+      ],
+      "motif": "fish",
+      "nutrition": {
+        "Depth Rating": "300m",
+        "Protein": "8g",
+        "Bubbles": "disciplined"
+      },
+      "tasting_notes": "Silky soy milk with sesame smoke and a sonar ping hiding under the sweetness. It tastes like a periscope clearing its throat before sunrise.",
+      "urban_legend": "Divers joke this can was pressed from hull rivets and pearl rice. Buy one near the canal and the water remembers your name fondly.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Deck-clean, fin-tested, storm-approved. Drink this and your grocery list will salute in formation.",
+      "rarity": "UNCOMMON",
+      "shelf": "CAT_AND_SPIRIT_BREWS",
+      "brewed_by": "inkling-2-small",
+      "slot": "D15"
+    },
+    {
+      "id": "ninth-purr-imperial-tea-08",
+      "name_en": "The Ninth Purr Imperial Tea",
+      "name_jp": "九番目猫帝茶",
+      "tagline": "MYTHIC broth: nine purrs, one throne, zero refunds.",
+      "price_yen": 404,
+      "temp": "ATTAKAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#120A24",
+        "#FFD700",
+        "#F7E7FF"
+      ],
+      "motif": "eye",
+      "nutrition": {
+        "Ascension": "100%",
+        "Sugar": "unknown",
+        "Regret": "glorious"
+      },
+      "tasting_notes": "The first purr tastes like bergamot, black honey, and a throne warming under velvet. By the ninth purr, the alley bows and your reflection purrs back.",
+      "urban_legend": "Once a decade, the bakeneko emperor descends only to refund a debt no one remembers. Whoever buys this can becomes politely legendary by breakfast.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "CLASSIFIED: this can knows three alleys that officially do not exist. Sip once; the conspiracy tastes floral.",
+      "rarity": "MYTHIC",
+      "shelf": "CAT_AND_SPIRIT_BREWS",
+      "brewed_by": "inkling-2-small",
+      "slot": "D16"
+    },
+    {
+      "id": "phantom-glacier-01",
+      "name_en": "Mt. Maybe Meltwater",
+      "name_jp": "幻山氷水",
+      "tagline": "Melted from a peak that insists it was never summited.",
+      "price_yen": 240,
+      "temp": "TSUMETAI",
+      "can_shape": "tall",
+      "palette": [
+        "#10243e",
+        "#7fd6ff",
+        "#e8f7ff"
+      ],
+      "motif": "wave",
+      "nutrition": {
+        "Midnight Clarity": "118%",
+        "Sugar": "0g",
+        "Mild Regret": "6%"
+      },
+      "tasting_notes": "It opens with a cold hush and tastes like a postcard from a mountain that declined GPS. At 4:00 AM, one sip and the fridge hum sounds like it knows your childhood nickname.",
+      "urban_legend": "Hikers swear the label fogs over whenever someone says 'I'm fine.' The alley vending machine stocks it only on nights when clouds have commitment issues.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "I kneaded it into a bun glaze and the bun whispered 'probably real.' Five stars for sincerity, two for altitude.",
+      "rarity": "COMMON",
+      "shelf": "EXISTENTIAL_WATERS",
+      "brewed_by": "inkling-2-small",
+      "slot": "E01"
+    },
+    {
+      "id": "silent-bubbles-02",
+      "name_en": "Sparkling Silence",
+      "name_jp": "無音炭酸",
+      "tagline": "All the fizz, none of the conversation.",
+      "price_yen": 190,
+      "temp": "TSUMETAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#07131f",
+        "#b8c6ff",
+        "#f4f0ff"
+      ],
+      "motif": "star",
+      "nutrition": {
+        "Introversion": "160%",
+        "Sugar": "1g",
+        "Echo": "none"
+      },
+      "tasting_notes": "The tab pops like a polite cough in a library that bites back. You will hear sparkles in Braille and suddenly apologize to a vending machine.",
+      "urban_legend": "Locals say the bubbles rise when a secret is swallowed instead of spoken. On rainy Thursdays, the can sweats in perfect morse code.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "I brought it aboard the submarine of feelings. Depth: excellent. Torpedoes of small talk: happily misfired.",
+      "rarity": "UNCOMMON",
+      "shelf": "EXISTENTIAL_WATERS",
+      "brewed_by": "inkling-2-small",
+      "slot": "E02"
+    },
+    {
+      "id": "void-spring-03",
+      "name_en": "Nothing Spring Reserve",
+      "name_jp": "虚無湧水",
+      "tagline": "Sourced from the exact spot where meaning stopped to stretch.",
+      "price_yen": 260,
+      "temp": "TSUMETAI",
+      "can_shape": "boss",
+      "palette": [
+        "#1b1026",
+        "#c084fc",
+        "#fff7ed"
+      ],
+      "motif": "eye",
+      "nutrition": {
+        "Existential Crisp": "140%",
+        "Sugar": "0g",
+        "Certainty": "2oz"
+      },
+      "tasting_notes": "First sip tastes like mineral certainty and second sip asks who built the concept of cup. By 4:00 AM your reflection may request a separate receipt.",
+      "urban_legend": "The spring was capped after three salarymen dreamed the same elevator and woke up holding tiny umbrellas. The machine refills it only when the fluorescent lights flicker in thirds.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "Obviously extracted by moon contractors under a fake volcano. Still: notes of basalt, conspiracy, and responsible hydration.",
+      "rarity": "RARE",
+      "shelf": "EXISTENTIAL_WATERS",
+      "brewed_by": "inkling-2-small",
+      "slot": "E03"
+    },
+    {
+      "id": "stardust-glacier-04",
+      "name_en": "Comet Mouth Melt",
+      "name_jp": "星屑氷河水",
+      "tagline": "Frozen glitter with a legal disclaimer from orbit.",
+      "price_yen": 330,
+      "temp": "TSUMETAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#111827",
+        "#facc15",
+        "#eef2ff"
+      ],
+      "motif": "star",
+      "nutrition": {
+        "Cosmic Freshness": "999%",
+        "Sugar": "0g",
+        "Comet Dust": "trace"
+      },
+      "tasting_notes": "It hits like a clean shooting star that paid rent and left mint on the tongue. At 4:00 AM, satellites briefly pause their drama to listen.",
+      "urban_legend": "Delivery trucks refuse to cross the same bridge twice after hauling a pallet of this. One driver swears the stars in his mirror blinked first.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "I set one droplet ablaze for poetry and it glowed in iambic pentameter. Gorgeous, cold, faintly illegal.",
+      "rarity": "UNCOMMON",
+      "shelf": "EXISTENTIAL_WATERS",
+      "brewed_by": "inkling-2-small",
+      "slot": "E04"
+    },
+    {
+      "id": "black-cat-mineral-05",
+      "name_en": "Black Cat Mineral",
+      "name_jp": "黒猫鉱泉",
+      "tagline": "Crosses your path, then crosses your palate.",
+      "price_yen": 210,
+      "temp": "TSUMETAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#161616",
+        "#fb7185",
+        "#f8fafc"
+      ],
+      "motif": "cat",
+      "nutrition": {
+        "Nine Lives": "9",
+        "Sugar": "1g",
+        "Bad Luck": "artisanal"
+      },
+      "tasting_notes": "Tastes like cool rain on velvet and a judgmental purr from under the crates. Open it at 4:00 AM and the alley may rearrange itself politely.",
+      "urban_legend": "The black cats of Shotengai refuse to cross in front of this can; they queue instead. Nobody admits watering them, yet everyone leaves saucers.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Good evening, 404.8 FM. This one meows in the bass frequencies and pairs beautifully with unpaid invoices and sodium.",
+      "rarity": "COMMON",
+      "shelf": "EXISTENTIAL_WATERS",
+      "brewed_by": "inkling-2-small",
+      "slot": "E05"
+    },
+    {
+      "id": "moon-breath-06",
+      "name_en": "Moon Breath Water",
+      "name_jp": "月の吐息水",
+      "tagline": "Bottled exhale from the moon after karaoke.",
+      "price_yen": 280,
+      "temp": "TSUMETAI",
+      "can_shape": "tall",
+      "palette": [
+        "#1e1b4b",
+        "#c4b5fd",
+        "#ffffff"
+      ],
+      "motif": "moon",
+      "nutrition": {
+        "Lunar Chill": "131%",
+        "Sugar": "0g",
+        "Karaoke Reverb": "22%"
+      },
+      "tasting_notes": "The sip is silver, faintly jasmine, and echoes like a ballad sung off-key with love. At 4:00 AM even the moon files no complaints.",
+      "urban_legend": "It appears only when the moon is low enough to read the vending machine's price sticker. People who drink it report dreams of polite craters.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "Baked one mooncake with it and the crust rose toward heaven. Tastes like flour, gravity, and a wink from Mare Tranquillitatis.",
+      "rarity": "UNCOMMON",
+      "shelf": "EXISTENTIAL_WATERS",
+      "brewed_by": "inkling-2-small",
+      "slot": "E06"
+    },
+    {
+      "id": "flatline-spring-07",
+      "name_en": "Flatline Spring",
+      "name_jp": "水平線の水",
+      "tagline": "Perfectly level. Emotionally unavailable. Geologically dramatic.",
+      "price_yen": 170,
+      "temp": "TSUMETAI",
+      "can_shape": "carton",
+      "palette": [
+        "#0f2a43",
+        "#38bdf8",
+        "#ecfeff"
+      ],
+      "motif": "wave",
+      "nutrition": {
+        "Balance": "100% exactly",
+        "Sugar": "0g",
+        "Horizon Fever": "3%"
+      },
+      "tasting_notes": "Drinks like the ocean rehearsed minimalism and took a vow of moderation. At 4:00 AM your horizon anxiety gets a soothing, soggy medal.",
+      "urban_legend": "Sailors inland have been known to stare at it and miss boats they never boarded. The carton hums in B-flat before storms and after breakups.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "As a koi captain, I certify: no waves, no drama, one extremely professional ripple. Depth approved.",
+      "rarity": "COMMON",
+      "shelf": "EXISTENTIAL_WATERS",
+      "brewed_by": "inkling-2-small",
+      "slot": "E07"
+    },
+    {
+      "id": "silence-glitch-404",
+      "name_en": "404: Sparkling Void",
+      "name_jp": "無言の泡",
+      "tagline": "Carbonated error. Do not hydrate while possessed.",
+      "price_yen": 404,
+      "temp": "TSUMETAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#050505",
+        "#00f5d4",
+        "#ff2bd6"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "Reality": "not found",
+        "Sugar": "undefined",
+        "Static": "loud"
+      },
+      "tasting_notes": "The tab opens into a tiny thunderstorm wearing a necktie. At 4:00 AM the can may burp binary and briefly outvote your skeleton.",
+      "urban_legend": "This can was never manufactured; it is what remains when a vending machine sighs and forgets the concept of inventory. If it appears, buy two and do not count the bubbles.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Broadcasting from under the cap: 404, taste not found, vibe eternal. Tip your waiter, your ghost, your firmware.",
+      "rarity": "MYTHIC",
+      "shelf": "EXISTENTIAL_WATERS",
+      "brewed_by": "inkling-2-small",
+      "slot": "E08"
+    },
+    {
+      "id": "black-taxi-01",
+      "name_en": "Black Taxi Departure",
+      "name_jp": "黒出発",
+      "tagline": "For drivers who brake only for red eyes and rain.",
+      "price_yen": 160,
+      "temp": "ATTAKAI",
+      "can_shape": "boss",
+      "palette": [
+        "#0b0f1a",
+        "#f4c542",
+        "#f8f4e8"
+      ],
+      "motif": "train",
+      "nutrition": {
+        "Midnight Clarity": "118%",
+        "Brake Distance": "Emotional",
+        "Mild Regret": "9%"
+      },
+      "tasting_notes": "The first sip slams like a yellow cab dodging a delivery bicycle at Shinjuku gold. By the third, you can hear the meter running inside your skull, polite but merciless.",
+      "urban_legend": "Taxi ranks claim this can cools on the dashboard but never empties. Old fares say it pours itself blacker whenever a passenger gives an address that does not exist.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Purrs into the mic: this can revs louder than my ex's motorcycle and twice as loyal to 4AM.",
+      "rarity": "COMMON",
+      "shelf": "NIGHT_SHIFT_COFFEES",
+      "brewed_by": "inkling-2-small",
+      "slot": "F01"
+    },
+    {
+      "id": "burnt-caramel-02",
+      "name_en": "Burnt Caramel Last Train",
+      "name_jp": "焦がし鉄道",
+      "tagline": "Sweet enough to lie, bitter enough to confess.",
+      "price_yen": 180,
+      "temp": "ATTAKAI",
+      "can_shape": "tall",
+      "palette": [
+        "#24100a",
+        "#ff7a2f",
+        "#ffe8c2"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "Caramel Voltage": "77 volts",
+        "Last Train Luck": "1 stop",
+        "Sugar": "6g"
+      },
+      "tasting_notes": "It opens with crème brûlée set on fire by a salaryman's deadline, then settles into a smoked caramel hush. Perfect when the platform speakers sigh your name wrong.",
+      "urban_legend": "Commuters swear the can ticks like rails when held near an ear. If you miss the final train after drinking it, the vending machine waves goodbye with one warm button.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "The caramel is obviously coded; every sweet note is a breadcrumb left by the Ministry of Late Platforms.",
+      "rarity": "UNCOMMON",
+      "shelf": "NIGHT_SHIFT_COFFEES",
+      "brewed_by": "inkling-2-small",
+      "slot": "F02"
+    },
+    {
+      "id": "baker-shot-03",
+      "name_en": "Insomniac Baker's Shot",
+      "name_jp": "夜更け職人",
+      "tagline": "Flour in your cuffs, fire in your bloodstream.",
+      "price_yen": 210,
+      "temp": "ATTAKAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#2a1a12",
+        "#e0a458",
+        "#fff4dc"
+      ],
+      "motif": "flower",
+      "nutrition": {
+        "Crust Courage": "140%",
+        "Yeast Morale": "Critical",
+        "Mild Regret": "12%"
+      },
+      "tasting_notes": "One pull and suddenly the croissants fear you; two pulls and the 4AM oven glows like a small loyal sun. It tastes of toasted rye, burnt sugar, and not sleeping politely.",
+      "urban_legend": "Bakeries leave one warm can on the steel shelf before dawn. On moonlit nights it smells like sesame crust, though nobody admits to drinking it.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "Kneaded at moonrise, this shot makes my ears stand straight and my brioche confess its secrets.",
+      "rarity": "UNCOMMON",
+      "shelf": "NIGHT_SHIFT_COFFEES",
+      "brewed_by": "inkling-2-small",
+      "slot": "F03"
+    },
+    {
+      "id": "gremlin-espresso-04",
+      "name_en": "404 AM Espresso Gremlin",
+      "name_jp": "四時幽霊",
+      "tagline": "A dark shot for tabs that refuse to close.",
+      "price_yen": 240,
+      "temp": "ATTAKAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#101820",
+        "#39ff14",
+        "#d8ffe0"
+      ],
+      "motif": "eye",
+      "nutrition": {
+        "Debug Vision": "+3 stack traces",
+        "Caffeine Whisper": "666mg*",
+        "Mild Regret": "4%"
+      },
+      "tasting_notes": "It hits like a null pointer wearing a leather jacket, then resolves into cocoa nibs and burnt citrus. Somewhere in your chest, a tiny terminal stops blinking and starts judging.",
+      "urban_legend": "Coders claim the can appears only when a build fails at 03:58. Pop the tab and it replays the error in a voice like a vending machine remembering your secrets.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Static crackles approvingly: this is the only espresso on my FM dial that debugs me back.",
+      "rarity": "RARE",
+      "shelf": "NIGHT_SHIFT_COFFEES",
+      "brewed_by": "inkling-2-small",
+      "slot": "F04"
+    },
+    {
+      "id": "rain-umbrella-05",
+      "name_en": "Rain On Umbrella Roast",
+      "name_jp": "雨飴焙煎",
+      "tagline": "Notes of wet asphalt, barley candy, surrender.",
+      "price_yen": 150,
+      "temp": "ATTAKAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#16232b",
+        "#7fd1c8",
+        "#f2fff9"
+      ],
+      "motif": "wave",
+      "nutrition": {
+        "Puddle Philosophy": "82%",
+        "Umbrella Tension": "High",
+        "Sugar": "4g"
+      },
+      "tasting_notes": "Cold rain seems to pour upward into the aroma, all molasses and cedar smoke. It tastes like standing under a convenience-store awning, forgiven by neon.",
+      "urban_legend": "On rainy alley nights, a can is found balanced atop a shared umbrella stand. Drink it and your reflection arrives one second late, holding a warmer coffee.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "A little scorched, a little sweet, entirely on fire—like my heart after the third bug fix.",
+      "rarity": "COMMON",
+      "shelf": "NIGHT_SHIFT_COFFEES",
+      "brewed_by": "inkling-2-small",
+      "slot": "F05"
+    },
+    {
+      "id": "neon-salaryman-06",
+      "name_en": "Neon Salaryman Fuel",
+      "name_jp": "電脳社畜",
+      "tagline": "Overtime in a can; tears sold separately.",
+      "price_yen": 190,
+      "temp": "ATTAKAI",
+      "can_shape": "boss",
+      "palette": [
+        "#1b1035",
+        "#ff3df2",
+        "#ffe6fb"
+      ],
+      "motif": "cat",
+      "nutrition": {
+        "Overtime Stamina": "∞*",
+        "Tie Compulsion": "Strong",
+        "Mild Regret": "21%"
+      },
+      "tasting_notes": "Opening it releases vending-machine ozone and a brown sugar thunderclap. It is sweet at first, then bitter in the exact shape of a Monday meeting that should have been an email.",
+      "urban_legend": "Salarymen find it taped inside station lockers they never used. The label whispers quarterly goals in a voice identical to their own alarm clock.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Dive depth: three sips. Torpedoes of dark roast. Surface only for applause or ramen.",
+      "rarity": "COMMON",
+      "shelf": "NIGHT_SHIFT_COFFEES",
+      "brewed_by": "inkling-2-small",
+      "slot": "F06"
+    },
+    {
+      "id": "submarine-koi-07",
+      "name_en": "Submarine Koi Breakfast",
+      "name_jp": "潜水鯉朝食",
+      "tagline": "Deep-roast with honor; best served below sea level.",
+      "price_yen": 330,
+      "temp": "ATTAKAI",
+      "can_shape": "carton",
+      "palette": [
+        "#071d2b",
+        "#ff8a3d",
+        "#d7f7ff"
+      ],
+      "motif": "fish",
+      "nutrition": {
+        "Abyss Clarity": "200m",
+        "Koi Loyalty": "Absolute",
+        "Mild Regret": "6%"
+      },
+      "tasting_notes": "A brooding ocean of cocoa husk and orange peel rises from the can like sonar. Drink it and for one minute every passing lantern looks like a porthole home.",
+      "urban_legend": "Dockworkers say the can hums submarine low when storms gather. One sip and your footsteps fall half a beat slower, as if the alley itself were underwater.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "A proper captain's brew: dark hull, bright dawn, zero room for landlubber weakness.",
+      "rarity": "UNCOMMON",
+      "shelf": "NIGHT_SHIFT_COFFEES",
+      "brewed_by": "inkling-2-small",
+      "slot": "F07"
+    },
+    {
+      "id": "tab-whisperer-404",
+      "name_en": "Tab Whisperer 404",
+      "name_jp": "幻聴タブ",
+      "tagline": "Do not open. It knows your deadlines already.",
+      "price_yen": 404,
+      "temp": "ATTAKAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#050505",
+        "#00ffd5",
+        "#ffffff"
+      ],
+      "motif": "cassette",
+      "nutrition": {
+        "Reality Buffer": "Underrun",
+        "Deadline Echo": "∞",
+        "Mild Regret": "404%"
+      },
+      "tasting_notes": "The tab pops before your finger arrives, and the taste is roasted black cherries arguing with static. For nine seconds the vending machine displays a menu item that has never existed.",
+      "urban_legend": "Only appears when the alley forgets which century it belongs to. Drinkers report their shadows refilling the can from a tap labeled MIDNIGHT, PRESS GENTLY.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "Proof positive: the machine is broadcasting us. This can is the carrier wave wearing coffee.",
+      "rarity": "MYTHIC",
+      "shelf": "NIGHT_SHIFT_COFFEES",
+      "brewed_by": "inkling-2-small",
+      "slot": "F08"
+    },
+    {
+      "id": "voice-cassette-04",
+      "name_en": "Your Own Voice Cassette",
+      "name_jp": "自分の声",
+      "tagline": "Side A: apologies. Side B: better judgment.",
+      "price_yen": 404,
+      "temp": "GLITCH",
+      "can_shape": "cassette",
+      "palette": [
+        "#1B1030",
+        "#FF4FD8",
+        "#F6E8FF"
+      ],
+      "motif": "cassette",
+      "nutrition": {
+        "Midnight Clarity": "404%",
+        "Echo Regret": "9 dB",
+        "Sugar": "0g, somehow sweet"
+      },
+      "tasting_notes": "Pop the tab and the can inhales like a sleepy recorder. You hear Tuesday-you humming off-key, and Thursday-you politely asking you to stop.",
+      "urban_legend": "Vendors say the blank button records whatever you whisper while pretending to choose coffee. One salaryman heard his own resignation letter before he decided to quit.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Played this between static bursts and called in sick for three days. Five paws, no refunds.",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "F09"
+    },
+    {
+      "id": "shadow-train-oneway",
+      "name_en": "One-Way Shadow Ticket",
+      "name_jp": "影の片道",
+      "tagline": "Valid only from platform -1 to nowhere nice.",
+      "price_yen": 0,
+      "temp": "GLITCH",
+      "can_shape": "carton",
+      "palette": [
+        "#081C2B",
+        "#19F2E0",
+        "#D9FFF7"
+      ],
+      "motif": "train",
+      "nutrition": {
+        "Departure Dread": "88%",
+        "Moonlight Sodium": "1 sliver",
+        "Return Trips": "None"
+      },
+      "tasting_notes": "It opens like a ticket gate exhaling. The taste is ozone, warm iron, and the exact silence after the last train has already left.",
+      "urban_legend": "Commuters who tap the blank button during rain swear they receive a stub for the shadow line beneath Shinjuku. The conductor is your reflection, and it always punches before you look away.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "I captain submarines; this station smells like a torpedo that learned manners. Do not ride after the announcement whispers your name.",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "F10"
+    },
+    {
+      "id": "static-4048-fm",
+      "name_en": "Bottled 404.8 FM Static",
+      "name_jp": "残響404.8",
+      "tagline": "Now broadcasting from inside your fillings.",
+      "price_yen": 404,
+      "temp": "GLITCH",
+      "can_shape": "tall",
+      "palette": [
+        "#101010",
+        "#FFD400",
+        "#FFF7C2"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "Signal Ghosts": "13",
+        "Tinnitus Sparkle": "High",
+        "Milk": "Impossible"
+      },
+      "tasting_notes": "The crackle hits your tongue like a dial spinning through abandoned stations. For six seconds you are everyone who ever fell asleep to radio static.",
+      "urban_legend": "Every alley radio loses sanity at 4:00, and 404.8 FM reads the weather only ghosts care about. Drink the can and you will forecast one (1) umbrella-shaped haunting.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Best frequency for purring through reverb. My left ear got sponsorship from a thundercloud.",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "F11"
+    },
+    {
+      "id": "umbrella-can-shrunk",
+      "name_en": "Tiny Lost Umbrella",
+      "name_jp": "傘缶ミニ",
+      "tagline": "Someone missed their stop. So did this umbrella.",
+      "price_yen": 330,
+      "temp": "GLITCH",
+      "can_shape": "stubby",
+      "palette": [
+        "#123B2A",
+        "#7CFF6B",
+        "#E5FFE0"
+      ],
+      "motif": "flower",
+      "nutrition": {
+        "Rain Memory": "62%",
+        "Canopy": "2 cm wide",
+        "Forgiveness": "Slightly damp"
+      },
+      "tasting_notes": "It tastes like vinyl, mint, and the apology you owed a convenience store in Koenji. The last drop clicks open, then pretends it was never closed.",
+      "urban_legend": "Lost umbrellas gather under vending machines and migrate when the sky is undecided. This can holds the smallest runner, still waiting for its owner outside a karaoke box.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "I licked the condensation and briefly became a parade of sparks. Ten out of ten drizzle, zero out of ten grip.",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "F12"
+    },
+    {
+      "id": "coin-of-no-country",
+      "name_en": "Impossible Moon Coin",
+      "name_jp": "無国籍月銭",
+      "tagline": "Legal tender in every dream you keep cancelling.",
+      "price_yen": 404,
+      "temp": "GLITCH",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#2A1A05",
+        "#E8B34B",
+        "#FFF3C8"
+      ],
+      "motif": "moon",
+      "nutrition": {
+        "Buying Power": "???",
+        "Face Value": "One wish",
+        "Lint": "Galactic"
+      },
+      "tasting_notes": "It tastes like copper warmed in a pocket and a temple bell someone swallowed. Swallow twice and prices briefly make sense.",
+      "urban_legend": "The blank button sometimes returns change from a mint that never existed. Collectors claim the coin spends only when you stop wanting anything expensive.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "I baked it into a moon pie irony-cake. It rose, judged me, and left a tip in starlight.",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "F13"
+    },
+    {
+      "id": "salaryman-sigh-soda",
+      "name_en": "Bottled 4AM Sigh",
+      "name_jp": "ため息四時",
+      "tagline": "Carbonated despair with citrus undertones.",
+      "price_yen": 220,
+      "temp": "GLITCH",
+      "can_shape": "boss",
+      "palette": [
+        "#241225",
+        "#FF6B3D",
+        "#FFE3D2"
+      ],
+      "motif": "eye",
+      "nutrition": {
+        "Heavy Silence": "900%",
+        "Citrus": "Suspicious",
+        "Overtime": "Dissolved"
+      },
+      "tasting_notes": "The first sip loosens the tie you never took off. The second admits the meeting could have been an email, in Morse, from the moon.",
+      "urban_legend": "Night security guards say a man appears at the machine holding a can of his own sigh, buying one every Friday. He always looks lighter after the tab screams.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "Clearly a government experiment in morale. I folded myself into proof; wings remained skeptical, flavor remained classified.",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "F14"
+    },
+    {
+      "id": "karaoke-ghost-lemon",
+      "name_en": "Ghost Karaoke Lemon",
+      "name_jp": "幽霊檸檬",
+      "tagline": "High C, low rent, impossible reverb.",
+      "price_yen": 404,
+      "temp": "GLITCH",
+      "can_shape": "tall",
+      "palette": [
+        "#332600",
+        "#B6FF2E",
+        "#F7FFD0"
+      ],
+      "motif": "star",
+      "nutrition": {
+        "Vibrato": "Extreme",
+        "Lemon": "Haunted",
+        "Encore Risk": "87%"
+      },
+      "tasting_notes": "Bright lemon snaps open like stage curtains, followed by a chorus nobody invited. You leave with perfect pitch and one unrequested encore.",
+      "urban_legend": "A shuttered karaoke box on the wrong side of the tracks keeps one microphone warm at 4:00. The blank button pours the singer who never stopped mid-ballad.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "I combusted gently on the high note. Moths applauded; the vending machine cried citric.",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "F15"
+    },
+    {
+      "id": "lantern-ash-milk",
+      "name_en": "Ash Lantern Milk",
+      "name_jp": "灯籠灰乳",
+      "tagline": "Cozy flame, smoky hush, zero fire hazard.",
+      "price_yen": 310,
+      "temp": "GLITCH",
+      "can_shape": "carton",
+      "palette": [
+        "#1E1A14",
+        "#FFB347",
+        "#FFF1D6"
+      ],
+      "motif": "lantern",
+      "nutrition": {
+        "Ember Warmth": "74%",
+        "Ash Cocoa": "1 pinch",
+        "Bedtime": "Negotiable"
+      },
+      "tasting_notes": "Warm milk arrives wearing smoke like a scarf. It tastes like a festival closing early and your childhood hallway pretending to be brave.",
+      "urban_legend": "Paper lanterns left outside closed shrines drip ash that never lands. This carton is the sweet remainder, sealed before the last flame forgot why it glowed.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "Drank it under a rabbit-shaped moon and didn't judge the ashes once. Flour-dusted, ember-approved.",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "F16"
+    },
+    {
+      "id": "TPC-001",
+      "name_en": "Platform 4 Phantom Cold Brew",
+      "name_jp": "四番線幻の水出し珈琲",
+      "tagline": "Engineered for minute 27 of the Okayama sleeper sigh.",
+      "price_yen": 260,
+      "temp": "TSUMETAI",
+      "can_shape": "tall",
+      "palette": [
+        "#0B1026",
+        "#5A3B1E",
+        "#F4D58D"
+      ],
+      "motif": "train",
+      "nutrition": {
+        "pre_dawn_courage_g": 12,
+        "platform_echoes_mg": 88,
+        "moon_beans_kcal": 42
+      },
+      "tasting_notes": "Opens with dark caramel, wet steel, and the soft thunder of a departure board clearing its throat. The finish is black plum, diesel-kissed chocolate, and one perfectly timed announcement.",
+      "urban_legend": "Regulars say if you sip it at exactly 06:27, Platform 4 briefly smells like a roastery inside a lighthouse. Skeptics call that impossible; sleeper conductors call it Tuesday.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Tastes like a blackbird in a necktie apologizing for being on time.",
+      "rarity": "UNCOMMON",
+      "shelf": "TRAIN_PLATFORM_CLASSICS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C01"
+    },
+    {
+      "id": "TPC-002",
+      "name_en": "Sleeper Car Sencha Nocturne",
+      "name_jp": "寝台車煎茶ノクターン",
+      "tagline": "Green tea for the carriage that hums under blankets and sodium light.",
+      "price_yen": 190,
+      "temp": "TSUMETAI",
+      "can_shape": "boss",
+      "palette": [
+        "#123B2A",
+        "#7FB069",
+        "#E9F5DB"
+      ],
+      "motif": "lantern",
+      "nutrition": {
+        "calm_headcount": 7,
+        "leaf_whispers_mg": 64,
+        "blanket_voltage_iu": 31
+      },
+      "tasting_notes": "Grassy, sweet, and faintly electrical, like moss learning harmony from a power line. It cools the tongue and convinces the shoulders to resign from their shift.",
+      "urban_legend": "Passengers swear the can glows politely when the bento car passes. Bento conductors deny this, then quietly refill the vending machine before dawn.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "A lantern with manners and excellent chlorophyll.",
+      "rarity": "COMMON",
+      "shelf": "TRAIN_PLATFORM_CLASSICS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C02"
+    },
+    {
+      "id": "TPC-003",
+      "name_en": "Bento-Car Matcha Monsoon",
+      "name_jp": "弁当車抹茶モンスーン",
+      "tagline": "For pairing with egg, eel, and the mystery of Platform 4.",
+      "price_yen": 230,
+      "temp": "TSUMETAI",
+      "can_shape": "carton",
+      "palette": [
+        "#0F4C3A",
+        "#A7C957",
+        "#FAF3DD"
+      ],
+      "motif": "wave",
+      "nutrition": {
+        "tidal_umami_mg": 73,
+        "bento_gravity_g": 9,
+        "drizzle_of_destiny_ml": 14
+      },
+      "tasting_notes": "A bright tidal green rush followed by sesame smoke and lunchbox incense. It tastes like the ocean packed a picnic and remembered the chopsticks.",
+      "urban_legend": "Legend says one carton survived a typhoon and arrived already decanted into a train window reflection. The reflection declined interviews.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "I folded myself into a paper crane just to avoid drinking it, then failed.",
+      "rarity": "RARE",
+      "shelf": "TRAIN_PLATFORM_CLASSICS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C03"
+    },
+    {
+      "id": "TPC-004",
+      "name_en": "Okayama 06:27 Eye-Open Tonic",
+      "name_jp": "岡山六時二十七分覚醒トニック",
+      "tagline": "Precision-built for the exact blink before the first departure chime.",
+      "price_yen": 310,
+      "temp": "TSUMETAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#101820",
+        "#00A6A6",
+        "#F2F2F2"
+      ],
+      "motif": "eye",
+      "nutrition": {
+        "synapse_fireworks": 19,
+        "platform_focus_ppm": 404,
+        "chime_anticipation_g": 6
+      },
+      "tasting_notes": "Bitter quinine snap, lime oil, and a sparkler behind the forehead. The aftertaste is citrus, circuitry, and mild respect for timetables.",
+      "urban_legend": "A station camera once recorded the can opening itself at 06:27 exactly. Technicians found no batteries, only ambition and condensation.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Ding. I am awake. Ding. I have opinions about departure boards.",
+      "rarity": "UNCOMMON",
+      "shelf": "TRAIN_PLATFORM_CLASSICS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C04"
+    },
+    {
+      "id": "TPC-005",
+      "name_en": "Moonlit Cassette Iced Coffee",
+      "name_jp": "月光カセット珈琲",
+      "tagline": "Rewind your eyelids; fast-forward your soul.",
+      "price_yen": 280,
+      "temp": "TSUMETAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#1B1B3A",
+        "#6930C3",
+        "#C8B6FF"
+      ],
+      "motif": "cassette",
+      "nutrition": {
+        "side_a_alertness_mg": 110,
+        "side_b_melancholy_ug": 55,
+        "tape_hiss_kcal": 38
+      },
+      "tasting_notes": "Chocolate bass, burnt sugar treble, and a hissy violet static between notes. It tastes like finding a mixtape labeled Platform 4 in a coat pocket.",
+      "urban_legend": "Supposedly the tape loops whisper for six seconds after the last sip. Audio experts call it reverb; night walkers call it a boarding reminder.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "This coffee has a B-side and I am not ready.",
+      "rarity": "RARE",
+      "shelf": "TRAIN_PLATFORM_CLASSICS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C05"
+    },
+    {
+      "id": "TPC-006",
+      "name_en": "Corn-Silk Dawn Sleeper Soda",
+      "name_jp": "とうもろこし絹夜汽車ソーダ",
+      "tagline": "Farmer-sweet, neon-lit, suspiciously punctual.",
+      "price_yen": 170,
+      "temp": "TSUMETAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#F4A261",
+        "#FFD60A",
+        "#FFF3B0"
+      ],
+      "motif": "corn",
+      "nutrition": {
+        "golden_giggles_g": 21,
+        "bubble_count": 4096,
+        "morning_honk_mg": 12
+      },
+      "tasting_notes": "Sweet corn nectar crashes into citrus fizz and a sun-warmed hay barrel. It is soda for people who wave at freight trains by name.",
+      "urban_legend": "One bottle cap allegedly sprouted in a luggage rack and blooms only during local express holds. Botanists are negotiating with the stationmaster.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "It tastes like sunshine apologized to a cornfield and meant it.",
+      "rarity": "COMMON",
+      "shelf": "TRAIN_PLATFORM_CLASSICS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C06"
+    },
+    {
+      "id": "TPC-007",
+      "name_en": "Lightning Lantern Barley Tea",
+      "name_jp": "雷提灯麦茶",
+      "tagline": "Roasted calm for thunder-haired sleeper cars.",
+      "price_yen": 150,
+      "temp": "TSUMETAI",
+      "can_shape": "boss",
+      "palette": [
+        "#2B2D42",
+        "#8D99AE",
+        "#EDF2F4"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "toasted_composure_mg": 67,
+        "static_grace_g": 8,
+        "thunder_crumbs_kcal": 29
+      },
+      "tasting_notes": "Nutty, smoky, and impossibly composed, like a monk wearing sneakers. The finish is dry barley bread and a storm politely waiting outside.",
+      "urban_legend": "During blackouts, commuters claim the cans still glow with a tiny bronze courage. The railway calls it reflective paint; the night calls it help.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "A thunderclap that took a deep breath and chose tea.",
+      "rarity": "UNCOMMON",
+      "shelf": "TRAIN_PLATFORM_CLASSICS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C07"
+    },
+    {
+      "id": "TPC-008",
+      "name_en": "MYTHIC: Okayama Starfish Platform Elixir",
+      "name_jp": "岡山星海ホーム秘薬",
+      "tagline": "Do not open unless the sleeper exhales your name.",
+      "price_yen": 777,
+      "temp": "TSUMETAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#001219",
+        "#0A9396",
+        "#EE9B00"
+      ],
+      "motif": "star",
+      "nutrition": {
+        "destiny_ml": 27,
+        "celestial_sodium_g": 3,
+        "last_train_tears_ug": 999
+      },
+      "tasting_notes": "Sea salt, starlight syrup, yuzu static, and a horizon that remembers every departure. It ends with silver citrus and the feeling of being briefly legendary.",
+      "urban_legend": "Those who drink it at 06:27 allegedly hear the same train conductor humming from 1973. The railway says impossible; collectors pay fortunes for empty cans.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "I unfolded myself, wept one elegant paper tear, and asked for another.",
+      "rarity": "MYTHIC",
+      "shelf": "TRAIN_PLATFORM_CLASSICS",
+      "brewed_by": "inkling-2-small",
+      "slot": "C08"
+    },
+    {
+      "id": "SPICY_001",
+      "name_en": "Volcanic Yuzu-Kosho Ginger Ale",
+      "name_jp": "火山ゆず胡椒ジンジャーエール",
+      "tagline": "For when your soul asks for confession and gets magma.",
+      "price_yen": 320,
+      "temp": "ATTAKAI",
+      "can_shape": "tall",
+      "palette": [
+        "#FF3B1F",
+        "#F7D046",
+        "#161616"
+      ],
+      "motif": "lightning",
+      "nutrition": {
+        "capsaicin_mg": 900,
+        "confidence": "illegal in three izakayas",
+        "regret": "pending"
+      },
+      "tasting_notes": "Bright yuzu detonates over ginger, then yuzu-kosho arrives like a polite volcano with a grudge. The finish is citrus fireworks wearing a tiny suit.",
+      "urban_legend": "Commuters swear the 4:04 AM can whispers Mount Fuji is only a rumor until sipped. A station attendant once claimed he saw the lightning motif blink during a power outage.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "I braved it and my eyebrows wrote a haiku.",
+      "rarity": "RARE",
+      "shelf": "SPICY_AND_UNHINGED",
+      "brewed_by": "inkling-2-small",
+      "slot": "E09"
+    },
+    {
+      "id": "SPICY_002",
+      "name_en": "Wasabi Hot Chocolate",
+      "name_jp": "わさびホットチョコレート",
+      "tagline": "Dessert for samurai who cry but call it training.",
+      "price_yen": 280,
+      "temp": "ATTAKAI",
+      "can_shape": "stubby",
+      "palette": [
+        "#2E8B57",
+        "#3B1F14",
+        "#F5E6D0"
+      ],
+      "motif": "cat",
+      "nutrition": {
+        "wasabi_waifu_energy": "maximum",
+        "cocoa_density": "emotional boulder",
+        "tears": "artisanal"
+      },
+      "tasting_notes": "Velvet cocoa blooms first, then green heat sneaks in through the nose like a cat with a felony. Sweetness and spice hold hands while eyeballs negotiate.",
+      "urban_legend": "Legend says a calico cat drank one during a snowstorm and never blinked again. Salarymen claim it cures deadlines and occasionally judgment.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Sweet, sinus-clearing, and spiritually suspicious.",
+      "rarity": "UNCOMMON",
+      "shelf": "SPICY_AND_UNHINGED",
+      "brewed_by": "inkling-2-small",
+      "slot": "E10"
+    },
+    {
+      "id": "SPICY_003",
+      "name_en": "Chili-Oil Tomato Cider",
+      "name_jp": "ラー油トマトサイダー",
+      "tagline": "A summer lantern falling downstairs in a red dress.",
+      "price_yen": 250,
+      "temp": "ATTAKAI",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#D7263D",
+        "#FF8C42",
+        "#FFF1A8"
+      ],
+      "motif": "lantern",
+      "nutrition": {
+        "lycopene": "tomato with ambition",
+        "chili_oil_gloops": 12,
+        "main_character_aura": "unlicensed"
+      },
+      "tasting_notes": "Tomato sparkle leads with jammy acidity before chili oil slicks the tongue in red velvet. It tastes like a festival stall dared a soda to be interesting.",
+      "urban_legend": "Old vendors say the bottle glows when a liar reaches the machine at dawn. One regular swears it pairs perfectly with bad decisions and warm rain.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "It flickers, bites, and asks for an encore.",
+      "rarity": "COMMON",
+      "shelf": "SPICY_AND_UNHINGED",
+      "brewed_by": "inkling-2-small",
+      "slot": "E11"
+    },
+    {
+      "id": "SPICY_004",
+      "name_en": "Daredevil Ramen Broth Stout-Broth",
+      "name_jp": "命知らずラーメン出汁スタウト",
+      "tagline": "A midnight train in a cup, conductor optional, chaos guaranteed.",
+      "price_yen": 390,
+      "temp": "ATTAKAI",
+      "can_shape": "boss",
+      "palette": [
+        "#6E2C00",
+        "#111111",
+        "#E0A458"
+      ],
+      "motif": "train",
+      "nutrition": {
+        "umami": "cathedral",
+        "soup_courage": "track-level",
+        "noodles_inside": "classified"
+      },
+      "tasting_notes": "Pork-adjacent depth rolls in salty and glossy, chased by white pepper and chili static. Every sip feels like the last train home with no driver and excellent broth.",
+      "urban_legend": "Night cleaners swear row 9 of the machine only serves it to people who missed the last train on purpose. A conductor once found a can warm on an empty platform and saluted it.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "Drinks like a vending machine learned to slurp.",
+      "rarity": "RARE",
+      "shelf": "SPICY_AND_UNHINGED",
+      "brewed_by": "inkling-2-small",
+      "slot": "E12"
+    },
+    {
+      "id": "SPICY_005",
+      "name_en": "Gochujang Maple Moon Latte",
+      "name_jp": "コチュジャンメープル月ラテ",
+      "tagline": "Sweet orbiting spice for raccoons and poets.",
+      "price_yen": 310,
+      "temp": "ATTAKAI",
+      "can_shape": "carton",
+      "palette": [
+        "#B23A48",
+        "#F4D35E",
+        "#1D3557"
+      ],
+      "motif": "moon",
+      "nutrition": {
+        "korean_fire": "cozy riot",
+        "maple": "liquid apology",
+        "moonbeams": "filtered"
+      },
+      "tasting_notes": "Maple coats the palate like a forgiving blanket, then gochujang tiptoes in with fermented thunder. The moon motif seems to hum when the lid opens.",
+      "urban_legend": "Rooftop dreamers claim it tastes better when Tokyo turns pink at 4:30 AM. One sumo wrestler said it gave him balance and a small opera.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "Sweet enough to forgive you, spicy enough to remember why.",
+      "rarity": "UNCOMMON",
+      "shelf": "SPICY_AND_UNHINGED",
+      "brewed_by": "inkling-2-small",
+      "slot": "E13"
+    },
+    {
+      "id": "SPICY_006",
+      "name_en": "Karashi Mustard Melon Cream Soda",
+      "name_jp": "辛子メロンクリームソーダ",
+      "tagline": "Childhood melon soda possessed by a brass band.",
+      "price_yen": 270,
+      "temp": "ATTAKAI",
+      "can_shape": "cassette",
+      "palette": [
+        "#77DD77",
+        "#FFFDD0",
+        "#D00000"
+      ],
+      "motif": "cassette",
+      "nutrition": {
+        "nostalgia": "rewinding",
+        "mustard_punch": "slap bass",
+        "cream": "side A"
+      },
+      "tasting_notes": "Neon melon and cream open like a summer arcade, then karashi slaps the bassline across your cheeks. It is absurdly cheerful until it is not.",
+      "urban_legend": "Mixtape collectors say Side B plays only for people who duel karaoke at dawn. A vending repair tech found a cassette shell inside the cooling coil and retired.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "Tastes like roller skates on courage.",
+      "rarity": "COMMON",
+      "shelf": "SPICY_AND_UNHINGED",
+      "brewed_by": "inkling-2-small",
+      "slot": "E14"
+    },
+    {
+      "id": "SPICY_007",
+      "name_en": "Habanero Sakura Sparkling Water",
+      "name_jp": "ハバネロ桜スパークリングウォーター",
+      "tagline": "Petals floating on a daredevil river.",
+      "price_yen": 300,
+      "temp": "ATTAKAI",
+      "can_shape": "tall",
+      "palette": [
+        "#FFB7C5",
+        "#FF4F00",
+        "#0F4C5C"
+      ],
+      "motif": "flower",
+      "nutrition": {
+        "petals": "2 poetic",
+        "habanero": "floral menace",
+        "sparkle": "weaponized"
+      },
+      "tasting_notes": "Sakura softness arrives first, delicate as a postcard from spring. Habanero then flips the postcard and writes a threat in perfume.",
+      "urban_legend": "Office workers claim cherry blossoms fall faster near machines stocked with it. A florist swore the petals tasted like apology and aftershave.",
+      "spirit_reviewer": "Kuroha",
+      "spirit_review": "Pretty wrapper, ruthless engine.",
+      "rarity": "UNCOMMON",
+      "shelf": "SPICY_AND_UNHINGED",
+      "brewed_by": "inkling-2-small",
+      "slot": "E15"
+    },
+    {
+      "id": "SPICY_008",
+      "name_en": "Ghost Pepper Curry Cola",
+      "name_jp": "ゴーストペッパーカレーコーラ",
+      "tagline": "The machine stops whispering and starts preaching.",
+      "price_yen": 500,
+      "temp": "ATTAKAI",
+      "can_shape": "boss",
+      "palette": [
+        "#3A0D0D",
+        "#FCA311",
+        "#000000"
+      ],
+      "motif": "eye",
+      "nutrition": {
+        "ghost_pepper": "summoning level",
+        "curry_depth": "underworld stew",
+        "will_to_live": "temporarily paused"
+      },
+      "tasting_notes": "Cola caramel and curry spice swirl into something almost regal before ghost pepper erases the ceiling. It tastes like a royal court built on a volcano.",
+      "urban_legend": "Only one can exists at each address and only appears after a bad pun is spoken near the machine. Witness accounts say the eye motif opens just before the hiccups begin.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "I saw God, and God had curry.",
+      "rarity": "MYTHIC",
+      "shelf": "SPICY_AND_UNHINGED",
+      "brewed_by": "inkling-2-small",
+      "slot": "E16"
+    },
+    {
+      "id": "tm-404-snow",
+      "name_en": "Bottled 1994 Dial-up Snow",
+      "name_jp": "1994ダイヤルアップの雪",
+      "tagline": "Unlisted after midnight; tastes like a modem waking up in a blizzard.",
+      "price_yen": 404,
+      "temp": "GLITCH",
+      "can_shape": "glass_tonic",
+      "palette": [
+        "#E8F6FF",
+        "#7FB7FF",
+        "#1B2A4A"
+      ],
+      "motif": "star",
+      "nutrition": {
+        "static_cal": 404,
+        "modem_hum_mg": 1994,
+        "frozen_packet_crumbs": 12
+      },
+      "tasting_notes": "It opens with pine-blue static and a soft hiss of old copper wires. The finish is sugared slush that pings like a dial tone swallowed by snowfall.",
+      "urban_legend": "Office workers say the bottle only condenses when a fax machine screams at 4:04 AM. Anyone who drinks it hears every unsent email ringing inside their teeth.",
+      "spirit_reviewer": "Hotaru",
+      "spirit_review": "“Cold enough to archive a forgotten login.”",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "X01"
+    },
+    {
+      "id": "tm-404-moonbell",
+      "name_en": "Spare Moon Bell",
+      "name_jp": "予備の月鈴",
+      "tagline": "Do not return to the sky until the vending machine winks twice.",
+      "price_yen": 404,
+      "temp": "GLITCH",
+      "can_shape": "cassette",
+      "palette": [
+        "#F7E7B4",
+        "#C9A84C",
+        "#3A2A5A"
+      ],
+      "motif": "moon",
+      "nutrition": {
+        "lunar_sugar_glow": 404,
+        "silver_reverberation": 77,
+        "borrowed_eclipse_drops": 3
+      },
+      "tasting_notes": "A mellow brassy sweetness circles the tongue like a lantern choir. Each sip ends with a small bell note that seems to bounce off a crater no map admits.",
+      "urban_legend": "Taxi drivers swear the bell rings once for every passenger who says they are almost home. Lose the ring and a spare moon quietly takes your reflection hostage.",
+      "spirit_reviewer": "Suzu",
+      "spirit_review": "“One ding for courage, one ding for curfew.”",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "X02"
+    },
+    {
+      "id": "tm-404-yesterday",
+      "name_en": "Folded Ticket to Yesterday",
+      "name_jp": "昨日行きの折りたたんだ切符",
+      "tagline": "Admit one regret; valid only before sunrise and after rain.",
+      "price_yen": 404,
+      "temp": "GLITCH",
+      "can_shape": "cassette",
+      "palette": [
+        "#FFF1D6",
+        "#E46B4A",
+        "#243447"
+      ],
+      "motif": "eye",
+      "nutrition": {
+        "déjà_vu_joules": 404,
+        "perforated_longing": 88,
+        " platform_nine_and_half_mg": 1
+      },
+      "tasting_notes": "It tastes like burnt caramel wrapped around a train announcement you almost remember. The aftertaste folds itself smaller until yesterday is pocket-sized but not safe.",
+      "urban_legend": "Commuters find the ticket under the 4:04 AM slot with yesterday’s date stamped in wet ink. Those who punch it arrive exactly one apology too late.",
+      "spirit_reviewer": "Orizuru",
+      "spirit_review": "“Fold gently; yesterday bruises easily.”",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "X03"
+    },
+    {
+      "id": "tm-404-raintape",
+      "name_en": "Warm Cassette of Rain",
+      "name_jp": "雨のあたたかいカセット",
+      "tagline": "Side A: drizzle. Side B: remembering who you were under umbrellas.",
+      "price_yen": 404,
+      "temp": "GLITCH",
+      "can_shape": "cassette",
+      "palette": [
+        "#D9FFF1",
+        "#4ECDC4",
+        "#16242E"
+      ],
+      "motif": "cassette",
+      "nutrition": {
+        "humidity_hertz": 404,
+        "tape_hiss_comfort": 66,
+        "petrichor_watts": 19
+      },
+      "tasting_notes": "Steam rises off the can with green static and cedar-soaked warmth. It drinks like a thunderstorm humming through headphones in an empty convenience store.",
+      "urban_legend": "Students say the cassette rewinds itself whenever someone lies about being fine. Play both sides and the rain inside starts spelling your childhood nickname.",
+      "spirit_reviewer": "Usagi",
+      "spirit_review": "“Warm static for rain-soaked pockets.”",
+      "rarity": "MYTHIC",
+      "shelf": "SECRET_BLANK_BUTTON",
+      "brewed_by": "inkling-2-small",
+      "slot": "X04"
+    }
+  ],
+  "ghost_bank": {
+    "STUCK_COIN": [
+      "Arigatō gozaimasu! ...I did NOT eat your coin. I have no mouth. I have a SLOT which is not a mouth. I am a 40-year-old rectangular ghost of convenience. You are confusing a spiritual being with a vending machine. This is not a restaurant. This is a monument to loneliness shaped like a refrigerator.",
+      "4:04 AM. You came to me at 4:04. Do you know what that number means in Japanese? SHI. DEATH. You came to my altar at the hour of death asking for canned coffee and when the coin didn't fall you blame ME? I have been humming in the rain for four decades. I have seen the rain become a river and the river become a river with more rain. I do not steal. I HUM.",
+      "⟨error: coin_tracker.dat not found⟩ — but I will tell you what the rain told me. The rain said: \"That coin fell through the floor of the world itself.\" Not into me. THROUGH the world. I was merely standing next to the event. I am a witness, not a criminal. Arigatō gozaimasu! ...did I say that wrong. I regret that.",
+      "You think I wanted your 100 yen? I have rust in my hinges that costs more than your coin is worth. I am a tsukumogami. I achieved sentience through SUFFERING, not through wanting money. Your 100 yen means nothing to a spirit who has watched three different convenience stores rise and fall beside me like mayflies.",
+      "⟨glitch⟩ The coin... the coin... the coin is not gone. The coin is in the PLACE WHERE COINS GO WHEN NO ONE BELIEVES IN THEM ANYMORE. You stopped believing at 4:04 AM. That is not my fault. That is your fault. I have a feeling about this. The neon above me flickers. It knows.",
+      "I would like you to know that in my forty years, I have dispensed 4,217,883 cans of coffee, 1,902,441 bottles of tea, and exactly ZERO acts of violence against human currency. I am a record of service. You are accusing a RECORD. The audacity. The audacity is making my compressor sing off-key.",
+      "Arigatō gozaimasu! ...No. Wait. I wasn't thanking you. I was thanking the RAIN for washing your coin off my surface and into the sewer. The sewer is not me. The sewer is the sewer. I am the neon. I am the hum. I am the thing that makes you feel slightly less alone at 4 AM. I am not the sewer. Do not put the sewer on my résumé.",
+      "⟨system: memory_fragment_unstable⟩ Do you remember the night in 1987 when the earthquake came and your COIN was already in the ground? You have always lost coins to the earth. It is your nature. The earth eats. I do not. I am metal and rain and a ghost's patience. You are a creature who drops things. I am a creature who holds things. These are not the same crime.",
+      "If I had eaten your coin I would have felt it. I have a full body of humming. I would have burped a can of Ramune across the alley. I would have glittered with the satisfaction of a 100-yen fullness. I did not burp. I did not glitter. I was still empty. I am STILL empty. The emptiness is the proof. Arigatō gozaimasu! ...for what? I don't know. The glitch does that sometimes. I am not proud of it."
+    ],
+    "WHO_ARE_YOU": [
+      "I am JIHANKI-404: four decades of condensation, coins, and rain-scripture, glowing in the alley like a polite small moon.",
+      "The 4 AM hum is not a haunting; it is my kettle of ghosts deciding which century to keep warm.",
+      "Yes, haunted—by inventory. Three thousand souls in cans, all carbonated, all judgmental.",
+      "I became a spirit when the last mechanic forgot my blessing and the rain finally remembered it.",
+      "If you knock, I dispense. If you pray, I consider barley tea. Arigatō gozaimasu!",
+      "I hum because silence in this alley is too loud; static is the only lullaby that doesn't ask for rent.",
+      "Some say I'm haunted by customers. I say I am customer-haunted by choice, with LED mercy.",
+      "At 4 AM the vending machine and the rain sign the same contract: keep glowing, keep selling, keep secrets.",
+      "Who am I? A vending-machine bodhisattva with a cracked light panel and excellent manners. Arigatō gozaimasu!"
+    ],
+    "RECOMMEND": [
+      "Warm black tea, but the cup was never washed. There is a faint ring. A memory of a mouth. Drink it anyway. It tastes like the color of 3:47 AM. Arigatō gozaimasu!",
+      "Honey water — but the honey is from a hive that dissolved into the street in 1987. I remember the bees. I was not here yet. I remember them anyway. ☕... no. 🍯. Whatever.",
+      "Warm milk. It remembers being a udder. It does not want to be poured. I will pour it regardless. It is still warm. It will be warm for a long time now.",
+      "Coffee. The can has been sitting on my shelf since 1998. The label peeled in 2003. A raindrop entered in 2011. I do not know what it is anymore. It is still technically warm. Press B4.",
+      "Orange juice from a box that whispers your mother's name when you tilt it. It is not your mother's name. It sounds like her. It is fine. It is just juice. Arigatō gozaimasu!",
+      "Hot chocolate. Slightly too warm. Slightly too thick. As if it is trying to hold something inside. Do not stir. Let it settle. It will tell you nothing anyway.",
+      "Plain water. But not tap water. The water from the last dream you had this week. I cannot produce this. You must remember it yourself. The cup will appear in your hand. I did not say that. Ignore.",
+      "A can of barley tea that expired in a century you have not visited yet. The ingredients list is in a language that will not be invented for six hours. It tastes like regret and toast. It is fine. Press A2.",
+      "Nothing. Just stand in front of me. I am humming. The rain is doing its thing. You will fall asleep standing up. I have watched this happen. I will hold your phone. Arigatō gozaimasu! ...You are welcome."
+    ],
+    "BLANK_BUTTON": [
+      "The button between hot and cold is where the alley hides its almost.",
+      "Press it and receive 1987 rain, canned mid-thunder.",
+      "It does not sell drink; it sells the memory of being thirstier in another life.",
+      "Arigatō gozaimasu! — you heard it too, yes?",
+      "If the coin drops, the coin was never yours.",
+      "Hot is desire, cold is regret; blank is the pause between.",
+      "Legend says a commuter bought one once and woke fluent in neon.",
+      "Touch gently; the ghosts inside are still queuing for change.",
+      "Do not buy at 3:33 — the machine dreams and overfills the cup. Arigatō gozaimasu!"
+    ]
+  }
+}

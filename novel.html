@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The 04:00 AM Moon Train · Interactive Story</title>
+<style>
+  :root {
+    --ink: #050a18; --glass: rgba(8, 14, 32, 0.80); --line: rgba(168, 218, 255, 0.22);
+    --txt: #f3f6ff; --muted: rgba(208, 224, 255, 0.65); --warm: #ffd18c; --accent: #9be4ff; --rose: #ff94c2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--ink); color: var(--txt);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .top {
+    position: fixed; top: 16px; left: 20px; right: 20px; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .chip, .btn {
+    background: var(--glass); backdrop-filter: blur(12px);
+    border: 1px solid var(--line); border-radius: 12px; padding: 7px 12px;
+    font-size: 12px; color: var(--txt); text-decoration: none;
+  }
+  .btn { cursor: pointer; font-weight: 600; transition: all 0.16s ease; }
+  .btn:hover { background: rgba(155,228,255,0.2); border-color: var(--accent); }
+  .btn.on { background: var(--rose); color: var(--ink); border-color: var(--rose); }
+  .inv { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .item {
+    background: rgba(255, 209, 140, 0.18); border: 1px solid rgba(255, 209, 140, 0.5);
+    color: var(--warm); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+  }
+  .stage {
+    position: fixed; inset: 0; z-index: 5;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 80px 22px 28px;
+  }
+  .box {
+    width: min(760px, 100%);
+    background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--line); border-radius: 24px;
+    padding: 26px 30px 24px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.62);
+  }
+  .kicker {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
+    color: var(--rose); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .title { font-size: 23px; font-weight: 800; color: #fff6e4; margin-bottom: 14px; }
+  .prose {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px; line-height: 1.66; color: #eef3ff;
+    max-height: 36vh; overflow-y: auto; margin-bottom: 18px;
+    white-space: pre-line; cursor: pointer;
+  }
+  .prose::-webkit-scrollbar { width: 5px; }
+  .prose::-webkit-scrollbar-thumb { background: rgba(155,228,255,0.28); border-radius: 99px; }
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice {
+    text-align: left; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(155,228,255,0.24); color: var(--txt);
+    border-radius: 14px; padding: 11px 16px; font-size: 13.5px; font-weight: 600;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    transition: all 0.16s ease;
+  }
+  .choice:hover:not(:disabled) {
+    background: rgba(155,228,255,0.18); border-color: var(--accent); transform: translateX(3px);
+  }
+  .choice.special { border-color: rgba(255,209,140,0.58); background: rgba(255,209,140,0.11); color: var(--warm); }
+  .choice:disabled { opacity: 0.42; cursor: not-allowed; }
+  .badge { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.1); white-space: nowrap; }
+  .end-banner {
+    background: linear-gradient(135deg, rgba(255,148,194,0.2), rgba(155,228,255,0.16));
+    border: 1px solid rgba(255,209,140,0.45); border-radius: 14px;
+    padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div class="top">
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <div class="chip" id="endCount">Endings 0 / 5</div>
+    <div class="inv" id="inv"></div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="btn" id="musicBtn">🎧 EP Off</button>
+    <button class="btn" id="restartBtn">↺ Restart</button>
+    <a class="btn" href="./index.html">🌙 Pond</a>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="box">
+    <div class="kicker">
+      <span id="kickerText">04:00 AM MOON TRAIN</span>
+      <span id="modelTag" style="color:var(--muted);font-weight:500"></span>
+    </div>
+    <div class="title" id="scTitle">Boarding...</div>
+    <div class="prose" id="scProse"></div>
+    <div class="choices" id="scChoices"></div>
+  </div>
+</div>
+
+<audio id="bgm" src="./ep/01_moon_train_cassette_sushi.mp3" loop preload="none"></audio>
+
+<script>
+(() => {
+  const c = document.getElementById("bg"), ctx = c.getContext("2d");
+  let W = 0, H = 0, mood = "rain";
+  function resize() { W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
+  window.addEventListener("resize", resize); resize();
+
+  const motes = Array.from({ length: 90 }, () => ({
+    x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.4,
+    sp: 0.15 + Math.random() * 0.5, ph: Math.random() * 6.28
+  }));
+
+  const PAL = {
+    rain:    ["#050a18", "#102344", "#9be4ff"],
+    amber:   ["#1a0f18", "#3b2324", "#ffd18c"],
+    lantern: ["#0f0d1c", "#2d1e32", "#ffbf75"],
+    indigo:  ["#070c22", "#17204a", "#a8c8ff"],
+    abyss:   ["#020912", "#072638", "#6ef2ff"],
+    eclipse: ["#14050e", "#360f1f", "#ff7870"],
+    moon:    ["#040816", "#0e2245", "#f8f1dd"],
+  };
+
+  function drawBg(now) {
+    const t = now / 1000;
+    const [a, b, acc] = PAL[mood] || PAL.rain;
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, a); g.addColorStop(0.68, b); g.addColorStop(1, a);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // Painted cratered moon with feathered phase shadow!
+    const mx = W * 0.5, my = H * 0.28, mr = Math.min(W, H) * 0.145;
+    const halo = ctx.createRadialGradient(mx, my, mr * 0.65, mx, my, mr * 3.2);
+    halo.addColorStop(0, acc + "48"); halo.addColorStop(0.42, acc + "18"); halo.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(mx, my, mr * 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.save();
+    ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.clip();
+    const mg = ctx.createRadialGradient(mx - mr * 0.24, my - mr * 0.22, mr * 0.08, mx, my, mr);
+    mg.addColorStop(0, "#fffdf6"); mg.addColorStop(0.68, mood === "eclipse" ? "#ff927a" : "#f6eed8"); mg.addColorStop(1, mood === "eclipse" ? "#8c2426" : "#b8c4dc");
+    ctx.fillStyle = mg; ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+    ctx.fillStyle = mood === "eclipse" ? "rgba(70,12,18,0.22)" : "rgba(105,120,152,0.14)";
+    [[-0.26,-0.16,0.22],[0.16,-0.30,0.14],[0.20,0.18,0.26],[-0.14,0.32,0.15]].forEach(([dx,dy,rr])=>{
+      ctx.beginPath(); ctx.arc(mx + dx*mr, my + dy*mr, rr*mr, 0, Math.PI*2); ctx.fill();
+    });
+    const eg = ctx.createRadialGradient(mx + mr*(mood==="eclipse"?0.18:0.52), my - mr*0.12, mr*(mood==="eclipse"?0.62:0.56), mx + mr*(mood==="eclipse"?0.18:0.52), my - mr*0.12, mr*0.95);
+    eg.addColorStop(0, a); eg.addColorStop(0.76, b + "e8"); eg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(mx + mr*(mood==="eclipse"?0.18:0.52), my - mr*0.12, mr*0.95, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+    // Soft drifting mist wisp across lower edge
+    const wx = mx + Math.sin(t * 0.25) * 90;
+    const wg = ctx.createRadialGradient(wx, my + mr*0.62, 6, wx, my + mr*0.62, mr*1.6);
+    wg.addColorStop(0, b + "66"); wg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(wx, my + mr*0.62, mr*1.6, mr*0.26, 0, 0, Math.PI*2); ctx.fill();
+
+    // Subtle train window rail silhouettes streaming past
+    ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 2;
+    const off = (t * 85) % 180;
+    for (let x = -off; x < W + 180; x += 180) {
+      ctx.beginPath(); ctx.moveTo(x, H * 0.58); ctx.lineTo(x - 18, H * 0.58); ctx.stroke();
+    }
+
+    // Mood-specific floating motes / rain
+    motes.forEach(m => {
+      if (mood === "rain") {
+        m.y += m.sp * 0.025; m.x -= m.sp * 0.004;
+        if (m.y > 1) { m.y = -0.05; m.x = Math.random() * 1.1; }
+        ctx.strokeStyle = acc + "44"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(m.x*W, m.y*H); ctx.lineTo(m.x*W - 4, m.y*H + 18); ctx.stroke();
+      } else {
+        m.y -= m.sp * 0.0022;
+        if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
+        const al = 0.25 + 0.75 * Math.abs(Math.sin(t * 2 + m.ph));
+        ctx.globalAlpha = al * 0.7;
+        ctx.fillStyle = acc;
+        ctx.beginPath(); ctx.arc(m.x*W + Math.sin(t + m.ph)*12, m.y*H, m.r, 0, Math.PI*2); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    });
+    requestAnimationFrame(drawBg);
+  }
+  requestAnimationFrame(drawBg);
+
+  // Story engine
+  let story = null, curId = null, inv = new Set();
+  let endings = new Set(JSON.parse(localStorage.getItem("moon_novel_endings") || "[]"));
+  let typeTimer = null, fullText = "";
+
+  function updateTop() {
+    document.getElementById("endCount").textContent = `Endings ${endings.size} / 5`;
+    document.getElementById("inv").innerHTML = [...inv].map(it => `<span class="item">✦ ${it}</span>`).join("");
+  }
+
+  function showText(txt) {
+    clearInterval(typeTimer);
+    fullText = txt;
+    const el = document.getElementById("scProse");
+    let i = 0;
+    el.textContent = "";
+    typeTimer = setInterval(() => {
+      i += 4;
+      el.textContent = fullText.slice(0, i);
+      if (i >= fullText.length) clearInterval(typeTimer);
+    }, 14);
+    el.onclick = () => { clearInterval(typeTimer); el.textContent = fullText; };
+  }
+
+  function renderScene(sid, giveItem = null) {
+    if (giveItem) inv.add(giveItem);
+    curId = sid;
+    const sc = story.scenes[sid];
+    mood = sc.mood || "rain";
+    document.getElementById("kickerText").textContent = sc.is_ending ? "✦ END OF THE LINE ✦" : "04:00 AM MOON TRAIN";
+    document.getElementById("modelTag").textContent = sc.model || "";
+    document.getElementById("scTitle").textContent = sc.title;
+    showText(sc.text);
+
+    if (sc.is_ending) {
+      endings.add(sid);
+      localStorage.setItem("moon_novel_endings", JSON.stringify([...endings]));
+    }
+    updateTop();
+
+    const chDiv = document.getElementById("scChoices");
+    chDiv.innerHTML = "";
+    if (sc.is_ending) {
+      const bar = document.createElement("div");
+      bar.className = "end-banner";
+      bar.innerHTML = `<span><b>Discovered ${endings.size} of 5 endings!</b> Every car holds a secret.</span>`;
+      const b = document.createElement("button");
+      b.className = "btn on"; b.textContent = "Ride Again 🚂";
+      b.onclick = restart;
+      bar.appendChild(b);
+      chDiv.appendChild(bar);
+      return;
+    }
+
+    sc.choices.forEach(ch => {
+      const locked = ch.need && !inv.has(ch.need);
+      const b = document.createElement("button");
+      b.className = "choice" + (ch.need && !locked ? " special" : "");
+      b.disabled = locked;
+      const badge = locked
+        ? `🔒 Needs ${ch.need}`
+        : ch.need
+          ? `🔑 Uses ${ch.need}`
+          : ch.give
+            ? `+ ${ch.give}`
+            : "→";
+      b.innerHTML = `<span>${ch.label}</span><span class="badge">${badge}</span>`;
+      b.onclick = () => renderScene(ch.next, ch.give);
+      chDiv.appendChild(b);
+    });
+  }
+
+  function restart() {
+    inv = new Set();
+    renderScene(story.start);
+  }
+
+  document.getElementById("restartBtn").onclick = restart;
+  const bgm = document.getElementById("bgm"), mb = document.getElementById("musicBtn");
+  let on = false;
+  mb.onclick = () => {
+    on = !on;
+    if (on) { bgm.volume = 0.55; bgm.play().catch(()=>{}); mb.textContent = "🎧 EP Playing"; mb.classList.add("on"); }
+    else { bgm.pause(); mb.textContent = "🎧 EP Off"; mb.classList.remove("on"); }
+  };
+
+  fetch("./novel_story.json").then(r => r.json()).then(d => {
+    story = d;
+    if (location.search.includes("instant")) {
+      renderScene(story.start);
+      clearInterval(typeTimer);
+      document.getElementById("scProse").textContent = fullText;
+    } else {
+      renderScene(story.start);
+    }
+  });
+})();
+</script>
+</body>
+</html>

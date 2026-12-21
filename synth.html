@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tsukuyomi's Pocket Synth — 04:00 AM Lo-Fi & Shamisen Groovebox</title>
+<style>
+  :root {
+    --bg: #070914;
+    --panel: #11162a;
+    --border: rgba(110,243,255,0.22);
+    --cyan: #6ef3ff;
+    --pink: #ff5ca8;
+    --amber: #ffbe55;
+    --mint: #7dffb3;
+    --ink: #eef4ff;
+    --muted: #8a98bc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #171e3d 0%, #070914 60%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 18px 18px 50px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: 16px;
+    background: rgba(14,18,36,0.88); border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  h1 { font-family: ui-monospace, monospace; font-size: 18px; color: var(--cyan); letter-spacing: 1px; }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+  }
+  .pill:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .synth-deck {
+    background: linear-gradient(180deg, #171d36 0%, #0e1326 100%);
+    border: 2px solid #2b355c; border-radius: 22px; padding: 18px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.12);
+  }
+  .top-row {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 16px;
+  }
+  @media (max-width: 820px) { .top-row { grid-template-columns: 1fr; } }
+
+  .scope-box {
+    background: #060912; border: 1px solid rgba(110,243,255,0.32);
+    border-radius: 14px; padding: 10px; position: relative;
+  }
+  #scope { width: 100%; height: 112px; display: block; border-radius: 8px; }
+  .scope-label {
+    position: absolute; top: 12px; left: 16px;
+    font-family: ui-monospace, monospace; font-size: 11px; color: var(--cyan); opacity: 0.85;
+  }
+
+  .ctrl-card {
+    background: rgba(8,11,22,0.7); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .btn {
+    background: rgba(255,255,255,0.08); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 9px;
+    padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn.play { background: linear-gradient(135deg, var(--cyan), #4b8bff); color: #050812; border: none; }
+  .btn.active { border-color: var(--pink); color: var(--pink); background: rgba(255,92,168,0.14); }
+
+  .sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+  .sliders input[type=range] { width: 100%; accent-color: var(--cyan); margin-top: 4px; }
+
+  .sec-title {
+    font-family: ui-monospace, monospace; font-size: 11.5px; letter-spacing: 1px;
+    color: var(--amber); margin: 14px 0 8px; display: flex; justify-content: space-between;
+  }
+  /* 16-Step Sequencer Grid */
+  .seq { display: flex; flex-direction: column; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .seq-row {
+    display: grid; grid-template-columns: 92px repeat(16, minmax(28px, 1fr)); gap: 5px; align-items: center;
+  }
+  .row-lbl { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); font-weight: 700; }
+  .pad {
+    height: 32px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04); cursor: pointer; transition: transform .06s, background .1s;
+  }
+  .pad.beat { background: rgba(255,255,255,0.08); }
+  .pad.on { background: var(--cyan); border-color: #b7fbff; box-shadow: 0 0 12px rgba(110,243,255,0.5); }
+  .pad.on.r1 { background: var(--pink); border-color: #ffa6d0; box-shadow: 0 0 12px rgba(255,92,168,0.5); }
+  .pad.on.r2 { background: var(--amber); border-color: #ffe0a6; box-shadow: 0 0 12px rgba(255,190,85,0.45); }
+  .pad.on.r3 { background: var(--mint); border-color: #c7ffe0; box-shadow: 0 0 12px rgba(125,255,179,0.45); }
+  .pad.now { outline: 2px solid #ffffff; transform: scale(1.06); }
+
+  /* Playable Pentatonic / Hirajoshi Keyboard */
+  .keys {
+    display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px; margin-top: 8px;
+  }
+  @media (max-width: 680px) { .keys { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .key {
+    height: 88px; border-radius: 12px;
+    background: linear-gradient(180deg, #1b2444 0%, #10162c 100%);
+    border: 1px solid rgba(110,243,255,0.28);
+    color: var(--ink); cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    padding: 10px 6px; user-select: none;
+    transition: transform .07s, box-shadow .1s, background .1s;
+  }
+  .key:hover { border-color: var(--cyan); }
+  .key.hit {
+    transform: translateY(3px);
+    background: linear-gradient(180deg, rgba(110,243,255,0.45), rgba(255,92,168,0.35));
+    box-shadow: 0 0 22px rgba(110,243,255,0.55);
+  }
+  .k-note { font-weight: 800; font-size: 14px; }
+  .k-bind {
+    font-family: ui-monospace, monospace; font-size: 11px; color: var(--amber);
+    background: rgba(0,0,0,0.35); padding: 2px 7px; border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🎹 TSUKUYOMI'S POCKET SYNTH // 04:00 AM GROOVEBOX</h1>
+      <div class="sub">Pure Web Audio API · Shamisen, FM Rhodes, 1991 Game Boy Pulse & Suikinkutsu Harp — Zero Samples!</div>
+    </div>
+    <div class="pills">
+      <a class="pill" href="./window.html">🌧️ 404.8 FM Radio</a>
+      <a class="pill" href="./jihanki.html">🥤 Jihanki 404</a>
+      <a class="pill" href="./trains.html">🚂 Night Trains</a>
+      <a class="pill" href="./index.html">🌙 Hallway</a>
+    </div>
+  </header>
+
+  <section class="synth-deck">
+    <div class="top-row">
+      <div class="scope-box">
+        <span class="scope-label" id="scopeLabel">OSCILLOSCOPE · READY · PRESS PLAY OR KEYS A–L</span>
+        <canvas id="scope" width="600" height="120"></canvas>
+      </div>
+      <div class="ctrl-card">
+        <div class="btn-row">
+          <button class="btn play" id="playBtn">▶ PLAY GROOVE</button>
+          <button class="btn" id="clearBtn">🧹 Clear</button>
+          <button class="btn" id="randBtn">🎲 Dice</button>
+          <button class="btn" id="rainBtn">🌧️ Rain: OFF</button>
+        </div>
+        <div class="btn-row" id="presetRow">
+          <button class="btn active" data-preset="lofi">Shimokitazawa Rain</button>
+          <button class="btn" data-preset="shamisen">Tsugaru Breakbeat</button>
+          <button class="btn" data-preset="chip">1991 Shibuya</button>
+          <button class="btn" data-preset="temple">Moon Temple</button>
+        </div>
+        <div class="sliders">
+          <label>BPM <span id="bpmVal">92</span><input type="range" id="bpm" min="68" max="138" value="92"/></label>
+          <label>SWING <span id="swVal">16%</span><input type="range" id="swing" min="0" max="35" value="16"/></label>
+          <label>REVERB <span id="revVal">38%</span><input type="range" id="rev" min="0" max="80" value="38"/></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title">
+      <span>16-STEP LO-FI DRUM & SHAMISEN SEQUENCER</span>
+      <span id="stepDisplay">STEP -- / 16</span>
+    </div>
+    <div class="seq" id="seqGrid"></div>
+
+    <div class="sec-title" style="margin-top:18px">
+      <span>PLAYABLE JAPANESE HIRAJOSHI KEYBOARD (CLICK OR PRESS A S D F G H J K L ;)</span>
+      <div class="btn-row" id="voiceRow" style="margin:0">
+        <button class="btn active" data-voice="shamisen" style="padding:4px 9px;font-size:11px">🪕 Shamisen</button>
+        <button class="btn" data-voice="rhodes" style="padding:4px 9px;font-size:11px">🎹 FM Rhodes</button>
+        <button class="btn" data-voice="chip" style="padding:4px 9px;font-size:11px">👾 1991 Pulse</button>
+        <button class="btn" data-voice="harp" style="padding:4px 9px;font-size:11px">💧 Suikinkutsu</button>
+      </div>
+    </div>
+    <div class="keys" id="keyRow"></div>
+  </section>
+</div>
+
+<script>
+// Hirajoshi Japanese Pentatonic Scale in D (2 octaves!)
+const NOTES = [
+  { name: "D4", hz: 293.66, key: "a" },
+  { name: "E4", hz: 329.63, key: "s" },
+  { name: "F4", hz: 349.23, key: "d" },
+  { name: "A4", hz: 440.00, key: "f" },
+  { name: "Bb4", hz: 466.16, key: "g" },
+  { name: "D5", hz: 587.33, key: "h" },
+  { name: "E5", hz: 659.25, key: "j" },
+  { name: "F5", hz: 698.46, key: "k" },
+  { name: "A5", hz: 880.00, key: "l" },
+  { name: "D6", hz: 1174.66, key: ";" },
+];
+
+const ROWS = [
+  { id: "kick",  label: "🥁 KICK",     cls: "r0" },
+  { id: "snare", label: "🪘 SNARE",    cls: "r1" },
+  { id: "hat",   label: "✨ HI-HAT",   cls: "r2" },
+  { id: "mel",   label: "🪕 MELODY",   cls: "r3" },
+];
+
+const PRESETS = {
+  lofi: {
+    bpm: 88, swing: 18, voice: "rhodes",
+    grid: {
+      kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
+      snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+      hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1],
+      mel:   [1,0,0,1, 0,0,1,0, 0,0,1,0, 0,1,0,0],
+    }
+  },
+  shamisen: {
+    bpm: 116, swing: 10, voice: "shamisen",
+    grid: {
+      kick:  [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0],
+      snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+      hat:   [1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0],
+      mel:   [1,0,1,1, 1,0,1,1, 1,0,1,0, 1,1,1,0],
+    }
+  },
+  chip: {
+    bpm: 126, swing: 0, voice: "chip",
+    grid: {
+      kick:  [1,0,0,0, 0,0,0,0, 1,0,1,0, 0,0,0,0],
+      snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+      hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+      mel:   [1,0,1,0, 1,1,0,1, 1,0,1,0, 1,0,1,1],
+    }
+  },
+  temple: {
+    bpm: 74, swing: 12, voice: "harp",
+    grid: {
+      kick:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
+      snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+      hat:   [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+      mel:   [1,0,0,1, 0,1,0,0, 1,0,0,0, 1,0,0,1],
+    }
+  }
+};
+
+let grid = JSON.parse(JSON.stringify(PRESETS.lofi.grid));
+let voice = "rhodes";
+let playing = false, step = 0, timer = null, melCursor = 0;
+
+let ctx = null, master = null, analyser = null, wetGain = null, rainNode = null, rainOn = false;
+
+function ensureAudio() {
+  if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  ctx = new AC();
+  master = ctx.createGain(); master.gain.value = 0.72;
+  analyser = ctx.createAnalyser(); analyser.fftSize = 512;
+
+  // Simple Lush Algorithmic Stereo Delay-Hall Reverb
+  const delay = ctx.createDelay(); delay.delayTime.value = 0.19;
+  const fb = ctx.createGain(); fb.gain.value = 0.42;
+  const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2400;
+  wetGain = ctx.createGain(); wetGain.gain.value = 0.38;
+
+  master.connect(analyser);
+  master.connect(delay);
+  delay.connect(lp); lp.connect(fb); fb.connect(delay);
+  lp.connect(wetGain); wetGain.connect(analyser);
+  analyser.connect(ctx.destination);
+}
+
+function playDrum(kind) {
+  ensureAudio();
+  const now = ctx.currentTime;
+  if (kind === "kick") {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(145, now); o.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+    g.gain.setValueAtTime(0.65, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+    o.connect(g); g.connect(master); o.start(now); o.stop(now + 0.3);
+  } else if (kind === "snare") {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 0.18, ctx.sampleRate);
+    const ch = buf.getChannelData(0); for (let i=0;i<ch.length;i++) ch[i] = Math.random()*2-1;
+    const n = ctx.createBufferSource(); n.buffer = buf;
+    const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1800;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.35, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+    n.connect(bp); bp.connect(g); g.connect(master); n.start(now);
+    const o = ctx.createOscillator(), og = ctx.createGain();
+    o.frequency.setValueAtTime(190, now); og.gain.setValueAtTime(0.22, now); og.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    o.connect(og); og.connect(master); o.start(now); o.stop(now + 0.09);
+  } else if (kind === "hat") {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 0.05, ctx.sampleRate);
+    const ch = buf.getChannelData(0); for (let i=0;i<ch.length;i++) ch[i] = Math.random()*2-1;
+    const n = ctx.createBufferSource(); n.buffer = buf;
+    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 7200;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    n.connect(hp); hp.connect(g); g.connect(master); n.start(now);
+  }
+}
+
+function playNote(hz, vType=voice) {
+  ensureAudio();
+  const now = ctx.currentTime;
+  if (vType === "shamisen") {
+    // Physical-modeling inspired Shamisen: sharp sawtooth/triangle + nasal kawa bandpass + bachi snap!
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(hz, now);
+    const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1150; bp.Q.value = 1.6;
+    const shaper = ctx.createWaveShaper();
+    const curve = new Float32Array(256);
+    for (let i=0;i<256;i++){ const x = (i/128)-1; curve[i] = Math.tanh(x * 2.4); }
+    shaper.curve = curve;
+    g.gain.setValueAtTime(0.42, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+    o.connect(shaper); shaper.connect(bp); bp.connect(g); g.connect(master);
+    o.start(now); o.stop(now + 0.45);
+  } else if (vType === "rhodes") {
+    const car = ctx.createOscillator(), mod = ctx.createOscillator();
+    const mg = ctx.createGain(), g = ctx.createGain();
+    car.type = "sine"; mod.type = "sine";
+    car.frequency.setValueAtTime(hz, now); mod.frequency.setValueAtTime(hz * 2.0, now);
+    mg.gain.setValueAtTime(hz * 1.1, now); mg.gain.exponentialRampToValueAtTime(1, now + 0.35);
+    g.gain.setValueAtTime(0.32, now); g.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+    mod.connect(mg); mg.connect(car.frequency); car.connect(g); g.connect(master);
+    car.start(now); mod.start(now); car.stop(now + 1.15); mod.stop(now + 1.15);
+  } else if (vType === "chip") {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "square"; o.frequency.setValueAtTime(hz, now);
+    g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+    o.connect(g); g.connect(master); o.start(now); o.stop(now + 0.34);
+  } else {
+    // Suikinkutsu water-harp glassy bell
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o2.type = "sine";
+    o.frequency.setValueAtTime(hz, now); o2.frequency.setValueAtTime(hz * 2.756, now);
+    g.gain.setValueAtTime(0.26, now); g.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
+    o.connect(g); o2.connect(g); g.connect(master);
+    o.start(now); o2.start(now); o.stop(now + 1.45); o2.stop(now + 1.45);
+  }
+}
+
+function toggleRain() {
+  ensureAudio();
+  const b = document.getElementById("rainBtn");
+  if (!rainOn) {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    let b0=0; for(let i=0;i<ch.length;i++){ b0 = b0*0.86 + (Math.random()*2-1)*0.14; ch[i] = b0*0.18; }
+    rainNode = ctx.createBufferSource(); rainNode.buffer = buf; rainNode.loop = true;
+    rainNode.connect(master); rainNode.start();
+    rainOn = true; b.textContent = "🌧️ Rain: ON"; b.classList.add("active");
+  } else {
+    if (rainNode) { try { rainNode.stop(); } catch(_){} rainNode = null; }
+    rainOn = false; b.textContent = "🌧️ Rain: OFF"; b.classList.remove("active");
+  }
+}
+
+const MEL_SEQ = [0, 3, 5, 4, 2, 3, 5, 7, 5, 3, 2, 0, 1, 3, 5, 4];
+
+function tickStep() {
+  if (!playing) return;
+  document.getElementById("stepDisplay").textContent = `STEP ${String(step+1).padStart(2,"0")} / 16`;
+  document.querySelectorAll(".pad.now").forEach(p => p.classList.remove("now"));
+  document.querySelectorAll(`.pad[data-st="${step}"]`).forEach(p => p.classList.add("now"));
+
+  if (grid.kick[step]) playDrum("kick");
+  if (grid.snare[step]) playDrum("snare");
+  if (grid.hat[step]) playDrum("hat");
+  if (grid.mel[step]) {
+    const nIdx = MEL_SEQ[(melCursor++) % MEL_SEQ.length];
+    playNote(NOTES[nIdx].hz, voice);
+    flashKey(nIdx);
+  }
+  const bpm = Number(document.getElementById("bpm").value);
+  const sw = Number(document.getElementById("swing").value) / 100;
+  const baseMs = (60000 / bpm) / 4;
+  const delayMs = step % 2 === 0 ? baseMs * (1 + sw) : baseMs * (1 - sw);
+  step = (step + 1) % 16;
+  timer = setTimeout(tickStep, delayMs);
+}
+
+function renderSeq() {
+  const el = document.getElementById("seqGrid");
+  el.innerHTML = ROWS.map(r => {
+    const pads = Array.from({length: 16}, (_, i) => {
+      const on = grid[r.id][i] ? "on" : "";
+      const beat = i % 4 === 0 ? "beat" : "";
+      return `<button class="pad ${beat} ${on} ${r.cls}" data-row="${r.id}" data-st="${i}"></button>`;
+    }).join("");
+    return `<div class="seq-row"><span class="row-lbl">${r.label}</span>${pads}</div>`;
+  }).join("");
+  el.querySelectorAll(".pad").forEach(p => {
+    p.onclick = () => {
+      const r = p.dataset.row, s = Number(p.dataset.st);
+      grid[r][s] = grid[r][s] ? 0 : 1;
+      p.classList.toggle("on", !!grid[r][s]);
+    };
+  });
+}
+
+function flashKey(idx) {
+  const el = document.querySelector(`.key[data-ni="${idx}"]`);
+  if (!el) return;
+  el.classList.add("hit");
+  setTimeout(() => el.classList.remove("hit"), 150);
+}
+
+function renderKeys() {
+  const el = document.getElementById("keyRow");
+  el.innerHTML = NOTES.map((n, i) => `
+    <div class="key" data-ni="${i}">
+      <span class="k-note">${n.name}</span>
+      <span class="k-bind">${n.key.toUpperCase()}</span>
+    </div>
+  `).join("");
+  el.querySelectorAll(".key").forEach(k => {
+    k.onpointerdown = () => { const i = Number(k.dataset.ni); playNote(NOTES[i].hz, voice); flashKey(i); };
+  });
+}
+
+window.addEventListener("keydown", e => {
+  if (e.repeat) return;
+  const idx = NOTES.findIndex(n => n.key === e.key.toLowerCase());
+  if (idx !== -1) { playNote(NOTES[idx].hz, voice); flashKey(idx); }
+});
+
+document.getElementById("playBtn").onclick = () => {
+  ensureAudio();
+  playing = !playing;
+  document.getElementById("playBtn").textContent = playing ? "⏸ STOP GROOVE" : "▶ PLAY GROOVE";
+  if (playing) { step = 0; tickStep(); }
+  else { clearTimeout(timer); document.querySelectorAll(".pad.now").forEach(p => p.classList.remove("now")); }
+};
+document.getElementById("clearBtn").onclick = () => { ROWS.forEach(r => grid[r.id].fill(0)); renderSeq(); };
+document.getElementById("randBtn").onclick = () => {
+  ROWS.forEach(r => { grid[r.id] = Array.from({length:16}, (_,i)=> Math.random() < (r.id==="hat"?0.55:0.3) ? 1 : 0); });
+  renderSeq();
+};
+document.getElementById("rainBtn").onclick = toggleRain;
+
+document.querySelectorAll("#presetRow .btn").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#presetRow .btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    const pr = PRESETS[b.dataset.preset];
+    grid = JSON.parse(JSON.stringify(pr.grid));
+    document.getElementById("bpm").value = pr.bpm; document.getElementById("bpmVal").textContent = pr.bpm;
+    document.getElementById("swing").value = pr.swing; document.getElementById("swVal").textContent = pr.swing + "%";
+    voice = pr.voice;
+    document.querySelectorAll("#voiceRow .btn").forEach(v => v.classList.toggle("active", v.dataset.voice === voice));
+    renderSeq();
+  };
+});
+
+document.querySelectorAll("#voiceRow .btn").forEach(b => {
+  b.onclick = () => {
+    voice = b.dataset.voice;
+    document.querySelectorAll("#voiceRow .btn").forEach(v => v.classList.toggle("active", v === b));
+  };
+});
+
+document.getElementById("bpm").oninput = e => document.getElementById("bpmVal").textContent = e.target.value;
+document.getElementById("swing").oninput = e => document.getElementById("swVal").textContent = e.target.value + "%";
+document.getElementById("rev").oninput = e => {
+  document.getElementById("revVal").textContent = e.target.value + "%";
+  if (wetGain) wetGain.gain.value = Number(e.target.value) / 100;
+};
+
+// Live Oscilloscope
+(function drawScope() {
+  const c = document.getElementById("scope"), g = c.getContext("2d");
+  const buf = new Uint8Array(256);
+  function loop() {
+    g.fillStyle = "#060912"; g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = "rgba(110,243,255,0.14)"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, c.height/2); g.lineTo(c.width, c.height/2); g.stroke();
+    if (analyser) {
+      analyser.getByteTimeDomainData(buf);
+      g.strokeStyle = "#6ef3ff"; g.lineWidth = 2.2;
+      g.beginPath();
+      for (let i=0;i<buf.length;i++) {
+        const x = (i / (buf.length - 1)) * c.width;
+        const y = (buf[i] / 255) * c.height;
+        if (i===0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+renderSeq();
+renderKeys();
+</script>
+</body>
+</html>

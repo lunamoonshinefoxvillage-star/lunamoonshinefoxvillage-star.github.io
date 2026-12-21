@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JIHANKI 404 — 04:00 AM Tokyo Vending Machine Museum</title>
+<style>
+  :root {
+    --bg: #070913;
+    --alley: #0c1020;
+    --chassis: #181c2c;
+    --chassis-hi: #252b42;
+    --glass: rgba(160, 215, 255, 0.06);
+    --cyan: #6ef3ff;
+    --pink: #ff5ca8;
+    --amber: #ffbe55;
+    --hot: #ff3e4e;
+    --cold: #2bb8ff;
+    --glitch: #d07bff;
+    --ink: #ecf2ff;
+    --muted: #8b98bc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 10%, #161d3a 0%, #090c18 55%, #04050b 100%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", sans-serif;
+    overflow-x: hidden;
+  }
+  #rainCanvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; opacity: 0.48;
+  }
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 1280px; margin: 0 auto; padding: 18px 18px 60px;
+  }
+  header.top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 18px;
+    padding: 12px 18px; border-radius: 16px;
+    background: rgba(13, 17, 32, 0.82);
+    border: 1px solid rgba(110, 243, 255, 0.22);
+    box-shadow: 0 0 36px rgba(110, 243, 255, 0.08);
+    backdrop-filter: blur(10px);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .neon-sign {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 900; letter-spacing: 2px; font-size: 20px;
+    color: var(--cyan);
+    text-shadow: 0 0 10px rgba(110,243,255,0.8), 0 0 24px rgba(110,243,255,0.35);
+    animation: flicker 7s infinite;
+  }
+  @keyframes flicker {
+    0%, 94%, 96%, 100% { opacity: 1; }
+    95% { opacity: 0.52; }
+    97% { opacity: 0.85; }
+  }
+  .sub { font-size: 12px; color: var(--muted); }
+  .top-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 7px 14px; font-size: 12.5px;
+    cursor: pointer; text-decoration: none; font-weight: 600;
+    transition: transform .12s, border-color .15s, background .15s;
+  }
+  .pill:hover { transform: translateY(-1px); border-color: var(--cyan); background: rgba(110,243,255,0.12); }
+  .pill.on { border-color: var(--pink); color: var(--pink); background: rgba(255,92,168,0.12); }
+  .wallet {
+    font-family: ui-monospace, monospace; font-size: 14px; font-weight: 800;
+    color: var(--amber); padding: 6px 13px; border-radius: 999px;
+    background: rgba(255,190,85,0.12); border: 1px solid rgba(255,190,85,0.35);
+  }
+
+  .shelf-tabs {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px;
+  }
+  .tab {
+    font-size: 12px; padding: 6px 12px; border-radius: 10px;
+    background: rgba(20,25,44,0.78); color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.1); cursor: pointer;
+    transition: all .15s;
+  }
+  .tab:hover { color: var(--ink); border-color: rgba(110,243,255,0.4); }
+  .tab.active {
+    color: #060912; background: var(--cyan); border-color: var(--cyan); font-weight: 800;
+    box-shadow: 0 0 18px rgba(110,243,255,0.4);
+  }
+  .tab.glitch-tab { border-color: rgba(208,123,255,0.45); color: #dfb2ff; }
+  .tab.glitch-tab.active { background: var(--glitch); color: #0a0414; box-shadow: 0 0 18px rgba(208,123,255,0.6); }
+
+  .stage {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+    gap: 20px; align-items: start;
+  }
+  @media (max-width: 960px) { .stage { grid-template-columns: 1fr; } }
+
+  /* Physical Vending Machine Chassis */
+  .machine {
+    background: linear-gradient(180deg, #212740 0%, #15192b 40%, #101322 100%);
+    border-radius: 22px; padding: 16px;
+    border: 2px solid #303a5e;
+    box-shadow:
+      0 24px 60px rgba(0,0,0,0.65),
+      inset 0 1px 0 rgba(255,255,255,0.15),
+      0 0 50px rgba(110,243,255,0.10);
+  }
+  .marquee {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; border-radius: 12px; margin-bottom: 12px;
+    background: linear-gradient(90deg, #090d1b, #151c38, #090d1b);
+    border: 1px solid rgba(110,243,255,0.3);
+  }
+  .led {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #7dffb3; font-size: 13px; letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(125,255,179,0.7);
+  }
+  .clock-404 {
+    font-family: ui-monospace, monospace; font-weight: 900; font-size: 14px;
+    color: var(--pink); text-shadow: 0 0 8px rgba(255,92,168,0.7);
+  }
+
+  .glass-bay {
+    position: relative;
+    background: linear-gradient(180deg, rgba(190,235,255,0.08) 0%, rgba(10,14,28,0.88) 16%, rgba(8,11,22,0.94) 100%);
+    border-radius: 14px; padding: 14px;
+    border: 1px solid rgba(155, 220, 255, 0.25);
+    box-shadow: inset 0 12px 30px rgba(130, 220, 255, 0.08), inset 0 -10px 25px rgba(0,0,0,0.6);
+  }
+  .glass-bay::after {
+    content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
+    background: linear-gradient(120deg, rgba(255,255,255,0.07) 0%, transparent 28%, transparent 72%, rgba(110,243,255,0.05) 100%);
+  }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .slot {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 10px 6px 8px; border-radius: 10px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform .15s, background .15s, border-color .15s;
+  }
+  .slot:hover {
+    background: rgba(110,243,255,0.07);
+    border-color: rgba(110,243,255,0.35);
+    transform: translateY(-2px);
+  }
+  .slot.collected::before {
+    content: "★"; position: absolute; top: 5px; right: 7px;
+    font-size: 11px; color: var(--amber); text-shadow: 0 0 6px var(--amber);
+  }
+  .slot-code {
+    position: absolute; top: 5px; left: 7px;
+    font-family: ui-monospace, monospace; font-size: 10px; color: var(--muted);
+  }
+  .can-wrap {
+    width: 78px; height: 108px; display: flex; align-items: flex-end; justify-content: center;
+    margin: 6px 0 6px; position: relative;
+  }
+  .can-name {
+    font-size: 11px; text-align: center; line-height: 1.25; min-height: 28px;
+    color: var(--ink); font-weight: 600; margin-bottom: 6px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .buy-btn {
+    width: 100%; border: none; border-radius: 7px; padding: 6px 4px;
+    font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800;
+    cursor: pointer; color: #fff; letter-spacing: 0.3px;
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    transition: transform .08s, filter .12s;
+  }
+  .buy-btn:active { transform: scale(0.95); }
+  .buy-btn.ATTAKAI {
+    background: linear-gradient(180deg, #ff5d6b, #c51d34);
+    box-shadow: 0 0 12px rgba(255, 62, 78, 0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .buy-btn.TSUMETAI {
+    background: linear-gradient(180deg, #3ac8ff, #0c6fc2);
+    box-shadow: 0 0 12px rgba(43, 184, 255, 0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .buy-btn.GLITCH {
+    background: linear-gradient(180deg, #d780ff, #5d18a8);
+    box-shadow: 0 0 14px rgba(208, 123, 255, 0.65), inset 0 1px 0 rgba(255,255,255,0.4);
+    animation: glitchPulse 2.4s infinite;
+  }
+  @keyframes glitchPulse {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(28deg) brightness(1.15); }
+  }
+  .temp-tag { font-size: 9px; opacity: 0.92; font-weight: 700; }
+
+  .machine-bottom {
+    margin-top: 14px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+  }
+  .pickup-flap {
+    height: 62px; border-radius: 12px;
+    background: linear-gradient(180deg, #05070e 0%, #0e1222 100%);
+    border: 2px solid #283050;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted);
+    box-shadow: inset 0 10px 24px rgba(0,0,0,0.85);
+    transition: border-color .2s;
+  }
+  .pickup-flap.dropped {
+    border-color: var(--amber); color: var(--amber);
+    animation: clunk .35s ease;
+  }
+  @keyframes clunk {
+    0% { transform: translateY(-4px); }
+    45% { transform: translateY(3px); }
+    100% { transform: translateY(0); }
+  }
+  .secret-blank-btn {
+    height: 62px; padding: 0 16px; border-radius: 12px; cursor: pointer;
+    background: repeating-linear-gradient(135deg, #1b132b, #1b132b 6px, #24183b 6px, #24183b 12px);
+    border: 1px dashed rgba(208,123,255,0.6); color: #e2b8ff;
+    font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 800;
+    text-align: center; line-height: 1.3;
+    box-shadow: 0 0 18px rgba(208,123,255,0.18);
+    transition: transform .12s, box-shadow .15s;
+  }
+  .secret-blank-btn:hover { transform: translateY(-1px); box-shadow: 0 0 26px rgba(208,123,255,0.5); }
+
+  /* Right column: Inspector + Tsukumogami Ghost Chat */
+  .side { display: flex; flex-direction: column; gap: 16px; }
+  .card {
+    background: rgba(14, 18, 34, 0.88);
+    border: 1px solid rgba(110,243,255,0.2);
+    border-radius: 18px; padding: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+  }
+  .card h2 {
+    font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .inspect-hero {
+    display: flex; gap: 14px; align-items: center; margin-bottom: 12px;
+  }
+  .inspect-can {
+    width: 108px; height: 148px; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 14px; background: radial-gradient(circle at 50% 50%, rgba(110,243,255,0.12), rgba(0,0,0,0.4));
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.8px;
+    padding: 2px 8px; border-radius: 999px; margin-bottom: 5px;
+    font-family: ui-monospace, monospace;
+  }
+  .badge.COMMON { background: rgba(140,160,200,0.2); color: #b7c8eb; }
+  .badge.UNCOMMON { background: rgba(90,230,170,0.2); color: #7dffb3; }
+  .badge.RARE { background: rgba(255,190,85,0.22); color: var(--amber); }
+  .badge.MYTHIC { background: rgba(208,123,255,0.28); color: #e5b8ff; box-shadow: 0 0 12px rgba(208,123,255,0.4); }
+
+  .inspect-title { font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .inspect-jp { font-size: 13px; color: var(--pink); margin-top: 2px; font-weight: 700; }
+  .inspect-tag { font-size: 12.5px; color: var(--amber); font-style: italic; margin-top: 6px; }
+
+  .nutri-box {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 9px 11px; margin: 10px 0;
+    font-family: ui-monospace, monospace; font-size: 11.5px;
+  }
+  .nutri-row {
+    display: flex; justify-content: space-between; padding: 2px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.09);
+  }
+  .nutri-row:last-child { border-bottom: none; }
+  .lore-block { font-size: 13px; line-height: 1.5; color: #d5def5; margin-bottom: 9px; }
+  .lore-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+  .spirit-quote {
+    padding: 10px 12px; border-radius: 12px;
+    background: rgba(255,92,168,0.09); border-left: 3px solid var(--pink);
+    font-size: 12.5px; line-height: 1.45; color: #ffe6f2;
+  }
+  .spirit-name { font-weight: 800; color: var(--pink); }
+
+  /* Ghost Argue Box */
+  .ghost-log {
+    max-height: 185px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+    padding: 8px; border-radius: 10px; background: rgba(5,7,15,0.65);
+    border: 1px solid rgba(255,255,255,0.07); margin-bottom: 10px;
+    font-size: 12.5px; line-height: 1.45;
+  }
+  .g-msg.machine { color: #b7ffda; }
+  .g-msg.human { color: #9fc5ff; text-align: right; }
+  .ghost-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .gbtn {
+    background: rgba(125,255,179,0.1); color: #9bffca;
+    border: 1px solid rgba(125,255,179,0.28); border-radius: 8px;
+    padding: 5px 9px; font-size: 11.5px; cursor: pointer;
+  }
+  .gbtn:hover { background: rgba(125,255,179,0.22); }
+  .ghost-input-row { display: flex; gap: 6px; }
+  .ghost-input {
+    flex: 1; background: rgba(255,255,255,0.06); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 9px;
+    padding: 8px 10px; font-size: 12.5px; outline: none;
+  }
+  .ghost-input:focus { border-color: var(--cyan); }
+
+  /* Binder Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(3,5,12,0.82); backdrop-filter: blur(8px);
+    z-index: 40; display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    max-width: 900px; width: 100%; max-height: 85vh; overflow-y: auto;
+    background: #101528; border: 1px solid rgba(110,243,255,0.35);
+    border-radius: 18px; padding: 20px;
+  }
+  .binder-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px; margin-top: 14px;
+  }
+  .b-card {
+    padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1); cursor: pointer;
+    font-size: 12px;
+  }
+  .b-card.locked { opacity: 0.32; filter: grayscale(1); }
+  .b-card:hover:not(.locked) { border-color: var(--cyan); }
+</style>
+</head>
+<body>
+<canvas id="rainCanvas"></canvas>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div>
+        <div class="neon-sign">自販機 404 // JIHANKI 404</div>
+        <div class="sub">100 Haunted 04:00 AM Tokyo Vending Machine Drinks & Blank-Button Relics</div>
+      </div>
+    </div>
+    <div class="top-controls">
+      <span class="wallet" id="wallet">¥2,400</span>
+      <button class="pill" id="couchBtn" title="Find loose 100-yen coins">🪙 Check Pocket (+¥500)</button>
+      <button class="pill" id="audioBtn">🔇 Hum & Rain: OFF</button>
+      <button class="pill" id="binderBtn">📒 Binder (<span id="collCount">0</span>/100)</button>
+      <a class="pill" href="./index.html">🌙 Midnight Hallway</a>
+    </div>
+  </header>
+
+  <div class="shelf-tabs" id="shelfTabs"></div>
+
+  <div class="stage">
+    <section class="machine">
+      <div class="marquee">
+        <div class="led" id="ledTicker">INSERT COIN // ARIGATŌ GOZAIMASU // HUMMING SINCE 1986</div>
+        <div class="clock-404">04:04 AM</div>
+      </div>
+      <div class="glass-bay">
+        <div class="grid" id="canGrid"></div>
+      </div>
+      <div class="machine-bottom">
+        <div class="pickup-flap" id="pickupFlap">
+          <span>[ PUSH FLAP — SELECT ANY GLOWING BUTTON ABOVE ]</span>
+        </div>
+        <button class="secret-blank-btn" id="blankBtn" title="The unlabeled 04:04 AM button wedged between hot and cold...">
+          ▒▒▒<br/>[ ??? ]<br/>04:04
+        </button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card" id="inspectorCard">
+        <h2><span>Can Inspector</span><span id="inspectSlot" style="color:var(--muted);font-family:monospace">READY</span></h2>
+        <div id="inspectBody">
+          <p style="color:var(--muted);font-size:13px;line-height:1.6">
+            Rain hisses on the corrugated awning. The red <strong style="color:var(--hot)">ATTAKAI (HOT)</strong> and blue
+            <strong style="color:var(--cold)">TSUMETAI (COLD)</strong> buttons glow like twin altars in an empty alley.<br/><br/>
+            Tap any drink button to drop a can into the retrieval slot — or dare the flickering unlabeled <strong>[ ??? ]</strong> button at the bottom right.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>Argue With JIHANKI-404</span><span style="font-size:11px;color:#7dffb3">TSUKUMOGAMI</span></h2>
+        <div class="ghost-log" id="ghostLog">
+          <div class="g-msg machine"><strong>JIHANKI-404:</strong> *60Hz hum* Welcome, insomniac. Every button works except the one you're pretending not to stare at. Arigatō gozaimasu.</div>
+        </div>
+        <div class="ghost-btns">
+          <button class="gbtn" data-cat="STUCK_COIN">You ate my ¥100!</button>
+          <button class="gbtn" data-cat="RECOMMEND">What should I drink?</button>
+          <button class="gbtn" data-cat="WHO_ARE_YOU">Are you haunted?</button>
+          <button class="gbtn" data-cat="BLANK_BUTTON">What's the blank button?</button>
+        </div>
+        <div class="ghost-input-row">
+          <input class="ghost-input" id="ghostInput" placeholder="Yell at the vending machine..." maxlength="160" />
+          <button class="pill" id="ghostSend">Speak</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal-bg" id="binderModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="color:var(--cyan);font-size:18px">📒 04:00 AM Vending Machine Collection Binder (<span id="modalCount">0</span> / 100)</h2>
+      <button class="pill" id="closeBinder">✕ Close</button>
+    </div>
+    <div class="binder-grid" id="binderGrid"></div>
+  </div>
+</div>
+
+<script>
+let DATA = null;
+let currentShelf = "SHUFFLE";
+let wallet = Number(localStorage.getItem("jihanki404_yen") || 2400);
+let collected = new Set(JSON.parse(localStorage.getItem("jihanki404_coll") || "[]"));
+
+// --- Procedural Web Audio Engine (Zero audio files needed, silent until user interacts!) ---
+let audioCtx = null;
+let ambOn = false;
+let ambGain = null;
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function toggleAmbient() {
+  ensureAudio();
+  const btn = document.getElementById("audioBtn");
+  if (!ambOn) {
+    ambGain = audioCtx.createGain();
+    ambGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    ambGain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.6);
+    ambGain.connect(audioCtx.destination);
+
+    // 60 Hz warm fluorescent transformer hum + 120 Hz harmonic
+    const hum1 = audioCtx.createOscillator();
+    hum1.type = "sine"; hum1.frequency.value = 60;
+    const hum1g = audioCtx.createGain(); hum1g.gain.value = 0.25;
+    hum1.connect(hum1g); hum1g.connect(ambGain); hum1.start();
+
+    const hum2 = audioCtx.createOscillator();
+    hum2.type = "triangle"; hum2.frequency.value = 120;
+    const hum2g = audioCtx.createGain(); hum2g.gain.value = 0.06;
+    hum2.connect(hum2g); hum2g.connect(ambGain); hum2.start();
+
+    // Filtered pink-ish rain hiss on alley awning
+    const len = audioCtx.sampleRate * 2;
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const ch = buf.getChannelData(0);
+    let b0=0,b1=0,b2=0;
+    for (let i=0;i<len;i++) {
+      const w = Math.random()*2-1;
+      b0 = 0.997*b0 + w*0.029; b1 = 0.985*b1 + w*0.032; b2 = 0.95*b2 + w*0.048;
+      ch[i] = (b0 + b1 + b2 + w*0.05) * 0.45;
+    }
+    const rain = audioCtx.createBufferSource();
+    rain.buffer = buf; rain.loop = true;
+    const lp = audioCtx.createBiquadFilter(); lp.type = "bandpass"; lp.frequency.value = 1350; lp.Q.value = 0.55;
+    const rg = audioCtx.createGain(); rg.gain.value = 0.55;
+    rain.connect(lp); lp.connect(rg); rg.connect(ambGain); rain.start();
+
+    ambGain._nodes = [hum1, hum2, rain];
+    ambOn = true;
+    btn.textContent = "🔊 Hum & Rain: ON";
+    btn.classList.add("on");
+  } else {
+    if (ambGain) {
+      ambGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
+      const nodes = ambGain._nodes || [];
+      setTimeout(() => nodes.forEach(n => { try { n.stop(); } catch(_){} }), 350);
+    }
+    ambOn = false;
+    btn.textContent = "🔇 Hum & Rain: OFF";
+    btn.classList.remove("on");
+  }
+}
+
+function playVendSound(isGlitch) {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    // 1. Metallic coin clink
+    [2980, 4420].forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, now + i*0.03);
+      g.gain.setValueAtTime(0.09, now + i*0.03);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + 0.14 + i*0.04);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i*0.03); o.stop(now + 0.2);
+    });
+    // 2. Heavy aluminum CLUNK-THUD in retrieval chute
+    const thud = audioCtx.createOscillator(), tg = audioCtx.createGain();
+    thud.type = "triangle";
+    thud.frequency.setValueAtTime(145, now + 0.22);
+    thud.frequency.exponentialRampToValueAtTime(42, now + 0.36);
+    tg.gain.setValueAtTime(0.28, now + 0.22);
+    tg.gain.exponentialRampToValueAtTime(0.001, now + 0.39);
+    thud.connect(tg); tg.connect(audioCtx.destination);
+    thud.start(now + 0.22); thud.stop(now + 0.42);
+    // 3. Cheerful synthetic Jihanki chime (or eerie detuned triad for glitch)
+    const notes = isGlitch ? [523.25, 493.88, 369.99] : [659.25, 880.0, 1046.5];
+    notes.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = isGlitch ? "sawtooth" : "sine";
+      o.frequency.setValueAtTime(f, now + 0.42 + i*0.075);
+      g.gain.setValueAtTime(0.06, now + 0.42 + i*0.075);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + 0.62 + i*0.075);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + 0.42 + i*0.075); o.stop(now + 0.66 + i*0.075);
+    });
+  } catch (_) {}
+}
+
+// --- Custom Procedural Japanese Can SVG Renderer ---
+function motifSVG(motif, color) {
+  const c = color || "#fff";
+  switch (motif) {
+    case "moon": return `<path d="M44 36a12 12 0 1 0 11 16 9.5 9.5 0 1 1-11-16z" fill="${c}" opacity="0.92"/>`;
+    case "wave": return `<path d="M22 52q8-10 16 0t16 0 14-4v8H22z" fill="${c}" opacity="0.85"/><circle cx="34" cy="40" r="4" fill="${c}" opacity="0.7"/>`;
+    case "cat": return `<path d="M30 40l4-9 6 6h10l6-6 4 9c2 9-4 16-15 16s-17-7-15-16z" fill="${c}" opacity="0.9"/>`;
+    case "train": return `<rect x="27" y="34" width="36" height="20" rx="5" fill="${c}" opacity="0.9"/><rect x="31" y="38" width="11" height="7" rx="1.5" fill="#090d1a"/><rect x="46" y="38" width="13" height="7" rx="1.5" fill="#090d1a"/>`;
+    case "corn": return `<ellipse cx="45" cy="45" rx="9" ry="14" fill="${c}" opacity="0.9"/><path d="M36 52q9 10 18 0" stroke="#090d1a" stroke-width="2" fill="none"/>`;
+    case "lightning": return `<polygon points="48,29 34,47 44,47 41,61 56,42 46,42" fill="${c}"/>`;
+    case "lantern": return `<ellipse cx="45" cy="45" rx="11" ry="13" fill="${c}" opacity="0.9"/><line x1="34" y1="41" x2="56" y2="41" stroke="#090d1a" stroke-width="1.5"/><line x1="34" y1="49" x2="56" y2="49" stroke="#090d1a" stroke-width="1.5"/>`;
+    case "eye": return `<path d="M26 45q19-14 38 0-19 14-38 0z" fill="${c}" opacity="0.9"/><circle cx="45" cy="45" r="5.5" fill="#090d1a"/>`;
+    case "cassette": return `<rect x="26" y="35" width="38" height="22" rx="3" fill="${c}" opacity="0.9"/><circle cx="37" cy="46" r="4" fill="#090d1a"/><circle cx="53" cy="46" r="4" fill="#090d1a"/>`;
+    case "fish": return `<path d="M26 45q14-12 28 0-14 12-28 0zm28 0l10-8v16z" fill="${c}" opacity="0.9"/>`;
+    case "flower": return `<g fill="${c}" opacity="0.9"><circle cx="45" cy="36" r="5"/><circle cx="53" cy="42" r="5"/><circle cx="50" cy="52" r="5"/><circle cx="40" cy="52" r="5"/><circle cx="37" cy="42" r="5"/></g><circle cx="45" cy="45" r="4" fill="#090d1a"/>`;
+    default: return `<polygon points="45,30 49,40 60,41 51,48 54,59 45,53 36,59 39,48 30,41 41,40" fill="${c}"/>`;
+  }
+}
+
+function renderCanSVG(item, large=false) {
+  const pal = Array.isArray(item.palette) && item.palette.length >= 3 ? item.palette : ["#1b2c4a", "#6ef3ff", "#ffffff"];
+  const [bg, accent, ink] = pal;
+  const shape = item.can_shape || "tall";
+  const w = large ? 96 : 74;
+  const h = large ? 132 : 102;
+  const jp = (item.name_jp || "404").slice(0, 7);
+
+  if (shape === "cassette") {
+    return `<svg width="${w}" height="${h}" viewBox="0 0 90 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="28" width="70" height="58" rx="7" fill="${bg}" stroke="${accent}" stroke-width="2.5"/>
+      <rect x="16" y="34" width="58" height="24" rx="3" fill="${accent}" opacity="0.9"/>
+      <text x="45" y="49" text-anchor="middle" font-size="8.5" font-weight="900" fill="${bg}">${jp}</text>
+      <circle cx="31" cy="69" r="7" fill="#0b0f1c" stroke="${ink}" stroke-width="1.8"/>
+      <circle cx="59" cy="69" r="7" fill="#0b0f1c" stroke="${ink}" stroke-width="1.8"/>
+      <rect x="39" y="64" width="12" height="10" rx="2" fill="#0b0f1c"/>
+    </svg>`;
+  }
+
+  let bodyY = 18, bodyH = 92, bodyX = 18, bodyW = 54, rx = 8;
+  if (shape === "stubby" || shape === "boss") { bodyY = 34; bodyH = 76; bodyX = 16; bodyW = 58; rx = 9; }
+  else if (shape === "glass_tonic") { bodyY = 36; bodyH = 74; bodyX = 24; bodyW = 42; rx = 10; }
+  else if (shape === "carton") { bodyY = 26; bodyH = 84; bodyX = 18; bodyW = 54; rx = 3; }
+
+  const steam = item.temp === "ATTAKAI"
+    ? `<path d="M34 14q-3-5 1-10M46 13q3-5-1-10M57 14q-3-5 1-9" stroke="rgba(255,210,190,0.65)" stroke-width="2" fill="none" stroke-linecap="round"/>`
+    : item.temp === "TSUMETAI"
+    ? `<g fill="rgba(220,250,255,0.65)"><circle cx="26" cy="${bodyY+18}" r="1.7"/><circle cx="62" cy="${bodyY+32}" r="2.1"/><circle cx="29" cy="${bodyY+55}" r="1.5"/><circle cx="60" cy="${bodyY+64}" r="1.8"/></g>`
+    : `<rect x="${bodyX}" y="${bodyY+28}" width="${bodyW}" height="4" fill="#ff5ca8" opacity="0.6"/>`;
+
+  const topCap = shape === "glass_tonic"
+    ? `<rect x="35" y="16" width="20" height="22" rx="3" fill="${bg}" stroke="${accent}" stroke-width="1.5"/><rect x="33" y="12" width="24" height="6" rx="2" fill="#e6c46a"/>`
+    : shape === "carton"
+    ? `<polygon points="18,26 45,10 72,26" fill="${accent}" opacity="0.9"/><rect x="34" y="8" width="22" height="5" rx="1" fill="${ink}" opacity="0.8"/>`
+    : `<ellipse cx="45" cy="${bodyY}" rx="${bodyW/2 - 2}" ry="4.5" fill="#d7e2f5"/><ellipse cx="45" cy="${bodyY}" rx="${bodyW/2 - 7}" ry="2.2" fill="#8b9ab8"/>`;
+
+  return `<svg width="${w}" height="${h}" viewBox="0 0 90 120" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="shine-${item.slot}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="rgba(255,255,255,0.28)"/>
+        <stop offset="22%" stop-color="rgba(255,255,255,0.04)"/>
+        <stop offset="78%" stop-color="rgba(0,0,0,0.06)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0.34)"/>
+      </linearGradient>
+    </defs>
+    ${steam}
+    <rect x="${bodyX}" y="${bodyY}" width="${bodyW}" height="${bodyH}" rx="${rx}" fill="${bg}" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+    <rect x="${bodyX}" y="${bodyY + Math.round(bodyH*0.58)}" width="${bodyW}" height="14" fill="${accent}" opacity="0.92"/>
+    <g transform="translate(0, ${bodyY - 14}) scale(0.95)" transform-origin="45 45">${motifSVG(item.motif, accent)}</g>
+    <text x="45" y="${bodyY + Math.round(bodyH*0.58) + 10.5}" text-anchor="middle" font-size="8.2" font-weight="900" fill="${bg}">${jp}</text>
+    <text x="45" y="${bodyY + bodyH - 8}" text-anchor="middle" font-size="6.8" font-family="monospace" fill="${ink}" opacity="0.88">404·NET 250ml</text>
+    <rect x="${bodyX}" y="${bodyY}" width="${bodyW}" height="${bodyH}" rx="${rx}" fill="url(#shine-${item.slot})"/>
+    ${topCap}
+  </svg>`;
+}
+
+function saveState() {
+  localStorage.setItem("jihanki404_yen", String(wallet));
+  localStorage.setItem("jihanki404_coll", JSON.stringify([...collected]));
+  document.getElementById("wallet").textContent = "¥" + wallet.toLocaleString();
+  document.getElementById("collCount").textContent = collected.size;
+  document.getElementById("modalCount").textContent = collected.size;
+}
+
+function shelfNiceName(id) {
+  const map = {
+    SHUFFLE: "🎲 Random 12",
+    HOT_CORN_AND_SOUPS: "🌽 Hot Soups",
+    COLD_SODAS_AND_FIZZ: "🫧 Midnight Fizz",
+    SALARYMAN_STAMINA: "⚡ 4AM Tonics",
+    MILK_AND_SWEET_NIGHT: "🥛 Warm Azuki",
+    TRAIN_PLATFORM_CLASSICS: "🚂 Platform 4",
+    SEASONAL_GHOST_FLAVORS: "🍂 Ghost Seasons",
+    RETRO_1989_SHIBUYA: "📼 1989 Shibuya",
+    CAT_AND_SPIRIT_BREWS: "🐱 Spirit Brews",
+    EXISTENTIAL_WATERS: "💧 Existential H2O",
+    SPICY_AND_UNHINGED: "🌶️ Unhinged Heat",
+    NIGHT_SHIFT_COFFEES: "☕ Night Coffee",
+    SECRET_BLANK_BUTTON: "🔮 04:04 Blank Slot",
+  };
+  return map[id] || id;
+}
+
+function renderTabs() {
+  const el = document.getElementById("shelfTabs");
+  const ids = ["SHUFFLE", ...DATA.shelves.map(s => s.id)];
+  el.innerHTML = ids.map(id => {
+    const cls = ["tab", id === currentShelf ? "active" : "", id === "SECRET_BLANK_BUTTON" ? "glitch-tab" : ""].join(" ");
+    return `<button class="${cls}" data-shelf="${id}">${shelfNiceName(id)}</button>`;
+  }).join("");
+  el.querySelectorAll(".tab").forEach(btn => {
+    btn.onclick = () => { currentShelf = btn.dataset.shelf; renderTabs(); renderGrid(); };
+  });
+}
+
+function getVisibleItems() {
+  if (currentShelf === "SHUFFLE") {
+    const pool = [...DATA.items].sort(() => Math.random() - 0.5);
+    return pool.slice(0, 12);
+  }
+  return DATA.items.filter(it => it.shelf === currentShelf);
+}
+
+function renderGrid() {
+  const grid = document.getElementById("canGrid");
+  const items = getVisibleItems();
+  grid.innerHTML = items.map(it => {
+    const tempLabel = it.temp === "ATTAKAI" ? "あったかい HOT" : it.temp === "GLITCH" ? "？？？ 04:04" : "つめたい COLD";
+    return `<div class="slot ${collected.has(it.id) ? "collected" : ""}" data-id="${it.id}">
+      <span class="slot-code">${it.slot}</span>
+      <div class="can-wrap">${renderCanSVG(it, false)}</div>
+      <div class="can-name">${escapeHtml(it.name_en)}</div>
+      <button class="buy-btn ${it.temp}" data-buy="${it.id}">
+        <span class="temp-tag">${tempLabel}</span>
+        <span>¥${it.price_yen}</span>
+      </button>
+    </div>`;
+  }).join("");
+  grid.querySelectorAll("[data-buy]").forEach(b => {
+    b.onclick = () => vendItem(b.dataset.buy);
+  });
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+function vendItem(id) {
+  const it = DATA.items.find(x => x.id === id);
+  if (!it) return;
+  const price = Number(it.price_yen || 0);
+  if (wallet < price) {
+    document.getElementById("ledTicker").textContent = "INSUFFICIENT YEN // CHECK COUCH CUSHIONS (+¥500) // ARIGATŌ";
+    return;
+  }
+  wallet -= price;
+  const isNew = !collected.has(it.id);
+  collected.add(it.id);
+  saveState();
+  playVendSound(it.temp === "GLITCH");
+
+  const flap = document.getElementById("pickupFlap");
+  flap.classList.remove("dropped");
+  void flap.offsetWidth;
+  flap.classList.add("dropped");
+  flap.innerHTML = `<span>CLUNK-THUD! &nbsp;<strong>${escapeHtml(it.name_en)}</strong> (${escapeHtml(it.name_jp)}) ${isNew ? "✨ NEW!" : ""}</span>`;
+  document.getElementById("ledTicker").textContent = `DISPENSED ${it.slot}: ${it.name_en.toUpperCase()} — ARIGATŌ GOZAIMASU!`;
+
+  inspectItem(it);
+  // Update collected star without re-shuffling
+  const slotEl = document.querySelector(`.slot[data-id="${CSS.escape(it.id)}"]`);
+  if (slotEl) slotEl.classList.add("collected");
+}
+
+function inspectItem(it) {
+  document.getElementById("inspectSlot").textContent = `${it.slot} · ${it.temp}`;
+  const nutriRows = Object.entries(it.nutrition || {}).map(([k,v]) =>
+    `<div class="nutri-row"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`
+  ).join("");
+  document.getElementById("inspectBody").innerHTML = `
+    <div class="inspect-hero">
+      <div class="inspect-can">${renderCanSVG(it, true)}</div>
+      <div>
+        <span class="badge ${it.rarity || 'COMMON'}">${escapeHtml(it.rarity || 'COMMON')}</span>
+        <div class="inspect-title">${escapeHtml(it.name_en)}</div>
+        <div class="inspect-jp">${escapeHtml(it.name_jp)} · ¥${it.price_yen}</div>
+        <div class="inspect-tag">“${escapeHtml(it.tagline)}”</div>
+      </div>
+    </div>
+    <div class="nutri-box">
+      <div style="font-weight:900;border-bottom:2px solid rgba(255,255,255,0.22);margin-bottom:4px;padding-bottom:2px">NUTRITION FACTS (PER 04:00 AM CAN)</div>
+      ${nutriRows}
+    </div>
+    <div class="lore-label">Tasting Notes</div>
+    <div class="lore-block">${escapeHtml(it.tasting_notes)}</div>
+    <div class="lore-label">Alleyway Folklore</div>
+    <div class="lore-block">${escapeHtml(it.urban_legend)}</div>
+    <div class="spirit-quote">
+      <span class="spirit-name">${escapeHtml(it.spirit_reviewer || 'Suzu')}:</span> “${escapeHtml(it.spirit_review)}”
+    </div>
+  `;
+}
+
+// --- Argue With JIHANKI-404 ---
+function pushGhost(who, text) {
+  const log = document.getElementById("ghostLog");
+  const d = document.createElement("div");
+  d.className = "g-msg " + who;
+  d.innerHTML = who === "human"
+    ? `<strong>You:</strong> ${escapeHtml(text)}`
+    : `<strong>JIHANKI-404:</strong> ${escapeHtml(text)}`;
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+}
+
+async function askMachine(text, catHint=null) {
+  pushGhost("human", text);
+  // Try live local MoonInk endpoint first; fall back seamlessly to pre-brewed Cerebras ghost bank on static GitHub Pages!
+  try {
+    const r = await fetch("/api/jihanki/argue", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ message: text }),
+    });
+    if (r.ok) {
+      const j = await r.json();
+      if (j && j.reply) { pushGhost("machine", j.reply); return; }
+    }
+  } catch (_) {}
+  const bank = (DATA && DATA.ghost_bank) || {};
+  let cat = catHint;
+  if (!cat) {
+    const low = text.toLowerCase();
+    if (/coin|yen|money|ate|steal|refund/.test(low)) cat = "STUCK_COIN";
+    else if (/blank|secret|404|glitch|jigoku|button/.test(low)) cat = "BLANK_BUTTON";
+    else if (/drink|recommend|thirst|sleep|tired|hot|cold/.test(low)) cat = "RECOMMEND";
+    else cat = "WHO_ARE_YOU";
+  }
+  const pool = bank[cat] || ["*whirrrr* Your complaint has been chilled to 4°C. Arigatō gozaimasu!"];
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  setTimeout(() => pushGhost("machine", pick), 260);
+}
+
+// --- Binder Modal ---
+function openBinder() {
+  const grid = document.getElementById("binderGrid");
+  grid.innerHTML = DATA.items.map(it => {
+    const has = collected.has(it.id);
+    return `<div class="b-card ${has ? "" : "locked"}" data-bid="${it.id}">
+      <div style="display:flex;justify-content:space-between;font-family:monospace;font-size:10px;color:var(--muted)">
+        <span>${it.slot}</span><span>${it.rarity}</span>
+      </div>
+      <div style="font-weight:700;margin-top:4px">${has ? escapeHtml(it.name_en) : "???"}</div>
+      <div style="color:var(--pink);font-size:11px">${has ? escapeHtml(it.name_jp) : "UNCOLLECTED"}</div>
+    </div>`;
+  }).join("");
+  grid.querySelectorAll(".b-card:not(.locked)").forEach(el => {
+    el.onclick = () => {
+      const it = DATA.items.find(x => x.id === el.dataset.bid);
+      if (it) { inspectItem(it); document.getElementById("binderModal").classList.remove("open"); }
+    };
+  });
+  document.getElementById("binderModal").classList.add("open");
+}
+
+// --- Subtle 2D Rain Canvas (lightweight CPU, zero GPU fight) ---
+(function startRain() {
+  const c = document.getElementById("rainCanvas");
+  const ctx = c.getContext("2d");
+  let drops = [];
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    drops = Array.from({length: 65}, () => ({
+      x: Math.random()*c.width, y: Math.random()*c.height,
+      len: 12 + Math.random()*18, sp: 6 + Math.random()*6,
+      col: Math.random() < 0.25 ? "rgba(255,92,168,0.28)" : "rgba(110,243,255,0.24)"
+    }));
+  }
+  resize(); window.addEventListener("resize", resize);
+  function loop() {
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.lineWidth = 1.1;
+    for (const d of drops) {
+      ctx.strokeStyle = d.col;
+      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + d.len); ctx.stroke();
+      d.y += d.sp; d.x -= 0.7;
+      if (d.y > c.height) { d.y = -20; d.x = Math.random()*c.width; }
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// --- Boot ---
+async function boot() {
+  saveState();
+  // Try local server path first, then static GitHub Pages relative path
+  for (const url of ["/jihanki/cans_data.json", "./data/cans_data.json"]) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) { DATA = await r.json(); break; }
+    } catch (_) {}
+  }
+  if (!DATA) {
+    document.getElementById("ledTicker").textContent = "ERROR: COULD NOT LOAD CANS_DATA.JSON";
+    return;
+  }
+  renderTabs();
+  renderGrid();
+
+  document.getElementById("audioBtn").onclick = toggleAmbient;
+  document.getElementById("couchBtn").onclick = () => {
+    wallet += 500; saveState();
+    document.getElementById("ledTicker").textContent = "FOUND ¥500 UNDER YOUR SLEEVE // SPEND IRRESPONSIBLY";
+  };
+  document.getElementById("blankBtn").onclick = () => {
+    const glitches = DATA.items.filter(x => x.temp === "GLITCH");
+    if (glitches.length) {
+      const pick = glitches[Math.floor(Math.random() * glitches.length)];
+      if (wallet < pick.price_yen) wallet += pick.price_yen; // The 4:04 AM button never lets poverty stop fate
+      vendItem(pick.id);
+    }
+  };
+  document.getElementById("binderBtn").onclick = openBinder;
+  document.getElementById("closeBinder").onclick = () => document.getElementById("binderModal").classList.remove("open");
+  document.getElementById("binderModal").onclick = e => { if (e.target.id === "binderModal") e.target.classList.remove("open"); };
+
+  document.querySelectorAll(".gbtn").forEach(b => {
+    b.onclick = () => askMachine(b.textContent, b.dataset.cat);
+  });
+  const inp = document.getElementById("ghostInput");
+  document.getElementById("ghostSend").onclick = () => {
+    const v = inp.value.trim(); if (!v) return; inp.value = ""; askMachine(v);
+  };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("ghostSend").click(); });
+}
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>04:00 AM Moon Train Run · Luna Moonshine</title>
+<style>
+  :root {
+    --ink: #040916; --moon: #f8f1dd; --accent: #9be4ff; --rose: #ff94c2; --warm: #ffd18c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--ink); color: #eef5ff;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    user-select: none; -webkit-user-select: none;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+  .hud {
+    position: fixed; top: 16px; left: 20px; right: 20px; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+  }
+  .chip {
+    pointer-events: auto;
+    background: rgba(8, 16, 36, 0.58); backdrop-filter: blur(12px);
+    border: 1px solid rgba(155, 228, 255, 0.22); border-radius: 14px;
+    padding: 8px 14px; font-size: 13px; display: flex; align-items: center; gap: 10px;
+  }
+  .score { font-weight: 800; font-size: 18px; color: var(--moon); font-variant-numeric: tabular-nums; }
+  .best { color: var(--warm); font-size: 12px; font-weight: 600; }
+  .combo { color: var(--rose); font-weight: 800; font-size: 12px; }
+  .btn {
+    pointer-events: auto; background: rgba(8, 16, 36, 0.65); backdrop-filter: blur(12px);
+    border: 1px solid rgba(155, 228, 255, 0.28); color: #eef5ff;
+    border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: all 0.16s ease;
+  }
+  .btn:hover { background: rgba(155, 228, 255, 0.2); border-color: var(--accent); }
+  .btn.on { background: var(--rose); color: var(--ink); border-color: var(--rose); }
+  .overlay {
+    position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 42%, rgba(8,18,40,0.34), rgba(3,6,16,0.72));
+    transition: opacity 0.25s ease;
+  }
+  .overlay.hide { opacity: 0; pointer-events: none; }
+  .card {
+    background: rgba(9, 17, 38, 0.82); backdrop-filter: blur(18px);
+    border: 1px solid rgba(155, 228, 255, 0.28); border-radius: 24px;
+    padding: 32px 38px; text-align: center; max-width: 440px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+  }
+  .card h1 { font-size: 28px; color: var(--moon); letter-spacing: 0.04em; margin-bottom: 6px; }
+  .card p { font-size: 13.5px; color: rgba(215, 232, 255, 0.78); line-height: 1.55; margin-bottom: 18px; }
+  .big-btn {
+    background: linear-gradient(135deg, #9be4ff, #ff94c2); color: #050b1c;
+    border: none; border-radius: 14px; padding: 12px 28px; font-size: 15px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 8px 28px rgba(155,228,255,0.35); transition: transform 0.14s ease;
+  }
+  .big-btn:hover { transform: scale(1.04); }
+  .keys { margin-top: 14px; font-size: 11.5px; color: rgba(200,220,255,0.58); }
+  .keys b { color: var(--warm); }
+  .stat-line { font-size: 16px; color: var(--warm); font-weight: 700; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<canvas id="g"></canvas>
+
+<div class="hud">
+  <div class="chip">
+    <span class="score" id="score">00000</span>
+    <span class="best" id="best">BEST 00000</span>
+    <span class="combo" id="combo"></span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="btn" id="musicBtn">🎵 EP Music Off</button>
+    <a class="btn" href="./index.html">🌙 Back to Pond</a>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="card">
+    <div style="font-size:38px;margin-bottom:6px">🚂🐈🌙</div>
+    <h1 id="ovTitle">04:00 AM Moon Train</h1>
+    <div class="stat-line" id="ovStat" style="display:none"></div>
+    <p id="ovSub">Sprint across speeding sleeper-train rooftops under the moon. Snatch cassette sushi &amp; lanterns, duck under crimson torii gates, and dodge sleepy crows!</p>
+    <button class="big-btn" id="startBtn">All Aboard, Meow!</button>
+    <div class="keys"><b>SPACE / ↑ / CLICK</b> Jump &amp; Double-Jump &nbsp;·&nbsp; <b>↓ / S</b> Slide / Fast-Fall</div>
+  </div>
+</div>
+
+<audio id="bgMusic" src="./ep/01_moon_train_cassette_sushi.mp3" loop preload="none"></audio>
+
+<script>
+(() => {
+  const c = document.getElementById("g"), ctx = c.getContext("2d");
+  let W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    c.width = W * DPR; c.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Tiny In-Sen pentatonic WebAudio SFX engine
+  let ac = null;
+  const SCALE = [293.66, 311.13, 392.00, 440.00, 523.25, 587.33, 622.25, 783.99];
+  function ensureAC() { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); }
+  function beep(freq, dur = 0.14, type = "triangle", vol = 0.12, slideTo = null) {
+    if (!ac) return;
+    const now = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, now);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(vol, now + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    o.connect(g); g.connect(ac.destination);
+    o.start(now); o.stop(now + dur + 0.02);
+  }
+  function sfxJump(n) { ensureAC(); beep(n === 1 ? 330 : 490, 0.13, "triangle", 0.10, n === 1 ? 520 : 780); }
+  function sfxPickup(combo) { ensureAC(); const f = SCALE[combo % SCALE.length]; beep(f, 0.22, "sine", 0.13, f * 1.02); beep(f * 2, 0.12, "sine", 0.05); }
+  function sfxDash() { ensureAC(); [440,587,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,0.2,"triangle",0.09),i*45)); }
+  function sfxCrash() { ensureAC(); beep(190, 0.34, "sawtooth", 0.13, 55); }
+
+  // Music toggle (cycles Off -> Lo-Fi 01 -> City-Pop 07!)
+  const bg = document.getElementById("bgMusic");
+  const mBtn = document.getElementById("musicBtn");
+  const tracks = [
+    null,
+    { src: "./ep/01_moon_train_cassette_sushi.mp3", label: "🎵 Lo-Fi 01" },
+    { src: "./ep/07_neon_shinjuku_moon_express.mp3", label: "🌃 City-Pop 07" },
+  ];
+  let mIdx = 0;
+  mBtn.onclick = () => {
+    mIdx = (mIdx + 1) % tracks.length;
+    const t = tracks[mIdx];
+    if (t) {
+      bg.src = t.src; bg.volume = 0.65; bg.play().catch(()=>{});
+      mBtn.textContent = t.label; mBtn.classList.add("on");
+    } else {
+      bg.pause(); mBtn.textContent = "🎵 EP Music Off"; mBtn.classList.remove("on");
+    }
+  };
+
+  // Game State
+  let running = false;
+  let score = 0, best = parseInt(localStorage.getItem("moon_train_best") || "0", 10);
+  let combo = 0, comboTimer = 0, dashTimer = 0, shake = 0;
+  let speed = 380, dist = 0, timeS = 0;
+  let cars = [], items = [], crows = [], gates = [], particles = [], stars = [];
+
+  for (let i = 0; i < 150; i++) {
+    stars.push({ x: Math.random(), y: Math.random() * 0.62, r: 0.6 + Math.random() * 1.9, tw: Math.random() * 6 });
+  }
+
+  const cat = { x: 180, y: 0, vy: 0, w: 38, h: 42, jumps: 0, duck: false, grounded: true, scarf: [] };
+  const roofBase = () => Math.min(H - 125, H * 0.72);
+
+  function reset() {
+    score = 0; combo = 0; comboTimer = 0; dashTimer = 0; shake = 0;
+    speed = 390; dist = 0; timeS = 0;
+    cars = []; items = []; crows = []; gates = []; particles = [];
+    // Initial long comfy train cars
+    let cx = -60;
+    for (let i = 0; i < 5; i++) {
+      const cw = 360 + Math.random() * 200;
+      const dy = i === 0 ? 0 : (Math.random() - 0.5) * 30;
+      cars.push({ x: cx, w: cw, y: roofBase() + dy, col: i % 2 ? "#1c2846" : "#223052", win: Math.floor(cw / 64) });
+      cx += cw + (i < 2 ? 42 : 95 + Math.random() * 55);
+    }
+    cat.y = cars[0].y; cat.vy = 0; cat.jumps = 0; cat.duck = false; cat.grounded = true;
+    cat.scarf = Array.from({ length: 10 }, () => ({ x: cat.x, y: cat.y - 24 }));
+    updateHUD();
+  }
+
+  function updateHUD() {
+    document.getElementById("score").textContent = String(Math.floor(score)).padStart(5, "0");
+    document.getElementById("best").textContent = "BEST " + String(best).padStart(5, "0");
+    document.getElementById("combo").textContent = dashTimer > 0 ? "★ STARLIGHT DASH!" : combo >= 3 ? `x${combo} COMBO` : "";
+  }
+
+  function spawnCar(afterX) {
+    const gap = Math.min(185, 86 + (speed - 380) * 0.14 + Math.random() * 68);
+    const w = 280 + Math.random() * 260;
+    const y = roofBase() + (Math.random() - 0.5) * 58;
+    const car = { x: afterX + gap, w, y, col: Math.random() < 0.5 ? "#1c2846" : "#243356", win: Math.floor(w / 62) };
+    cars.push(car);
+
+    // Spawn goodies & hazards cleanly
+    const roll = Math.random();
+    if (roll < 0.65) {
+      // Arc of glowing cassette sushi & lanterns!
+      const n = 2 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i++) {
+        items.push({
+          x: car.x + 70 + i * 54,
+          y: car.y - (roll < 0.3 ? 46 : 86 + Math.sin(i * 0.9) * 28),
+          kind: i === n - 1 && Math.random() < 0.16 ? "ticket" : Math.random() < 0.55 ? "sushi" : "lantern",
+          ph: Math.random() * 6,
+        });
+      }
+    }
+    if (dist > 450 && Math.random() < 0.48) {
+      gates.push({ x: car.x + w * 0.52, y: car.y, w: 36 });
+    }
+    if (dist > 650 && Math.random() < 0.52) {
+      crows.push({ x: car.x + w * 0.78, y: car.y - (Math.random() < 0.5 ? 28 : 96), ph: Math.random() * 6 });
+    }
+  }
+
+  function burst(x, y, col, n = 10) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 60 + Math.random() * 190;
+      particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, col, r: 2 + Math.random() * 3, life: 1 });
+    }
+  }
+
+  function jump() {
+    if (!running) return;
+    if (cat.jumps < 2) {
+      cat.vy = cat.jumps === 0 ? -620 : -555;
+      cat.jumps++;
+      cat.grounded = false;
+      cat.duck = false;
+      sfxJump(cat.jumps);
+      burst(cat.x, cat.y, cat.jumps === 2 ? "#ff94c2" : "#9be4ff", 8);
+    }
+  }
+
+  function gameOver(reason) {
+    running = false;
+    sfxCrash();
+    shake = 14;
+    if (Math.floor(score) > best) {
+      best = Math.floor(score);
+      localStorage.setItem("moon_train_best", String(best));
+    }
+    updateHUD();
+    document.getElementById("ovTitle").textContent = "Missed the Last Car!";
+    const st = document.getElementById("ovStat");
+    st.style.display = "block";
+    st.textContent = `SCORE ${Math.floor(score)}  ·  BEST ${best}`;
+    document.getElementById("ovSub").textContent = reason + " Dust off your ribbon bell and pounce back onto the roof, meow!";
+    document.getElementById("startBtn").textContent = "Ride Again, Meow!";
+    document.getElementById("overlay").classList.remove("hide");
+  }
+
+  document.getElementById("startBtn").onclick = () => {
+    ensureAC(); reset(); running = true;
+    document.getElementById("overlay").classList.add("hide");
+  };
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
+      e.preventDefault();
+      if (!running && !document.getElementById("overlay").classList.contains("hide")) {
+        document.getElementById("startBtn").click();
+      } else jump();
+    }
+    if (e.code === "ArrowDown" || e.code === "KeyS") {
+      cat.duck = true;
+      if (!cat.grounded) cat.vy += 420;
+    }
+  });
+  window.addEventListener("keyup", (e) => {
+    if (e.code === "ArrowDown" || e.code === "KeyS") cat.duck = false;
+  });
+  c.addEventListener("pointerdown", () => { if (running) jump(); });
+
+  // Main 60 FPS loop
+  let lastT = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.035, (now - lastT) / 1000);
+    lastT = now;
+    timeS += dt;
+
+    if (running) {
+      speed = Math.min(720, 390 + dist * 0.028);
+      dist += speed * dt;
+      score += speed * dt * 0.05;
+      if (comboTimer > 0) { comboTimer -= dt; if (comboTimer <= 0) combo = 0; }
+      if (dashTimer > 0) dashTimer -= dt;
+
+      // Move train cars
+      cars.forEach(car => { car.x -= speed * dt; });
+      cars = cars.filter(car => car.x + car.w > -120);
+      while (cars.length < 5) {
+        const last = cars[cars.length - 1];
+        spawnCar(last ? last.x + last.w : W);
+      }
+
+      // Physics for cat
+      const prevY = cat.y;
+      cat.vy += 1720 * dt;
+      cat.y += cat.vy * dt;
+      cat.grounded = false;
+      for (const car of cars) {
+        if (cat.x + 12 > car.x && cat.x - 12 < car.x + car.w) {
+          if (prevY <= car.y + 12 && cat.y >= car.y && cat.vy >= 0) {
+            cat.y = car.y; cat.vy = 0; cat.jumps = 0; cat.grounded = true;
+          }
+        }
+      }
+      if (cat.grounded && Math.random() < 0.45) {
+        particles.push({ x: cat.x - 12, y: cat.y - 2, vx: -speed * 0.35 - Math.random() * 60, vy: -20 - Math.random() * 40, col: "#ffd8a8", r: 1.8, life: 0.55 });
+      }
+      if (cat.y > H + 80) {
+        gameOver("You slipped between the sleeper cars into the rice fields!");
+      }
+
+      // Move & collide items
+      items.forEach(it => { it.x -= speed * dt; });
+      const ch = cat.duck ? 22 : 40;
+      const cy = cat.y - ch * 0.5;
+      items = items.filter(it => {
+        if (it.x < -50) return false;
+        if (Math.hypot(it.x - cat.x, it.y - cy) < 36) {
+          combo++; comboTimer = 2.4;
+          if (it.kind === "ticket") {
+            dashTimer = 5.0; score += 250; sfxDash(); burst(it.x, it.y, "#fff0a8", 18);
+          } else {
+            score += (it.kind === "sushi" ? 100 : 50) + combo * 10;
+            sfxPickup(combo);
+            burst(it.x, it.y, it.kind === "sushi" ? "#9be4ff" : "#ffd18c", 10);
+          }
+          return false;
+        }
+        return true;
+      });
+
+      // Torii overhead signal gates (slide under!)
+      gates.forEach(g => { g.x -= speed * dt; });
+      gates = gates.filter(g => {
+        if (g.x < -80) return false;
+        if (Math.abs(g.x - cat.x) < 20 && cat.y > g.y - 60 && cat.y - ch < g.y - 26) {
+          if (dashTimer > 0) {
+            score += 120; burst(g.x, g.y - 42, "#ff7b8a", 12); return false;
+          }
+          gameOver("Bonked your cat ears right on a crimson torii gate!");
+        }
+        return true;
+      });
+
+      // Sleepy crows
+      crows.forEach(cr => { cr.x -= (speed * 1.12) * dt; });
+      crows = crows.filter(cr => {
+        if (cr.x < -60) return false;
+        const bob = Math.sin(timeS * 6 + cr.ph) * 6;
+        if (Math.hypot(cr.x - cat.x, (cr.y + bob) - cy) < 24) {
+          if (dashTimer > 0) {
+            score += 180; sfxPickup(combo + 2); burst(cr.x, cr.y, "#a8e6ff", 14); return false;
+          }
+          gameOver("A grumpy sleepy crow knocked you right off the express!");
+        }
+        return true;
+      });
+
+      updateHUD();
+    }
+
+    // Scarf ribbon trail
+    cat.scarf.unshift({ x: cat.x - 6, y: cat.y - (cat.duck ? 16 : 28) });
+    cat.scarf.pop();
+    for (let i = 1; i < cat.scarf.length; i++) {
+      cat.scarf[i].x -= (running ? speed * 0.022 : 6);
+      cat.scarf[i].y += Math.sin(timeS * 12 + i * 0.7) * 0.9;
+    }
+
+    // Particles
+    particles.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 1.8; });
+    particles = particles.filter(p => p.life > 0);
+    if (shake > 0) shake *= 0.86;
+
+    // --- DRAW SCENE ---
+    ctx.save();
+    if (shake > 0.3) ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
+
+    // Night sky
+    const sg = ctx.createLinearGradient(0, 0, 0, H);
+    sg.addColorStop(0, "#040814"); sg.addColorStop(0.58, "#0e2145"); sg.addColorStop(1, "#182e52");
+    ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+
+    // Stars
+    stars.forEach(s => {
+      ctx.globalAlpha = 0.25 + 0.75 * Math.abs(Math.sin(timeS * 2 + s.tw));
+      ctx.fillStyle = "#eef6ff";
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
+    // Giant moon
+    const mx = W * 0.72, my = H * 0.26, mr = Math.min(W, H) * 0.135;
+    const hg = ctx.createRadialGradient(mx, my, mr * 0.7, mx, my, mr * 2.9);
+    hg.addColorStop(0, "rgba(248, 241, 221, 0.30)"); hg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(mx, my, mr * 2.9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f8f1dd"; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(115, 130, 165, 0.14)";
+    ctx.beginPath(); ctx.arc(mx - mr*0.25, my - mr*0.15, mr*0.24, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(mx + mr*0.2, my + mr*0.18, mr*0.28, 0, Math.PI*2); ctx.fill();
+
+    // Parallax far mountains
+    const mOff = (dist * 0.08) % W;
+    ctx.fillStyle = "#0a1732";
+    for (let rep = -1; rep <= 1; rep++) {
+      ctx.beginPath(); ctx.moveTo(rep * W - mOff, H);
+      for (let x = 0; x <= W + 40; x += 40) {
+        const y = H * 0.66 - Math.sin((x + rep * 200) * 0.004) * 58 - Math.cos(x * 0.01) * 24;
+        ctx.lineTo(rep * W - mOff + x, y);
+      }
+      ctx.lineTo(rep * W - mOff + W, H); ctx.closePath(); ctx.fill();
+    }
+
+    // Distant glowing track viaduct & power poles
+    const poleGap = 240, pOff = (dist * 0.45) % poleGap;
+    ctx.strokeStyle = "rgba(25, 42, 74, 0.72)"; ctx.lineWidth = 3;
+    for (let x = -pOff; x < W + poleGap; x += poleGap) {
+      ctx.beginPath(); ctx.moveTo(x, H * 0.56); ctx.lineTo(x, H); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 16, H * 0.58); ctx.lineTo(x + 16, H * 0.58); ctx.stroke();
+    }
+
+    // Sleeper Train Cars!
+    cars.forEach(car => {
+      // Dark undercarriage & rails
+      ctx.fillStyle = "#0b1224";
+      ctx.fillRect(car.x, car.y, car.w, H - car.y);
+      ctx.fillStyle = car.col;
+      ctx.beginPath(); ctx.roundRect(car.x, car.y, car.w, 128, [10, 10, 0, 0]); ctx.fill();
+      // Glowing roof trim
+      ctx.fillStyle = "rgba(155, 228, 255, 0.52)";
+      ctx.fillRect(car.x + 6, car.y, car.w - 12, 3.5);
+      // Warm glowing sleeper windows
+      for (let i = 0; i < car.win; i++) {
+        const wx = car.x + 22 + i * 58;
+        if (wx + 38 > car.x + car.w - 12) break;
+        const wg = ctx.createRadialGradient(wx + 19, car.y + 52, 4, wx + 19, car.y + 52, 34);
+        wg.addColorStop(0, "rgba(255, 214, 140, 0.88)"); wg.addColorStop(1, "rgba(255, 165, 90, 0.45)");
+        ctx.fillStyle = wg;
+        ctx.beginPath(); ctx.roundRect(wx, car.y + 34, 38, 40, 6); ctx.fill();
+      }
+      // Subtle wheel glint below car
+      ctx.fillStyle = "#2b3858";
+      ctx.fillRect(car.x + 24, car.y + 124, 52, 10);
+      ctx.fillRect(car.x + car.w - 76, car.y + 124, 52, 10);
+    });
+
+    // Overhead crimson Torii signal gates (DUCK!)
+    gates.forEach(g => {
+      ctx.save(); ctx.translate(g.x, g.y);
+      ctx.fillStyle = "#c93b4b";
+      // Tall side posts outside lane hint
+      ctx.fillRect(-20, -64, 4, 64); ctx.fillRect(16, -64, 4, 64);
+      // Low hanging crossbar beam you slide under!
+      ctx.fillRect(-28, -58, 56, 26);
+      ctx.fillStyle = "#ffd8a8";
+      ctx.font = "700 9px -apple-system, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("SLIDE", 0, -42);
+      ctx.restore();
+    });
+
+    // Collectibles
+    items.forEach(it => {
+      const bob = Math.sin(timeS * 4 + it.ph) * 6;
+      const y = it.y + bob;
+      ctx.save(); ctx.translate(it.x, y);
+      if (it.kind === "sushi") {
+        // Glowing Cassette Sushi!
+        const gg = ctx.createRadialGradient(0,0,2,0,0,22);
+        gg.addColorStop(0,"rgba(155,228,255,0.65)"); gg.addColorStop(1,"rgba(155,228,255,0)");
+        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0,0,22,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = "#162442"; ctx.strokeStyle = "#9be4ff"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(-13,-8,26,16,4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ff94c2"; ctx.fillRect(-9,-5,18,5);
+        ctx.fillStyle = "#fff8e8"; ctx.beginPath(); ctx.arc(-5,3,2.2,0,Math.PI*2); ctx.arc(5,3,2.2,0,Math.PI*2); ctx.fill();
+      } else if (it.kind === "lantern") {
+        const lg = ctx.createRadialGradient(0,0,2,0,0,24);
+        lg.addColorStop(0,"rgba(255,209,140,0.72)"); lg.addColorStop(1,"rgba(255,150,70,0)");
+        ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(0,0,24,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = "#ffd99a"; ctx.beginPath(); ctx.ellipse(0,0,8,11,0,0,Math.PI*2); ctx.fill();
+      } else {
+        // Golden Starlight Moon Ticket!
+        const tg = ctx.createRadialGradient(0,0,2,0,0,28);
+        tg.addColorStop(0,"rgba(255,240,150,0.85)"); tg.addColorStop(1,"rgba(255,210,100,0)");
+        ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(0,0,28,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = "#fff2a8"; ctx.rotate(Math.sin(timeS * 5) * 0.16);
+        ctx.beginPath(); ctx.roundRect(-14,-8,28,16,3); ctx.fill();
+        ctx.fillStyle = "#1b243b"; ctx.font = "800 9px sans-serif"; ctx.textAlign = "center"; ctx.fillText("★",0,3);
+      }
+      ctx.restore();
+    });
+
+    // Sleepy Midnight Crows
+    crows.forEach(cr => {
+      const bob = Math.sin(timeS * 6 + cr.ph) * 6;
+      const wing = Math.sin(timeS * 14 + cr.ph) * 9;
+      ctx.save(); ctx.translate(cr.x, cr.y + bob);
+      ctx.fillStyle = "#0e1526"; ctx.strokeStyle = "#5c6f9c"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(0, 0, 15, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-4, -2); ctx.lineTo(12, -16 + wing); ctx.lineTo(10, -2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.arc(-9, -2, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+
+    // Flowing scarf behind our bakeneko!
+    ctx.save();
+    ctx.strokeStyle = dashTimer > 0 ? "#fff2a8" : "#ff94c2";
+    ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath();
+    cat.scarf.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+    ctx.stroke();
+    ctx.restore();
+
+    // Luna/Suzu Bakeneko Runner!
+    ctx.save();
+    ctx.translate(cat.x, cat.y);
+    if (dashTimer > 0) {
+      const ag = ctx.createRadialGradient(0,-20,6,0,-20,44);
+      ag.addColorStop(0,"rgba(255,240,150,0.48)"); ag.addColorStop(1,"rgba(155,228,255,0)");
+      ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(0,-20,44,0,Math.PI*2); ctx.fill();
+    }
+    const stride = cat.grounded ? Math.sin(timeS * 18) : 0.7;
+    if (cat.duck) {
+      // Sleek low slide pose!
+      ctx.fillStyle = "#a8e4ff";
+      ctx.beginPath(); ctx.ellipse(0, -10, 19, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(13, -15, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(9,-20); ctx.lineTo(4,-26); ctx.lineTo(15,-21); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#08142b"; ctx.fillRect(15, -17, 2.5, 2.5);
+    } else {
+      // Tail + silver bell
+      ctx.strokeStyle = "#82d4ff"; ctx.lineWidth = 3.2; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-10, -14); ctx.quadraticCurveTo(-28, -22 + stride*6, -32, -34); ctx.stroke();
+      ctx.fillStyle = "#ffe08a"; ctx.beginPath(); ctx.arc(-32, -34, 3.2, 0, Math.PI * 2); ctx.fill();
+      // Legs
+      ctx.strokeStyle = "#a8e4ff"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(-4, -10); ctx.lineTo(-4 + stride * 11, 0); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(5, -10); ctx.lineTo(5 - stride * 11, 0); ctx.stroke();
+      // Body & head
+      ctx.fillStyle = "#a8e4ff";
+      ctx.beginPath(); ctx.ellipse(0, -18, 10, 11, 0.14, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(5, -32, 8.6, 0, Math.PI * 2); ctx.fill();
+      // Ears
+      ctx.beginPath(); ctx.moveTo(-1,-37); ctx.lineTo(-4,-49); ctx.lineTo(4,-40); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(9,-37); ctx.lineTo(12,-49); ctx.lineTo(13,-39); ctx.closePath(); ctx.fill();
+      // Eyes
+      ctx.fillStyle = "#08142b"; ctx.fillRect(8, -34, 2.2, 3.2);
+    }
+    ctx.restore();
+
+    // Spark particles
+    particles.forEach(p => {
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.col;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    ctx.restore();
+
+    requestAnimationFrame(loop);
+  }
+
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

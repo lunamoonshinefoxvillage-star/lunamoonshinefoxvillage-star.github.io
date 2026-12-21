@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Abyssal Ink · Bioluminescent Reaction-Diffusion Lab</title>
+<style>
+  :root {
+    --ink: #02060e; --glass: rgba(6, 12, 26, 0.72); --line: rgba(135, 224, 255, 0.20);
+    --txt: #eef6ff; --muted: rgba(200, 225, 255, 0.68); --accent: #6ff0ff; --warm: #ffd18c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--ink); color: var(--txt);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    image-rendering: auto; cursor: crosshair; display: block;
+  }
+  .top {
+    position: fixed; top: 16px; left: 18px; right: 18px; z-index: 10;
+    display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+  }
+  .badge, .panel, .btn {
+    pointer-events: auto;
+    background: var(--glass); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 16px;
+  }
+  .badge { padding: 10px 15px; }
+  .badge h1 { font-size: 13px; letter-spacing: 0.14em; color: #bff6ff; }
+  .badge .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    color: var(--txt); padding: 8px 13px; font-size: 12px; font-weight: 600;
+    border-radius: 12px; cursor: pointer; text-decoration: none; transition: all 0.16s ease;
+  }
+  .btn:hover { background: rgba(111, 240, 255, 0.20); border-color: var(--accent); }
+  .btn.on { background: var(--accent); color: #031018; border-color: var(--accent); }
+  .panel {
+    position: fixed; left: 18px; bottom: 18px; z-index: 10;
+    width: 315px; padding: 13px 15px; display: flex; flex-direction: column; gap: 9px;
+  }
+  .pills { display: flex; gap: 5px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+    color: var(--muted); border-radius: 999px; padding: 4px 10px; font-size: 11px; cursor: pointer;
+  }
+  .pill:hover { color: #fff; background: rgba(111,240,255,0.16); }
+  .pill.active { background: var(--accent); color: #031018; border-color: var(--accent); font-weight: 700; }
+  .pal-row { display: flex; gap: 7px; align-items: center; font-size: 11px; color: var(--muted); }
+  .swatch {
+    width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.22);
+  }
+  .swatch.active { border-color: #fff; transform: scale(1.14); box-shadow: 0 0 12px rgba(255,255,255,0.5); }
+  .hint { font-size: 10.5px; color: rgba(200,225,255,0.56); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="top">
+  <div class="badge">
+    <h1>🪼 ABYSSAL INK</h1>
+    <div class="sub" id="status">Gray-Scott Reaction-Diffusion · Abyss Coral (f 0.0545, k 0.0620)</div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="seedBtn">✨ Seed Burst</button>
+    <button class="btn" id="clearBtn">🌑 Clear</button>
+    <button class="btn" id="pauseBtn">⏸ Pause</button>
+    <button class="btn" id="saveBtn">🖼️ Poster PNG</button>
+    <a class="btn" href="./index.html">🌙 Pond</a>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="pills" id="presets"></div>
+  <div class="pal-row" id="palettes"><span>Glow:</span></div>
+  <div class="hint">Drag anywhere to paint living bioluminescent spores into the midnight water.</div>
+</div>
+
+<script>
+(() => {
+  const GW = 240, GH = 150;
+  const N = GW * GH;
+  let A = new Float32Array(N), B = new Float32Array(N);
+  let A2 = new Float32Array(N), B2 = new Float32Array(N);
+
+  const PRESETS = [
+    { name: "Abyss Coral", f: 0.0545, k: 0.0620, pal: "ocean" },
+    { name: "Cell Mitosis", f: 0.0367, k: 0.0649, pal: "jelly" },
+    { name: "Neon Worms", f: 0.0780, k: 0.0610, pal: "ocean" },
+    { name: "Ink Labyrinth", f: 0.0290, k: 0.0570, pal: "sumi" },
+    { name: "Jelly Pulsars", f: 0.0250, k: 0.0600, pal: "jelly" },
+    { name: "Vent Waves", f: 0.0140, k: 0.0450, pal: "vent" },
+  ];
+
+  // Color ramps: [t, r, g, b]
+  const PALS = {
+    ocean: { dot: "linear-gradient(135deg,#082040,#6ff0ff)", stops: [[0,[2,7,20]],[0.18,[8,28,62]],[0.42,[14,96,138]],[0.70,[62,210,235]],[1,[232,255,255]]] },
+    jelly: { dot: "linear-gradient(135deg,#3b155e,#ff87d5)", stops: [[0,[5,4,16]],[0.20,[42,14,72]],[0.48,[158,48,148]],[0.74,[255,138,208]],[1,[225,248,255]]] },
+    sumi:  { dot: "linear-gradient(135deg,#121a2e,#ffd98f)", stops: [[0,[6,10,22]],[0.25,[24,38,68]],[0.55,[168,148,118]],[0.82,[248,224,165]],[1,[255,250,235]]] },
+    vent:  { dot: "linear-gradient(135deg,#2a0808,#ffb35c)", stops: [[0,[8,3,6]],[0.22,[64,12,18]],[0.50,[198,46,52]],[0.78,[255,168,78]],[1,[255,245,210]]] },
+  };
+
+  let cur = { ...PRESETS[0] };
+  let activePal = cur.pal;
+  let paused = false;
+  const DA = 1.0, DB = 0.5;
+
+  const canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
+  const off = document.createElement("canvas");
+  off.width = GW; off.height = GH;
+  const octx = off.getContext("2d");
+  const img = octx.createImageData(GW, GH);
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function clearField() {
+    A.fill(1.0); B.fill(0.0);
+  }
+
+  function dropBlob(cx, cy, rad = 6) {
+    for (let y = -rad; y <= rad; y++) {
+      for (let x = -rad; x <= rad; x++) {
+        if (x*x + y*y > rad*rad) continue;
+        const gx = (cx + x + GW) % GW;
+        const gy = (cy + y + GH) % GH;
+        const idx = gy * GW + gx;
+        B[idx] = 0.85 + Math.random() * 0.15;
+        A[idx] = 0.35;
+      }
+    }
+  }
+
+  function seedBurst() {
+    // Organic central ring + constellation clusters
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      dropBlob(Math.floor(GW/2 + Math.cos(a)*26), Math.floor(GH/2 + Math.sin(a)*18), 5);
+    }
+    dropBlob(Math.floor(GW/2), Math.floor(GH/2), 7);
+    for (let i = 0; i < 4; i++) {
+      dropBlob(20 + Math.floor(Math.random()*(GW-40)), 20 + Math.floor(Math.random()*(GH-40)), 4);
+    }
+  }
+
+  function stepSim(iters = 8) {
+    const f = cur.f, k = cur.k, fk = f + k;
+    for (let it = 0; it < iters; it++) {
+      for (let y = 0; y < GH; y++) {
+        const ym = ((y - 1 + GH) % GH) * GW;
+        const y0 = y * GW;
+        const yp = ((y + 1) % GH) * GW;
+        for (let x = 0; x < GW; x++) {
+          const xm = (x - 1 + GW) % GW;
+          const xp = (x + 1) % GW;
+          const i = y0 + x;
+          const a = A[i], b = B[i];
+          const lapA =
+            0.2 * (A[y0+xm] + A[y0+xp] + A[ym+x] + A[yp+x]) +
+            0.05 * (A[ym+xm] + A[ym+xp] + A[yp+xm] + A[yp+xp]) - a;
+          const lapB =
+            0.2 * (B[y0+xm] + B[y0+xp] + B[ym+x] + B[yp+x]) +
+            0.05 * (B[ym+xm] + B[ym+xp] + B[yp+xm] + B[yp+xp]) - b;
+          const ab2 = a * b * b;
+          let na = a + (DA * lapA - ab2 + f * (1 - a));
+          let nb = b + (DB * lapB + ab2 - fk * b);
+          A2[i] = na < 0 ? 0 : na > 1 ? 1 : na;
+          B2[i] = nb < 0 ? 0 : nb > 1 ? 1 : nb;
+        }
+      }
+      let tmp = A; A = A2; A2 = tmp;
+      tmp = B; B = B2; B2 = tmp;
+    }
+  }
+
+  function ramp(v) {
+    const stops = (PALS[activePal] || PALS.ocean).stops;
+    if (v <= 0) return stops[0][1];
+    if (v >= 1) return stops[stops.length-1][1];
+    for (let i = 1; i < stops.length; i++) {
+      if (v <= stops[i][0]) {
+        const [t0, c0] = stops[i-1], [t1, c1] = stops[i];
+        const u = (v - t0) / (t1 - t0);
+        return [c0[0]+(c1[0]-c0[0])*u, c0[1]+(c1[1]-c0[1])*u, c0[2]+(c1[2]-c0[2])*u];
+      }
+    }
+    return stops[0][1];
+  }
+
+  function render() {
+    const px = img.data;
+    for (let i = 0; i < N; i++) {
+      const val = Math.min(1, B[i] * 2.4);
+      const [r, g, b] = ramp(val);
+      const o = i * 4;
+      px[o] = r; px[o+1] = g; px[o+2] = b; px[o+3] = 255;
+    }
+    octx.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+  }
+
+  // Paint spores with pointer!
+  let down = false;
+  function paintAt(e) {
+    const rect = canvas.getBoundingClientRect();
+    const gx = Math.floor(((e.clientX - rect.left) / rect.width) * GW);
+    const gy = Math.floor(((e.clientY - rect.top) / rect.height) * GH);
+    dropBlob(gx, gy, 5);
+  }
+  canvas.addEventListener("pointerdown", e => { down = true; paintAt(e); });
+  canvas.addEventListener("pointermove", e => { if (down) paintAt(e); });
+  window.addEventListener("pointerup", () => { down = false; });
+
+  // UI
+  const pDiv = document.getElementById("presets");
+  PRESETS.forEach((pr, idx) => {
+    const b = document.createElement("button");
+    b.className = "pill" + (idx === 0 ? " active" : "");
+    b.textContent = pr.name;
+    b.onclick = () => {
+      document.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      cur = { ...pr }; activePal = pr.pal; syncPals();
+      clearField(); seedBurst(); stepSim(600); updateStatus();
+    };
+    pDiv.appendChild(b);
+  });
+  const palDiv = document.getElementById("palettes");
+  Object.entries(PALS).forEach(([k, v]) => {
+    const sw = document.createElement("div");
+    sw.className = "swatch" + (k === activePal ? " active" : "");
+    sw.style.background = v.dot; sw.title = k;
+    sw.onclick = () => { activePal = k; syncPals(); };
+    palDiv.appendChild(sw);
+  });
+  function syncPals() {
+    document.querySelectorAll(".swatch").forEach(sw => sw.classList.toggle("active", sw.title === activePal));
+  }
+  function updateStatus() {
+    document.getElementById("status").textContent =
+      `Gray-Scott Reaction-Diffusion · ${cur.name} (f ${cur.f.toFixed(4)}, k ${cur.k.toFixed(4)})`;
+  }
+  document.getElementById("seedBtn").onclick = () => seedBurst();
+  document.getElementById("clearBtn").onclick = () => clearField();
+  document.getElementById("pauseBtn").onclick = () => {
+    paused = !paused;
+    document.getElementById("pauseBtn").textContent = paused ? "▶ Resume" : "⏸ Pause";
+    document.getElementById("pauseBtn").classList.toggle("on", paused);
+  };
+  document.getElementById("saveBtn").onclick = () => {
+    const a = document.createElement("a");
+    a.download = `abyssal-ink-${activePal}-${Date.now()}.png`;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  };
+
+  // Boot straight into lush grown bioluminescent coral!
+  clearField();
+  seedBurst();
+  stepSim(location.search.includes("bloom") ? 1900 : 320);
+  render();
+
+  function loop() {
+    if (!paused) stepSim(8);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

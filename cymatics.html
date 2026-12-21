@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Suikinkutsu Cymatics · Chladni Moon-Dust Plate</title>
+<style>
+  :root {
+    --ink: #050812; --glass: rgba(8, 14, 30, 0.74); --line: rgba(255, 214, 140, 0.22);
+    --txt: #f7f1e3; --muted: rgba(226, 216, 198, 0.68); --gold: #ffd484; --cyan: #9ae7ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #0e1628, var(--ink) 74%);
+    color: var(--txt);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+  .top {
+    position: fixed; top: 16px; left: 18px; right: 18px; z-index: 10;
+    display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+  }
+  .badge, .panel, .btn {
+    pointer-events: auto;
+    background: var(--glass); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 16px;
+  }
+  .badge { padding: 10px 15px; }
+  .badge h1 { font-size: 13px; letter-spacing: 0.14em; color: var(--gold); }
+  .badge .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    color: var(--txt); padding: 8px 13px; font-size: 12px; font-weight: 600;
+    border-radius: 12px; cursor: pointer; text-decoration: none; transition: all 0.16s ease;
+  }
+  .btn:hover { background: rgba(255, 212, 132, 0.20); border-color: var(--gold); }
+  .btn.on { background: var(--gold); color: #0a0c14; border-color: var(--gold); }
+  .panel {
+    position: fixed; left: 18px; bottom: 18px; z-index: 10;
+    width: 315px; padding: 13px 15px; display: flex; flex-direction: column; gap: 9px;
+  }
+  .pills { display: flex; gap: 5px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+    color: var(--muted); border-radius: 999px; padding: 4px 10px; font-size: 11px; cursor: pointer;
+  }
+  .pill:hover { color: #fff; background: rgba(255,212,132,0.16); }
+  .pill.active { background: var(--gold); color: #0b0d16; border-color: var(--gold); font-weight: 700; }
+  .row { display: grid; grid-template-columns: 58px 1fr 34px; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+  .row input[type=range] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+  .row span.val { text-align: right; color: var(--txt); font-weight: 700; }
+  .hint { font-size: 10.5px; color: rgba(226,216,198,0.58); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="top">
+  <div class="badge">
+    <h1>✨ SUIKINKUTSU CYMATICS · 水琴窟</h1>
+    <div class="sub" id="status">Chladni Mode (n=3, m=5) · 7,500 Moon-Dust Grains</div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="dropBtn">💧 Drop</button>
+    <button class="btn" id="soundBtn">🔔 Harp Off</button>
+    <button class="btn" id="saveBtn">🖼️ Poster PNG</button>
+    <a class="btn" href="./index.html">🌙 Pond</a>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="pills" id="presets"></div>
+  <div class="row"><span>Mode n</span><input type="range" id="sn" min="1" max="8" step="1" value="3"><span class="val" id="vn">3</span></div>
+  <div class="row"><span>Mode m</span><input type="range" id="sm" min="1" max="8" step="1" value="5"><span class="val" id="vm">5</span></div>
+  <div class="row"><span>Shaker</span><input type="range" id="sv" min="0.4" max="2.6" step="0.1" value="1.2"><span class="val" id="vv">1.2</span></div>
+  <div class="hint">Click the brass plate to drop a water bubble into the buried clay jar &amp; scatter the moon-dust!</div>
+</div>
+
+<script>
+(() => {
+  const c = document.getElementById("c"), ctx = c.getContext("2d");
+  let W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
+  let plateSize = 620, px0 = 0, py0 = 0;
+
+  const PRESETS = [
+    { name: "Star Mandala", n: 3, m: 5 },
+    { name: "Lotus Cross", n: 2, m: 3 },
+    { name: "Eclipse Grid", n: 4, m: 5 },
+    { name: "Moon Window", n: 1, m: 4 },
+    { name: "Torii Diamond", n: 2, m: 5 },
+    { name: "Cathedral Web", n: 5, m: 7 },
+  ];
+
+  let n = 3, m = 5, vib = 1.2;
+  const COUNT = 7500;
+  // Particle coords in [-1, 1] plate space!
+  const xs = new Float32Array(COUNT);
+  const ys = new Float32Array(COUNT);
+  const colIdx = new Uint8Array(COUNT);
+  const ripples = [];
+
+  for (let i = 0; i < COUNT; i++) {
+    xs[i] = Math.random() * 2 - 1;
+    ys[i] = Math.random() * 2 - 1;
+    colIdx[i] = i % 3;
+  }
+
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    c.width = W * DPR; c.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    plateSize = Math.min(W * 0.72, H * 0.78, 680);
+    px0 = (W - plateSize) * 0.5;
+    py0 = (H - plateSize) * 0.5;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Exact square-plate Chladni standing wave amplitude: cos(n*pi*x)*cos(m*pi*y) - cos(m*pi*x)*cos(n*pi*y)
+  function chladni(x, y) {
+    const u = (x + 1) * 0.5 * Math.PI;
+    const v = (y + 1) * 0.5 * Math.PI;
+    return Math.cos(n * u) * Math.cos(m * v) - Math.cos(m * u) * Math.cos(n * v);
+  }
+
+  // Suikinkutsu underground clay-jar water-drop synthesizer!
+  let ac = null, conv = null, soundOn = false, dripTimer = null;
+  function initAudio() {
+    if (ac) return;
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    conv = ac.createConvolver();
+    const len = Math.floor(ac.sampleRate * 3.4);
+    const ir = ac.createBuffer(2, len, ac.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch);
+      for (let i = 0; i < len; i++) {
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.3) * 0.5;
+      }
+    }
+    conv.buffer = ir;
+    conv.connect(ac.destination);
+  }
+  function suikinkutsuDrop(normX = 0.5, scatter = true) {
+    if (scatter) {
+      const sx = (normX - 0.5) * 1.4;
+      const sy = (Math.random() - 0.5) * 1.4;
+      ripples.push({ x: sx, y: sy, r: 0.02, a: 0.9 });
+      for (let i = 0; i < COUNT; i++) {
+        const dx = xs[i] - sx, dy = ys[i] - sy;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 0.25) {
+          const push = (0.25 - d2) * 0.36;
+          xs[i] = Math.max(-0.99, Math.min(0.99, xs[i] + dx * push + (Math.random()-0.5)*0.05));
+          ys[i] = Math.max(-0.99, Math.min(0.99, ys[i] + dy * push + (Math.random()-0.5)*0.05));
+        }
+      }
+    }
+    if (!soundOn || !ac) return;
+    if (ac.state === "suspended") ac.resume();
+    const now = ac.currentTime;
+    // Bubble chirp rises fast inside the clay Helmholtz cavity!
+    const baseScale = [392, 440, 523.25, 587.33, 659.25, 783.99, 880];
+    const f0 = baseScale[(Math.floor(normX * baseScale.length) + n + m) % baseScale.length];
+    const o = ac.createOscillator(), g = ac.createGain(), bp = ac.createBiquadFilter();
+    o.type = "sine";
+    o.frequency.setValueAtTime(f0 * 0.62, now);
+    o.frequency.exponentialRampToValueAtTime(f0 * 1.0, now + 0.045);
+    bp.type = "bandpass"; bp.frequency.value = f0 * 1.05; bp.Q.value = 6.5;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(0.22, now + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+    o.connect(bp); bp.connect(g); g.connect(ac.destination); g.connect(conv);
+    o.start(now); o.stop(now + 2.0);
+  }
+
+  function stepGrains(iters = 1) {
+    const eps = 0.01;
+    for (let it = 0; it < iters; it++) {
+      for (let i = 0; i < COUNT; i++) {
+        const x = xs[i], y = ys[i];
+        const amp = Math.abs(chladni(x, y));
+        // Grains leap wildly off antinodes and settle still along zero nodal lines!
+        const jump = (0.0014 + amp * 0.022) * vib;
+        // Tiny push downhill toward the nearest nodal line for crisp gorgeous geometry
+        const gx = Math.abs(chladni(x + eps, y)) - Math.abs(chladni(x - eps, y));
+        const gy = Math.abs(chladni(x, y + eps)) - Math.abs(chladni(x, y - eps));
+        let nx = x - gx * 0.095 + (Math.random() - 0.5) * jump;
+        let ny = y - gy * 0.095 + (Math.random() - 0.5) * jump;
+        if (nx < -0.99 || nx > 0.99) nx = Math.random() * 1.9 - 0.95;
+        if (ny < -0.99 || ny > 0.99) ny = Math.random() * 1.9 - 0.95;
+        xs[i] = nx; ys[i] = ny;
+      }
+    }
+  }
+
+  function render() {
+    ctx.fillStyle = "rgba(5, 8, 18, 0.36)";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle dark obsidian/brass resonator plate
+    ctx.save();
+    ctx.fillStyle = "rgba(10, 14, 26, 0.85)";
+    ctx.strokeStyle = "rgba(255, 212, 132, 0.28)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(px0 - 12, py0 - 12, plateSize + 24, plateSize + 24, 18); ctx.fill(); ctx.stroke();
+
+    // Expanding droplet rings
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 0.025; rp.a *= 0.94;
+      ctx.strokeStyle = `rgba(154, 231, 255, ${rp.a})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(px0 + (rp.x + 1) * 0.5 * plateSize, py0 + (rp.y + 1) * 0.5 * plateSize, rp.r * plateSize * 0.5, 0, Math.PI * 2);
+      ctx.stroke();
+      if (rp.a < 0.02) ripples.splice(i, 1);
+    }
+
+    // Moon-dust grains!
+    const cols = ["#ffd484", "#fff4d8", "#9ae7ff"];
+    for (let ci = 0; ci < 3; ci++) {
+      ctx.fillStyle = cols[ci];
+      ctx.globalAlpha = ci === 1 ? 0.92 : 0.76;
+      ctx.beginPath();
+      for (let i = 0; i < COUNT; i++) {
+        if (colIdx[i] !== ci) continue;
+        const gx = px0 + (xs[i] + 1) * 0.5 * plateSize;
+        const gy = py0 + (ys[i] + 1) * 0.5 * plateSize;
+        ctx.rect(gx, gy, 1.85, 1.85);
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+
+  function updateStatus() {
+    document.getElementById("status").textContent =
+      `Chladni Mode (n=${n}, m=${m}) · 7,500 Moon-Dust Grains · Suikinkutsu Cavity`;
+    document.getElementById("vn").textContent = n;
+    document.getElementById("vm").textContent = m;
+    document.getElementById("vv").textContent = vib.toFixed(1);
+  }
+
+  const pDiv = document.getElementById("presets");
+  PRESETS.forEach((pr, idx) => {
+    const b = document.createElement("button");
+    b.className = "pill" + (idx === 0 ? " active" : "");
+    b.textContent = pr.name;
+    b.onclick = () => {
+      document.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      n = pr.n; m = pr.m;
+      document.getElementById("sn").value = n;
+      document.getElementById("sm").value = m;
+      updateStatus();
+      suikinkutsuDrop(0.5, false);
+    };
+    pDiv.appendChild(b);
+  });
+
+  ["sn","sm","sv"].forEach(id => {
+    document.getElementById(id).oninput = (e) => {
+      const v = parseFloat(e.target.value);
+      if (id === "sn") n = Math.round(v);
+      if (id === "sm") m = Math.round(v);
+      if (id === "sv") vib = v;
+      updateStatus();
+    };
+  });
+
+  c.addEventListener("pointerdown", (e) => {
+    initAudio();
+    const nx = Math.max(0, Math.min(1, (e.clientX - px0) / plateSize));
+    suikinkutsuDrop(nx, true);
+  });
+  document.getElementById("dropBtn").onclick = () => { initAudio(); suikinkutsuDrop(Math.random(), true); };
+  document.getElementById("soundBtn").onclick = () => {
+    initAudio();
+    soundOn = !soundOn;
+    document.getElementById("soundBtn").textContent = soundOn ? "🔔 Harp On" : "🔔 Harp Off";
+    document.getElementById("soundBtn").classList.toggle("on", soundOn);
+    clearInterval(dripTimer);
+    if (soundOn) {
+      suikinkutsuDrop(0.5, false);
+      dripTimer = setInterval(() => suikinkutsuDrop(Math.random(), true), 1900);
+    }
+  };
+  document.getElementById("saveBtn").onclick = () => {
+    const a = document.createElement("a");
+    a.download = `suikinkutsu-chladni-${n}-${m}.png`;
+    a.href = c.toDataURL("image/png");
+    a.click();
+  };
+
+  // Pre-settle cleanly so it opens straight into crisp breathtaking geometry!
+  stepGrains(location.search.includes("settled") ? 140 : 65);
+  render();
+
+  function loop() {
+    stepGrains(2);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

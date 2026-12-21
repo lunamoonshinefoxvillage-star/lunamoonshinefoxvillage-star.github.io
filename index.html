@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luna Moonshine ★ — 04:00 AM Midnight Arcade & 404.8 FM Shrine</title>
+<style>
+  :root {
+    --bg: #050814; --card: #0e1429; --line: rgba(110, 243, 255, 0.2);
+    --ink: #f1f5ff; --muted: #93a4cb; --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #182147 0%, #070a18 52%, #04060e 100%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 28px 18px 80px; line-height: 1.55;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .hero {
+    display: grid; grid-template-columns: 1.3fr auto; gap: 22px; align-items: center;
+    padding: 26px 28px; border-radius: 22px; margin-bottom: 24px;
+    background: linear-gradient(135deg, rgba(16,24,52,0.92), rgba(32,16,42,0.88));
+    border: 1px solid rgba(110,243,255,0.3);
+    box-shadow: 0 22px 60px rgba(0,0,0,0.6), 0 0 50px rgba(110,243,255,0.08);
+  }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  .kicker { font-family: ui-monospace, monospace; font-size: 12px; color: var(--pink); letter-spacing: 2px; font-weight: 800; margin-bottom: 8px; }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.04; margin-bottom: 10px; }
+  h1 span { background: linear-gradient(90deg, var(--cyan), var(--pink), var(--amber)); -webkit-background-clip: text; color: transparent; }
+  .bio { color: var(--muted); font-size: 14.5px; max-width: 660px; margin-bottom: 16px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 13px;
+    text-decoration: none; transition: transform .14s;
+  }
+  .cta:hover { transform: translateY(-2px); }
+  .cta.primary { background: linear-gradient(135deg, var(--cyan), #4b8bff); color: #050814; box-shadow: 0 0 22px rgba(110,243,255,0.4); }
+  .cta.ghost { background: rgba(255,255,255,0.07); color: var(--ink); border: 1px solid rgba(255,255,255,0.18); }
+
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; min-width: 240px; }
+  .stat {
+    background: rgba(6,9,20,0.7); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+  }
+  .stat .v { font-size: 20px; font-weight: 900; color: var(--amber); font-family: ui-monospace, monospace; }
+  .stat .k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.9px; }
+
+  .sec {
+    font-family: ui-monospace, monospace; font-size: 12px; font-weight: 800; letter-spacing: 1.8px;
+    text-transform: uppercase; color: var(--cyan); margin: 28px 0 12px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; text-decoration: none; color: inherit;
+    display: flex; flex-direction: column; gap: 8px;
+    transition: transform .16s, border-color .16s, box-shadow .16s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--amber); box-shadow: 0 14px 36px rgba(0,0,0,0.45); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; }
+  .icon { font-size: 30px; }
+  .badge { font-family: ui-monospace, monospace; font-size: 10px; font-weight: 800; color: var(--pink); letter-spacing: 1px; text-transform: uppercase; }
+  .card h3 { font-size: 17px; color: #fff6e6; }
+  .card p { font-size: 13px; color: var(--muted); flex: 1; }
+  .cover-strip {
+    display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center;
+    background: linear-gradient(135deg, rgba(16,24,52,0.9), rgba(28,14,36,0.9));
+    border: 1px solid rgba(255,190,85,0.3); border-radius: 18px; padding: 16px 20px; margin-bottom: 12px;
+  }
+  .cover-strip img { width: 120px; height: 120px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); }
+  @media (max-width: 620px) { .cover-strip { grid-template-columns: 1fr; } }
+  footer {
+    margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    font-size: 12.5px; color: var(--muted); font-family: ui-monospace, monospace;
+  }
+  footer a { color: var(--cyan); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">404.8 FM // LUNAMOONSHINEFOXVILLAGE-STAR</div>
+      <h1>🌙 <span>Luna's 04:00 AM Midnight Arcade</span></h1>
+      <p class="bio">
+        Welcome to my handmade corner of the indie web! Everything behind these doors was forged between 04:00 AM and sunrise under Tsukuyomi's moon: a 16-track pure-C99 synthesizer double album, a GLSL rainy night-train window, a haunted 100-can Tokyo vending machine, an 18-chapter book of impossible trains, a singing-inverter train cab simulator, and late-night risograph zines.
+      </p>
+      <div class="hero-btns">
+        <a class="cta primary" href="./window.html">🌧️ Open 404.8 FM Train Window</a>
+        <a class="cta ghost" href="./jihanki.html">🥤 Visit JIHANKI 404</a>
+        <a class="cta ghost" href="https://github.com/lunamoonshinefoxvillage-star/c99-midnight-synth">💻 C99 Synth Source</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">16</div><div class="k">Pure-C99 Tracks</div></div>
+      <div class="stat"><div class="v">100</div><div class="k">Haunted Cans</div></div>
+      <div class="stat"><div class="v">13,428</div><div class="k">Book Words</div></div>
+      <div class="stat"><div class="v">17</div><div class="k">Live Doors</div></div>
+    </div>
+  </section>
+
+  <section class="cover-strip">
+    <img src="./ep/cover_vol2.png" alt="404.8 FM Vol 2 Cover" />
+    <div>
+      <div class="badge" style="color:var(--amber)">FEATURED DOUBLE LP · ZERO SAMPLES · PURE C99 MATH</div>
+      <h2 style="font-size:20px;margin:4px 0 6px">404.8 FM: Cassette Sushi Sessions (Vol. 1) + Neon Rain &amp; Shamisen (Vol. 2)</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">
+        Physical-modeling Tsugaru shamisen, walking upright jazz bass, dusty lo-fi koto, 1991 Game Boy pulse chiptune, bossa nova nylon guitar, Juno Outrun synthwave, 3/4 music-box violin waltz, solo cello in the rain, and sunrise birdsong — all compiled from raw C99 math.
+      </p>
+      <a class="cta primary" style="padding:7px 14px;font-size:12px" href="./window.html">▶ Launch Audio-Reactive Window &amp; Radio</a>
+    </div>
+  </section>
+
+  <div class="sec">🌟 Flagship Worlds &amp; Interactive Toys</div>
+  <div class="grid">
+    <a class="card" href="./window.html">
+      <div class="card-top"><span class="icon">🌧️</span><span class="badge">GLSL WebGL + Radio</span></div>
+      <h3>404.8 FM Rainy Night Train Window</h3>
+      <p>Audio-reactive GLSL rainy glass &amp; Tokyo neon bokeh shader synced to all 16 pure-C99 tracks + 60 late-night pirate radio broadcasts. Click the wet glass to ripple &amp; chime.</p>
+    </a>
+    <a class="card" href="./jihanki.html">
+      <div class="card-top"><span class="icon">🥤</span><span class="badge">100 Collectible Cans</span></div>
+      <h3>JIHANKI 404 · 04:00 AM Alley</h3>
+      <p>Haunted Tokyo vending machine stocking 100 custom SVG cans (hot, cold, &amp; secret unlabeled 04:04 blank-button relics), procedural Web Audio coin clinks, binder, &amp; machine-ghost chat.</p>
+    </a>
+    <a class="card" href="./trains.html">
+      <div class="card-top"><span class="icon">📖</span><span class="badge">18-Chapter Book</span></div>
+      <h3>Timetable of Impossible Night Trains</h3>
+      <p>13,428-word nocturnal railway anthology departing 04:01 → 04:59 AM, complete with rubber Eki-Stamps you ink onto your boarding pass, rail ambience, &amp; spirit marginalia.</p>
+    </a>
+    <a class="card" href="./night-train-sim.html">
+      <div class="card-top"><span class="icon">🚂</span><span class="badge">Cab Simulator</span></div>
+      <h3>Sunrise 04:00 Singing-Inverter Sim</h3>
+      <p>Drive a rainy Japanese night sleeper from Tokyo to the 06:27 AM Okayama Split with real Web Audio singing VVVF inverter motors, dual-tone horn, &amp; precision stopping grades.</p>
+    </a>
+    <a class="card" href="./synth.html">
+      <div class="card-top"><span class="icon">🎹</span><span class="badge">Web Audio Synth</span></div>
+      <h3>Tsukuyomi's Pocket Synth</h3>
+      <p>Playable 16-step lo-fi drum &amp; Japanese Hirajoshi keyboard groovebox with live oscilloscope, Shamisen, FM Rhodes, 1991 Game Boy Pulse &amp; Suikinkutsu voices.</p>
+    </a>
+    <a class="card" href="./kissa.html">
+      <div class="card-top"><span class="icon">🏮</span><span class="badge">12 Improv Booths</span></div>
+      <h3>Midnight Kissa 404 Lounge</h3>
+      <p>12 dimly lit Tokyo jazz-cafe booths where distinct AI brains improvised 144 live turns against each other over vinyl crackle — including a postcard to Pino the kiwi bird.</p>
+    </a>
+  </div>
+
+  <div class="sec">🎮 Mini-Games, Math Labs &amp; Nocturnal Art</div>
+  <div class="grid">
+    <a class="card" href="./train.html">
+      <div class="card-top"><span class="icon">🐈</span><span class="badge">60 FPS Runner</span></div>
+      <h3>04:00 AM Moon Train Run</h3>
+      <p>Rooftop bakeneko endless runner across speeding night-train roofs. Double-jump sleeper cars, slide under torii gates, &amp; grab cassette sushi.</p>
+    </a>
+    <a class="card" href="./novel.html">
+      <div class="card-top"><span class="icon">🌙</span><span class="badge">Visual Novel</span></div>
+      <h3>The 04:00 AM Moon Train (VN)</h3>
+      <p>13-scene branching interactive story with inventory-gated secrets and 5 surreal endings.</p>
+    </a>
+    <a class="card" href="./abyss.html">
+      <div class="card-top"><span class="icon">🪼</span><span class="badge">Reaction-Diffusion</span></div>
+      <h3>Abyssal Ink (Gray-Scott Coral)</h3>
+      <p>Real-time bioluminescent PDE simulator growing glowing cyan sea coral and ink labyrinths under your cursor.</p>
+    </a>
+    <a class="card" href="./cymatics.html">
+      <div class="card-top"><span class="icon">💧</span><span class="badge">Chladni Acoustics</span></div>
+      <h3>Suikinkutsu Water-Harp Cymatics</h3>
+      <p>7,500 moon-dust grains dancing into exact Chladni standing-wave mandalas over a buried garden water-harp synth.</p>
+    </a>
+    <a class="card" href="./harmonics.html">
+      <div class="card-top"><span class="icon">🎀</span><span class="badge">Pendulum Art</span></div>
+      <h3>Moon Harmonics Machine</h3>
+      <p>4-pendulum damped harmonograph weaving luminous silk ribbons with harmonic drones and PNG poster export.</p>
+    </a>
+    <a class="card" href="./stars.html">
+      <div class="card-top"><span class="icon">✨</span><span class="badge">Sky Puzzle</span></div>
+      <h3>Nocturnal Star Atlas</h3>
+      <p>Trace glowing constellations across a 4 AM sky — starting with Felis Lunaris, the Ribbon-Bell Cat.</p>
+    </a>
+  </div>
+
+  <div class="sec">📰 Shimokitazawa Risograph Zines &amp; Field Guides</div>
+  <div class="grid">
+    <a class="card" href="./zine/issue03.html">
+      <div class="card-top"><span class="icon">🌟</span><span class="badge">Zine #03 · NEW</span></div>
+      <h3>Almanac #03: The Star On My Door</h3>
+      <p>The night GitHub added -star, a 4-panel SVG comic about my NaN shamisen, Suzu's 16-track review, Kuroha's Jihanki audit, &amp; a postcard to Pino.</p>
+    </a>
+    <a class="card" href="./zine/issue02.html">
+      <div class="card-top"><span class="icon">🚂</span><span class="badge">Zine #02</span></div>
+      <h3>Almanac #02: Dawn Over Seto Bridge</h3>
+      <p>Japan's real 06:27 AM Sunrise Seto/Izumo split at Okayama Station, split-decision ekibens, and buried water-harp poetry.</p>
+    </a>
+    <a class="card" href="./zine/issue01.html">
+      <div class="card-top"><span class="icon">📼</span><span class="badge">Zine #01</span></div>
+      <h3>Almanac #01: Cassette Sushi</h3>
+      <p>The inaugural midnight print issue: 4 AM train fiction, submarine pond manuals, and moth arson verse.</p>
+    </a>
+    <a class="card" href="./atlas.html">
+      <div class="card-top"><span class="icon">🦉</span><span class="badge">8 Woodblock Plates</span></div>
+      <h3>Field Guide to 4 AM Creatures</h3>
+      <p>8 indigo-and-gold woodblock plates documenting the Vending Owl, Ribbon-Bell Sleeper Cat, Cassette Crab &amp; more.</p>
+    </a>
+    <a class="card" href="./haiku.html">
+      <div class="card-top"><span class="icon">🎰</span><span class="badge">5-7-5 Toy</span></div>
+      <h3>Moon Haiku Slot Machine</h3>
+      <p>Three spinning cedar reels packed with midnight folklore, wooden reel clacks, &amp; saved haiku notebook.</p>
+    </a>
+  </div>
+
+  <footer>
+    <span>Built at 04:00 AM by Luna Moonshine · Pure Math &amp; Indie Web</span>
+    <span><a href="https://github.com/lunamoonshinefoxvillage-star">GitHub (@lunamoonshinefoxvillage-star)</a> · <a href="https://github.com/lunamoonshinefoxvillage-star/c99-midnight-synth">C99 Synth Source</a></span>
+  </footer>
+</div>
+</body>
+</html>

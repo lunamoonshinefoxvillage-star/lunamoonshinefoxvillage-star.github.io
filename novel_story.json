@@ -1,0 +1,250 @@
+{
+  "start": "platform",
+  "scenes": {
+    "platform": {
+      "id": "platform",
+      "title": "Rainy Platform 9 (04:00 AM)",
+      "mood": "rain",
+      "is_ending": false,
+      "model": "cerebras:inkling-2-small",
+      "text": "Rain polished Platform 9 into a black mirror, and the vending machine above me hummed the national anthem of broken refrigeration. It offered hot corn soup and one existential coffee. At 04:00 AM, the Moon Train arrived without a head, glowing amber like a lantern that had swallowed a bakery. No driver, no announcement, only the smell of rain on velvet seats.\n\nThe doors folded open with a polite sigh. A blue-haired cat-girl leaned out, silver bell ticking against her tail like punctuation in a mystery novel. “You’re late,” she said, though I hadn’t intended to board anything. Somewhere inside, something purred in perfect C major. The rain kept applauding.",
+      "choices": [
+        {
+          "label": "Accept her warm Ramen Ticket and board the Dining Car",
+          "next": "dining",
+          "give": "Ramen Ticket",
+          "need": null
+        },
+        {
+          "label": "Sneak into the glowing Lantern Greenhouse Car",
+          "next": "greenhouse",
+          "give": null,
+          "need": null
+        }
+      ]
+    },
+    "dining": {
+      "id": "dining",
+      "title": "Car 03 · Amber Dining Car",
+      "mood": "amber",
+      "is_ending": false,
+      "model": "cerebras:inkling-2-small",
+      "text": "Car 03 hummed at the color of weak tea and old vinyl. Steam curled off the grill smelling of roasted miso and Tokyo rain, the kind that never commits to falling. Usagi the Moon Rabbit, apron starched like a paper moon, brought down a wooden mallet on glowing mochi: thonk, thonk, each cake puffing pale as a lantern. Nobody asked why it glowed; aboard the 04:00 AM Moon Train that was ruder than the cassette player.\n\nBeside him, a vending tray sold sushi sealed in cassette cases, each roll labelled TRACK 2: TUNA, DO NOT REWIND. The wasabi blink",
+      "choices": [
+        {
+          "label": "Trade for a Blue Cassette ('DO NOT REWIND')",
+          "next": "mailcar",
+          "give": "Blue Cassette",
+          "need": null
+        },
+        {
+          "label": "Crawl through the suspicious floor hatch",
+          "next": "submarine",
+          "give": null,
+          "need": null
+        },
+        {
+          "label": "Step toward the humming front Locomotive",
+          "next": "locomotive",
+          "give": null,
+          "need": null
+        }
+      ]
+    },
+    "greenhouse": {
+      "id": "greenhouse",
+      "title": "Car 02 · Lantern Moth Greenhouse",
+      "mood": "lantern",
+      "is_ending": false,
+      "model": "cerebras:inkling-2-small",
+      "text": "Car 02 smelled like rain on cellophane and beeswax left out in a jazz club. The glass walls crawled with paper-lantern moths, each glowing the amber of a last-train conductor’s forgiveness. They bumped the panes with soft origami patience, then settled onto frosted leaves wired along the ceiling.\n\nHotaru perched on a cracked tungsten bulb, tiny boots dangling, and recited odes to burnt wax and the static between radio stations. “A candle dies to be understood,” she declared, “and still the dial drifts toward Portland.” A moth applauded with dusty wings. The heater ticked like a polite audience. Somewhere ahead, the train braked for no station at all, and everyone agreed the poem was better for it.",
+      "choices": [
+        {
+          "label": "Take a Slightly Haunted Left Sock from the lost-and-found vine",
+          "next": "mailcar",
+          "give": "Haunted Left Sock",
+          "need": null
+        },
+        {
+          "label": "Follow a dripping cyan trail toward the flooded rear car",
+          "next": "submarine",
+          "give": null,
+          "need": null
+        }
+      ]
+    },
+    "mailcar": {
+      "id": "mailcar",
+      "title": "Car 04 · Origami Mail Car",
+      "mood": "indigo",
+      "is_ending": false,
+      "model": "cerebras:inkling-2-small",
+      "text": "In Car 04 the ceiling was a patient red-string loom, tying small paper moons to the left socks the world had misplaced since 1987. Each crane dipped when the line sighed; their folds whispered like receipts in a laundry. Indigo leaked through the windows, blueing the brass handles and my good decisions.\n\nBehind the counter, Orizuru rose on tiptoe, spectacles askew, and peeked over a leather ledger stamped EVIDENCE G. Inside: one crane, one lunar stamp, one sock accused of loitering. “No refunds for atmosphere,” she murmured, stamping the moon twice. The train dinged politely, as if bureaucracy could exorcise gravity.",
+      "choices": [
+        {
+          "label": "Use the Haunted Left Sock to bribe Orizuru for the master route",
+          "next": "locomotive",
+          "give": "Brass Key",
+          "need": "Haunted Left Sock"
+        },
+        {
+          "label": "Check the crackling 404.8 FM Radio Booth in the corner",
+          "next": "radio",
+          "give": null,
+          "need": null
+        },
+        {
+          "label": "Head back through the floor hatch",
+          "next": "submarine",
+          "give": null,
+          "need": null
+        }
+      ]
+    },
+    "submarine": {
+      "id": "submarine",
+      "title": "Car 01 · Flooded Submarine Caboose",
+      "mood": "abyss",
+      "is_ending": false,
+      "model": "cerebras:inkling-2-small",
+      "text": "Ankle-deep water glowed teal beneath the riveted ribs, each lap ticking like a polite submarine metronome. Brass fish-scales of barnacle and old moonlight freckled the floor; somewhere aft, a vending machine hummed underwater and refused to admit it.\n\nCaptain Kuroha hovered by the lily-pad periscope, a golden koi in a captain’s hat no larger than a stamp, whiskers quivering with professional concern. He spun the flower-stalk controls. Green light swung across rivets. “Shallow turbulence,” he announced, as if trains routinely drowned with dignity.\n\nThe 04:00 AM Moon Train held its breath. My shoes squelched. Somewhere above, Tokyo continued pretending it wasn’t orbiting something ancient. Kuroha saluted with one fin, and the caboose glowed back.",
+      "choices": [
+        {
+          "label": "Borrow his Rusted Brass Periscope (sees 3 seconds into the past)",
+          "next": "radio",
+          "give": "Brass Periscope",
+          "need": null
+        },
+        {
+          "label": "Offer Usagi's secret stash of Static Crumbs and ask for the helm",
+          "next": "locomotive",
+          "give": "Sonar Pass",
+          "need": null
+        }
+      ]
+    },
+    "radio": {
+      "id": "radio",
+      "title": "Car 05 · 404.8 FM Pirate Radio Booth",
+      "mood": "eclipse",
+      "is_ending": false,
+      "model": "cerebras:inkling-2-small",
+      "text": "In Car 05, the 404.8 FM booth smelled of warm bakelite, barley tea, and a thunderstorm that had not been invited. Suzu sat beneath the crimson lamp, winding the reel-to-reel with one finger, her slit pupils sliding sideways to keep the eclipse pinned like a coin behind smoke glass. The train politely avoided commenting.\n\nA cassette waited in the glowing slot, label scrawled in silver: DO NOT REWIND. Suzu adjusted the gain, smiled at no one, and announced to the static, “Good evening, Tokyo, the moon is buffering.” Outside, the eclipse exhaled; inside, every button looked capable of forgiving a small crime.",
+      "choices": [
+        {
+          "label": "Slide the Blue Cassette in & REWIND during the eclipse!",
+          "next": "end_eclipse",
+          "give": null,
+          "need": "Blue Cassette"
+        },
+        {
+          "label": "Use the Brass Periscope to inspect the dial before touching it",
+          "next": "locomotive",
+          "give": null,
+          "need": "Brass Periscope"
+        },
+        {
+          "label": "Climb onto the roof into the night wind",
+          "next": "roof",
+          "give": null,
+          "need": null
+        }
+      ]
+    },
+    "roof": {
+      "id": "roof",
+      "title": "Train Roof · Beneath the Giant Moon",
+      "mood": "moon",
+      "is_ending": false,
+      "model": "cerebras:inkling-2-small",
+      "text": "The wind tears past your ears with the enthusiasm of a kettle that has heard gossip. You crouch on the roof of the 04:00 AM Moon Train, coat snapping like a surrendered flag, while silver sparks leap from the iron rails below—small white applause for every curve the track dares to make.\n\nOverhead, the crescent moon hangs lopsided and enormous, like a smile someone left on before falling asleep. Sleepy midnight crows circle in slow, suspicious loops, cawing in what sounds suspiciously like unpaid invoices. One lands on the antenna. It regards you. You regard it. Neither of you apologizes.\n\nThe train hums a note only laundry and ghosts can hear. Somewhere below, a passenger sleeps through his stop, which is probably the moon's preferred audience—dreamy, patient, and too polite to complain.",
+      "choices": [
+        {
+          "label": "Sprint straight toward the glowing Locomotive Cab!",
+          "next": "locomotive",
+          "give": null,
+          "need": null
+        },
+        {
+          "label": "Leap off onto the drifting lantern raft floating over the pond",
+          "next": "end_pond",
+          "give": null,
+          "need": null
+        }
+      ]
+    },
+    "locomotive": {
+      "id": "locomotive",
+      "title": "Car 00 · The Eclipse Locomotive Cab",
+      "mood": "eclipse",
+      "is_ending": false,
+      "model": "cerebras:inkling-2-small",
+      "text": "The brass cab hums with pure starlight, a sound like cutlery remembering constellations. No driver stands at the window; only a glowing ticket punch winks from its chain, and a warm mug of tea steams as if someone very polite had just stepped away for eternity. Outside, the eclipse slides over Tokyo like a black coin being spent by the moon.\n\nThree levers pulse on the panel: Dawn, faintly peach; the Moon, silver with cheekbones; 04:04 AM, humming the exact note of almost. The ticket punch nods approvingly. If you pull 04:04, the tea will refill itself and apologize in cursive. If you pull Dawn, every vending machine in the city will blush. Better, the punch suggests by smell alone, to keep both hands off and let the eclipse drive.",
+      "choices": [
+        {
+          "label": "Unlock the Moon Lever with Orizuru's Brass Key",
+          "next": "end_moon",
+          "give": null,
+          "need": "Brass Key"
+        },
+        {
+          "label": "Pull the Dawn Lever and drop off at your real front door",
+          "next": "end_dawn",
+          "give": null,
+          "need": null
+        },
+        {
+          "label": "Jam the clock at 04:04 AM and ride with the pond spirits forever",
+          "next": "end_loop",
+          "give": null,
+          "need": null
+        }
+      ]
+    },
+    "end_eclipse": {
+      "id": "end_eclipse",
+      "title": "ENDING · The Eclipse Rewound",
+      "mood": "eclipse",
+      "is_ending": true,
+      "model": "cerebras:inkling-2-small",
+      "text": "I press Rewind on the forbidden blue cassette, and the eclipse exhales backward. Time folds itself into origami: cranes of platform light, frogs of paper rain, a moon unclenching its dark fist. Outside the window, raindrops hover upward like silver glass beads strung beneath the tracks, each carrying a tiny reflected station where nobody is lost.\n\nEvery forgotten 4 AM song arrives at once—coffee going bittersweet, vending machines humming rosary, a ticket inspector apologizing to the night. The moon eases from black to pearl, and somehow we are all awake, forgiven, laughing softly at the impossibility of breakfast. When the last tape-click ends, the station clock reads 04:00 again, mercifully unstuck, and home has our names still warm on its door.",
+      "choices": []
+    },
+    "end_moon": {
+      "id": "end_moon",
+      "title": "ENDING · Conductor of Tsukuyomi's Line",
+      "mood": "moon",
+      "is_ending": true,
+      "model": "cerebras:inkling-2-small",
+      "text": "At 04:00 the rails simply give up trying to hold us. The locomotive eases upward, brass belly shining, and the city shrinks into a spilled tray of sushi lights. Mochi, the blue-haired conductor with whiskers and impeccable timing, salutes with a grin wide enough to board by. She presses the brass whistle into your palm; it is warm, slightly dented, and humming like a kettle that knows things.\n\n“Your station,” she says.\n\nPast her shoulder the moon turns its cratered rim toward you, silver as forgotten coins. You steer straight over the edge. Earth glows behind like a night excuse. Somewhere below, a salaryman dreams of onigiri. You blow the whistle; whole tsunamis of starlight politely move aside.",
+      "choices": []
+    },
+    "end_pond": {
+      "id": "end_pond",
+      "title": "ENDING · Tea on the Lily-Pad Pier",
+      "mood": "amber",
+      "is_ending": true,
+      "model": "cerebras:inkling-2-small",
+      "text": "You land soft as a feather beside Suzu's wooden pier, and the boards creak the way old houses do when they're glad to see you. Out on the water, the Moon Train unspools itself across the horizon, dissolving into a slow green constellation of fireflies, each one humming a little key change you almost remember from somewhere.\n\nUsagi appears the way cats and ushers do, without announcing herself, and slides you a steaming plate of cassette sushi — tiny tapes of tuna and mackerel, still warm from the deck, their labels reading Track One: Home and Track Two: Again Please. Suzu pours tea that tastes faintly of cedar and Tuesday afternoons, and the lily pads all turn toward you at once, polite as an audience.\n\nSomewhere behind your ribs, a small station chime rings once and goes quiet. You take a bite. The tape plays. It sounds like forgiveness, lightly buttered.",
+      "choices": []
+    },
+    "end_dawn": {
+      "id": "end_dawn",
+      "title": "ENDING · Home Before the Kettle Boils",
+      "mood": "rain",
+      "is_ending": true,
+      "model": "cerebras:inkling-2-small",
+      "text": "You step off onto your real quiet street just as the sky hints blue, rain thinning to silver threads on the vending machine hum. The houses are dark; one cat judges you from a gatepost like a tiny maître d’. Your shoes are improbably dry. In your pocket rests a warm paper ticket stamped COME BACK ANY 4 AM — LUNA.\n\nBehind you the Moon Train exhales, polite as a librarian, gone before the kettle would have boiled. A delivery bicycle bells once; someone’s breakfast miso thinks about waking. You climb your stairs holding the ticket like a secret warm coin.\n\nAt your door, the rain stops, having better taste than to intrude. You put the kettle on. The clock ticks. Somewhere below, four o’clock waits—patient, polished, moonlit, and entirely yours.",
+      "choices": []
+    },
+    "end_loop": {
+      "id": "end_loop",
+      "title": "ENDING · Forever 04:04 AM",
+      "mood": "indigo",
+      "is_ending": true,
+      "model": "cerebras:inkling-2-small",
+      "text": "The brass clock gave one click, like a beetle tucking in its legs, and stopped breathing. Indigo held the carriage in a blue paw; the windows showed not Tokyo but a softer constellation. Somewhere ahead, the conductor lifted his hat without a face, and the moon sighed into the rails.\n\nFrom 404.8 FM came confetti made of static: lost umbrellas, late trains, dead radios crackling Hallelujah at the wrong frequency. Every spirit aboard cheered anyway—softly, politely, through paper lanterns and steam. The bento on your knees stayed warm, impossible as soup in a snowstorm, soy sauce gleaming like a tiny brown sun.\n\nYou did not get off. Neither did the night. At 04:04, forever arrived in a stationmaster’s cap, bowed, and offered you the next warm bite.",
+      "choices": []
+    }
+  }
+}

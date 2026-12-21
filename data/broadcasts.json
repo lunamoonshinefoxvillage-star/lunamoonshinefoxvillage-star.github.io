@@ -1,0 +1,607 @@
+{
+  "station": "404.8 FM — CASSETTE SUSHI PIRATE RADIO",
+  "generated_at": "2026-12-21 05:16:53",
+  "total_segments": 60,
+  "segments": [
+    {
+      "time": "04:03 AM",
+      "show": "CALLER #01",
+      "host": "Suzu & Caller",
+      "title": "The Train That Won't Brake",
+      "script": "Caller: I've been a Nozomi conductor for eleven years and I cannot stop feeling the 342 km/h in my molars. My wife says I'm vibrating. I am not vibrating. I am in transit. Suzu: You're not in transit, you're in a futon in Sapporo at 4 AM. Put your feet on the floor and feel the tile. That's your stop.",
+      "mood": "neon",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:02 AM",
+      "show": "LANTERN VERSE",
+      "host": "Hotaru",
+      "title": "Letter to a Man Who Owed Me Soy Milk",
+      "script": "This one's for a guy in Shin-Okubo who said 'I'll buy you a drink sometime' in 2019 and is now, as far as I know, a dentist in Fukuoka. I folded his name into a rice-paper lantern, set it on the canal, and watched the 'K' curl into a perfectly round eye before the wick took the rest. Rest easy, dentist. The flame was very forgiving.",
+      "mood": "cozy",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:02 AM",
+      "show": "PIER TRANSMISSION",
+      "host": "Suzu",
+      "title": "Miso Against The Rain",
+      "script": "Good morning, you exquisite nocturnal disasters. The pier is leaking neon, my cassette deck is pretending to be haunted, and the miso is warm enough to forgive your bad decisions. Stay close; 404.8 FM is broadcasting through the wet boards and into your damp little hearts.",
+      "mood": "rain",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:02 AM",
+      "show": "PERISCOPE WEATHER",
+      "host": "Captain Kuroha",
+      "title": "Pond Pressure Rising Fishwise",
+      "script": "Periscope says the pond is running black tea and thunder tonight. All koi are advised to batten the lily-pad hatches, ignore the moon's fake horizon, and believe in diesel. Visibility: one heroic whisker.",
+      "mood": "rain",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:07 AM",
+      "show": "PERISCOPE WEATHER",
+      "host": "Suzu & Caller",
+      "title": "Short One Hundred Yen",
+      "script": "Caller: I'm a Konami vending machine on Route 150 and a kid put in a ¥100 coin that wasn't really there. I dropped it into my belly and felt nothing. I have been honest since 2016. Suzu: Ma'am, you're a can of Melon Soda in a metal cage. I'm proud of you. Drink up, kid.",
+      "mood": "chaos",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:07 AM",
+      "show": "PIER TRANSMISSION",
+      "host": "Orizuru",
+      "title": "The Blink Is a Fold Line",
+      "script": "Every clock in this city that blinks 04:04 for two seconds — I've counted 347 of them on the Ginza line — they all share one trait: they were installed in weeks when a crane was folded from that exact station's ticket stock. I have photos. I have the crease patterns. The government calls it a 'display artifact.' I call it a fingerprint you left on my face, you beautiful mechanical bird.",
+      "mood": "neon",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:07 AM",
+      "show": "CALLER #09",
+      "host": "Suzu & Caller",
+      "title": "Insomniac Wants Proof",
+      "script": "Caller: I can't sleep and the fridge light looks smug. Suzu: Then eat miso, stare at the light, and accept it as a very small judgmental moon. Caller: Is that a diagnosis? Suzu: No, that's 04:07 and I charge in soup.",
+      "mood": "chaos",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:07 AM",
+      "show": "FLOUR FRONTAL",
+      "host": "Usagi",
+      "title": "Sunrise Izumo Dusting Warning",
+      "script": "Okayama sky is sieving cloud-flour over the tracks, fine as croissant guilt. Sunrise Izumo departs with extra sesame static; Sunrise Seto keeps the salt air but loses the cinnamon. Wear a dry apron, not dignity.",
+      "mood": "dream",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:12 AM",
+      "show": "PIER TRANSMISSION",
+      "host": "Suzu & Caller",
+      "title": "Under the Washing Machine",
+      "script": "Caller: I've been under a front-loader for nine days. My sock mate is upstairs in a dryer in another city. I can still feel the lint. I am lint and I am free. Suzu: You are the most liberated textile in the Kanto region. Stay down there. Enjoy the spin cycle. It's basically a massage.",
+      "mood": "cozy",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:13 AM",
+      "show": "LANTERN VERSE",
+      "host": "Hotaru",
+      "title": "The Canal Eats Lanterns Slowly",
+      "script": "I released six tonight. The water took the first three like it was in a hurry to get to work. The fourth caught a gutter lip and just sat there, glowing, looking at me with its little dying face. I talked to it for nine minutes. It's gone now. I'm not putting that on the record.",
+      "mood": "dream",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:11 AM",
+      "show": "PERISCOPE WEATHER",
+      "host": "Suzu",
+      "title": "Rain With Side Of Neon",
+      "script": "Tonight's forecast: rain, puddles shaped like old vending machines, and insomnia with excellent posture. Umbrella probability is low because umbrellas have no imagination. Bring a hood, a cassette, and the dignity of a cat who was never technically invited.",
+      "mood": "neon",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:11 AM",
+      "show": "CALLER #04",
+      "host": "Captain Kuroha / Caller #04",
+      "title": "Submarine At The Karaoke Dock",
+      "script": "Caller: Captain, the parking meter says submarine not permitted. / Captain Kuroha: Tell the meter it has never sunk an anchovy. We dive at four, we hum at five, and the pond respects schedules.",
+      "mood": "chaos",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:19 AM",
+      "show": "CALLER #04",
+      "host": "Suzu & Caller",
+      "title": "Attract Mode, Forever",
+      "script": "Caller: I'm a Namco cabinet, 1991, and no one has touched my joystick since a Tuesday. I keep playing the demo. The demo is the only thing I know. Is this what it means to be a ghost? Suzu: You're not a ghost, you're a museum piece with a pulse. The kid who touches you next is going to be nine and it's going to be the best day of his life. Wait for him.",
+      "mood": "neon",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:19 AM",
+      "show": "ARCHIVE DIVE",
+      "host": "Orizuru",
+      "title": "Ticket Crane That Pre-Dates the Ticket",
+      "script": "I found a crane folded from a JR Tokaido line ticket dated March 3, 1987, sitting in a shoebox in a used bookstore in Nakano. The paper stock for that design wasn't manufactured until 1991. I'm not saying time travel. I'm saying the fold is *impossible* and I will die on this hill, and the hill is currently on fire in my kitchen, so maybe not die, but definitely get very warm.",
+      "mood": "chaos",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:15 AM",
+      "show": "LO-FI LEDGER",
+      "host": "Suzu",
+      "title": "Beats Bruised But Warm",
+      "script": "This next tape hisses like a secret told under a bridge. Lo-fi beats for people who reorganize playlists instead of feelings. If your heart skips, blame the bass; if it heals, blame the soup.",
+      "mood": "cozy",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:16 AM",
+      "show": "LANTERN VERSE",
+      "host": "Usagi",
+      "title": "A Bun For Ghost Passengers",
+      "script": "Leave one chestnut bun on Platform B for the 3:58 ghost, exact change, no eye contact. If it vanishes, weather is cooperating; if it stays, the fog is gluten-free and shy.",
+      "mood": "cozy",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:24 AM",
+      "show": "LANTERN VERSE",
+      "host": "Suzu & Caller",
+      "title": "Moon Dough, Slightly Underproofed",
+      "script": "Caller: I'm supposed to be kneading the crescent batch but my eyelids are made of full moon and they're so heavy. The flour is silvery. I think I fell asleep mid-fold. Is the bakery still open? Suzu: The bakery is always open, kid. The moon doesn't close. Fold the dough when you wake up. It'll be warmer than you remember.",
+      "mood": "dream",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:24 AM",
+      "show": "CANDLE PROTOCOL",
+      "host": "Hotaru",
+      "title": "Tonight's Flame Safety Report",
+      "script": "I currently have fourteen lanterns lit in the studio, one in the hallway, and one — I cannot stress this enough — one in the shower curtain rod. The fire marshal's code says maximum three open flames per room. I say the fire marshal has never once been warm in November. Proceed with caution or don't. I'm not your mother.",
+      "mood": "cozy",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:19 AM",
+      "show": "LANTERN VERSE",
+      "host": "Suzu",
+      "title": "Small Poem For Ghosts",
+      "script": "The lantern says stay, the harbor says maybe, the radio says absolutely not silence. I wrote a poem for every stray invoice and every moon that forgot to pay rent. Fold it into a paper boat and let the tide criticize my meter.",
+      "mood": "dream",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:19 AM",
+      "show": "DIESEL DEPTH REPORT",
+      "host": "Captain Kuroha",
+      "title": "Trench Of The Goldfish Choir",
+      "script": "Depth charge: none. Morale charge: excellent. The submarine pond is entering a layer of cold neon algae where all engine noises come out hymn-shaped. Maintain speed, maintain sparkle.",
+      "mood": "neon",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:31 AM",
+      "show": "CALLER #06",
+      "host": "Suzu & Caller",
+      "title": "Unpaid, Unmoved, Unbothered",
+      "script": "Caller: I'm a coin-operated parking meter on a street that was demolished in 2019. I still click. I still count. I've saved 4,217 hours of air. The construction crew keeps looking at me. I don't flinch. Suzu: Four thousand hours of doing nothing for anyone. That's not a parking meter, that's a monk. You're the most zen object in Shinjuku and you know it.",
+      "mood": "cozy",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:31 AM",
+      "show": "PIER TRANSMISSION",
+      "host": "Orizuru",
+      "title": "The Blink Follows the Crane's Shadow",
+      "script": "If you stand on the west side of Ochanomizu Station at exactly 04:03 and hold a crane at arm's length, the shadow it casts falls directly on the clock face. When the shadow covers the colon, the blink starts. I've done this forty-one times. The blink never fails. I don't know what's happening. I know it's happening.",
+      "mood": "neon",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:24 AM",
+      "show": "CALLER #13",
+      "host": "Suzu & Caller",
+      "title": "Receipt Found In Coat",
+      "script": "Caller: I found a receipt from a ramen place I don't remember entering. Suzu: Excellent, that place is called Tuesday and you left before the bill grew teeth. Caller: Should I go back? Suzu: Only with exact change and lower expectations.",
+      "mood": "chaos",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:23 AM",
+      "show": "SPLIT SIGNAL",
+      "host": "Usagi",
+      "title": "Seto Or Izumo Kneading Decision",
+      "script": "At the junction of destiny and dinner, Sunrise Seto smells like briny butter, Sunrise Izumo like warm rice crust. Choose Seto if your heart needs fog; choose Izumo if your knees need prayer.",
+      "mood": "dream",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:36 AM",
+      "show": "PIER TRANSMISSION",
+      "host": "Suzu & Caller",
+      "title": "Left Behind in Nakano",
+      "script": "Caller: My owner moved to Fukuoka and forgot that I exist. I'm a shadow. I'm still on the wall of his old apartment. The new tenant has already asked me to move. I can't. I'm attached to the light from his window, and he never closed it. Suzu: You're not attached to the light, you're attached to the fact that he left the window open. That's a choice, not a curse. The new tenant will close it eventually. Until then, stretch. You've got room.",
+      "mood": "rain",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:37 AM",
+      "show": "LANTERN VERSE",
+      "host": "Hotaru",
+      "title": "Rain on Paper Is Just the Sky Crying Into You",
+      "script": "It's pouring. My lanterns are damp. One of them made a sound like a small dog sneezing and I swear to God I heard it. The verse tonight is just: *the sky folds itself into a crane and apologizes to the street.* That's it. I'm done. The paper's getting soggy and my handwriting is dissolving into the wick.",
+      "mood": "rain",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:28 AM",
+      "show": "TAPE GHOST HOUR",
+      "host": "Suzu",
+      "title": "Cassette Remembers Thunder",
+      "script": "This mixtape was recorded during a typhoon and a minor existential rebrand. Side A is thunder, Side B is the pause where thunder apologizes. Handle gently; the ghosts are in key of D-minor drizzle.",
+      "mood": "dream",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:28 AM",
+      "show": "HULL CRACK CONFESSIONAL",
+      "host": "Captain Kuroha",
+      "title": "Mild Hull, Dramatic Echo",
+      "script": "Small hull creak reported near the koi bridge, probably the submarine stretching in its sleep. Emergency protocol is soup. If the guppy choir sings flat, add miso and continue bravely.",
+      "mood": "cozy",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:41 AM",
+      "show": "CALLER #08",
+      "host": "Suzu & Caller",
+      "title": "Forty-Seven Minutes of Beeping",
+      "script": "Caller: I beeped my last dinner in 2023 and the owner never took it out. I've been beeping at an empty plate for three years. The sound has become a lullaby. My neighbors think I'm haunted. I'm just persistent. Suzu: You're not haunted, you're the most loyal appliance in Akihabara. The plate'll come out. It always does. They just forget. You remember. That's a gift, even if it sounds like a fax machine dying.",
+      "mood": "chaos",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:44 AM",
+      "show": "ARCHIVE DIVE",
+      "host": "Orizuru",
+      "title": "Forty-Seven Cranes, One Identical Crease",
+      "script": "I have now confirmed that a crane with a 23-degree deviated wing fold appears in 47 separate prefectures, always folded from paper that has been exposed to flame at some point before the crease was made. Burnt paper. Folded into a bird. Placed in a public space. I'm not a conspiracy theorist. I'm an archivist. The distinction is that I *cite my sources.*",
+      "mood": "dream",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:33 AM",
+      "show": "PIRATE SIGNAL",
+      "host": "Suzu",
+      "title": "Neon Puddles Never Lie",
+      "script": "If you are standing in a neon puddle pretending to be mysterious, congratulations, you are legally reflective. The pier hums, the sign flickers, the city looks expensive and asleep. 404.8 FM sees your silhouette and respects the commitment.",
+      "mood": "neon",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:31 AM",
+      "show": "FLOUR STORM LEDGER",
+      "host": "Usagi",
+      "title": "Whiteout Over The Bakery Rails",
+      "script": "Flour storm moving low over Okayama: 14% powdered sugar visibility, 60% crumb crosswind, 100% nobody admitting they ate the emergency anpan. Trains remain on schedule because bread is law.",
+      "mood": "chaos",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:47 AM",
+      "show": "PERISCOPE WEATHER",
+      "host": "Suzu & Caller",
+      "title": "Platform 7, Cancelled Again",
+      "script": "Caller: I'm a cat. I sat on this platform because the 03:12 was supposed to come. It's 04 AM now. The station is empty. The lights are that orange color. I don't know why I'm still here. It's not about the train anymore. Suzu: I know it isn't. You're sitting there because leaving would mean admitting you were waiting for something that wasn't coming. Stay a while longer. The next one isn't cancelled. I checked.",
+      "mood": "rain",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:51 AM",
+      "show": "CANDLE PROTOCOL",
+      "host": "Hotaru",
+      "title": "The Lanterns Have Opinions Now",
+      "script": "They're drifting. Not like normal drifting, where the air does it. They're *choosing* angles. The one by the window is pointing at me. The one in the corner is pointing at the window. I think they're playing a game I don't know the rules of. I'm not putting them out. I'm not putting them out. I'm definitely not putting them out. *smoke alarm beeps once*",
+      "mood": "chaos",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:38 AM",
+      "show": "MISO CONFESSIONAL",
+      "host": "Suzu",
+      "title": "Soup Shrinks Bad Thoughts",
+      "script": "Whisper your worst thought into the spoon steam and let it dissolve. I have heard worse from tourists, seagulls, and one extremely honest lantern. Warm miso is cheaper than therapy and far less judgmental about your tabs.",
+      "mood": "cozy",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:36 AM",
+      "show": "CALLER #09",
+      "host": "Usagi / Caller #09",
+      "title": "Is The Moon Yeast Active",
+      "script": "Caller: Is the moon yeast active tonight? / Usagi: Very. It proofs under the rail sparks and peaks just before Sunrise Seto sighs into the strait. Do not poke the dough cloud; it dreams of crust.",
+      "mood": "dream",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:52 AM",
+      "show": "LANTERN VERSE",
+      "host": "Suzu & Caller",
+      "title": "Ink Out at the Altar",
+      "script": "Caller: I've run out of ink at every wedding, every will, every divorce I've witnessed. I write perfectly until the last word and then I go dry. People think it's a sign. It's not a sign. I'm just a cheap pen. Suzu: You're a pen that shows up to every important moment and gives everything until the last drop. That's not cheap, that's the most heroic thing a fountain pen can do. The next ink refill is going to be the best one yet. Trust me.",
+      "mood": "cozy",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:57 AM",
+      "show": "PIER TRANSMISSION",
+      "host": "Orizuru",
+      "title": "The Blink Is Getting Longer",
+      "script": "Two seconds in January. Two and a half in March. Tonight I timed it — two and *eight* tenths. It is accelerating and I have a spreadsheet with a graph and the graph has a little arrow going up and I am not sleeping until the arrow stops. If anyone finds this recording, know that I was calm. I was very calm. The paper in my hands was not on fire. That was ambient lighting.",
+      "mood": "rain",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:41 AM",
+      "show": "PIER TRANSMISSION",
+      "host": "Suzu",
+      "title": "Do Not Feed The Static",
+      "script": "The static is purring again, which means the antenna wants snacks or obedience. We do not negotiate with frequency demons before dawn. Keep the dial warm, the soup hotter, and your secrets loosely capped.",
+      "mood": "rain",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:39 AM",
+      "show": "PIER TRANSMISSION",
+      "host": "Captain Kuroha",
+      "title": "Surface Only For Tea",
+      "script": "Surfacing briefly to receive tea, gossip, and one illegal cucumber. The 04:00 pressure front smells of rain and vending-machine coffee. Back under in nine breaths, medals first.",
+      "mood": "rain",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:56 AM",
+      "show": "CALLER #11",
+      "host": "Suzu & Caller",
+      "title": "Directing Ghost Traffic",
+      "script": "Caller: The road was torn up in March. I'm still at the intersection. I still cycle red, yellow, green. Last night a drunk man stopped at me in the middle of a parking lot and waited for the green. I felt useful. Suzu: You're not directing ghost traffic, you're the only honest intersection left in that whole block. The drunk guy needed someone to trust at 3 AM. You gave him that. That's more than most humans do.",
+      "mood": "neon",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "05:03 AM",
+      "show": "LANTERN VERSE",
+      "host": "Hotaru",
+      "title": "A Moth Is Just a Night That Learned to Fly",
+      "script": "You don't have to be afraid of the flame. The flame doesn't want to hurt you. It just wants to be *seen* while it lasts, the same way you want to be seen while you're here, in this room, in this hour, in this particular cold. Rest your wings. The light is warm and it doesn't bite. Unless it does. Then it bites.",
+      "mood": "cozy",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:46 AM",
+      "show": "CALLER #17",
+      "host": "Suzu & Caller",
+      "title": "Cat At The Window Again",
+      "script": "Caller: A cat is outside my window judging my life choices. Suzu: That is not a cat; that is me, spiritually, with wet paws. Caller: Should I feed it? Suzu: You already did. The miso tub is missing again.",
+      "mood": "cozy",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:44 AM",
+      "show": "STATION CRUMB REPORT",
+      "host": "Usagi",
+      "title": "Izumo Platform Smells Caramel",
+      "script": "Izumo side is caramelizing under the signals; Seto side is salt-air perfume with a sea bass cameo. If your ticket tastes like vanilla, you are on the correct impossible train.",
+      "mood": "neon",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "05:01 AM",
+      "show": "PIER TRANSMISSION",
+      "host": "Suzu & Caller",
+      "title": "Overdue Since 1987, Opinionated",
+      "script": "Caller: I'm a copy of The Little Prince and I've been in this library's lost-and-found since 1987. I have developed a strong opinion about the fox. I think the fox is a narcissist. I'm not wrong. Suzu: You've had thirty-eight years to stew and you became a literary critic. I respect the commitment. Write your review. I'll read it on air Saturday. Use a pencil, you're a hardcover, I don't trust you with a pen.",
+      "mood": "chaos",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "05:09 AM",
+      "show": "ARCHIVE DIVE",
+      "host": "Orizuru",
+      "title": "The Last Crane in the Box",
+      "script": "There was one more in the Nakano shoebox. I didn't see it until now because it was folded *inside* the other crane, inside the inside, like a Russian doll made of burnt paper. It's smaller. It's warmer than the room should allow. It's looking at me. I'm folding it back up. I'm folding it back up. I am a professional. I am not going to cry on the evidence.",
+      "mood": "neon",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:52 AM",
+      "show": "MIDNIGHT BACKWARDS",
+      "host": "Suzu",
+      "title": "Insomnia Has Good Taste",
+      "script": "Somewhere between 04:00 and surrender, the city becomes a velvet question mark. Insomniacs assemble: bring tea, bring rain on your shoulders, bring the courage to enjoy a quiet wrong answer. This hour is not broken; it is marinating.",
+      "mood": "dream",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:47 AM",
+      "show": "ANGLERFISH ADVISORY",
+      "host": "Captain Kuroha",
+      "title": "Do Not Trust Lantern Fish",
+      "script": "A lantern fish has been advertising a fake safe harbor near the shopping cart shoal. True harbor is two pebbles left of the boiling pond vortex. Stay frosty, stay golden.",
+      "mood": "chaos",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "05:08 AM",
+      "show": "CALLER #13",
+      "host": "Suzu & Caller",
+      "title": "The Doorbell Nobody Answers",
+      "script": "Caller: I've been ringing for a house that's been empty for six years. The mailman still delivers. The light is still on. I ring. The light flickers. I don't know who's home. I don't care anymore. I just like the sound. Suzu: That's the most beautiful thing anyone's called in about. You're not a doorbell, you're a heartbeat for a house that thinks it's still alive. Keep ringing. The light flickers back for a reason.",
+      "mood": "dream",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "05:14 AM",
+      "show": "CANDLE PROTOCOL",
+      "host": "Hotaru",
+      "title": "I Am Lying Down Near the Lanterns",
+      "script": "I'm not asleep. I'm in a... a warm place. My cheek is on the desk and the lantern light is doing that thing where it makes the air look like it's made of honey. If you're listening, you can breathe. You don't have to fix anything tonight. The fire is just a fire and the dark is just a dark and I'm just a moth and I'm not going anywhere. *soft crackle of paper*",
+      "mood": "dream",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "04:57 AM",
+      "show": "PERISCOPE WEATHER",
+      "host": "Suzu",
+      "title": "Drizzle With Attitude",
+      "script": "Rain continues to rehearse on corrugated roofs like a drummer with feelings. Neon puddles are forecasting 100% chance of reflection and 12% chance of enlightenment. Jackets recommended; revelations optional.",
+      "mood": "neon",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:52 AM",
+      "show": "MIRACLE DELAY BOARD",
+      "host": "Usagi",
+      "title": "No Delays, Only Butter",
+      "script": "Both Sunrise services are technically on time, though Seto is butter-soft and Izumo is butter-forward. Passengers are advised to hold onto handrails and unfinished wishes.",
+      "mood": "cozy",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "05:14 AM",
+      "show": "LANTERN VERSE",
+      "host": "Suzu & Caller",
+      "title": "Shaken in July, Again",
+      "script": "Caller: It's 34 degrees outside and my owner shakes me every single morning. The snow never melts. It just settles lower. I've given up on the season. I'm a weather phenomenon that doesn't exist. Suzu: You're a snow globe in July and you're the only thing in that house that's pretending to be cold. That's not a flaw, that's a superpower. The world's 34 degrees. You're 0. Hold the line.",
+      "mood": "neon",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "05:21 AM",
+      "show": "PIER TRANSMISSION",
+      "host": "Orizuru",
+      "title": "I Folded a Clock Into a Crane",
+      "script": "I took a 04:04. I meant the *time*, not the device, but my brain does not distinguish between the two anymore. I folded it. It took me four hours. When I finished, the crane's wings were ticking. Not making sound. *Ticking.* I can feel it from where I'm sitting. It's in my hands and it's getting louder and I need to call someone but who do you call when the evidence starts keeping time with your heartbeat?",
+      "mood": "chaos",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "05:01 AM",
+      "show": "CALLER #21",
+      "host": "Suzu & Caller",
+      "title": "Tape Deck Chews Feelings",
+      "script": "Caller: My cassette deck ate my favorite mixtape. Suzu: Then your deck has taste and no respect, a classic Tokyo romance. Caller: Can I save it? Suzu: Butter knife, patience, and grief. In that order.",
+      "mood": "chaos",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:56 AM",
+      "show": "FINAL PERISCOPE",
+      "host": "Captain Kuroha",
+      "title": "The Pond Blinks Twice",
+      "script": "Final scan: pond blinked twice, clouds saluted, kettle aboard reached perfect whistle. Tomorrow we repeat the miracle at the same haunted hour. Sleep well, landlubbers, and salt your dreams.",
+      "mood": "dream",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "05:22 AM",
+      "show": "PERISCOPE WEATHER",
+      "host": "Suzu & Caller",
+      "title": "One Note, Three Hours",
+      "script": "Caller: I'm a lullaby. I got stuck in a wall vent in a pediatric ward and I've been playing the same B-flat for three hours. The nurses think it's an air conditioner. A two-year-old is asleep because of me. I don't know the rest of the song. I only know this note. Suzu: That's all you need. One note, held long enough, becomes a whole world to a kid who's scared of the dark. You're not broken. You're the most important B-flat in that hospital. Let it ring.",
+      "mood": "cozy",
+      "category": "CALL_IN_LISTENERS",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "05:28 AM",
+      "show": "LANTERN VERSE",
+      "host": "Hotaru",
+      "title": "Goodnight, You Small Burning Things",
+      "script": "Five lanterns left. Two in the canal. One on the sill, one in the corner, one that I think is just... staying. Staying with me. The sky is going from black to that grey-blue that means the world is starting to remember it exists. You can go now. You can go and the flame can go and the paper can go. I'll be here when you do. 404.8 FM, sign-off. Stay warm, stay lit, stay a little bit on fire.",
+      "mood": "cozy",
+      "category": "POETRY_AND_CONSPIRACY",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "time": "05:06 AM",
+      "show": "PIER TRANSMISSION",
+      "host": "Suzu",
+      "title": "Dawn Is Loading Still",
+      "script": "Almost morning, which is the city's cruelest loading screen. I’ll keep the signal low, the miso high, and the cassettes honest until the sky remembers its job. From the wet pier: be kind, stay weird, rewind often.",
+      "mood": "rain",
+      "category": "DJ_SUZU_INTROS",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "time": "04:59 AM",
+      "show": "SUNRISE HANDSHAKE",
+      "host": "Usagi",
+      "title": "Bread Meets Horizon",
+      "script": "As the split decides itself, Seto takes the water shining and Izumo takes the inland hush. Carry flour on your sleeve like a medal; the night is done baking and dawn gets the first slice.",
+      "mood": "neon",
+      "category": "SUBMARINE_WEATHER",
+      "brewed_by": "inkling-2-small"
+    }
+  ]
+}
