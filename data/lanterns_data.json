@@ -1,0 +1,295 @@
+{
+  "festival": "TORO NAGASHI 04:00 AM — TOKYO BAY LANTERN & HANABI FESTIVAL",
+  "generated_at": "2026-12-21 06:14:24",
+  "total": 48,
+  "lanterns": [
+    {
+      "author": "Platform 4 Sweeper",
+      "kanji": "灯",
+      "color": "#ffd685",
+      "wish": "May the last train forgive my broom, and carry every lonely heart home before dawn forgets its name."
+    },
+    {
+      "author": "Suzu Bakery Apprentice",
+      "kanji": "夢",
+      "color": "#ffbe55",
+      "wish": "Let the first crust sing, let the butter forgive us, and may nobody open the shop before the bread learns to rise."
+    },
+    {
+      "author": "Taxi Driver Kenji",
+      "kanji": "星",
+      "color": "#6ef3ff",
+      "wish": "I ask the meter for a softer arithmetic: fewer red lights, warmer rain, and one passenger who says thank you in silence."
+    },
+    {
+      "author": "Cello Student Aoi",
+      "kanji": "糸",
+      "color": "#c89bff",
+      "wish": "May my low notes loosen the night's tight shoulders, and give the streetlight something slow to remember."
+    },
+    {
+      "author": "Sleepless Coder Rin",
+      "kanji": "鉄",
+      "color": "#80ffbf",
+      "wish": "Please let the bug confess at sunrise, let production sleep, and let my laptop dream in green comments."
+    },
+    {
+      "author": "JIHANKI-404",
+      "kanji": "缶",
+      "color": "#ff7eb6",
+      "wish": "If someone kicks me softly again, please dispense one courage, one warm tea, and exact change from the universe."
+    },
+    {
+      "author": "Stray Cat #9",
+      "kanji": "猫",
+      "color": "#ffd685",
+      "wish": "May the bakery door be careless enough to yawn open, and may my shadow always find unattended fish."
+    },
+    {
+      "author": "Night-Shift Nurse Mika",
+      "kanji": "癒",
+      "color": "#6ef3ff",
+      "wish": "May every beep soften into breathing, every frightened hand uncurl, and dawn arrive wearing clean shoes."
+    },
+    {
+      "author": "Combini Clerk Sora",
+      "kanji": "雨",
+      "color": "#c89bff",
+      "wish": "Sell me umbrella luck, instant apologies, and warm rice balls for strangers whose eyes forget how to be soft."
+    },
+    {
+      "author": "Ramen Chef Dou",
+      "kanji": "湯",
+      "color": "#ffbe55",
+      "wish": "Let the broth forgive the hour, let the noodles forgive the rush, and may the midnight customer taste home."
+    },
+    {
+      "author": "Origami Crane Seat 2",
+      "kanji": "鶴",
+      "color": "#ff7eb6",
+      "wish": "May my folded wings be found by someone who needs proof that small hopes can still fly."
+    },
+    {
+      "author": "Salaryman on Bench",
+      "kanji": "夢",
+      "color": "#c89bff",
+      "wish": "Let the crowded elevator remember my silence, and may Monday mistake me for a rested man."
+    },
+    {
+      "author": "Lantern Painter Yu",
+      "kanji": "灯",
+      "color": "#ffbe55",
+      "wish": "If words are paint, I paint the city brave; please read softly and return the brush."
+    },
+    {
+      "author": "Tokyo Tower Janitor",
+      "kanji": "空",
+      "color": "#6ef3ff",
+      "wish": "May the lights below never confuse themselves with stars, and may the stars lean down to check."
+    },
+    {
+      "author": "Roppongi Night Guard",
+      "kanji": "月",
+      "color": "#80ffbf",
+      "wish": "Let the moon clock out at dawn, let the lobby hush, and keep my radio warm."
+    },
+    {
+      "author": "Last Train Conductress",
+      "kanji": "帰",
+      "color": "#ffd685",
+      "wish": "If you are running from a name, ride one stop farther; gentleness sometimes gets off at the next station."
+    },
+    {
+      "author": "Suzu",
+      "kanji": "猫",
+      "color": "#ffd685",
+      "wish": "May every lost cat find the warm hood of a stranger's car, and every engine purr back at midnight."
+    },
+    {
+      "author": "Captain Kuroha",
+      "kanji": "月",
+      "color": "#6ef3ff",
+      "wish": "Let the submarine surface just long enough for koi to see the moon, then dive home humming in chrome."
+    },
+    {
+      "author": "Usagi",
+      "kanji": "夢",
+      "color": "#ffbe55",
+      "wish": "I wish for burnt-sugar buns that forgive us, and for sleepers to dream of ovens singing lullabies."
+    },
+    {
+      "author": "Hotaru",
+      "kanji": "灯",
+      "color": "#80ffbf",
+      "wish": "May my tiny lantern apologies reach every insomnia, glowing softly: you are not broken, just bright."
+    },
+    {
+      "author": "Orizuru",
+      "kanji": "鶴",
+      "color": "#c89bff",
+      "wish": "Fold one crease for courage, one for staying, and let the river carry our brave little paper hearts."
+    },
+    {
+      "author": "JIHANKI-404",
+      "kanji": "鉄",
+      "color": "#6ef3ff",
+      "wish": "May every stuck coin drop a cold miracle: warm bread, exact change, and a hand that needs both."
+    },
+    {
+      "author": "Luna Moonshine",
+      "kanji": "星",
+      "color": "#c89bff",
+      "wish": "Pour the moon over all who are thirsty for daylight; may dawn arrive wearing mischief and mercy."
+    },
+    {
+      "author": "Suzu",
+      "kanji": "音",
+      "color": "#ff7eb6",
+      "wish": "May the DJ booth in the alley spin one last record for lonely raccoons, and all of them dance it home."
+    },
+    {
+      "author": "Captain Kuroha",
+      "kanji": "海",
+      "color": "#6ef3ff",
+      "wish": "Bless the dockworkers who whisper to engines, the fish who forgive sonar, and the moon's barnacled reflection."
+    },
+    {
+      "author": "Usagi",
+      "kanji": "餅",
+      "color": "#ffbe55",
+      "wish": "If the moon ever orders midnight cake, deliver it warm to every night-shift nurse with two lucky crumbs."
+    },
+    {
+      "author": "Hotaru",
+      "kanji": "詩",
+      "color": "#ffd685",
+      "wish": "Write our names in pollen and static, then unwrite every apology we were too proud to send."
+    },
+    {
+      "author": "Orizuru",
+      "kanji": "幸",
+      "color": "#80ffbf",
+      "wish": "May every folded corner become a small staircase out of fear, leading to kitchens and cats sleeping together."
+    },
+    {
+      "author": "JIHANKI-404",
+      "kanji": "幸",
+      "color": "#ffbe55",
+      "wish": "Error 404: loneliness not found. Restock the city with soup cans, spare buttons, and improbable Saturday kindness."
+    },
+    {
+      "author": "Luna Moonshine",
+      "kanji": "月",
+      "color": "#ffd685",
+      "wish": "Let 4 AM be a tender rumor: anyone lost can still be found by someone leaving the porch light on."
+    },
+    {
+      "author": "Suzu",
+      "kanji": "猫",
+      "color": "#ff7eb6",
+      "wish": "May every stray find one dry box, one honest sunrise, and a human who pretends not to cry."
+    },
+    {
+      "author": "Hotaru",
+      "kanji": "光",
+      "color": "#80ffbf",
+      "wish": "May the river remember us kindly: half mischief, half prayer, fully committed to loving the almost-dark."
+    },
+    {
+      "author": "Platform 4 Sweeper",
+      "kanji": "鉄",
+      "color": "#6ef3ff",
+      "wish": "May the last train exhale softly, carry home every sigh, and return the forgotten gloves before the bakery's first bun emerges."
+    },
+    {
+      "author": "Stray Cat #9",
+      "kanji": "猫",
+      "color": "#ffbe55",
+      "wish": "I wish for warm doorsteps, unguarded tuna, moonlit puddles, and one human who always looks down before stepping on my tail."
+    },
+    {
+      "author": "Lost Left Sock",
+      "kanji": "片",
+      "color": "#ffd685",
+      "wish": "May every missing partner turn up in a dryer canyon, reunited under detergent stars, fluffier and forgiving."
+    },
+    {
+      "author": "Kiwi Bird of Platform 4",
+      "kanji": "灯",
+      "color": "#c89bff",
+      "wish": "I wish the signal lamps would lower their voices, so my small round heart can hear the rails remembering dawn."
+    },
+    {
+      "author": "Suzu the Conductor",
+      "kanji": "幸",
+      "color": "#ffd685",
+      "wish": "May sleep arrive exactly on schedule, tea remain hot, tickets forgive themselves, and passengers wake softer than they boarded."
+    },
+    {
+      "author": "Stray Cat #13",
+      "kanji": "月",
+      "color": "#ff7eb6",
+      "wish": "I wish the moon would follow fish trucks, bless alley rooftops, and keep one silver saucer reserved for rainy nights."
+    },
+    {
+      "author": "Left Sock by the Washing Machine",
+      "kanji": "雨",
+      "color": "#80ffbf",
+      "wish": "May the rain rinse every sidewalk gentle, carry dust to sleep, and leave my paired-soul warming near the door."
+    },
+    {
+      "author": "Kiwi Bird Who Loves Trains",
+      "kanji": "夢",
+      "color": "#c89bff",
+      "wish": "I wish for wheels like lullabies, tunnels like trust, and a conductor who saves me the kindest seat by the window."
+    },
+    {
+      "author": "Platform 4 Night Conductor",
+      "kanji": "星",
+      "color": "#ffbe55",
+      "wish": "May the stars punch first-class tickets, the departure board whisper never late, and everyone find their way back kindly."
+    },
+    {
+      "author": "Stray Cat With No Collar",
+      "kanji": "夢",
+      "color": "#c89bff",
+      "wish": "I wish for a cardboard box shaped like belonging, full of quiet, mild rain, and somebody leaving the window open."
+    },
+    {
+      "author": "Lost Left Sock, Blue Stripe",
+      "kanji": "灯",
+      "color": "#6ef3ff",
+      "wish": "May one sunny balcony reunite us, with no judgment, only lint, lavender air, and a drawer finally honest."
+    },
+    {
+      "author": "Suzu, Second Conductor",
+      "kanji": "猫",
+      "color": "#ff7eb6",
+      "wish": "I wish the sleepy station cat rides free forever, inspecting biscuits, comforting briefcases, and purring beneath the timetable."
+    },
+    {
+      "author": "Kiwi Bird, Midnight Kiwi",
+      "kanji": "月",
+      "color": "#ffd685",
+      "wish": "I wish midnight trains carried only kindness: cocoa steam, cello hums, safe tunnels, and home always nearer than fear."
+    },
+    {
+      "author": "JIHANKI-404",
+      "kanji": "幸",
+      "color": "#80ffbf",
+      "wish": "May coins roll home, cans hum warm songs, and lonely pockets discover small shining mercies after midnight."
+    },
+    {
+      "author": "Platform 4 Lantern Keeper",
+      "kanji": "灯",
+      "color": "#ffbe55",
+      "wish": "I wish every paper light stays bright enough for wanderers, and every good apology arrives exactly before morning."
+    },
+    {
+      "author": "Lost Left Sock, Philosopher",
+      "kanji": "縁",
+      "color": "#c89bff",
+      "wish": "May strangers pair with surprising strangers, laundry lines flutter like flags, and nobody vanish without becoming somebody's favorite."
+    }
+  ]
+}

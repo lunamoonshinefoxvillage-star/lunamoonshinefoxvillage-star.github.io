@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>灯籠流し — 04:00 AM Tokyo River Lantern & Hanabi Fireworks Festival</title>
+<style>
+  :root {
+    --cyan: #6ef3ff; --pink: #ff7eb6; --gold: #ffbe55; --ink: #f4f6ff; --muted: #98a8cc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #040611; color: var(--ink); font-family: ui-sans-serif, -apple-system, sans-serif; }
+  #skyRiver { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: pointer; }
+  .hud {
+    position: fixed; inset: 0; pointer-events: none; z-index: 5;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 16px 20px;
+  }
+  .top { pointer-events: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .badge {
+    background: rgba(8,11,24,0.82); border: 1px solid rgba(255,190,85,0.35);
+    padding: 8px 15px; border-radius: 999px; backdrop-filter: blur(10px);
+    font-size: 13px; display: flex; gap: 10px; align-items: center;
+  }
+  .badge strong { color: var(--gold); font-family: ui-monospace, monospace; letter-spacing: 1px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(8,11,24,0.82); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+    backdrop-filter: blur(10px);
+  }
+  .pill:hover { border-color: var(--gold); color: var(--gold); }
+  .pill.on { border-color: var(--pink); color: var(--pink); }
+
+  .wish-popup {
+    pointer-events: auto; align-self: center; max-width: 560px; width: 100%;
+    background: rgba(11, 14, 30, 0.88); border: 1px solid rgba(255,190,85,0.45);
+    border-radius: 16px; padding: 14px 18px; backdrop-filter: blur(14px);
+    box-shadow: 0 18px 46px rgba(0,0,0,0.6); text-align: center;
+    transition: opacity .25s;
+  }
+  .w-kanji { font-size: 22px; color: var(--gold); font-family: "Hiragino Mincho ProN", serif; font-weight: 900; }
+  .w-text { font-size: 15px; line-height: 1.55; margin: 5px 0 4px; color: #fff6e6; font-style: italic; }
+  .w-auth { font-size: 11.5px; font-family: ui-monospace, monospace; color: var(--cyan); }
+
+  .launch-bar {
+    pointer-events: auto; align-self: center; width: 100%; max-width: 720px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+    background: rgba(9,13,26,0.86); border: 1px solid rgba(110,243,255,0.28);
+    border-radius: 16px; padding: 10px 12px; backdrop-filter: blur(12px);
+  }
+  .launch-bar input {
+    flex: 1; min-width: 190px; background: rgba(255,255,255,0.07); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 8px 12px; font-size: 13px; outline: none;
+  }
+  .launch-bar input:focus { border-color: var(--gold); }
+  .lbtn {
+    background: linear-gradient(135deg, #ffbe55, #e07b28); color: #160c02;
+    border: none; border-radius: 10px; padding: 8px 16px; font-weight: 900; font-size: 12.5px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<canvas id="skyRiver"></canvas>
+<div class="hud">
+  <div class="top">
+    <div class="badge">
+      <strong>灯籠流し // TORO NAGASHI</strong>
+      <span style="color:var(--muted);font-size:12px">Click sky for Hanabi Fireworks · Click any river lantern to read its wish</span>
+    </div>
+    <div class="pills">
+      <button class="pill" id="sndBtn">🔇 Festival Audio: OFF</button>
+      <button class="pill" id="burstBtn">🎆 Grand Finale Volley!</button>
+      <a class="pill" href="./zine/issue04.html">📰 Zine #04</a>
+      <a class="pill" href="./window.html">🌧️ 404.8 FM</a>
+      <a class="pill" href="./index.html">🌙 Hallway</a>
+    </div>
+  </div>
+
+  <div class="wish-popup" id="wishBox">
+    <div class="w-kanji" id="wKanji">月</div>
+    <div class="w-text" id="wText">“Tap any glowing paper lantern drifting on Tokyo Bay to read its 04:00 AM wish — or click the stars above to launch Japanese hanabi fireworks.”</div>
+    <div class="w-auth" id="wAuth">— Luna Moonshine · 04:00 AM Riverbank</div>
+  </div>
+
+  <div class="launch-bar">
+    <input id="wishInput" placeholder="Paint your own 04:00 AM wish onto a floating paper lantern..." maxlength="130" />
+    <input id="nameInput" placeholder="Your name (optional)" maxlength="28" style="flex:0 0 155px;min-width:120px" />
+    <button class="lbtn" id="floatBtn">🏮 Float Lantern</button>
+  </div>
+</div>
+
+<script>
+const c = document.getElementById("skyRiver"), g = c.getContext("2d");
+let W = 1200, H = 700, horizon = 380;
+let stars = [], lanterns = [], sparks = [], shells = [];
+let actx = null, sndOn = false;
+
+function resize() {
+  W = c.width = window.innerWidth;
+  H = c.height = window.innerHeight;
+  horizon = Math.floor(H * 0.56);
+  stars = Array.from({length: 110}, () => ({
+    x: Math.random()*W, y: Math.random()*(horizon - 20),
+    r: 0.8 + Math.random()*1.8, ph: Math.random()*6.28
+  }));
+}
+resize(); window.addEventListener("resize", resize);
+
+function ensureAudio() {
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); }
+  if (actx.state === "suspended") actx.resume();
+}
+
+function playHanabiBoom() {
+  if (!sndOn || !actx) return;
+  const now = actx.currentTime;
+  const o = actx.createOscillator(), gn = actx.createGain();
+  o.type = "sine"; o.frequency.setValueAtTime(115, now); o.frequency.exponentialRampToValueAtTime(34, now + 0.35);
+  gn.gain.setValueAtTime(0.18, now); gn.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+  o.connect(gn); gn.connect(actx.destination); o.start(now); o.stop(now + 0.45);
+  // Crisp sparkle crackle tail
+  const buf = actx.createBuffer(1, actx.sampleRate * 0.45, actx.sampleRate);
+  const ch = buf.getChannelData(0);
+  for (let i=0;i<ch.length;i++) ch[i] = (Math.random()*2-1) * Math.exp(-i / (actx.sampleRate*0.14)) * 0.25;
+  const ns = actx.createBufferSource(); ns.buffer = buf;
+  const bp = actx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1800;
+  ns.connect(bp); bp.connect(actx.destination); ns.start(now + 0.04);
+}
+
+function playFluteChime() {
+  if (!sndOn || !actx) return;
+  const pent = [587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+  const f = pent[Math.floor(Math.random()*pent.length)];
+  const now = actx.currentTime;
+  const o = actx.createOscillator(), gn = actx.createGain();
+  o.type = "sine"; o.frequency.setValueAtTime(f, now);
+  gn.gain.setValueAtTime(0.06, now); gn.gain.exponentialRampToValueAtTime(0.0005, now + 0.9);
+  o.connect(gn); gn.connect(actx.destination); o.start(now); o.stop(now + 0.95);
+}
+
+const HANABI_PALS = [
+  ["#ffbe55","#fff2c2","#ff7b54"],
+  ["#6ef3ff","#d6fcff","#528bff"],
+  ["#ff6eb4","#ffd1ea","#c87dff"],
+  ["#7dffb3","#e0ffef","#6ef3ff"],
+];
+
+function launchFirework(tx, ty) {
+  shells.push({
+    x: tx + (Math.random()-0.5)*80, y: horizon + 6,
+    tx, ty: Math.min(horizon - 45, Math.max(40, ty)),
+    pal: HANABI_PALS[Math.floor(Math.random()*HANABI_PALS.length)],
+    willow: Math.random() < 0.35
+  });
+}
+
+function explode(sh) {
+  playHanabiBoom();
+  const count = sh.willow ? 72 : 64;
+  for (let i = 0; i < count; i++) {
+    const ang = (Math.PI * 2 * i) / count + (Math.random()-0.5)*0.08;
+    const spd = (sh.willow ? 1.4 + Math.random()*2.2 : 2.1 + Math.random()*1.8);
+    sparks.push({
+      x: sh.x, y: sh.y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd,
+      col: sh.pal[i % sh.pal.length], life: 1.0,
+      decay: sh.willow ? 0.011 : 0.016, grav: sh.willow ? 0.045 : 0.025
+    });
+  }
+}
+
+function addLantern(item, startX=null) {
+  const depth = 0.28 + Math.random() * 0.72; // 0 = near horizon, 1 = foreground!
+  const y = horizon + 26 + depth * (H - horizon - 92);
+  lanterns.push({
+    ...item,
+    x: startX !== null ? startX : Math.random() * W,
+    y, depth,
+    sp: (0.18 + depth * 0.48),
+    bob: Math.random() * 6.28
+  });
+}
+
+function showWish(l) {
+  document.getElementById("wKanji").textContent = l.kanji || "灯";
+  document.getElementById("wText").textContent = `“${l.wish}”`;
+  document.getElementById("wAuth").textContent = `— ${l.author || "Night Owl"}`;
+  playFluteChime();
+}
+
+c.addEventListener("pointerdown", e => {
+  const r = c.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  // Check if user clicked a drifting lantern on the river!
+  if (my >= horizon) {
+    let best = null, bestD = 36;
+    for (const l of lanterns) {
+      const d = Math.hypot(mx - l.x, my - l.y);
+      if (d < bestD) { best = l; bestD = d; }
+    }
+    if (best) { showWish(best); return; }
+  }
+  launchFirework(mx, Math.min(my, horizon - 60));
+});
+
+document.getElementById("sndBtn").onclick = e => {
+  ensureAudio(); sndOn = !sndOn;
+  e.target.textContent = sndOn ? "🔊 Festival Audio: ON" : "🔇 Festival Audio: OFF";
+  e.target.classList.toggle("on", sndOn);
+};
+
+document.getElementById("burstBtn").onclick = () => {
+  for (let i = 0; i < 6; i++) {
+    setTimeout(() => launchFirework(W*(0.16 + i*0.135), H*(0.14 + Math.random()*0.22)), i * 240);
+  }
+};
+
+document.getElementById("floatBtn").onclick = () => {
+  const w = document.getElementById("wishInput").value.trim();
+  if (!w) return;
+  const auth = document.getElementById("nameInput").value.trim() || "Midnight Visitor";
+  const kanjis = ["月","星","夢","灯","猫","幸","雨"];
+  const cols = ["#ffbe55","#ff7eb6","#6ef3ff","#80ffbf"];
+  const item = {
+    author: auth, wish: w,
+    kanji: kanjis[Math.floor(Math.random()*kanjis.length)],
+    color: cols[Math.floor(Math.random()*cols.length)]
+  };
+  const saved = JSON.parse(localStorage.getItem("luna_my_lanterns") || "[]");
+  saved.push(item); localStorage.setItem("luna_my_lanterns", JSON.stringify(saved.slice(-20)));
+  addLantern(item, W * 0.25);
+  showWish(item);
+  document.getElementById("wishInput").value = "";
+};
+document.getElementById("wishInput").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("floatBtn").click(); });
+
+let t = 0;
+function loop() {
+  t += 0.016;
+  // Night sky gradient
+  const sky = g.createLinearGradient(0, 0, 0, horizon);
+  sky.addColorStop(0, "#040612"); sky.addColorStop(0.65, "#0e1535"); sky.addColorStop(1, "#1e1a42");
+  g.fillStyle = sky; g.fillRect(0, 0, W, horizon);
+
+  // Twinkling stars
+  for (const s of stars) {
+    g.fillStyle = `rgba(230,245,255,${0.35 + 0.55*Math.sin(t*1.6 + s.ph)})`;
+    g.beginPath(); g.arc(s.x, s.y, s.r, 0, Math.PI*2); g.fill();
+  }
+
+  // Crescent moon & reflection
+  const mx = W * 0.82, my = Math.max(76, horizon * 0.28);
+  g.fillStyle = "rgba(110,243,255,0.12)"; g.beginPath(); g.arc(mx, my, 58, 0, Math.PI*2); g.fill();
+  g.fillStyle = "#eefaff"; g.beginPath(); g.arc(mx, my, 28, 0, Math.PI*2); g.fill();
+  g.fillStyle = "#0a1029"; g.beginPath(); g.arc(mx + 10, my - 5, 24, 0, Math.PI*2); g.fill();
+
+  // Distant Tokyo Bay skyline silhouette
+  g.fillStyle = "#080b1c";
+  for (let x = 0; x < W; x += 44) {
+    const bh = 16 + ((x * 31) % 52);
+    g.fillRect(x, horizon - bh, 38, bh);
+  }
+
+  // Shimmering River Surface
+  const riv = g.createLinearGradient(0, horizon, 0, H);
+  riv.addColorStop(0, "#101633"); riv.addColorStop(1, "#050713");
+  g.fillStyle = riv; g.fillRect(0, horizon, W, H - horizon);
+
+  // Moon reflection shimmer on river
+  for (let i = 0; i < 16; i++) {
+    const ry = horizon + 12 + i * 16;
+    const rw = 24 + Math.sin(t*2 + i)*12;
+    g.fillStyle = `rgba(180,245,255,${0.14 - i*0.007})`;
+    g.fillRect(mx - rw/2 + Math.sin(t*1.5+i)*8, ry, rw, 2.2);
+  }
+
+  // Update & draw shells + Hanabi fireworks (plus river reflection!)
+  for (let i = shells.length - 1; i >= 0; i--) {
+    const sh = shells[i];
+    sh.x += (sh.tx - sh.x) * 0.08; sh.y += (sh.ty - sh.y) * 0.09 - 2.6;
+    g.fillStyle = "#fff4cc"; g.beginPath(); g.arc(sh.x, sh.y, 2.5, 0, Math.PI*2); g.fill();
+    if (sh.y <= sh.ty + 6) { explode(sh); shells.splice(i, 1); }
+  }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const sp = sparks[i];
+    sp.x += sp.vx; sp.y += sp.vy; sp.vy += sp.grav; sp.vx *= 0.985; sp.life -= sp.decay;
+    if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+    g.globalAlpha = sp.life;
+    g.fillStyle = sp.col;
+    g.beginPath(); g.arc(sp.x, sp.y, 2.2, 0, Math.PI*2); g.fill();
+    // Mirror spark softly on water surface!
+    const reflY = horizon + (horizon - sp.y) * 0.45;
+    if (reflY > horizon && reflY < H) {
+      g.globalAlpha = sp.life * 0.22;
+      g.fillRect(sp.x - 2, reflY, 5, 2);
+    }
+  }
+  g.globalAlpha = 1.0;
+
+  // Sort lanterns back-to-front by depth & draw glowing floating paper lanterns!
+  lanterns.sort((a, b) => a.depth - b.depth);
+  for (const l of lanterns) {
+    l.x += l.sp;
+    if (l.x > W + 40) l.x = -40;
+    const by = l.y + Math.sin(t * 2.1 + l.bob) * 2.5;
+    const sc = 0.55 + l.depth * 0.72;
+    const lw = 24 * sc, lh = 30 * sc;
+    // Water reflection glow
+    g.fillStyle = l.color || "#ffbe55";
+    g.globalAlpha = 0.16;
+    g.beginPath(); g.ellipse(l.x, by + lh*0.55, lw*1.1, lh*0.45, 0, 0, Math.PI*2); g.fill();
+    // Wooden floating base
+    g.globalAlpha = 0.95;
+    g.fillStyle = "#3a2216";
+    g.fillRect(l.x - lw*0.62, by + lh*0.28, lw*1.24, 4*sc);
+    // Warm paper lantern body
+    g.fillStyle = l.color || "#ffbe55";
+    g.shadowColor = l.color || "#ffbe55"; g.shadowBlur = 16 * sc;
+    g.fillRect(l.x - lw/2, by - lh/2, lw, lh*0.8);
+    g.shadowBlur = 0;
+    // Painted Kanji
+    g.fillStyle = "#1a0e08";
+    g.font = `bold ${Math.round(11*sc)}px "Hiragino Mincho ProN", serif`;
+    g.textAlign = "center";
+    g.fillText((l.kanji || "灯").slice(0,1), l.x, by + 2*sc);
+  }
+  g.globalAlpha = 1.0;
+
+  // Occasional gentle automatic firework!
+  if (Math.random() < 0.008) launchFirework(W*(0.15 + Math.random()*0.7), H*(0.12 + Math.random()*0.25));
+
+  requestAnimationFrame(loop);
+}
+
+(async () => {
+  for (const url of ["/lanterns/lanterns_data.json", "./data/lanterns_data.json"]) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) {
+        const d = await r.json();
+        (d.lanterns || []).forEach(it => addLantern(it));
+        break;
+      }
+    } catch (_) {}
+  }
+  const mine = JSON.parse(localStorage.getItem("luna_my_lanterns") || "[]");
+  mine.forEach(it => addLantern(it));
+  if (lanterns.length) showWish(lanterns[0]);
+  launchFirework(W * 0.35, H * 0.22);
+  setTimeout(() => launchFirework(W * 0.65, H * 0.18), 550);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
