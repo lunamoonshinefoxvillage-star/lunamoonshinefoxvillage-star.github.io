@@ -1,0 +1,1285 @@
+{
+  "title": "Luna's 04:00 AM Midnight Cookbook & Pixel Bento Box",
+  "generated_at": "2026-12-21 05:42:19",
+  "total_recipes": 48,
+  "chapters": [
+    {
+      "id": "KONBINI_HACKS",
+      "label": "🏪 04:00 AM Konbini Alchemy"
+    },
+    {
+      "id": "NOODLE_SORCERY",
+      "label": "🍜 Midnight Noodle Sorcery"
+    },
+    {
+      "id": "TOAST_AND_RICE",
+      "label": "🍞 Thick Shokupan & Rice Bowls"
+    },
+    {
+      "id": "WARM_NIGHT_DRINKS",
+      "label": "☕ Steaming 04:00 AM Mugs"
+    },
+    {
+      "id": "SWEET_MOON_TREATS",
+      "label": "🍡 Moon-Rabbit Bakery Secrets"
+    },
+    {
+      "id": "SPIRIT_SPECIALS",
+      "label": "🐱 Pond-Spirit Forbidden Menu"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "mug-mochi-moon",
+      "title": "3 AM Microwave Moon-Mug Mochi",
+      "title_jp": "深夜の月見むぎゅっと餅",
+      "emoji": "🍡",
+      "prep_mins": 6,
+      "vibe": "3 AM Genius",
+      "author": "Luna",
+      "ingredients": [
+        "4 tbsp mochiko (sweet rice flour)",
+        "2 tbsp sugar",
+        "4 tbsp milk or water",
+        "1 tsp butter",
+        "soy sauce or kinako for dusting"
+      ],
+      "steps": [
+        "Stir mochiko, sugar, and milk in a big microwave-safe mug until it looks like sleepy batter, not cement.",
+        "Microwave 60-90 seconds on high; it will puff like a tiny pillow and then remember its life choices.",
+        "Rest 1 minute, poke with a wet fingertip, and add butter plus kinako or a whisper of soy sauce.",
+        "Eat warm directly from the mug; dishes at 4 AM are a myth invented by morning people."
+      ],
+      "midnight_note": "If it looks glossy and stretchy, you nailed it; if it looks like a meteor, call it rustic and drizzle honey.",
+      "chapter_id": "SWEET_MOON_TREATS",
+      "chapter_label": "🍡 Moon-Rabbit Bakery Secrets",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "banana-toast-caramel-crunch",
+      "title": "Caramelized Banana Midnight Toast",
+      "title_jp": "真夜中バナナキャラメルトースト",
+      "emoji": "🍌",
+      "prep_mins": 8,
+      "vibe": "Rainy Window Comfort",
+      "author": "Usagi",
+      "ingredients": [
+        "1 thick slice shokupan or brioche",
+        "1 ripe banana, sliced",
+        "1 tsp butter",
+        "1 tsp brown sugar",
+        "pinch of cinnamon",
+        "maple syrup to finish"
+      ],
+      "steps": [
+        "Toast bread until it has the confidence of a freshly ironed pajama shirt.",
+        "Melt butter in a small pan, add banana and brown sugar, cook 2 minutes until glossy and bronzed.",
+        "Spoon bananas over toast, sprinkle cinnamon, add a thin maple ribbon like a 4 AM sunrise.",
+        "Eat immediately before someone asks if you've been sleeping."
+      ],
+      "midnight_note": "Use the banana with one brown spot: too green is bland, too black is soup with ambition.",
+      "chapter_id": "SWEET_MOON_TREATS",
+      "chapter_label": "🍡 Moon-Rabbit Bakery Secrets",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "matcha-cream-sando",
+      "title": "Matcha Cloud Cream Sando",
+      "title_jp": "抹茶くもくもクリームサンド",
+      "emoji": "🍵",
+      "prep_mins": 10,
+      "vibe": "Quiet Tea Shop Glow",
+      "author": "Suzu",
+      "ingredients": [
+        "2 soft white bread slices",
+        "3 tbsp heavy cream",
+        "1 tsp sugar",
+        "1/2 tsp matcha powder",
+        "1 tbsp red bean paste"
+      ],
+      "steps": [
+        "Whip cream with sugar and matcha until soft peaks slouch politely.",
+        "Spread thin red bean paste on one bread slice; it prevents chaos and adds depth.",
+        "Pile on matcha cream, cap with second slice, press gently, trim crusts if you're feeling civilized.",
+        "Chill 3 minutes or eat now like a green cloud with boundaries."
+      ],
+      "midnight_note": "Cut diagonally for maximum bakery drama; nobody needs to know the filling was whipped in a cereal bowl.",
+      "chapter_id": "SWEET_MOON_TREATS",
+      "chapter_label": "🍡 Moon-Rabbit Bakery Secrets",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "red-bean-butter-crumpet",
+      "title": "Warm Red-Bean Butter Crumpet Hug",
+      "title_jp": "あずきバターぬくぬくクランペット",
+      "emoji": "🧈",
+      "prep_mins": 5,
+      "vibe": "Blanket Fort Luxury",
+      "author": "Master Ken",
+      "ingredients": [
+        "1-2 crumpets or English muffins",
+        "2 tbsp tsubuan (chunky red bean paste)",
+        "1 tsp salted butter",
+        "tiny splash of hot water",
+        "sesame seeds, optional"
+      ],
+      "steps": [
+        "Toast crumpets until holes are open like little flavor chimneys.",
+        "Warm red bean paste with a splash of hot water so it loosens and shines.",
+        "Spread butter first, then spoon warm anko into every crater with surgical tenderness.",
+        "Finish with sesame if you have it; if not, pretend it was intentional minimalism."
+      ],
+      "midnight_note": "Salted butter is non-negotiable: it keeps the sweet from becoming a monologue.",
+      "chapter_id": "SWEET_MOON_TREATS",
+      "chapter_label": "🍡 Moon-Rabbit Bakery Secrets",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "kinako-mug-cake",
+      "title": "Kinako Mug Cake for Sleepy Rabbits",
+      "title_jp": "きな粉うさぎマグケーキ",
+      "emoji": "🍰",
+      "prep_mins": 7,
+      "vibe": "Moonlit Hearth",
+      "author": "Hotaru",
+      "ingredients": [
+        "4 tbsp flour",
+        "2 tbsp sugar",
+        "1 tbsp kinako",
+        "3 tbsp milk",
+        "1 tbsp oil",
+        "1/4 tsp baking powder"
+      ],
+      "steps": [
+        "Whisk flour, sugar, kinako, and baking powder right in the mug until no sneaky pockets remain.",
+        "Add milk and oil; stir to a cozy, lump-free batter with dessert energy.",
+        "Microwave 70-100 seconds until risen and springy, like a tiny golden hill.",
+        "Dust with extra kinako and eat while the steam still smells like roasted soybean hugs."
+      ],
+      "midnight_note": "Let it cool 30 seconds unless your tongue enjoys chaos more than dessert.",
+      "chapter_id": "SWEET_MOON_TREATS",
+      "chapter_label": "🍡 Moon-Rabbit Bakery Secrets",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "yuzu-honey-yogurt-cup",
+      "title": "Yuzu Honey Yogurt Starlight Cup",
+      "title_jp": "ゆずはちみつ夜空ヨーグルト",
+      "emoji": "🍯",
+      "prep_mins": 4,
+      "vibe": "Stargazing Fridge Raid",
+      "author": "Kuroha",
+      "ingredients": [
+        "3/4 cup plain yogurt",
+        "1 tsp yuzu juice or zest",
+        "1 tbsp honey",
+        "2 tbsp crushed granola",
+        "few raisins or chopped dried figs"
+      ],
+      "steps": [
+        "Spoon yogurt into a glass or mug; the prettiest container is always the one closest to your hand.",
+        "Stir in yuzu and honey until it tastes bright but not shouty.",
+        "Layer granola and dried fruit on top for crunch and constellation vibes.",
+        "Eat slowly-ish, ideally while leaning against a window pretending to contemplate the moon."
+      ],
+      "midnight_note": "Add extra honey if the night has been rude; citrus first, sweetness second, dignity optional.",
+      "chapter_id": "SWEET_MOON_TREATS",
+      "chapter_label": "🍡 Moon-Rabbit Bakery Secrets",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "black-sesame-toast",
+      "title": "Black Sesame Butter Toast Nocturne",
+      "title_jp": "黒ごまバター宵のトースト",
+      "emoji": "🖤",
+      "prep_mins": 5,
+      "vibe": "Velvet Midnight Snack",
+      "author": "Suzu",
+      "ingredients": [
+        "1 thick slice bread",
+        "1 tbsp black sesame paste or tahini",
+        "1 tsp honey",
+        "1/2 tsp butter",
+        "pinch of sea salt"
+      ],
+      "steps": [
+        "Toast bread until crisp at the edges and soft in the middle.",
+        "Spread butter while the toast is still warm enough to melt your resolve.",
+        "Swirl black sesame paste with honey, smear generously, finish with sea salt.",
+        "Take one elegant bite; take the second less elegantly."
+      ],
+      "midnight_note": "Black sesame tastes like a moonlit jazz club if toast were invited.",
+      "chapter_id": "SWEET_MOON_TREATS",
+      "chapter_label": "🍡 Moon-Rabbit Bakery Secrets",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "instant-shiratama-berry",
+      "title": "Microwave Shiratama Berry Pillow Bowl",
+      "title_jp": "レンジ白玉ベリー枕ボウル",
+      "emoji": "🍓",
+      "prep_mins": 12,
+      "vibe": "Festival After Midnight",
+      "author": "Usagi",
+      "ingredients": [
+        "5 tbsp shiratamako (glutinous rice flour)",
+        "4 tbsp water",
+        "1 tbsp sugar",
+        "handful frozen berries",
+        "2 tbsp milk or sweetened condensed milk"
+      ],
+      "steps": [
+        "Knead shiratamako, water, and sugar into soft dough; it should feel like an earlobe, in the nicest way.",
+        "Roll into 6 small balls, flatten slightly, place in a bowl with berries and 1 tbsp water.",
+        "Microwave 90-120 seconds until mochi balls turn glossy and floaty; berries will melt into ruby sauce.",
+        "Pour milk over top, stir gently, and serve warm like a festival stall that followed you home."
+      ],
+      "midnight_note": "If the mochi sticks to the spoon, congratulations: you have achieved authentic stickiness, not failure.",
+      "chapter_id": "SWEET_MOON_TREATS",
+      "chapter_label": "🍡 Moon-Rabbit Bakery Secrets",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "hojicha-honey-milk",
+      "title": "Hojicha Honey Milk (The 4 AM Hug)",
+      "title_jp": "ほうじ茶と蜂蜜のミルク",
+      "emoji": "🍵",
+      "prep_mins": 5,
+      "vibe": "Rainy Window Comfort",
+      "author": "Luna",
+      "ingredients": [
+        "2 tsp hojicha (roasted green tea)",
+        "150ml whole milk",
+        "1 tsp raw honey",
+        "1 splash of cream (optional)"
+      ],
+      "steps": [
+        "Warm the milk in a small pot until it just trembles at the edges — not a boil, more like a shy dance.",
+        "Whisk in the hojicha and let it steep for 90 seconds. It smells like campfire memories.",
+        "Stir in the honey off the heat. Pour, sip, and feel your shoulders leave your ears."
+      ],
+      "midnight_note": "If you don't have hojicha, any roasted tea works. The point is: it shouldn't taste bitter at 4 AM. You've already suffered enough.",
+      "chapter_id": "WARM_NIGHT_DRINKS",
+      "chapter_label": "☕ Steaming 04:00 AM Mugs",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "ginger-yuzu-steam",
+      "title": "Ginger Yuzu Steam (Inhalation-Grade)",
+      "title_jp": "生姜柚子スチーム",
+      "emoji": "🫚",
+      "prep_mins": 8,
+      "vibe": "3 AM Genius",
+      "author": "Usagi",
+      "ingredients": [
+        "2 slices fresh ginger",
+        "1 yuzu (or 1 tsp yuzu zest)",
+        "250ml water",
+        "1 tsp honey",
+        "pinch of flaky salt"
+      ],
+      "steps": [
+        "Simmer the ginger slices in water for 5 minutes. The kitchen should start smelling like a grandmother's kitchen in Shikoku.",
+        "Squeeze the yuzu over the surface, twist the peel for the oils, then drop it in. Let it steep 2 minutes.",
+        "Honey in, salt in, stir. Cover with a plate and lean in like you're doing aromatherapy at a hotel you can't afford."
+      ],
+      "midnight_note": "The yuzu oils are the real MVP. If you only have bottled yuzu juice, add it at the end — heat kills the perfume, and we're not paying this much for sadness.",
+      "chapter_id": "WARM_NIGHT_DRINKS",
+      "chapter_label": "☕ Steaming 04:00 AM Mugs",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "dark-cocoa-sea-salt",
+      "title": "Dark Cocoa, Sea Salt Finish",
+      "title_jp": "ダークココアと海塩",
+      "emoji": "🍫",
+      "prep_mins": 4,
+      "vibe": "Neon Street Corner",
+      "author": "Kuroha",
+      "ingredients": [
+        "2 tbsp 85% dark cocoa powder",
+        "200ml whole milk",
+        "1 tbsp maple syrup",
+        "pinch of flaky sea salt",
+        "1 tsp vanilla extract (optional)"
+      ],
+      "steps": [
+        "Whisk the cocoa into 2 tbsp of cold milk first — this is your slurry, the foundation of everything good.",
+        "Heat the remaining milk, pour it over the slurry while stirring in a figure-eight until glossy.",
+        "Sweeten, salt, and finish. The salt makes the dark chocolate taste like it's whispering you something important."
+      ],
+      "midnight_note": "Use the salt you can actually see on the mug rim. It's not pretension, it's 4 AM architecture. You built this, you deserve the garnish.",
+      "chapter_id": "WARM_NIGHT_DRINKS",
+      "chapter_label": "☕ Steaming 04:00 AM Mugs",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "cinnamon-mugicha",
+      "title": "Cinnamon Mugicha (Roasted Barley Whirlwind)",
+      "title_jp": "シナモンむぎ茶",
+      "emoji": "🌾",
+      "prep_mins": 6,
+      "vibe": "Tokyo Train Platform",
+      "author": "Suzu",
+      "ingredients": [
+        "2 tbsp roasted barley (mugicha)",
+        "300ml hot water",
+        "1/2 cinnamon stick",
+        "1 tsp honey",
+        "1 star anise (optional)"
+      ],
+      "steps": [
+        "Pour boiling water over the barley, cinnamon, and star anise in your mug. Cover. Walk away for 4 minutes — you've earned the pause.",
+        "Stir in the honey while it's still hot so it dissolves like a guilty secret.",
+        "Remove the cinnamon stick (or don't, we're not your police) and sip slowly while the city outside pretends to be asleep."
+      ],
+      "midnight_note": "Mugicha is Japan's version of 'I don't need caffeine, I need warmth in a cup.' Honor that. You are not a productivity machine at this hour.",
+      "chapter_id": "WARM_NIGHT_DRINKS",
+      "chapter_label": "☕ Steaming 04:00 AM Mugs",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "black-sesame-latte",
+      "title": "Black Sesame Latte (Midnight Ink)",
+      "title_jp": "黒ごまラテ",
+      "emoji": "⚫",
+      "prep_mins": 7,
+      "vibe": "Ink & Moonlight",
+      "author": "Hotaru",
+      "ingredients": [
+        "2 tbsp black sesame paste",
+        "200ml oat or whole milk",
+        "1 tsp honey or maple syrup",
+        "pinch of salt",
+        "1 tsp coconut oil (optional, for silk)"
+      ],
+      "steps": [
+        "Mix the black sesame paste with 2 tbsp of cold milk until it's a smooth, dark paste. No lumps. This is your foundation.",
+        "Heat the remaining milk until steamed (not boiled — we're not making aggressive milk). Pour over the paste while whisking.",
+        "Sweeten, add salt, and if you're feeling dramatic, drizzle the coconut oil on top. It looks like liquid obsidian. Sip like you mean it."
+      ],
+      "midnight_note": "Black sesame paste is at any Japanese grocery. If yours is too stiff, a little warm water loosens it up. It's basically nutella's philosophical opposite — denser, older, wiser.",
+      "chapter_id": "WARM_NIGHT_DRINKS",
+      "chapter_label": "☕ Steaming 04:00 AM Mugs",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "miso-honey-latte",
+      "title": "Miso Honey Latte (Savory-Sweet Alchemy)",
+      "title_jp": "みそはちみつラテ",
+      "emoji": "🍯",
+      "prep_mins": 5,
+      "vibe": "Grandmother's Kitchen",
+      "author": "Master Ken",
+      "ingredients": [
+        "1 tsp white miso paste",
+        "200ml whole milk",
+        "1 tsp honey",
+        "pinch of white pepper",
+        "1/4 tsp soy sauce (yes, really)"
+      ],
+      "steps": [
+        "Whisk the miso into 2 tbsp of cold milk until completely smooth. Trust the process. It smells funky — that's the point.",
+        "Warm the remaining milk gently (no boil, miso hates violence). Pour over the miso slurry and whisk.",
+        "Add honey, white pepper, and that tiny splash of soy. Stir once. It tastes like umami hugging you through a window."
+      ],
+      "midnight_note": "The soy sounds wrong until it isn't. It's the same reason a pinch of salt makes chocolate better. Miso plus soy is just umami's handshake. Don't overthink it. Drink it.",
+      "chapter_id": "WARM_NIGHT_DRINKS",
+      "chapter_label": "☕ Steaming 04:00 AM Mugs",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "yuzu-black-star-anise",
+      "title": "Yuzu Black Tea, Star Anise Whisper",
+      "title_jp": "柚子紅茶とスターアニス",
+      "emoji": "🌟",
+      "prep_mins": 6,
+      "vibe": "Late-Night Station",
+      "author": "Luna",
+      "ingredients": [
+        "1 strong black tea bag (or 2 tsp loose leaf)",
+        "250ml boiling water",
+        "2 star anise pods",
+        "1/2 yuzu (zest + juice)",
+        "1 tsp honey"
+      ],
+      "steps": [
+        "Drop the tea bag and star anise into your mug. Pour boiling water. Set a timer for 4 minutes. The star anise will do its slow, spiced magic.",
+        "Zest half a yuzu directly over the surface, squeeze the juice in, and stir. The aroma will make the neighbor check their window.",
+        "Honey to taste. The star anise gives a gentle clove-like hum underneath the yuzu brightness. It's a jazz chord in liquid form."
+      ],
+      "midnight_note": "Star anise is strong. Two pods for one mug is the sweet spot. Three and you're making the neighbor's dog confused. We've all been there.",
+      "chapter_id": "WARM_NIGHT_DRINKS",
+      "chapter_label": "☕ Steaming 04:00 AM Mugs",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "barley-fig-honey",
+      "title": "Roasted Barley, Fig & Honey",
+      "title_jp": "むぎ茶と無花果の蜂蜜",
+      "emoji": "🫖",
+      "prep_mins": 5,
+      "vibe": "Quiet Rooftop",
+      "author": "Usagi",
+      "ingredients": [
+        "2 tbsp roasted barley (mugicha)",
+        "250ml hot water",
+        "2 tbsp fig honey (or 1 tbsp regular honey)",
+        "1/2 dried fig, torn (if not using fig honey)",
+        "pinch of orange zest"
+      ],
+      "steps": [
+        "Steep the roasted barley in hot water for 4 minutes. It'll smell like warm bread and distant fields.",
+        "Stir in the fig honey, or mash the dried fig right in there — it dissolves into a sweet, jammy cloud.",
+        "Finish with a grated ribbon of orange zest. It's not fancy. It's just 4 AM being generous with you."
+      ],
+      "midnight_note": "Fig honey is in most Japanese convenience stores. If you can't find it, a dried fig plus regular honey gets you ninety percent there. The other ten percent is imagination, which runs hot at this hour.",
+      "chapter_id": "WARM_NIGHT_DRINKS",
+      "chapter_label": "☕ Steaming 04:00 AM Mugs",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "honey-butter-shokupan",
+      "title": "Cloud-Thick Honey Butter Shokupan",
+      "title_jp": "はちみつバター極厚トースト",
+      "emoji": "🍞",
+      "prep_mins": 6,
+      "vibe": "Rainy Window Comfort",
+      "author": "Luna",
+      "ingredients": [
+        "1 thick slice shokupan",
+        "1 tbsp salted butter, softened",
+        "1 tsp honey",
+        "pinch of flaky salt",
+        "optional: black pepper whisper"
+      ],
+      "steps": [
+        "Toast shokupan at 220°C/425°F for 3-4 minutes until the edges are golden and the middle still sighs softly.",
+        "Swipe butter corner-to-corner like you mean it; the heat should melt it into every bread canyon.",
+        "Drizzle honey in a lazy zigzag, finish with flaky salt, and eat before your resolve weakens."
+      ],
+      "midnight_note": "At 4 AM, honey is not dessert; it is morale with viscosity.",
+      "chapter_id": "TOAST_AND_RICE",
+      "chapter_label": "🍞 Thick Shokupan & Rice Bowls",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "yuzu-mentaiko-tkg",
+      "title": "Mentaiko Yuzu Tamago Kake Gohan Deluxe",
+      "title_jp": "明太子ゆず TKG 贅沢版",
+      "emoji": "🍚",
+      "prep_mins": 5,
+      "vibe": "3 AM Genius",
+      "author": "Usagi",
+      "ingredients": [
+        "1 bowl hot cooked rice",
+        "1 fresh egg",
+        "1 tbsp mentaiko or tarako",
+        "1 tsp soy sauce",
+        "1 tsp yuzu juice or zest",
+        "shredded nori"
+      ],
+      "steps": [
+        "Spoon hot rice into a warm bowl; cold rice is for people with daytime problems.",
+        "Make a confident well, crack in the egg, add mentaiko, soy, and yuzu around the rim.",
+        "Stir fast for 15 seconds until glossy and silky; shower with nori and eat while steam still romances you."
+      ],
+      "midnight_note": "Raw egg rules are serious: use the freshest egg you trust, and let the midnight refrigerator be honest with you.",
+      "chapter_id": "TOAST_AND_RICE",
+      "chapter_label": "🍞 Thick Shokupan & Rice Bowls",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "crispy-garlic-soy-rice",
+      "title": "Crispy Garlic Soy Midnight Rice",
+      "title_jp": "にんにく醤油パリパリご飯",
+      "emoji": "🧄",
+      "prep_mins": 8,
+      "vibe": "Last Train Energy",
+      "author": "Kuroha",
+      "ingredients": [
+        "1 bowl cooked rice",
+        "2 cloves garlic, thinly sliced",
+        "1 tbsp butter or neutral oil",
+        "1 tbsp soy sauce",
+        "1 tsp sesame oil",
+        "sliced scallions"
+      ],
+      "steps": [
+        "Sizzle garlic in butter over medium heat until pale gold; the second it smells like a Tokyo alley regrets nothing, move fast.",
+        "Add rice and press it into the pan for 2-3 minutes to make crispy bits without burning the garlic.",
+        "Splash soy and sesame oil around the edges, toss, top with scallions, and pretend you planned this."
+      ],
+      "midnight_note": "The crispy bottom crust is called okoge, which is Japanese for the best part and also a personal victory lap.",
+      "chapter_id": "TOAST_AND_RICE",
+      "chapter_label": "🍞 Thick Shokupan & Rice Bowls",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "butter-shoyu-corn-toast",
+      "title": "Butter-Shoyu Corn Toast With Soy Caramel Edges",
+      "title_jp": "コーン醤油バタートースト",
+      "emoji": "🌽",
+      "prep_mins": 9,
+      "vibe": "Kissaten Neon Glow",
+      "author": "Suzu",
+      "ingredients": [
+        "1 thick slice shokupan",
+        "3 tbsp canned corn, drained",
+        "1 tbsp butter",
+        "1 tsp soy sauce",
+        "1 tsp mayo",
+        "black pepper"
+      ],
+      "steps": [
+        "Mix corn, half the butter, soy, mayo, and pepper in a small bowl; taste like a cautious electrician.",
+        "Spread over shokupan, dot with remaining butter, and toast at 220°C/425°F for 4-5 minutes.",
+        "Broil 30-60 seconds if you want blistered, kissaten-style freckles; watch like a hawk with insomnia."
+      ],
+      "midnight_note": "Mayo makes the corn plush, soy makes it brave, and 4 AM makes both legally necessary.",
+      "chapter_id": "TOAST_AND_RICE",
+      "chapter_label": "🍞 Thick Shokupan & Rice Bowls",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "miso-butter-shokupan",
+      "title": "Miso Butter Shokupan With Togarashi Sparkle",
+      "title_jp": "味噌バター七味トースト",
+      "emoji": "🌶️",
+      "prep_mins": 7,
+      "vibe": "Cozy Counter Seat",
+      "author": "Master Ken",
+      "ingredients": [
+        "1 thick slice shokupan",
+        "1 tbsp butter, softened",
+        "1 tsp miso",
+        "pinch togarashi or chili flakes",
+        "sesame seeds"
+      ],
+      "steps": [
+        "Mash butter and miso until smooth; no one wants a miso boulder hiding in toast.",
+        "Spread edge-to-edge and toast at 220°C/425°F for 3-4 minutes until bubbling and fragrant.",
+        "Finish with sesame and togarashi; serve with tea if you are pretending to be an adult."
+      ],
+      "midnight_note": "White miso whispers, red miso karaoke; choose your volume before the neighbors wake.",
+      "chapter_id": "TOAST_AND_RICE",
+      "chapter_label": "🍞 Thick Shokupan & Rice Bowls",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "salmon-furikake-butter-rice",
+      "title": "Salmon Furikake Butter Rice Bowl",
+      "title_jp": "鮭ふりかけバター丼",
+      "emoji": "🐟",
+      "prep_mins": 4,
+      "vibe": "Pantry Wizardry",
+      "author": "Hotaru",
+      "ingredients": [
+        "1 bowl warm cooked rice",
+        "1 tsp butter",
+        "1 tbsp salmon furikake",
+        "1 tsp soy sauce",
+        "toasted nori strips"
+      ],
+      "steps": [
+        "Drop butter onto hot rice and let it collapse into a golden lake.",
+        "Rain furikake over the top, drizzle soy around the rim for aroma, and fold gently.",
+        "Add nori last so it stays crisp instead of turning into a sad green napkin."
+      ],
+      "midnight_note": "This is the bowl equivalent of finding a twenty in last winter's coat, except edible and repeatable.",
+      "chapter_id": "TOAST_AND_RICE",
+      "chapter_label": "🍞 Thick Shokupan & Rice Bowls",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "fluffy-egg-don-tonkatsu",
+      "title": "Five-Minute Cloud Egg Don With Tonkatsu Drizzle",
+      "title_jp": "ふわふわ卵どんぶり ソース仕立て",
+      "emoji": "🍳",
+      "prep_mins": 8,
+      "vibe": "Midnight Diner Hero",
+      "author": "Usagi",
+      "ingredients": [
+        "1 bowl warm rice",
+        "2 eggs",
+        "1 tbsp milk or water",
+        "pinch of salt",
+        "tonkatsu sauce",
+        "chopped scallions"
+      ],
+      "steps": [
+        "Whisk eggs with milk/water and salt until no streaks remain; laziness here tastes like omelette geology.",
+        "Cook in a nonstick pan over medium-low, stirring gently until soft curds form, about 2-3 minutes.",
+        "Slide over rice, zigzag tonkatsu sauce, shower scallions, and eat directly from the pan if dignity has left."
+      ],
+      "midnight_note": "Pull the eggs off heat while still glossy; carryover makes them puff rather than sulk.",
+      "chapter_id": "TOAST_AND_RICE",
+      "chapter_label": "🍞 Thick Shokupan & Rice Bowls",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "matcha-sugar-shokupan",
+      "title": "Matcha Sugar Shokupan Kissed Toast",
+      "title_jp": "抹茶シュガートースト",
+      "emoji": "🍵",
+      "prep_mins": 6,
+      "vibe": "Quiet Moonbeam",
+      "author": "Luna",
+      "ingredients": [
+        "1 thick slice shokupan",
+        "1 tbsp butter, softened",
+        "1 tsp sugar",
+        "1/2 tsp matcha",
+        "pinch of salt"
+      ],
+      "steps": [
+        "Cream butter, sugar, matcha, and salt into a green spread that looks like it owns a bookshop.",
+        "Toast shokupan at 220°C/425°F for 3-4 minutes until crisp at the edges and pillowy inside.",
+        "Spread while warm, cut diagonally for drama, and inhale before the moon files a complaint."
+      ],
+      "midnight_note": "Matcha at 4 AM is caffeine in a velvet glove; sip tea slowly if sleep is still on the schedule.",
+      "chapter_id": "TOAST_AND_RICE",
+      "chapter_label": "🍞 Thick Shokupan & Rice Bowls",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "onigiri-ramen-dunk",
+      "title": "3 AM Ramen-Dip Onigiri",
+      "title_jp": "深夜ラーメンおにぎり漬け",
+      "emoji": "🍙",
+      "prep_mins": 6,
+      "vibe": "3 AM Genius",
+      "author": "Luna",
+      "ingredients": [
+        "1 salmon or tuna mayo onigiri",
+        "1 cup of instant salty noodle or soup sachet",
+        "300 ml hot water",
+        "1 sliced scallion",
+        "toasted sesame seeds"
+      ],
+      "steps": [
+        "Make the cup soup or noodles with hot water, but add 30 ml less water so it hits like a bold broth instead of a polite puddle.",
+        "Unwrap the onigiri, keep it rice-side proud, and split it in half so every bite can take a bath.",
+        "Dunk each half for 3 to 5 seconds, then park it in the broth and let it drink its feelings out.",
+        "Shower with scallion and sesame; eat while the convenience store hum sounds like a tiny choir."
+      ],
+      "midnight_note": "If the onigiri gets too soft, congratulations: you invented midnight porridge with commitment issues.",
+      "chapter_id": "KONBINI_HACKS",
+      "chapter_label": "🏪 04:00 AM Konbini Alchemy",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "fried-chicken-miso-gratin",
+      "title": "Konbini Fried Chicken Miso Lava",
+      "title_jp": "唐揚げ味噌チーズ焼き",
+      "emoji": "🍗",
+      "prep_mins": 8,
+      "vibe": "Rainy Window Comfort",
+      "author": "Usagi",
+      "ingredients": [
+        "1 tray fried chicken from the hot case",
+        "1 instant miso soup packet or cup",
+        "1 slice melting cheese",
+        "1 onigiri, any neutral flavor",
+        "a pinch of chili oil"
+      ],
+      "steps": [
+        "Prepare the miso soup a little thick by using less water; thick miso is the glue of midnight happiness.",
+        "Crumble the onigiri into a microwave-safe bowl, top with chopped fried chicken, and spoon over the strong miso.",
+        "Lay the cheese slice on top and microwave 40 to 60 seconds until it turns molten and dramatic.",
+        "Dot with chili oil, stir once like you are blessing it, and eat in slow, reverent bites."
+      ],
+      "midnight_note": "Best eaten facing a rainy window; if no rain exists, stare at a vending machine and pretend it is melancholic.",
+      "chapter_id": "KONBINI_HACKS",
+      "chapter_label": "🏪 04:00 AM Konbini Alchemy",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "egg-chili-miso-noodle-cup",
+      "title": "Soft Egg Chili Oil Miso Cup Upgrade",
+      "title_jp": "温玉チリ味噌カップ麺",
+      "emoji": "🥚",
+      "prep_mins": 7,
+      "vibe": "Instant Soup Glow-Up",
+      "author": "Suzu",
+      "ingredients": [
+        "1 cup of instant miso soup or miso ramen",
+        "1 soft-boiled egg from the chilled section",
+        "1 tsp chili oil",
+        "1 tsp butter or cheese cube",
+        "1 sheet nori, torn"
+      ],
+      "steps": [
+        "Fill the cup with hot water as directed, but swirl in a small knob of butter or cheese before it fully dissolves.",
+        "Halve the soft-boiled egg and place it cut-side up like a tiny orange moon.",
+        "Drizzle chili oil over the egg yolk and tear nori across the surface so it perfumes the steam.",
+        "Wait two minutes, stir once, and let the yolk loosen into a glossy gold broth."
+      ],
+      "midnight_note": "Eat with chopsticks if you have them; with a plastic spoon if life has already disappointed you.",
+      "chapter_id": "KONBINI_HACKS",
+      "chapter_label": "🏪 04:00 AM Konbini Alchemy",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "tuna-onigiri-chazuke-cup",
+      "title": "Midnight Tuna Onigiri Chazuke",
+      "title_jp": "深夜ツナおにぎり茶漬け",
+      "emoji": "🍵",
+      "prep_mins": 5,
+      "vibe": "Quiet Apartment Tea",
+      "author": "Kuroha",
+      "ingredients": [
+        "1 tuna mayo onigiri",
+        "1 instant miso soup cup",
+        "250 ml hot water",
+        "black pepper",
+        "1 tsp sesame oil or chili oil"
+      ],
+      "steps": [
+        "Make the miso soup strong with slightly less water; weak broth is just warm sadness.",
+        "Break the tuna onigiri into chunky pieces in a bowl, keeping some rice clumps for texture.",
+        "Pour hot miso over the rice until it just covers everything like a cozy miso blanket.",
+        "Finish with black pepper and a tiny swirl of sesame or chili oil; stir gently and eat while nodding at your own cleverness."
+      ],
+      "midnight_note": "This tastes like someone competent lives inside your fridge, even if that someone is future you.",
+      "chapter_id": "KONBINI_HACKS",
+      "chapter_label": "🏪 04:00 AM Konbini Alchemy",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "corn-cheese-egg-soup",
+      "title": "Konbini Corn Cheese Egg Cloud",
+      "title_jp": "コーンチーズ卵スープ",
+      "emoji": "🌽",
+      "prep_mins": 6,
+      "vibe": "Fluorescent Comfort",
+      "author": "Hotaru",
+      "ingredients": [
+        "1 cup instant corn soup",
+        "1 soft-boiled egg",
+        "1 slice processed cheese",
+        "black pepper",
+        "a few drops chili oil"
+      ],
+      "steps": [
+        "Prepare the corn soup with hot water, leaving it a touch thicker than normal so it clings to things.",
+        "Tear the cheese slice into strips and let it melt into the hot cup for 30 seconds.",
+        "Halve the soft-boiled egg, nestle it in, and crack black pepper over the top like you mean it.",
+        "Add chili oil drop by drop; too much and the cloud rains fire, too little and it stays suspiciously polite."
+      ],
+      "midnight_note": "Stir the yolk slowly at 4 AM; it is basically meditation with sodium.",
+      "chapter_id": "KONBINI_HACKS",
+      "chapter_label": "🏪 04:00 AM Konbini Alchemy",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "miso-soft-egg-rice-bowl",
+      "title": "The 04:00 AM Miso Egg Rice Bowl",
+      "title_jp": "午前四時味噌卵丼",
+      "emoji": "🍲",
+      "prep_mins": 7,
+      "vibe": "Fridge Light Feast",
+      "author": "Master Ken",
+      "ingredients": [
+        "1 plain or salmon onigiri",
+        "1 instant miso soup packet",
+        "1 soft-boiled egg",
+        "1 tsp chili oil",
+        "1 tsp sesame seeds"
+      ],
+      "steps": [
+        "Brew the instant miso soup with only 180 ml water so it becomes a savory sauce, not a sip-sized apology.",
+        "Crumble the onigiri into a bowl and pour the thick miso over it.",
+        "Slice the soft-boiled egg in half and lay it on top like the jewelry this bowl deserves.",
+        "Finish with chili oil and sesame; eat warm and do not text anyone you would not feed."
+      ],
+      "midnight_note": "If you are eating this standing up, that is not sadness; that is efficiency with broth.",
+      "chapter_id": "KONBINI_HACKS",
+      "chapter_label": "🏪 04:00 AM Konbini Alchemy",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "cheese-onigiri-soup-melt",
+      "title": "Cheese-Onigiri Soup Melt",
+      "title_jp": "チーズおにぎりスープ焼き",
+      "emoji": "🧀",
+      "prep_mins": 9,
+      "vibe": "Microwave Alchemy",
+      "author": "Luna",
+      "ingredients": [
+        "1 cheese onigiri or plain onigiri",
+        "1 slice melting cheese",
+        "1 cup instant miso or onion soup",
+        "1 tsp chili oil",
+        "pinch of black pepper"
+      ],
+      "steps": [
+        "Make the soup normally, reserving 2 tablespoons of the hot liquid in a small microwave-safe dish.",
+        "Halve the onigiri, top with cheese, and microwave 30 to 45 seconds until the cheese slumps heroically.",
+        "Spoon the reserved hot soup over the melted edges so the rice drinks without getting waterlogged.",
+        "Hit with chili oil and black pepper; serve immediately before the cheese remembers it has self-respect."
+      ],
+      "midnight_note": "Eat with a fork if you want elegance, or straight from the dish if you want truth.",
+      "chapter_id": "KONBINI_HACKS",
+      "chapter_label": "🏪 04:00 AM Konbini Alchemy",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "spicy-chicken-miso-udon-hack",
+      "title": "Spicy Chicken Miso Udon Rescue",
+      "title_jp": "旨辛唐揚げ味噌うどん",
+      "emoji": "🍜",
+      "prep_mins": 10,
+      "vibe": "Midnight Noodle Rescue",
+      "author": "Usagi",
+      "ingredients": [
+        "1 cup instant udon or miso ramen",
+        "3 to 4 pieces konbini fried chicken",
+        "1 soft-boiled egg",
+        "1 tsp chili oil",
+        "1 handful shredded cabbage or scallions"
+      ],
+      "steps": [
+        "Cook the instant noodles or soup base with hot water according to the cup, but keep the broth strong.",
+        "Slice the fried chicken into bite-size strips so it can mingle instead of hogging the bowl.",
+        "Add chicken, shredded cabbage or scallions, and half the soft-boiled egg; warm 20 seconds if needed.",
+        "Drizzle chili oil, stir once, and eat while the steam fogs your glasses and your priorities."
+      ],
+      "midnight_note": "This is the bowl you make when the night is long but the konbini lights are kind.",
+      "chapter_id": "KONBINI_HACKS",
+      "chapter_label": "🏪 04:00 AM Konbini Alchemy",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "usagi-pond-chaos-egg-rice",
+      "title": "Pond Chaos Egg Rice Bowl",
+      "title_jp": "池の暴れ卵御飯",
+      "emoji": "🍚",
+      "prep_mins": 4,
+      "vibe": "4 PM Energy at 4 AM",
+      "author": "Usagi",
+      "ingredients": [
+        "2 eggs, room temp",
+        "1 cup freshly cooked shari rice",
+        "1.5 tbsp soy sauce",
+        "1 tsp mirin",
+        "scallions, thinly sliced",
+        "toasted sesame seeds"
+      ],
+      "steps": [
+        "Spoon hot rice into a shallow bowl. Crack both eggs directly on top. Do not apologize for the mess in your kitchen. It is sacred.",
+        "Drizzle soy and mirin over the yolks while they still tremble. Stir with a spoon until the whites are ribboned but not fully set—you want the yolk to still pulse like a tiny pond heart.",
+        "Flood with scallion and sesame. Sit down. The rice will soak up every drop and become a golden, slightly broken masterpiece.",
+        "Eat with a spoon. Forks are for people who don't trust the moment."
+      ],
+      "midnight_note": "Usagi says: if the yolk breaks too early, the bowl is cursed. If it holds, you are the chosen one. No one believes her. She is always right.",
+      "chapter_id": "SPIRIT_SPECIALS",
+      "chapter_label": "🐱 Pond-Spirit Forbidden Menu",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "kuroha-captains-mackerel-sear",
+      "title": "Captain Kuroha's Mackerel in the Storm",
+      "title_jp": "黒波船長の嵐の焼き鯖",
+      "emoji": "🐟",
+      "prep_mins": 12,
+      "vibe": "Stormy Window Confidence",
+      "author": "Kuroha",
+      "ingredients": [
+        "1 skin-on mackerel fillet (about 150g)",
+        "1 tsp soy sauce",
+        "1 tsp sake",
+        "1 cm grated fresh ginger",
+        "1 yuzu or lemon wedge",
+        "toasted sesame seeds"
+      ],
+      "steps": [
+        "Pat the mackerel bone-dry with paper towel. Sprinkle the skin with a whisper of salt. Press the ginger onto the flesh side like you're sealing a promise to the ocean.",
+        "Cold-start skin-side down in a dry pan. Do not touch it for 4 minutes. The skin is forging armor. You are a captain, not a fidget.",
+        "Flip. Pour in soy + sake and let it sizzle into a lacquer. Baste the flesh for 90 seconds. Squeeze yuzu over the top just before it leaves the pan.",
+        "Scatter sesame. Serve on a plate that looks like it survived a voyage. It probably did."
+      ],
+      "midnight_note": "Kuroha serves this with a nod, not a word. The yuzu smell alone can make you miss a boat you never caught. Squeeze the second half of the yuzu over plain rice if you want the full ceremony.",
+      "chapter_id": "SPIRIT_SPECIALS",
+      "chapter_label": "🐱 Pond-Spirit Forbidden Menu",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "suzu-moonbell-clear-broth",
+      "title": "Suzu's Moonbell Miso Broth",
+      "title_jp": "鈴の月鐘味噌汁",
+      "emoji": "🍵",
+      "prep_mins": 7,
+      "vibe": "Rainy Window Comfort",
+      "author": "Suzu",
+      "ingredients": [
+        "500 ml water or light dashi",
+        "1.5 tbsp white miso",
+        "1 pack silken tofu, cubed",
+        "2 scallions, diagonal slice",
+        "1 small square kombu",
+        "a pinch of chili flakes (optional, for the brave)"
+      ],
+      "steps": [
+        "Set the kombu in a small pot of cold water. Heat gently until it starts to bubble at the edges but not boil. Remove kombu. It has done its quiet work.",
+        "Whisk the miso in a small cup with a ladle of the hot liquid, then pour back into the pot. Off the heat. Miso is shy—never let it scream.",
+        "Gently nestle the tofu cubes in. They should float like small islands. Scatter scallion on top.",
+        "Lift the lid slowly so the steam hits your face and you forget to be awake. That is the point."
+      ],
+      "midnight_note": "Suzu insists the chili flakes are for 'the ones who arrived late to the pond.' You are always late. Add them. You'll thank the broth.",
+      "chapter_id": "SPIRIT_SPECIALS",
+      "chapter_label": "🐱 Pond-Spirit Forbidden Menu",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "hotaru-firefly-melt-onigiri",
+      "title": "Hotaru's Firefly Melt Onigiri",
+      "title_jp": "蛍の溶岩おにぎり",
+      "emoji": "🍙",
+      "prep_mins": 6,
+      "vibe": "3 AM Genius",
+      "author": "Hotaru",
+      "ingredients": [
+        "1.5 cups cooked short-grain rice, slightly warm",
+        "2 slices processed cheese (square type)",
+        "1 tbsp soy sauce mixed with 1 tsp water",
+        "2 sheets nori, cut into quarters",
+        "toasted sesame seeds",
+        "a tiny pinch of shichimi"
+      ],
+      "steps": [
+        "Damp your hands. Press a ball of rice and trap a cheese slice in the center. Wrap it tight in a nori quarter like you're sealing a tiny glowing secret.",
+        "Place on a microwave-safe plate. Drizzle the soy water around (not on). Microwave 45 seconds. The cheese will begin to weep gold from inside the nori. That is the firefly waking up.",
+        "Top with sesame and shichimi. The contrast of salty rice, sharp cheese, and a tiny kick of spice is the whole point. No explanation needed.",
+        "Eat standing up. You are not an emperor. You are a firefly in a field of rice."
+      ],
+      "midnight_note": "Hotaru made this recipe while staring at an actual firefly through a window. She did not tell anyone for three weeks. The cheese has to be the cheap kind. Premium cheese is for people who have time.",
+      "chapter_id": "SPIRIT_SPECIALS",
+      "chapter_label": "🐱 Pond-Spirit Forbidden Menu",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "luna-midnight-soba-slip",
+      "title": "Luna's Midnight Soba Slip",
+      "title_jp": "ルナの深夜ずるそば",
+      "emoji": "🍜",
+      "prep_mins": 10,
+      "vibe": "Moonlight Noodle Slide",
+      "author": "Luna",
+      "ingredients": [
+        "2 portions dried soba",
+        "2 eggs",
+        "3 tbsp soy sauce",
+        "2 tbsp mirin",
+        "1 tbsp dashi powder dissolved in 3 tbsp water",
+        "scallions and a little grated daikon"
+      ],
+      "steps": [
+        "Boil the soba per package. Shock in ice water. Drain well. The cold noodles are the body of the dish—everything else is the soul draped over them.",
+        "In a small bowl, whisk soy + mirin + dashi water into a dark, glossy tare. It should look like a puddle at midnight. Stir in the beaten eggs.",
+        "Pour the tare over the cold soba in a bowl. The eggs will set into silk ribbons and flecks. Top with scallion and daikon.",
+        "Stir gently. The first bite should be cold, then warm from the tare, then a little sweet. Three temperatures. One bowl. That is the whole trick."
+      ],
+      "midnight_note": "Luna says the daikon is optional but the scallion is a non-negotiable contract. She once got into an argument at a 4 AM soba stand about this. She won. The owner is still sad.",
+      "chapter_id": "SPIRIT_SPECIALS",
+      "chapter_label": "🐱 Pond-Spirit Forbidden Menu",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "masters-ken-forbidden-4am-ramen",
+      "title": "Master Ken's Forbidden 4AM Ramen",
+      "title_jp": "健師匠の禁断四時ラーメン",
+      "emoji": "🍥",
+      "prep_mins": 15,
+      "vibe": "Forbidden but Worth It",
+      "author": "Master Ken",
+      "ingredients": [
+        "2 portions dried ramen (straight or curly)",
+        "500 ml chicken or pork stock",
+        "2 tbsp soy sauce",
+        "1 tbsp white miso",
+        "1 soft-boiled egg (6 min, peeled)",
+        "nori, chopped scallion, and a drizzle of sesame oil"
+      ],
+      "steps": [
+        "While the stock simmers, boil your egg for exactly 6 minutes. Ice bath. Peel under running water so the white stays intact. The yolk should be jam, not liquid chaos—you are not Usagi.",
+        "Whisk the miso in a cup with a ladle of hot stock, then pour into the pot with the soy. Let it bubble for 60 seconds. The broth should smell like a comfort you can't name.",
+        "Cook the noodles separately for 2 minutes less than the package says. They need to be alive, not dead. Slap them into the bowl first, then ladle the broth over.",
+        "Quarter the egg, scatter nori and scallion, finish with sesame oil. The bowl should steam like a small sacred event. You earned this. Sit down."
+      ],
+      "midnight_note": "Master Ken refuses to write the recipe for the stock. He says 'you cannot rush a bone.' At 4 AM you cannot. So use store-bought and do not tell him. He knows. He forgives you.",
+      "chapter_id": "SPIRIT_SPECIALS",
+      "chapter_label": "🐱 Pond-Spirit Forbidden Menu",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "usagi-pond-panic-tamagoyaki",
+      "title": "Usagi's Pond Panic Tamagoyaki",
+      "title_jp": "卯子の池パニック玉子焼き",
+      "emoji": "🥚",
+      "prep_mins": 8,
+      "vibe": "Chaotic Sweet Panic",
+      "author": "Usagi",
+      "ingredients": [
+        "3 eggs",
+        "1 tbsp sugar",
+        "1 tsp soy sauce",
+        "1 tsp dashi stock (or water)",
+        "a pinch of salt",
+        "neutral vegetable oil"
+      ],
+      "steps": [
+        "Whisk everything together until it is the color of a pond at golden hour. It should taste slightly sweet and slightly weird. That is correct.",
+        "Heat a rectangular pan (or any small pan) over medium-low. Butter or oil the surface. Pour in a thin third of the batter. Let it set for 15 seconds, then roll from one side toward the other. You will not get it perfect. That is the point.",
+        "Wipe the pan, add more oil, pour another third, and gently fold the previous roll into it. Repeat until all three layers are a single golden log. The edges will be ragged. The center will be pillowy.",
+        "Slice into 6 pieces. Eat them slightly warm. They taste like a small, sweet, slightly confused sun."
+      ],
+      "midnight_note": "Usagi once made this during a thunderstorm and the lightning made her roll it too fast. It ended up shaped like a confused croissant. She served it anyway. It was the best one she ever made. Chaos is a technique.",
+      "chapter_id": "SPIRIT_SPECIALS",
+      "chapter_label": "🐱 Pond-Spirit Forbidden Menu",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "kuroha-phantom-kamaboko-bowl",
+      "title": "Kuroha's Phantom Kamaboko Bowl",
+      "title_jp": "黒波の幽霊蒲鉾丼",
+      "emoji": "🍥",
+      "prep_mins": 5,
+      "vibe": "Ghostly Sweet Comfort",
+      "author": "Kuroha",
+      "ingredients": [
+        "1 cup cooked rice, kept warm",
+        "3 slices kamaboko (pink-and-white)",
+        "2 tbsp soy sauce",
+        "1 tbsp mirin",
+        "1 tsp sugar",
+        "toasted white sesame and chopped scallion"
+      ],
+      "steps": [
+        "Heat the kamaboko slices skin-side down in a dry pan for 90 seconds until they blister and smell like a tiny kitchen ghost. Flip for 30 seconds. They should be warm and slightly puffed, like they just surfaced from deep water.",
+        "In the same pan, whisk together soy, mirin, and sugar. Let it reduce for 20 seconds until it turns glossy and sticky. Brush it over the top of each kamaboko slice like you are anointing them.",
+        "Pile the glazed slices over the rice in a fan shape. The pink stripes should face up. Scatter sesame and scallion. The bowl should look like a small shrine offering.",
+        "Eat with chopsticks, not a spoon. The rice-to-kamaboko ratio is the whole argument. Kuroha says 1:1. She is captain. Accept her law."
+      ],
+      "midnight_note": "Kuroha says this dish is for 'the nights when the pond is empty and you still need to eat something that tastes like it was made by a small, proud, slightly haunted god.' It is. You will believe her.",
+      "chapter_id": "SPIRIT_SPECIALS",
+      "chapter_label": "🐱 Pond-Spirit Forbidden Menu",
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "miso-butter-midnight-ramen",
+      "title": "Midnight Miso Butter Ramen",
+      "title_jp": "真夜中の味噌バターラーメン",
+      "emoji": "🍜",
+      "prep_mins": 5,
+      "vibe": "Rainy Window Comfort",
+      "author": "Luna",
+      "ingredients": [
+        "1 instant ramen brick",
+        "1 tbsp miso",
+        "1 tbsp butter",
+        "1 soft-boiled egg",
+        "2 cups hot water",
+        "scallions or sesame"
+      ],
+      "steps": [
+        "Boil water, drop in noodles, and resist mourning your day until the timer beeps.",
+        "Stir in miso off the heat so it stays silky instead of throwing a salty tantrum.",
+        "Add butter and swirl until the broth looks like it hired a union of silk ribbons.",
+        "Top with egg, scallions, and enough self-respect to eat before it cools."
+      ],
+      "midnight_note": "At 4 AM, butter is not indulgence; butter is emotional infrastructure.",
+      "chapter_id": "NOODLE_SORCERY",
+      "chapter_label": "🍜 Midnight Noodle Sorcery",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "soy-butter-egg-udon",
+      "title": "3 AM Genius Soy-Butter Egg Udon",
+      "title_jp": "三時の天才醤油バターうどん",
+      "emoji": "🍲",
+      "prep_mins": 6,
+      "vibe": "3 AM Genius",
+      "author": "Usagi",
+      "ingredients": [
+        "1 pack frozen udon",
+        "1 tbsp soy sauce",
+        "1 tbsp butter",
+        "1 egg",
+        "pinch of black pepper",
+        "splash of toasted sesame oil"
+      ],
+      "steps": [
+        "Microwave or boil the udon until it slouches back into noodle form.",
+        "Toss hot noodles with soy sauce and butter until glossy enough to reflect your questionable life choices.",
+        "Crack in the egg, stir for 20 seconds, and let residual heat make it creamy.",
+        "Finish with sesame oil and pepper like a tiny midnight jazz drummer."
+      ],
+      "midnight_note": "If the egg sets too much, call it texture and keep walking.",
+      "chapter_id": "NOODLE_SORCERY",
+      "chapter_label": "🍜 Midnight Noodle Sorcery",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "shoyu-ginger-soba",
+      "title": "Quiet Train Station Shoyu Ginger Soba",
+      "title_jp": "駅前そばの生姜醤油漬け",
+      "emoji": "🥢",
+      "prep_mins": 7,
+      "vibe": "Last Train Home",
+      "author": "Kuroha",
+      "ingredients": [
+        "1 bundle soba",
+        "2 tbsp soy sauce",
+        "1 tsp grated ginger",
+        "1 tsp mirin",
+        "thinly sliced spring onion",
+        "nori strips"
+      ],
+      "steps": [
+        "Boil soba, rinse quickly under cool water, and pretend you are refreshing your soul.",
+        "Whisk soy, ginger, and mirin in the bowl until it smells like a clean conscience.",
+        "Toss noodles through the sauce with chopsticks and mild ceremony.",
+        "Shower with onion and nori; eat before the room gets judgmental."
+      ],
+      "midnight_note": "Cold soba at 4 AM is proof that elegance does not require sleep.",
+      "chapter_id": "NOODLE_SORCERY",
+      "chapter_label": "🍜 Midnight Noodle Sorcery",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "tonkotsu-ish-garlic-ramen",
+      "title": "Fake-Fancy Garlic Tonkotsu Ramen",
+      "title_jp": "背伸び豚骨風ガーリックラーメン",
+      "emoji": "🍜",
+      "prep_mins": 8,
+      "vibe": "Midnight Jazz Bar",
+      "author": "Master Ken",
+      "ingredients": [
+        "1 instant ramen pack",
+        "1/2 cup milk",
+        "1 1/2 cups water",
+        "1 grated garlic clove",
+        "1 tsp sesame oil",
+        "white pepper"
+      ],
+      "steps": [
+        "Simmer water, noodles, and half the seasoning packet like a respectable soup.",
+        "Lower heat, splash in milk, and stir gently; no boiling storms tonight.",
+        "Add garlic, sesame oil, and white pepper until it tastes suspiciously expensive.",
+        "Slurp loudly, because silence is for daylight people."
+      ],
+      "midnight_note": "Do not tell Master Ken it took 8 minutes; he values mystery.",
+      "chapter_id": "NOODLE_SORCERY",
+      "chapter_label": "🍜 Midnight Noodle Sorcery",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "spicy-kimchi-udon",
+      "title": "Spicy Kimchi Blanket Udon",
+      "title_jp": "キムチ毛布うどん",
+      "emoji": "🌶️",
+      "prep_mins": 5,
+      "vibe": "Blanket Fort Heat",
+      "author": "Hotaru",
+      "ingredients": [
+        "1 pack frozen udon",
+        "1/2 cup kimchi",
+        "1 tsp gochujang or chili paste",
+        "1 tbsp soy sauce",
+        "1 tbsp butter",
+        "sesame seeds"
+      ],
+      "steps": [
+        "Warm kimchi in the pan until it smells like a fireworks argument.",
+        "Add udon with a splash of water and toss until noodles stop clumping.",
+        "Stir in gochujang, soy, and butter; shine equals comfort.",
+        "Top with sesame and eat under a blanket if the kitchen judges you."
+      ],
+      "midnight_note": "Heat the kimchi first; raw kimchi at midnight bites back.",
+      "chapter_id": "NOODLE_SORCERY",
+      "chapter_label": "🍜 Midnight Noodle Sorcery",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "dashi-scallion-soba",
+      "title": "Moonlit Dashi Scallion Soba",
+      "title_jp": "月見だしねぎそば",
+      "emoji": "🌙",
+      "prep_mins": 6,
+      "vibe": "Convenience Store Poetry",
+      "author": "Suzu",
+      "ingredients": [
+        "1 bundle soba",
+        "2 cups instant dashi",
+        "1 tsp soy sauce",
+        "lots of sliced scallion",
+        "1 sheet nori"
+      ],
+      "steps": [
+        "Heat dashi until steam curls like a sleepy cat.",
+        "Cook soba separately, then park it in a bowl like a tiny noodle moon.",
+        "Pour hot dashi over, season with soy, and invite the scallions to snow.",
+        "Float nori on top and whisper something dramatic or just crunch it."
+      ],
+      "midnight_note": "If you add too much scallion, congratulations: you are medically balanced.",
+      "chapter_id": "NOODLE_SORCERY",
+      "chapter_label": "🍜 Midnight Noodle Sorcery",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "peanut-chili-sesame-ramen",
+      "title": "Peanut Chili Sesame Noodles at 4",
+      "title_jp": "四時のピーナッツ辛ゴマ麺",
+      "emoji": "🥜",
+      "prep_mins": 4,
+      "vibe": "Tiny Kitchen Alchemy",
+      "author": "Kuroha",
+      "ingredients": [
+        "1 instant ramen pack",
+        "2 tbsp peanut butter",
+        "1 tbsp soy sauce",
+        "1 tsp chili flakes",
+        "hot water",
+        "cucumber matchsticks"
+      ],
+      "steps": [
+        "Cook noodles, drain half the water, and keep a splash of starch for magic.",
+        "Stir in peanut butter, soy, and chili with the hot noodle water until creamy.",
+        "Toss fast so every strand gets dressed in dangerous beige velvet.",
+        "Add cucumber for crunch and plausible innocence."
+      ],
+      "midnight_note": "Peanut butter and ramen are a felony only in places without joy.",
+      "chapter_id": "NOODLE_SORCERY",
+      "chapter_label": "🍜 Midnight Noodle Sorcery",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "egg-drop-miso-udon",
+      "title": "Sleepy Egg-Drop Miso Udon",
+      "title_jp": "眠い卵とろみ味噌うどん",
+      "emoji": "🥚",
+      "prep_mins": 5,
+      "vibe": "Fluffy Cloud Reset",
+      "author": "Luna",
+      "ingredients": [
+        "1 pack frozen udon",
+        "2 cups water",
+        "1 tbsp miso",
+        "1 egg",
+        "splash of sesame oil",
+        "pinch of white pepper"
+      ],
+      "steps": [
+        "Bring water to a yawn-worthy simmer and add udon.",
+        "Whisk in miso until the broth turns calm and cloudy.",
+        "Stir the pot in a lazy spiral and drizzle in beaten egg for ribbons.",
+        "Kill the heat, add sesame oil and pepper, and carry to bed adjacent."
+      ],
+      "midnight_note": "Eat slowly; rushing a 4 AM egg-drop is how spoons get lost.",
+      "chapter_id": "NOODLE_SORCERY",
+      "chapter_label": "🍜 Midnight Noodle Sorcery",
+      "brewed_by": "inkling-2-small"
+    }
+  ]
+}

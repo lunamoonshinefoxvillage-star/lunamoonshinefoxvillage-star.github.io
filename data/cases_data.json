@@ -1,0 +1,416 @@
+{
+  "agency": "TSUKUYOMI 04:04 AM DETECTIVE AGENCY",
+  "generated_at": "2026-12-21 05:42:16",
+  "total_cases": 4,
+  "cases": [
+    {
+      "id": "CASE-01",
+      "title": "The Vanishing of Car #4 at Okayama",
+      "location": "04:04 AM · Okayama Platform 4",
+      "noir_intro": "Rain came down over Okayama like a rumor nobody would sign for, beading on the yellow tactile paving, slicking the departure board, turning the 04:00 split of the Sunrise Seto and Sunrise Izumo into a hushed ceremony of steam, salt, and bad timing. Between the four-minute window when passengers shuffle, sleeper doors sigh, and platform lights blink amber, Sleeper Car #4 was gently uncoupled, rolled backward onto the abandoned sea siding, and swallowed by the black mouth of the coast.\n\nOn Platform 4 stood five silhouettes under a buzzing canopy: a conductor with polished shoes, a cello maker smelling of resin, a baker dusted in moon-sugar, a ticket inspector with ink on his thumb, and a stray DJ humming low through broken headphones. Someone had used the night like a accomplice. Someone knew the siding switch, the coupling pin, the exact silence between announcements. And somewhere in the dark beyond the buffers, a brass cello case waited, locked, valuable, and far too innocent-looking for 4:04 in the morning.",
+      "clues": [
+        {
+          "id": "C1",
+          "name": "The Clean Coupling Pin",
+          "icon": "🔩",
+          "found_at": "Coupling gap between Car #3 and the vanished Car #4",
+          "detail": "The coupling was separated by a deliberate pin release, not a collision or track failure. The fresh grease on the pin shows it was withdrawn by a gloved hand moments before the Sunrise departure chime."
+        },
+        {
+          "id": "C2",
+          "name": "East Siding Lever Freshly Oiled",
+          "icon": "🚉",
+          "found_at": "Abandoned sea siding junction east of Platform 4",
+          "detail": "The manual sea-siding lever was recently oiled and thrown, though the official board still lists it as condemned. A smear of blue signal-lamp wax clings to the handle, the same wax used only on Conductor Mori's lantern."
+        },
+        {
+          "id": "C3",
+          "name": "Moon-Sugar Footprint",
+          "icon": "🍞",
+          "found_at": "Near the kiosk shutter by Platform 4 west stairs",
+          "detail": "A small round heel print carries sesame flour and sugar crystals from Usagi's bakery crates. It wanders only toward the kiosk and back, never toward the siding lever, matching her delivery route."
+        },
+        {
+          "id": "C4",
+          "name": "Salt-Crusted Conductor Cuff",
+          "icon": "🧂",
+          "found_at": "Caught on the siding lever's rusted hinge",
+          "detail": "A navy uniform cuff thread, stiff with seawater spray and black coal dust, is snagged on the condemned lever. Salt crystals are still damp, proving the wearer stood at the open sea junction within minutes of the split."
+        },
+        {
+          "id": "C5",
+          "name": "The Brass Cello Case",
+          "icon": "🎻",
+          "found_at": "Inside the recovered Car #4 berth",
+          "detail": "The locked brass case holds no cello, only a wrapped railway manifest and a chipped moonstone. The lock is intact, meaning the case was stolen as valuable cargo or used as a decoy, not forced open on the platform."
+        },
+        {
+          "id": "C6",
+          "name": "Ticket Punch Timestamp",
+          "icon": "🎫",
+          "found_at": "Ken's inspection ledger, page for the 04:00 split",
+          "detail": "Ken's punch log shows a continuous sequence of validations from 03:58 to 04:07 with no missing interval. The ink impressions overlap naturally, making a forged ten-minute absence extremely unlikely."
+        }
+      ],
+      "suspects": [
+        {
+          "id": "S1",
+          "name": "Conductor Mori",
+          "role": "Sunrise Line Conductor",
+          "emoji": "🚈",
+          "alibi": "I was locked in the signal cabin from 03:56 to 04:10, logging radio checks and watching the board. I never stepped onto Platform 4 or anywhere near the sea siding; my shoes stayed dry under the roof.",
+          "motive_answer": "Motive? I move trains, not treasure. If that case held a pedigree cello, I would have charged it freight and waved politely.",
+          "press_answer": "I never touched the siding lever, not even with a glove. The wax on it must be old station grime, the kind every uniform picks up honestly."
+        },
+        {
+          "id": "S2",
+          "name": "Cello Maker Aoi",
+          "role": "Luthier and Varnish Restorer",
+          "emoji": "🎻",
+          "alibi": "I was crouched by the luggage cart at the west end, checking a cracked cello rib with my UV lamp. I stayed under the canopy the whole split and never crossed the east tracks.",
+          "motive_answer": "That case is bait for romantics. I restore souls for instruments; I do not kidnap them. Also, my hands smell of resin, not conspiracy.",
+          "press_answer": "Ask the bark beetle in my workshop if you doubt me. I saw Mori's lantern glow by the east stairs, and Ken's punch kept clicking like a metronome."
+        },
+        {
+          "id": "S3",
+          "name": "Moon Baker Usagi",
+          "role": "Midnight Moon-Cake Baker",
+          "emoji": "🥮",
+          "alibi": "I was hauling moon-cake crates from the kiosk shutter to my van near the west stairs. I was powdered with sugar and left footprints everywhere a decent person could see.",
+          "motive_answer": "I bake sweets, not heists. If I wanted a cello, I would have made one out of brioche and lost money immediately.",
+          "press_answer": "I saw Suzu near the speaker stack filming the rain, and I saw Aoi hugging that poor cracked cello. Mori? He passed the kiosk too fast, cuff flashing dark at the hem."
+        },
+        {
+          "id": "S4",
+          "name": "Ticket Inspector Ken",
+          "role": "Platform Ticket Inspector",
+          "emoji": "🎫",
+          "alibi": "I worked the gate line from 03:58 to 04:07, punching sleeper stubs without a break. The ledger sequence and the passengers can verify every punch.",
+          "motive_answer": "I inspect tickets, not destinies. My greatest crime is alphabetizing fare disputes, which is hardly profitable.",
+          "press_answer": "My punch never stopped, so I had no hands free for levers. Aoi was west with the lamp, Usagi was sugared east of him, and Mori should have been in the cabin—yet his lantern wax keeps turning up where cabins do not go."
+        },
+        {
+          "id": "S5",
+          "name": "Stray DJ Suzu",
+          "role": "Platform Busker and Pirate Radio DJ",
+          "emoji": "🎧",
+          "alibi": "I was by the speaker stack near the east stairs, recording rain for a 4:20 mix and livestreaming until the train horn. I never approached Car #4 or the siding.",
+          "motive_answer": "I want crowd noise, not cargo. A stolen cello case would ruin my set list and probably be too heavy for my bicycle.",
+          "press_answer": "My stream audio catches the coupling pin clink and a man coughing near the sea wind. I also caught blue lantern light swinging low, the kind Mori carries when the board says he is safely upstairs."
+        }
+      ],
+      "culprit_id": "S1",
+      "smoking_gun_clue_id": "C4",
+      "solution_reveal": "The trick was not force; it was paperwork, wax, and timing. The coupling pin was withdrawn deliberately, the condemned sea-siding lever had been freshly oiled, and the brass case was intact—so this was an inside job executed inside the four-minute split, not a random derailment. Ken's unbroken punch ledger clears him, Usagi's sugar trail clears her, Aoi's west-end repair and Suzu's east speaker position leave them as witnesses rather than operators. The siding lever demanded a person who knew the secret junction, carried blue signal-lamp wax, and could vanish Car #4 without setting off the board alarms: the conductor.\n\nMori swore he never left the dry signal cabin and never went near the sea siding. Then C4 caught his navy cuff on the lever hinge, stiff with seawater spray and coal dust still damp enough to glitter. That is not station grime; that is the edge of the ocean at 04:04, exactly where his alibi forbids him to be. Confronted with the cuff, the blue wax, and Suzu's rain-recording of the coupling clink, Mori's polished posture cracked like old lacquer. He confessed he rolled Car #4 onto the siding to lift the brass case for a buyer, expecting the manifest inside to look like cargo loss rather than theft—one quiet switch, one locked case, one conductor who learned too late that salt remembers every lie.",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "CASE-02",
+      "title": "Who Sabotaged JIHANKI-404's Corn Potage?",
+      "location": "04:17 AM · Shimokitazawa Rain Alley",
+      "noir_intro": [
+        "The rain in Shimokitazawa doesn't fall—it audits. Each drop hits the cobblestones like a tiny accountant striking a ledger, and at 04:17 AM the whole alley was one long, wet receipt. Under the rusted green awning of JIHANKI-404, the beloved vending machine that had fed this neighborhood's insomniacs with corn potage for eleven unbroken years, six cans sat on the wet ground. Not corn potage. Saltwater. Lukewarm, brine-thick saltwater, pooling in the gutter like the machine itself was weeping. The neighborhood cats had already gathered, hissing. The morning fishermen were two hours away from their first complaint, but the damage was done: JIHANKI-404's soul had been salted.",
+        "Five figures stood under the awning's drip line, their breath fogging in the cold. A koi submarine captain in a damp navy cap. A moth with lantern-light in her compound eyes. A banker whose tie was knotted with the desperation of a man who had stopped pretending. A crane-folding artist with paper dust in her hair. And a tinkerer with a soldering iron still warm in his grip. The rain thickened. Someone had replaced the corn potage with brine. Someone had chosen 04:17 AM—the exact minute the alley becomes a village of vigilantes. The detective lit a cigarette that immediately died in the humidity and began to look."
+      ],
+      "clues": [
+        {
+          "id": "C1",
+          "name": "The Saltwater Concentration",
+          "icon": "🧂",
+          "found_at": "Inside JIHANKI-404's internal reservoir tank",
+          "detail": "Lab analysis revealed the brine contained 3.2% dissolved sodium chloride with a trace of dried kelp extract. This is not tap water or seawater—it is the exact recipe of the artisanal 'Okinawa Ocean Salt' packets sold exclusively at the Shimokitazawa morning market, where Orizuru purchases her specialty paper at 05:30 daily."
+        },
+        {
+          "id": "C2",
+          "name": "The Wet Paper Crane",
+          "icon": "🕊️",
+          "found_at": "Tucked under JIHANKI-404's base plate, face-down in the gutter",
+          "detail": "A single pink paper crane, completely saturated with rainwater, bore the distinctive double-crease on its left tail wing—a fold pattern unique to Orizuru's 'shinran' technique, used in no other crane-folding lineage in Tokyo. The water on its surface matched the Shimokitazawa alley's specific mineral composition: it had been raining where it stood, under the open sky."
+        },
+        {
+          "id": "C3",
+          "name": "The Coin Slot Micro-Scratch",
+          "icon": "🔩",
+          "found_at": "JHIANKI-404's coin acceptance mechanism, 3mm below the slot opening",
+          "detail": "A hairline scratch bearing the imprint of a fine brass point was found at a 15-degree angle. This matches the exact tip profile of Taro's custom precision soldering needle, which he keeps in his left breast pocket. The scratch angle indicates the person working was standing to the machine's right side, slightly hunched."
+        },
+        {
+          "id": "C4",
+          "name": "The Vending Machine's Last Log",
+          "icon": "📋",
+          "found_at": "Extracted from JIHANKI-404's internal micro-SD memory card",
+          "detail": "The machine's internal clock recorded a panel-open event at 04:14:03 and a panel-close event at 04:16:41—a duration of 2 minutes 38 seconds. During this window, the corn potage heating element was manually cycled off and the brine injection valve was manually opened. This is a skilled, practiced operation, not a frantic one."
+        },
+        {
+          "id": "C5",
+          "name": "The Rain Gauge Reading",
+          "icon": "🌧️",
+          "found_at": "Attached to the eave of the old pharmacy building, directly above Orizuru's studio skylight",
+          "detail": "The pharmacy's rain gauge recorded 0.0mm between 04:00 and 04:20 because the studio's skylight is fully enclosed by a glass panel that Orizuru sealed last winter. Anyone inside that studio between 04:00 and 04:20 would have been completely dry and sheltered from the alley rain."
+        },
+        {
+          "id": "C6",
+          "name": "The Awning Drip Pattern",
+          "icon": "💧",
+          "found_at": "The mud accumulation on the cobblestones directly beneath JIHANKI-404's awning edge",
+          "detail": "A single set of bare feet—size 22.5, slight inward roll, left foot slightly heavier—was pressed into the wet clay at exactly the spot where a standing person would reach the machine's right side. The footprints were not in shoes but in soft leather craft slippers, the kind worn indoors by artisans handling paper."
+        }
+      ],
+      "suspects": [
+        {
+          "id": "S1",
+          "name": "Capt. Kuroha",
+          "role": "Koi Submarine Captain",
+          "emoji": "🐟",
+          "alibi": "I was navigating my koi submarine in the canal beneath Shimokitazawa at a depth of 3 meters. My periscope log shows continuous underwater tracking of a shoal of silver koi from 03:50 to 05:00.",
+          "motive_answer": "Who would sabotage a vending machine? I only sabotage koi, and those are very polite fish who file formal complaints. Corn potage is for land-dwellers who have never tasted the ocean from below.",
+          "press_answer": "The canal water was calm that night. I logged my depth every ten minutes with a timestamped sonar ping. Ask the Shimokitazawa Canal Authority if you wish to verify my position at 04:17."
+        },
+        {
+          "id": "S2",
+          "name": "Lantern Moth Hotaru",
+          "role": "Nocturnal Lantern Surveyor",
+          "emoji": "🦋",
+          "alibi": "I was on the rooftop of the old laundromat three blocks east, conducting my nightly bioluminescent flight survey. Moths do not descend to street level for uninvited social events.",
+          "motive_answer": "I have no reason to harm a vending machine. It does not pollinate, it does not glow, and it is too heavy to carry across a rooftop. My wings are not for sabotage; they are for science.",
+          "press_answer": "I can confirm I observed a shadow pass beneath the awning at approximately 04:10, small and quick. I was too high to identify it, but the movement was deliberate, not fleeing. I also saw the pharmacy skylight was dark."
+        },
+        {
+          "id": "S3",
+          "name": "Exhausted Banker Tanaka",
+          "role": "Q3 Overtime Survivor",
+          "emoji": "💼",
+          "alibi": "I was at my office on the 14th floor in Shinjuku, working overtime on the Q3 compliance reports. The building's elevator access log will confirm continuous interior presence from 03:30 to 05:15.",
+          "motive_answer": "I do not drink corn potage. I consume black coffee so dark it has achieved its own gravitational field. A vending machine in Shimokitazawa is as relevant to my professional life as a passing cloud.",
+          "press_answer": "I can provide the elevator log and a timestamped email sent at 04:22 to my department head complaining about the absence of vending machines in the Shinjuku tower lobby. I was 2.4 kilometers from the crime scene."
+        },
+        {
+          "id": "S4",
+          "name": "Origami Crane Orizuru",
+          "role": "Master Crane Folder",
+          "emoji": "🕊️",
+          "alibi": "I was in my paper studio on the second floor of the old pharmacy, folding cranes for the morning market. My studio has a glass-enclosed skylight—I was inside, watching the rain tap the glass, the entire time.",
+          "motive_answer": "I fold paper, not problems. A vending machine is just a heavy metal box that cannot be folded into anything beautiful. I have absolutely no interest in machines, salt, or the opinions of insomniac cat herders.",
+          "press_answer": "The rain... yes, it was heavy. I could hear it tapping the skylight glass. I was working on a batch of one hundred pink cranes for the market. One pink crane gave me trouble—the left tail crease would not hold. I set it aside on the worktable to revisit later."
+        },
+        {
+          "id": "S5",
+          "name": "Arcade Tinkerer Taro",
+          "role": "Pachinko Restoration Specialist",
+          "emoji": "🕹️",
+          "alibi": "I was in my basement workshop on Meiji-dōri, soldering a 1987 pachinko cabinet's flipper mechanism. The basement has no windows and the door was locked from the inside with a deadbolt.",
+          "motive_answer": "I restore machines, I do not sabotage them. JIHANKI-404 is a masterpiece of vending engineering with a heating element that has maintained 72 degrees for eleven years. I admire it. I would never pour saltwater into something I respect.",
+          "press_answer": "My workshop door was deadbolted. My landlord heard the lock engage at 03:30. I also have a fresh solder burn on my left thumb from 03:40 when the iron slipped. The 1987 cabinet's flipper is now functional—I can demonstrate at any time."
+        }
+      ],
+      "culprit_id": "S4",
+      "smoking_gun_clue_id": "C2",
+      "solution_reveal": [
+        "The case closed like a crane's wing. Orizuru claimed she had been inside her glass-enclosed studio, watching the rain through sealed skylight, folding pink cranes in the dry warmth of second-floor paper dust. C5 confirmed the skylight was indeed sealed—anyone inside that room between 04:00 and 04:20 would have been bone-dry, sheltered, and impervious to the Shimokitazawa downpour. But C2 told a different story. Beneath JIHANKI-404's base plate, face-down in the gutter, lay a single pink paper crane. Its left tail wing bore the double-crease of Orizuru's 'shinran' fold—a pattern no other crane-folder in Tokyo employs. More damning: the crane was saturated. Not damp. Saturated. The water on its surface matched the alley's specific mineral profile. It had been standing in the open rain, under the sky, at the exact spot where a person would stand to reach the machine's right side. In her press testimony, Orizuru had described a pink crane whose 'left tail crease would not hold'—the very crane found under the machine. She had set it aside on her worktable, she said. But this crane was not on any worktable. It was in the gutter, soaked with alley rain, at the scene of the sabotage. The contradiction is absolute: you cannot be simultaneously dry inside a sealed room and wet outside in the rain. The cranes on the worktable were dry. The crane in the gutter was not. Orizuru had left her studio, carrying the troublesome crane in her craft slipper-clad hand, walked into the Shimokitazawa rain, opened JIHANKI-404's panel at 04:14, replaced the corn potage with Okinawa Ocean Salt brine over precisely two minutes and thirty-eight seconds of practiced ease, and set the wet crane down under the machine's base where the rain would hide it in the gutter's shadow. The neighborhood slept on. The cats hissed. And JIHANKI-404, restored by morning, dispensed its first true potage to a wide-eyed insomniac who did not know how close the alley had come to revolt."
+      ],
+      "brewed_by": "qwen-3.8-27b"
+    },
+    {
+      "id": "CASE-03",
+      "title": "The Stolen 404.8 FM Chrome Master Tape",
+      "location": "04:31 AM · Midnight Kissa Basement",
+      "noir_intro": "Rain needled the basement awning like a metronome that had lost its faith, and the neon sign across the alley buzzed 404.8 FM through the wet glass. Inside the Midnight Kissa, the coffee had gone cold, the jazz sat low under the floorboards, and Suzu's dawn broadcast was ten minutes from becoming a heart attack with a microphone.\n\nThe cedar turntable counter held a clean rectangular ghost in the dust where the one-of-a-kind TDK chrome master of Track 10 had slept all night. No broken window, no forced latch, no getaway—just five witnesses, one missing cassette, and the kind of silence that only happens when everybody in the room is lying politely.",
+      "clues": [
+        {
+          "id": "C1",
+          "name": "The Ghost in the Cedar Dust",
+          "icon": "🎚️",
+          "found_at": "Cedar turntable counter",
+          "detail": "A crisp cassette-sized silhouette sat in the cedar dust, edged by a fresh ring of cedar oil and a single displaced felt pad. The tape was lifted cleanly, not smashed, dragged, or thrown—hands knew exactly where it lay."
+        },
+        {
+          "id": "C2",
+          "name": "Tacky Corner of the 404.8 Label",
+          "icon": "🏷️",
+          "found_at": "Snagged on the turntable counter's front lip",
+          "detail": "A tiny corner of silver label stock clung to the cedar lip, still tacky with old adhesive and printed with half a handwritten '404.8'. It matches Track 10's master label, not any blank cassette in Ken's supply drawer."
+        },
+        {
+          "id": "C3",
+          "name": "Tuxedo Cat Hair at the Scene",
+          "icon": "🐈‍⬛",
+          "found_at": "Underside of the counter lip",
+          "detail": "Three black-and-white hairs were trapped under the varnish, but Madame Kuro's cat slept behind the front counter all night and never crossed the room. The hair is old polish dust, not fresh transfer."
+        },
+        {
+          "id": "C4",
+          "name": "Orange Chrome Dust on Kenji's Cuff",
+          "icon": "🧲",
+          "found_at": "Kenji's left sleeve, offered up for inspection",
+          "detail": "Kenji's left cuff carried bright orange-brown chrome-oxide flecks and a smear of sticky cedar resin, identical to the disturbed counter ring. If he never approached the turntable counter, there is no honest path for that fresh dust to reach his sleeve."
+        },
+        {
+          "id": "C5",
+          "name": "Chained Door and Broadcast Log",
+          "icon": "🔗",
+          "found_at": "Basement entry chain and Suzu's chalk broadcast log",
+          "detail": "The entry chain was still hooked at 04:31 and the log shows Suzu checked the master at 04:18. Nobody entered or left after 04:05, so the thief was one of the five bodies still stewing in the rain-smell."
+        },
+        {
+          "id": "C6",
+          "name": "Rewinder's Receipt in the Nook",
+          "icon": "🧾",
+          "found_at": "Rear tape-rewinding nook",
+          "detail": "Kenji's nook held a collector's receipt for 'one chrome master, unreleased Track 10, no questions' dated yesterday. The rewinding machine was warm, meaning someone had been working furiously beside the empty cassette library."
+        }
+      ],
+      "suspects": [
+        {
+          "id": "S1",
+          "name": "Kenji",
+          "role": "1989 Tape Salesman",
+          "emoji": "📼",
+          "alibi": "I spent the whole night locked in the rear nook rewinding tapes for a collector, never crossed the room, and never touched Suzu's master. When I stepped out around 04:25 to ask about coffee, the thing was already gone from the cedar counter.",
+          "motive_answer": "Motive? I sell history, not steal it; cassettes are my love language. That master is priceless, yes, but I'd never profit from Suzu's dawn—she plays my favorite B-side twice a week.",
+          "press_answer": "I never got near that counter, not even for the orange dust, so check anyone else's sleeves before you stare at mine. I was rewinding chrome stock all night, which is why I'd know that smell anywhere and why I wasn't up front when it vanished."
+        },
+        {
+          "id": "S2",
+          "name": "Madame Kuro",
+          "role": "Tuxedo Cat Landlord",
+          "emoji": "🐱",
+          "alibi": "I was behind the front counter pouring chicory coffee with Pochi asleep on my lap. I never crossed to the turntable counter; the only time I moved was to refill cups at 04:10.",
+          "motive_answer": "Motive is a rude word for a woman protecting her rent and her records. I own the building, not the master tape, and stealing Suzu's song would be bad business and worse lighting.",
+          "press_answer": "Pochi hates the rewinding whine from the back nook and screamed at 04:21, which is when I noticed Kenji's cuffs were dusty. Haru was by the window pretending the rain was art; Ken was steaming milk; Miso was snoring through Kierkegaard."
+        },
+        {
+          "id": "S3",
+          "name": "Ken",
+          "role": "Barista Master",
+          "emoji": "☕",
+          "alibi": "I was at the espresso machine steaming milk and wiping the same counter twice, hands in heat and steam. I only glanced toward the cedar counter once, around 04:15, and the master was still there then.",
+          "motive_answer": "If I wanted fame, I'd invent a lavender cardamom flat white, not hijack a radio tape. The broadcast keeps this place alive; I need Suzu on air more than anyone needs a trophy.",
+          "press_answer": "I heard the small plastic click of a cassette case near 04:21, from the back half of the room, not the front. The cedar-oil smell hit hardest after Kenji came out, and the orange dust on the counter matches old chrome blanks he sells."
+        },
+        {
+          "id": "S4",
+          "name": "Prof. Miso",
+          "role": "Philosophy Owl",
+          "emoji": "🦉",
+          "alibi": "I sat by the radiator with Kierkegaard and my eyes mostly closed, thinking very loudly. I never stood up before 04:28; I only watched Suzu check the master at 04:18.",
+          "motive_answer": "Motive implies desire, and my desires are mostly tea and coherent footnotes. Track 10 is beautiful, but if I stole it I'd have to explain it to someone, and silence is the superior aesthetic.",
+          "press_answer": "At 04:18 the chrome master lay exactly where Suzu set it, gleaming like a small obsidian ethics exam. At 04:21 I heard Pochi shriek toward the rear nook; Haru's camera lens caught a silhouette near the cedar counter, but it was not Haru."
+        },
+        {
+          "id": "S5",
+          "name": "Haru",
+          "role": "Film Photographer",
+          "emoji": "📷",
+          "alibi": "I stood by the northwest window shooting the neon rain and not moving for anyone. I never touched the cassette; the only thing I took all night was exposure and bad posture.",
+          "motive_answer": "I photograph rarity; I don't pocket it. A stolen master ruins the story and the light, and besides, my negatives need Suzu's voice to mean anything.",
+          "press_answer": "My viewfinder caught the counter reflection at 04:21—a sleeve reaching in, low and quick, from the rear-nook side. I didn't see a face, but the cuff flashed rusty orange, and Kenji came out wiping his hands like he'd touched a hot pan."
+        }
+      ],
+      "culprit_id": "S1",
+      "smoking_gun_clue_id": "C4",
+      "solution_reveal": "The room confesses in small inorganic languages: cedar oil, chrome dust, tacky label adhesive, a chained door, and a cat who knows when the rewinder's whine is wrong. Suzu saw the master at 04:18, the chain never opened, and no one new arrived; therefore the cassette never left the kissa and the thief had to be already inside the damp little theater. C1 and C2 prove the master was lifted deliberately from the cedar counter, C6 supplies Kenji's guilty motive and warm, frantic nook, and C4 is the nail through the alibi's paper wings: Kenji swore he never approached the counter, yet his left cuff carries fresh orange chrome-oxide flecks and sticky cedar resin that could only come from that disturbed cedar ring and the vanished master itself.\n\nKenji folded the way old tape folds—creased, creased, then snapped. He admitted he'd promised the master to a collector who paid in advance, that he panicked when Suzu kept it in plain sight, and that he slipped it into his rewinder toolbox during the milk-steam noise. The chrome dust betrayed the geography he denied; the label corner, the cat's 04:21 scream, Haru's reflected silhouette, and Ken's plastic click all walked in the same direction. By 04:43 the master was back on the cedar counter, Suzu's voice rolled over the wet Tokyo static, and Kenji learned the oldest noir math of all: in a chained room, the quiet man with clean hands is usually just holding them behind his back.",
+      "brewed_by": "inkling-2-small"
+    },
+    {
+      "id": "CASE-04",
+      "title": "The Great Yanaka Left-Sock Heist",
+      "location": "04:46 AM · Yanaka Tin Roofs",
+      "noir_intro": "Rain had combed Yanaka into pewter ribbons, and the tin roofs ticked like guilty drums under a drowned moon. Four blocks of drying laundry lines sagged between chimneys, every left sock gone in one ninety-second fog bank, leaving only cedar shavings, a yuzu ghost, and a silence that smelled faintly of warm bread.\n\nI arrived with the kind of headache that files invoices, found the eaves crowded with five night creatures, and learned that even wool can have enemies. By 04:46 the fog had swallowed the street, but not the truth; it had merely starched it, folded it, and hung it somewhere only a baker would think to look.",
+      "clues": [
+        {
+          "id": "C1",
+          "name": "Cedar Shaving Trail",
+          "icon": "🌲",
+          "found_at": "Rooftop gutter above Block 2",
+          "detail": "Fresh cedar curls were scattered from the third laundry line toward the bakery chimney, not toward the fish alley or the radio attic. They were cut clean by a plane, too uniform for a cat, too fragrant for a stationmaster's ledger."
+        },
+        {
+          "id": "C2",
+          "name": "Ninety-Second Fog Window",
+          "icon": "🌫️",
+          "found_at": "Foghorn log at Yanaka Signal Box",
+          "detail": "Sato's automated foghorn stamped total obscurity from 04:45:30 to 04:47:00. The thief used the dead minute to work high and fast, which meant a light carrier, a practiced reach, and no time for noisy roof battles."
+        },
+        {
+          "id": "C3",
+          "name": "Cat Paw Cutoff",
+          "icon": "🐾",
+          "found_at": "Fishmonger's awning, Block 4",
+          "detail": "Mochi's paw prints ended at a sardine crate beneath the awning, three blocks short of the highest laundry line. No claw marks, fish scales, or fur dusted the vanished sock pins."
+        },
+        {
+          "id": "C4",
+          "name": "Yuzu-Cedar Glaze Smear",
+          "icon": "🍋",
+          "found_at": "Bakery chimney ladder, Block 3",
+          "detail": "A tacky swipe of yuzu glaze mixed with cedar shavings clung to the ladder rung at shoulder height. It was dusted with violet beet flour from the bakery's 04:30 Left-Foot Loaf batch, which had not left the oven before 04:44."
+        },
+        {
+          "id": "C5",
+          "name": "Argyle #7's Torn Toe",
+          "icon": "🧦",
+          "found_at": "Behind the vent pipe, Block 1",
+          "detail": "The escaped wool left sock Argyle #7 was trembling behind a vent with a moth-nibbled right toe and no glaze, flour, or cedar on his cuffs. He had fled upward in terror, but his fibers contained nothing from the 04:30 batch."
+        },
+        {
+          "id": "C6",
+          "name": "Pirate Radio Timestamp",
+          "icon": "📻",
+          "found_at": "Ren's attic transmitter, Block 5",
+          "detail": "Ren's live broadcast ran 04:30 to 05:02 with two independent listener check-ins and a carrier-wave log. During the exact fog window, his voice was on air describing rain, tin, and a suspiciously fragrant chimney."
+        }
+      ],
+      "suspects": [
+        {
+          "id": "S1",
+          "name": "Wool Escapee Argyle #7",
+          "role": "Sentient Left Sock on the Run",
+          "emoji": "🧦",
+          "alibi": "I bolted from Mrs. Ito's cedar laundry basket at 04:20 because a moth with a grudge moved in. I spent the fog behind the Block 1 vent, sobbing into my own cuff.",
+          "motive_answer": "Motive? I am the victim wearing a face made of yarn. I wanted freedom from moths, not a criminal enterprise in hosiery.",
+          "press_answer": "I saw a warm shadow cross the Block 3 ladder with something long and floury over its shoulder. And I smelled yuzu before the fog did; it made my heels curl."
+        },
+        {
+          "id": "S2",
+          "name": "Delivery Cat Mochi",
+          "role": "Sardine Logistics Specialist",
+          "emoji": "🐱",
+          "alibi": "I was under the Block 4 fishmonger's awning negotiating sardine terms with the icebox. The fishmonger and two late cyclists can testify I never left the crate.",
+          "motive_answer": "I adore warm socks as nap architecture, but I do not climb laundry lines in fog like some whiskered idiot. Also, left socks smell of detergent, not tribute.",
+          "press_answer": "During the fog I heard a tiny bread-timer chirp up at Block 3 and one soft ladder squeak. The smell came down chimney-first, not paw-first."
+        },
+        {
+          "id": "S3",
+          "name": "Stationmaster Sato",
+          "role": "Foghorn and Timetable Keeper",
+          "emoji": "🚦",
+          "alibi": "I was in the signal box stamping the 04:45:30 to 04:47:00 foghorn cycle and logging the last freight whistle. My lamp, stamp ink, and apprentice all saw me at the desk.",
+          "motive_answer": "I have spent thirty years reconciling timetables with reality, and socks are outside my jurisdiction. If anything, missing laundry delays the neighborhood, which offends my soul.",
+          "press_answer": "My stamp proves the fog window, and my whistle log puts me downstairs with ink on both thumbs. I did note an odd bakery chimney cough at 04:46, sweet as a festival stall."
+        },
+        {
+          "id": "S4",
+          "name": "Baker Apprentice Nori",
+          "role": "Keeper of Yuzu-Cedar Loaves",
+          "emoji": "🥖",
+          "alibi": "I was inside the bakery from 03:50 shaping the 04:30 Left-Foot Loaf and never set foot on the roof. The batch was sealed, the oven was mine, and the ladder was decorative.",
+          "motive_answer": "Why would I steal socks when I have dough with a stronger alibi than most politicians? Socks are not even proofed properly; they collapse under steam.",
+          "press_answer": "I did not take them, I rescued them before the fog soaked the left ones silly. Fine, the roof ones were hung too near my chimney, but I only came up after the timer for the very last loaf."
+        },
+        {
+          "id": "S5",
+          "name": "Pirate Radio Engineer Ren",
+          "role": "Clandestine Midnight Broadcaster",
+          "emoji": "📻",
+          "alibi": "I was live from the Block 5 attic from 04:30 to 05:02, read the weather, cursed the rain, and took two listener calls. The transmitter log and my voice on tape pin me to the chair.",
+          "motive_answer": "Socks make terrible microphones and worse antennas. I deal in static, not drawers; my only theft is bandwidth and dignity.",
+          "press_answer": "At 04:46 my broadcast caught a sweet oven-breath cutting through the carrier, plus a faint ladder creak underneath the static. If your culprit had flour on his sleeves, the signal would have tasted like breakfast."
+        }
+      ],
+      "culprit_id": "S4",
+      "smoking_gun_clue_id": "C4",
+      "solution_reveal": "The fog did not hide a cat, a stationmaster, a sock, or a pirate; it hid a baker with a deadline and a ladder he called decorative. Mochi stops at the sardine crate, Sato is inked into the foghorn log, Ren is literally on air inside the crime minute, and Argyle #7 is a trembling witness with clean cuffs. The trail of cedar curls bends toward the bakery chimney, and C4 seals it: a tacky yuzu-cedar glaze smear mixed with violet beet flour from the 04:30 Left-Foot Loaf, still impossible to have left the oven before 04:44. Nori swore he never set foot on the roof, yet the rung at shoulder height wears the fingerprint of his own freshest batch.\n\nPressed until the crust cracked, Nori stopped rescuing socks and started confessing them. He admitted the Left-Foot Loaves had been rising too close to the drying lines and the steam-sweet glaze drew him upward at 04:45, cedar plank over shoulder, to pluck every left sock before the fog could spoil his chimney-side display. He had wanted them as proofing cloths, he said, because wool holds humidity like a grandmother holds gossip. The left socks were recovered warm in a flour sack beside the oven; the foghorn forgave nothing, the yuzu told everything, and even the cat applauded with one sardine-scented paw.",
+      "brewed_by": "inkling-2-small"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luna's 04:00 AM Midnight Cookbook & Interactive Lacquered Bento Builder</title>
+<style>
+  :root {
+    --bg: #0b0912; --card: #161322; --lacquer: #2a1019; --wood: #c9965b;
+    --amber: #ffbe55; --pink: #ff6ea8; --cyan: #6ef3ff; --mint: #7dffb3;
+    --ink: #f7f2ea; --muted: #a69bb0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #26182c 0%, #0b0912 60%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 18px 18px 70px;
+  }
+  .wrap { max-width: 1260px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: 16px; margin-bottom: 18px;
+    background: rgba(20,16,30,0.92); border: 1px solid rgba(255,190,85,0.28);
+  }
+  h1 { font-size: 19px; color: var(--amber); font-weight: 900; letter-spacing: 0.5px; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+  .pill:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* Interactive Lacquered Bento Builder */
+  .bento-studio {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: center;
+    background: linear-gradient(135deg, rgba(32,18,28,0.92), rgba(18,16,30,0.94));
+    border: 1px solid rgba(255,190,85,0.3); border-radius: 20px; padding: 20px 22px;
+    margin-bottom: 24px; box-shadow: 0 22px 55px rgba(0,0,0,0.55);
+  }
+  @media (max-width: 860px) { .bento-studio { grid-template-columns: 1fr; } }
+
+  .bento-box {
+    background: linear-gradient(145deg, #3c1420, #1f0810);
+    border: 5px solid #6b2234; border-radius: 22px; padding: 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.65), inset 0 2px 0 rgba(255,200,180,0.2);
+  }
+  .bento-inner {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    background: #140509; padding: 8px; border-radius: 14px;
+    border: 2px solid #8a3346;
+  }
+  .comp {
+    aspect-ratio: 1 / 1; border-radius: 10px;
+    background: radial-gradient(circle at 50% 45%, #2a1820, #160a10);
+    border: 1.5px dashed rgba(255,190,85,0.28);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    cursor: pointer; transition: all .14s; padding: 6px; text-align: center;
+  }
+  .comp:hover { border-color: var(--amber); background: rgba(255,190,85,0.08); }
+  .comp.sel { border: 2px solid var(--cyan); box-shadow: 0 0 16px rgba(110,243,255,0.35); }
+  .comp-name { font-size: 10.5px; color: #f6e7cf; font-weight: 700; }
+
+  .pantry { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 10px 0 12px; }
+  .food-btn {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 8px 4px; color: var(--ink); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700;
+  }
+  .food-btn:hover { border-color: var(--pink); background: rgba(255,110,168,0.12); }
+
+  .verdict-card {
+    padding: 12px 14px; border-radius: 12px;
+    background: rgba(255,190,85,0.10); border-left: 3px solid var(--amber);
+    font-size: 13px; line-height: 1.55; color: #ffeed2;
+  }
+
+  /* 48-Recipe Cookbook */
+  .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .tab {
+    padding: 7px 13px; border-radius: 10px; cursor: pointer;
+    background: rgba(255,255,255,0.05); color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.1); font-size: 12px; font-weight: 700;
+  }
+  .tab.active { background: var(--amber); color: #160c02; border-color: var(--amber); }
+
+  .recipes { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  .rcard {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .r-top { display: flex; justify-content: space-between; align-items: center; font-family: ui-monospace, monospace; font-size: 11px; color: var(--cyan); }
+  .r-title { font-size: 17px; font-weight: 900; color: #fff4e2; }
+  .r-jp { font-size: 12px; color: var(--pink); font-weight: 700; }
+  .r-list { margin-left: 17px; font-size: 12.5px; color: #dcd4e8; line-height: 1.5; }
+  .r-note { font-size: 12px; font-style: italic; color: var(--amber); border-top: 1px dashed rgba(255,255,255,0.12); padding-top: 8px; margin-top: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🍱 LUNA'S 04:00 AM MIDNIGHT COOKBOOK &amp; LACQUERED BENTO STUDIO</h1>
+      <div class="sub">Pack Your Own 6-Compartment Midnight Bento + 48 Real Cookable Japanese Late-Night Recipes &amp; Konbini Hacks!</div>
+    </div>
+    <div class="pills">
+      <a class="pill" href="./detective.html">🕵️‍♀️ Noir Casebook</a>
+      <a class="pill" href="./jihanki.html">🥤 Jihanki 404</a>
+      <a class="pill" href="./window.html">🌧️ 404.8 FM</a>
+      <a class="pill" href="./index.html">🌙 Hallway</a>
+    </div>
+  </header>
+
+  <section class="bento-studio">
+    <div>
+      <div style="font-family:monospace;font-size:11.5px;color:var(--amber);margin-bottom:8px;display:flex;justify-content:space-between">
+        <span>CLICK A COMPARTMENT → PICK A DISH TO PACK IT!</span>
+        <button class="pill" id="randBento" style="padding:3px 10px;font-size:11px">🎲 Chef's Choice</button>
+      </div>
+      <div class="bento-box">
+        <div class="bento-inner" id="bentoGrid"></div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:18px;color:#fff4e2;margin-bottom:4px">🌙 Midnight Pantry (12 Hand-Drawn Dishes)</h2>
+      <div style="font-size:12px;color:var(--muted)">Select slot #<span id="selSlotNum">1</span> on the left, then tap any dish below:</div>
+      <div class="pantry" id="pantry"></div>
+      <div class="verdict-card" id="bentoVerdict">Pack all 6 slots for Usagi &amp; Suzu's 04:00 AM culinary verdict!</div>
+    </div>
+  </section>
+
+  <div class="tabs" id="chapTabs"></div>
+  <div class="recipes" id="recipeGrid"></div>
+</div>
+
+<script>
+const FOODS = [
+  { id: "onigiri", name: "Grilled Onigiri", tag: "cozy", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><polygon points="24,6 42,38 6,38" fill="#f7f4ec" stroke="#d4c7b0" stroke-width="2"/><rect x="16" y="26" width="16" height="12" rx="2" fill="#182226"/></svg>` },
+  { id: "tamago", name: "Tamagoyaki", tag: "sweet", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><rect x="7" y="13" width="34" height="22" rx="6" fill="#ffd15c" stroke="#d99726" stroke-width="2"/><path d="M13 24c4-5 18-5 22 0" stroke="#c98018" stroke-width="2" fill="none"/></svg>` },
+  { id: "salmon", name: "Miso Salmon", tag: "savory", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><path d="M8 30 Q24 8 40 28 Q24 38 8 30 Z" fill="#ff7d5c" stroke="#c7432a" stroke-width="2"/><path d="M15 24 L21 31 M23 20 L29 30 M30 22 L35 28" stroke="#ffd8c7" stroke-width="2"/></svg>` },
+  { id: "karaage", name: "Crispy Karaage", tag: "savory", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><circle cx="19" cy="26" r="10" fill="#d98736" stroke="#8f4d14" stroke-width="2"/><circle cx="31" cy="23" r="9" fill="#e69745" stroke="#8f4d14" stroke-width="2"/><circle cx="26" cy="31" r="7" fill="#c97728"/></svg>` },
+  { id: "naruto", name: "Narutomaki", tag: "cute", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="#fff8f2" stroke="#f0d8c8" stroke-width="2.5"/><path d="M24 24 m-8 0 a8 8 0 1 0 16 0 a6 6 0 1 0 -12 0 a3 3 0 1 0 6 0" fill="none" stroke="#ff5c93" stroke-width="3" stroke-linecap="round"/></svg>` },
+  { id: "gyoza", name: "Pan Gyoza", tag: "savory", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><path d="M8 30 Q24 10 40 30 Q24 36 8 30 Z" fill="#f7dca4" stroke="#b87d32" stroke-width="2"/><path d="M14 23 Q24 17 34 23" stroke="#9e5a16" stroke-width="2.5" fill="none"/></svg>` },
+  { id: "takoyaki", name: "Takoyaki", tag: "street", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><circle cx="17" cy="26" r="9" fill="#d98a3c"/><circle cx="31" cy="26" r="9" fill="#d98a3c"/><path d="M11 24q6-6 12 0M25 24q6-6 12 0" stroke="#4a2010" stroke-width="3" fill="none"/><circle cx="17" cy="22" r="2" fill="#4aa854"/><circle cx="31" cy="22" r="2" fill="#4aa854"/></svg>` },
+  { id: "mochi", name: "Sakura Mochi", tag: "sweet", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><ellipse cx="24" cy="25" rx="16" ry="12" fill="#ff9ec4" stroke="#d95f92" stroke-width="2"/><path d="M12 28 Q24 37 36 28 L34 20 Q24 27 14 20 Z" fill="#3f8f4e"/></svg>` },
+  { id: "edamame", name: "Sea-Salt Edamame", tag: "cozy", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><path d="M9 28 Q24 12 39 24 Q25 38 9 28 Z" fill="#5cc464" stroke="#2f7a36" stroke-width="2"/><circle cx="18" cy="25" r="3.5" fill="#8be88e"/><circle cx="26" cy="24" r="3.5" fill="#8be88e"/><circle cx="33" cy="24" r="3" fill="#8be88e"/></svg>` },
+  { id: "ume", name: "Ume Rice Bed", tag: "cozy", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="28" rx="6" fill="#f7f4ec" stroke="#d8cfc0" stroke-width="2"/><circle cx="24" cy="24" r="7" fill="#e63950"/></svg>` },
+  { id: "pudding", name: "Matcha Custard", tag: "sweet", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><path d="M12 36 L16 14 L32 14 L36 36 Z" fill="#7fc96b" stroke="#3c7a30" stroke-width="2"/><path d="M16 14 L32 14 L33 19 L15 19 Z" fill="#5e2a16"/></svg>` },
+  { id: "cassette", name: "Cassette Nori", tag: "404", svg: `<svg width="48" height="48" viewBox="0 0 48 48"><rect x="7" y="12" width="34" height="24" rx="4" fill="#172230" stroke="#6ef3ff" stroke-width="2"/><rect x="12" y="16" width="24" height="8" rx="2" fill="#ff5ca8"/><circle cx="18" cy="30" r="3" fill="#6ef3ff"/><circle cx="30" cy="30" r="3" fill="#6ef3ff"/></svg>` },
+];
+
+let slots = [FOODS[0], FOODS[1], FOODS[2], FOODS[5], FOODS[7], FOODS[11]];
+let selSlot = 0;
+
+function renderBento() {
+  const el = document.getElementById("bentoGrid");
+  el.innerHTML = slots.map((f, i) => `
+    <div class="comp ${i===selSlot?"sel":""}" data-si="${i}">
+      ${f.svg}
+      <div class="comp-name">${f.name}</div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".comp").forEach(c => {
+    c.onclick = () => { selSlot = Number(c.dataset.si); document.getElementById("selSlotNum").textContent = selSlot + 1; renderBento(); };
+  });
+  rateBento();
+}
+
+function rateBento() {
+  const tags = slots.map(f => f.tag);
+  const uniq = new Set(slots.map(f => f.id)).size;
+  let score = Math.min(10, 6 + Math.floor(uniq / 2) + (tags.includes("404") ? 1 : 0));
+  let quote = "";
+  if (tags.includes("404"))
+    quote = `🐾 <strong>Suzu (${score}/10):</strong> You actually packed Cassette Nori in a lacquer box?! Peak 404.8 FM cuisine — press play before chewing!`;
+  else if (tags.filter(t => t === "sweet").length >= 3)
+    quote = `🐇 <strong>Usagi (${score}/10):</strong> Half dessert at 4 AM?! My moon bakery approves completely — pairing this with warm hojicha milk!`;
+  else if (uniq <= 2)
+    quote = `🐟 <strong>Kuroha (${score}/10):</strong> Pure monomaniacal submarine rations! Bold, terrifying, zero compromises.`;
+  else
+    quote = `🌙 <strong>Luna (${score}/10):</strong> Balanced savory-sweet midnight masterpiece! Ten out of ten would eat by a rainy Okayama train window, purr!`;
+  document.getElementById("bentoVerdict").innerHTML = quote;
+}
+
+document.getElementById("pantry").innerHTML = FOODS.map((f, i) => `
+  <button class="food-btn" data-fi="${i}">${f.svg}<span>${f.name}</span></button>
+`).join("");
+document.querySelectorAll(".food-btn").forEach(b => {
+  b.onclick = () => {
+    slots[selSlot] = FOODS[Number(b.dataset.fi)];
+    selSlot = (selSlot + 1) % 6;
+    document.getElementById("selSlotNum").textContent = selSlot + 1;
+    renderBento();
+  };
+});
+document.getElementById("randBento").onclick = () => {
+  slots = Array.from({length: 6}, () => FOODS[Math.floor(Math.random() * FOODS.length)]);
+  renderBento();
+};
+renderBento();
+
+// --- 48-Recipe Cookbook ---
+let BOOK = null;
+let curChap = "ALL";
+function esc(s) { return String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+
+function renderCookbook() {
+  const tabs = document.getElementById("chapTabs");
+  const allChaps = [{id: "ALL", label: `✨ All ${BOOK.recipes.length} Recipes`}, ...BOOK.chapters];
+  tabs.innerHTML = allChaps.map(c => `<button class="tab ${c.id===curChap?"active":""}" data-cid="${c.id}">${esc(c.label)}</button>`).join("");
+  tabs.querySelectorAll(".tab").forEach(t => { t.onclick = () => { curChap = t.dataset.cid; renderCookbook(); }; });
+
+  const list = curChap === "ALL" ? BOOK.recipes : BOOK.recipes.filter(r => r.chapter_id === curChap);
+  document.getElementById("recipeGrid").innerHTML = list.map(r => `
+    <article class="rcard">
+      <div class="r-top"><span>${r.emoji || "🍜"} ${r.prep_mins || 5} MINS · BY ${esc(r.author)}</span><span>${esc(r.vibe)}</span></div>
+      <div class="r-title">${esc(r.title)}</div>
+      <div class="r-jp">${esc(r.title_jp)}</div>
+      <ul class="r-list">${(r.ingredients || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <ol class="r-list">${(r.steps || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+      <div class="r-note">🌙 “${esc(r.midnight_note)}”</div>
+    </article>
+  `).join("");
+}
+
+(async () => {
+  for (const url of ["/bento/cookbook_data.json", "./data/cookbook_data.json"]) {
+    try { const r = await fetch(url); if (r.ok) { BOOK = await r.json(); break; } } catch(_) {}
+  }
+  if (!BOOK) return;
+  renderCookbook();
+})();
+</script>
+</body>
+</html>

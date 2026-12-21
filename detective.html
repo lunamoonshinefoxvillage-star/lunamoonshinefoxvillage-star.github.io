@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TSUKUYOMI 04:04 AM DETECTIVE AGENCY — Playable Tokyo Noir Casebook</title>
+<style>
+  :root {
+    --bg: #080910; --card: #111320; --paper: #f3ead8;
+    --red: #e84855; --amber: #ffbe55; --cyan: #6ef3ff; --mint: #7dffb3;
+    --ink: #eef2ff; --muted: #929bb8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #1c1628 0%, #080910 60%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 18px 18px 70px;
+  }
+  .wrap { max-width: 1260px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: 16px; margin-bottom: 16px;
+    background: rgba(14,15,26,0.92); border: 1px solid rgba(232,72,85,0.35);
+  }
+  h1 { font-family: ui-monospace, monospace; font-size: 18px; color: var(--amber); letter-spacing: 1px; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+  .pill:hover { border-color: var(--amber); color: var(--amber); }
+
+  .case-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .ctab {
+    padding: 9px 15px; border-radius: 12px; cursor: pointer;
+    background: rgba(20,22,36,0.85); color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.12); font-size: 12.5px; font-weight: 700;
+  }
+  .ctab.active { background: var(--amber); color: #120d04; border-color: var(--amber); }
+  .ctab.solved::after { content: " ✓ SOLVED"; color: var(--mint); font-size: 11px; margin-left: 4px; }
+  .ctab.active.solved::after { color: #0b4a24; }
+
+  .intro-card {
+    background: linear-gradient(135deg, rgba(24,20,38,0.92), rgba(14,16,28,0.95));
+    border: 1px solid rgba(255,190,85,0.28); border-radius: 18px; padding: 20px 24px;
+    margin-bottom: 18px;
+  }
+  .intro-loc { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--red); letter-spacing: 1.2px; font-weight: 800; }
+  .intro-title { font-size: 25px; font-weight: 900; margin: 4px 0 10px; color: #fff6e6; }
+  .intro-prose { font-size: 14.5px; line-height: 1.72; color: #dbe2f8; max-width: 920px; }
+
+  .board {
+    display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start;
+  }
+  @media (max-width: 920px) { .board { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px; padding: 18px;
+  }
+  .panel h2 {
+    font-family: ui-monospace, monospace; font-size: 13px; letter-spacing: 1.2px;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* Clues Grid */
+  .clues { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 580px) { .clues { grid-template-columns: 1fr; } }
+  .clue {
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 11px 12px; cursor: pointer; transition: all .14s;
+  }
+  .clue:hover { border-color: var(--amber); }
+  .clue.pinned { border-color: var(--red); background: rgba(232,72,85,0.12); box-shadow: 0 0 14px rgba(232,72,85,0.22); }
+  .cl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .cl-id { font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--amber); font-weight: 900; }
+  .cl-name { font-weight: 800; font-size: 13.5px; margin-bottom: 3px; }
+  .cl-at { font-size: 11px; color: var(--muted); font-style: italic; margin-bottom: 5px; }
+  .cl-det { font-size: 12.5px; line-height: 1.5; color: #d6def5; }
+
+  /* Suspects Interrogation */
+  .sus-list { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .sbtn {
+    padding: 7px 12px; border-radius: 10px; cursor: pointer;
+    background: rgba(255,255,255,0.05); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.14); font-size: 12.5px; font-weight: 700;
+  }
+  .sbtn.active { background: var(--cyan); color: #070b14; border-color: var(--cyan); }
+  .sus-card {
+    background: rgba(6,8,18,0.65); border: 1px solid rgba(110,243,255,0.22);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .q-tabs { display: flex; gap: 7px; margin: 10px 0 12px; flex-wrap: wrap; }
+  .qbtn {
+    background: rgba(255,255,255,0.07); color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 8px;
+    padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .qbtn.active { border-color: var(--red); color: #ff8c96; background: rgba(232,72,85,0.16); }
+  .q-reply {
+    font-size: 14px; line-height: 1.65; color: #f2f5ff;
+    padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.04);
+    border-left: 3px solid var(--cyan);
+  }
+
+  /* Dramatic Accusation Box */
+  .accuse-box {
+    margin-top: 16px; padding: 16px; border-radius: 14px;
+    background: rgba(232,72,85,0.09); border: 1px solid rgba(232,72,85,0.38);
+  }
+  .acc-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-top: 10px; }
+  @media (max-width: 680px) { .acc-row { grid-template-columns: 1fr; } }
+  select {
+    background: #0d1020; color: var(--ink); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 9px; padding: 9px 10px; font-size: 13px;
+  }
+  .acc-btn {
+    background: linear-gradient(135deg, #f25461, #b81d33); color: #fff;
+    border: none; border-radius: 10px; padding: 10px 18px;
+    font-weight: 900; font-size: 13px; cursor: pointer;
+    box-shadow: 0 0 20px rgba(232,72,85,0.45);
+  }
+  .verdict {
+    margin-top: 14px; padding: 14px 16px; border-radius: 12px; font-size: 13.5px; line-height: 1.65; display: none;
+  }
+  .verdict.win { display: block; background: rgba(125,255,179,0.12); border: 1px solid var(--mint); color: #dffff0; }
+  .verdict.miss { display: block; background: rgba(255,190,85,0.12); border: 1px solid var(--amber); color: #fff1d6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🕵️‍♀️ TSUKUYOMI 04:04 AM DETECTIVE AGENCY // TOKYO NOIR CASEBOOK</h1>
+      <div class="sub">4 Fair-Play Logic Mysteries · Inspect 6 Clues, Cross-Examine 5 Suspects, Spot the Alibi Lie &amp; Name the Culprit!</div>
+    </div>
+    <div class="pills">
+      <span class="pill" id="solvedBadge">🏆 Solved: 0 / 4</span>
+      <a class="pill" href="./bento.html">🍱 Midnight Bento</a>
+      <a class="pill" href="./metro.html">🚇 04:00 Metro</a>
+      <a class="pill" href="./jihanki.html">🥤 Jihanki 404</a>
+      <a class="pill" href="./index.html">🌙 Hallway</a>
+    </div>
+  </header>
+
+  <div class="case-tabs" id="caseTabs"></div>
+
+  <section class="intro-card" id="introCard"></section>
+
+  <div class="board">
+    <section class="panel">
+      <h2><span>📌 Forensic Clues (Click to Pin Red String)</span><span id="pinCount" style="color:var(--red)">0 pinned</span></h2>
+      <div class="clues" id="cluesGrid"></div>
+    </section>
+
+    <section class="panel">
+      <h2><span>🎙️ Suspect Interrogation Room</span><span style="color:var(--muted)">SPOT THE LIE</span></h2>
+      <div class="sus-list" id="susList"></div>
+      <div class="sus-card" id="susCard"></div>
+
+      <div class="accuse-box">
+        <div style="font-family:monospace;font-size:12px;font-weight:900;color:#ff8c96;letter-spacing:1px">⚖️ DRAMATIC POINT-AND-ACCUSE ("OBJECTION!")</div>
+        <div class="acc-row">
+          <select id="selCulprit"></select>
+          <select id="selClue"></select>
+          <button class="acc-btn" id="accuseBtn">ACCUSE!</button>
+        </div>
+        <div class="verdict" id="verdictBox"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+let DATA = null;
+let cIdx = 0, sIdx = 0, qMode = "alibi";
+let pinned = new Set();
+let solved = new Set(JSON.parse(localStorage.getItem("noir_cases_solved") || "[]"));
+
+let actx = null;
+function playChord(win) {
+  try {
+    if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); }
+    if (actx.state === "suspended") actx.resume();
+    const notes = win ? [293.66, 369.99, 440.0, 587.33] : [220.0, 207.65, 185.0];
+    notes.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = win ? "triangle" : "sawtooth";
+      o.frequency.setValueAtTime(f, actx.currentTime + i * 0.06);
+      g.gain.setValueAtTime(0.08, actx.currentTime + i * 0.06);
+      g.gain.exponentialRampToValueAtTime(0.0005, actx.currentTime + 0.9 + i * 0.06);
+      o.connect(g); g.connect(actx.destination);
+      o.start(actx.currentTime + i * 0.06); o.stop(actx.currentTime + 0.95 + i * 0.06);
+    });
+  } catch (_) {}
+}
+
+function esc(s) { return String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+
+function renderTabs() {
+  document.getElementById("solvedBadge").textContent = `🏆 Solved: ${solved.size} / ${DATA.cases.length}`;
+  const el = document.getElementById("caseTabs");
+  el.innerHTML = DATA.cases.map((c, i) => `
+    <button class="ctab ${i===cIdx?"active":""} ${solved.has(c.id)?"solved":""}" data-ci="${i}">${c.id}: ${esc(c.title)}</button>
+  `).join("");
+  el.querySelectorAll(".ctab").forEach(b => {
+    b.onclick = () => { cIdx = Number(b.dataset.ci); sIdx = 0; qMode = "alibi"; pinned.clear(); renderAll(); };
+  });
+}
+
+function renderAll() {
+  const c = DATA.cases[cIdx];
+  renderTabs();
+  document.getElementById("introCard").innerHTML = `
+    <div class="intro-loc">${c.id} · ${esc(c.location)}</div>
+    <h2 class="intro-title">${esc(c.title)}</h2>
+    <div class="intro-prose">${esc(c.noir_intro).replace(/\n/g,"<br/><br/>")}</div>
+  `;
+  renderClues();
+  renderSuspects();
+
+  document.getElementById("selCulprit").innerHTML =
+    `<option value="">— Choose Culprit —</option>` +
+    c.suspects.map(s => `<option value="${s.id}">${s.emoji} ${esc(s.name)} (${esc(s.role)})</option>`).join("");
+  document.getElementById("selClue").innerHTML =
+    `<option value="">— Choose Smoking-Gun Clue —</option>` +
+    c.clues.map(cl => `<option value="${cl.id}">${cl.icon} ${cl.id}: ${esc(cl.name)}</option>`).join("");
+
+  const vb = document.getElementById("verdictBox");
+  if (solved.has(c.id)) {
+    vb.className = "verdict win";
+    vb.innerHTML = `<strong>🏆 CASE CLOSED!</strong><br/><br/>${esc(c.solution_reveal).replace(/\n/g,"<br/><br/>")}`;
+  } else {
+    vb.className = "verdict"; vb.innerHTML = "";
+  }
+}
+
+function renderClues() {
+  const c = DATA.cases[cIdx];
+  document.getElementById("pinCount").textContent = `${pinned.size} pinned`;
+  const g = document.getElementById("cluesGrid");
+  g.innerHTML = c.clues.map(cl => `
+    <div class="clue ${pinned.has(cl.id)?"pinned":""}" data-cid="${cl.id}">
+      <div class="cl-head"><span class="cl-id">${cl.id}</span><span>${cl.icon} ${pinned.has(cl.id)?"📌":""}</span></div>
+      <div class="cl-name">${esc(cl.name)}</div>
+      <div class="cl-at">Found: ${esc(cl.found_at)}</div>
+      <div class="cl-det">${esc(cl.detail)}</div>
+    </div>
+  `).join("");
+  g.querySelectorAll(".clue").forEach(el => {
+    el.onclick = () => {
+      const id = el.dataset.cid;
+      if (pinned.has(id)) pinned.delete(id); else pinned.add(id);
+      renderClues();
+    };
+  });
+}
+
+function renderSuspects() {
+  const c = DATA.cases[cIdx];
+  const sl = document.getElementById("susList");
+  sl.innerHTML = c.suspects.map((s, i) => `
+    <button class="sbtn ${i===sIdx?"active":""}" data-si="${i}">${s.emoji} ${esc(s.name)}</button>
+  `).join("");
+  sl.querySelectorAll(".sbtn").forEach(b => {
+    b.onclick = () => { sIdx = Number(b.dataset.si); qMode = "alibi"; renderSuspects(); };
+  });
+
+  const s = c.suspects[sIdx];
+  const answer = qMode === "alibi" ? s.alibi : qMode === "motive" ? s.motive_answer : s.press_answer;
+  document.getElementById("susCard").innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:28px">${s.emoji}</span>
+      <div>
+        <div style="font-weight:900;font-size:16px">${esc(s.name)}</div>
+        <div style="font-size:12px;color:var(--muted)">${esc(s.role)}</div>
+      </div>
+    </div>
+    <div class="q-tabs">
+      <button class="qbtn ${qMode==="alibi"?"active":""}" data-q="alibi">🕒 Ask Alibi</button>
+      <button class="qbtn ${qMode==="motive"?"active":""}" data-q="motive">❓ Probe Motive</button>
+      <button class="qbtn ${qMode==="press"?"active":""}" data-q="press">🔥 Press Hard!</button>
+    </div>
+    <div class="q-reply">“${esc(answer)}”</div>
+  `;
+  document.querySelectorAll(".qbtn").forEach(b => {
+    b.onclick = () => { qMode = b.dataset.q; renderSuspects(); };
+  });
+}
+
+document.getElementById("accuseBtn").onclick = () => {
+  const c = DATA.cases[cIdx];
+  const who = document.getElementById("selCulprit").value;
+  const cl = document.getElementById("selClue").value;
+  const vb = document.getElementById("verdictBox");
+  if (!who || !cl) {
+    vb.className = "verdict miss";
+    vb.innerHTML = "🐾 Pick BOTH a suspect and the smoking-gun clue that breaks their alibi!";
+    return;
+  }
+  if (who === c.culprit_id && cl === c.smoking_gun_clue_id) {
+    solved.add(c.id);
+    localStorage.setItem("noir_cases_solved", JSON.stringify([...solved]));
+    playChord(true);
+    renderTabs();
+    vb.className = "verdict win";
+    vb.innerHTML = `<strong>🏆 SHERLOCK BAKENEKO — DIRECT HIT!!</strong><br/><br/>${esc(c.solution_reveal).replace(/\n/g,"<br/><br/>")}`;
+  } else if (who === c.culprit_id) {
+    playChord(false);
+    vb.className = "verdict miss";
+    vb.innerHTML = "🔍 <strong>Right suspect, wrong evidence!</strong> You cornered them, but they laughed off that clue — check which forensic piece directly breaks their exact alibi!";
+  } else {
+    playChord(false);
+    vb.className = "verdict miss";
+    vb.innerHTML = "🌧️ <strong>Not quite!</strong> Their alibi holds up against the timeline. Re-read the 6 clues and press the suspects harder!";
+  }
+};
+
+(async () => {
+  for (const url of ["/detective/cases_data.json", "./data/cases_data.json"]) {
+    try { const r = await fetch(url); if (r.ok) { DATA = await r.json(); break; } } catch(_) {}
+  }
+  if (!DATA) return;
+  renderAll();
+})();
+</script>
+</body>
+</html>
