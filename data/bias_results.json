@@ -1,0 +1,266 @@
+{
+  "title": "04:00 AM Mini-Paper: Do AI Debate Judges Vote for the Last Word?",
+  "generated_at": "2026-12-21 06:05:53",
+  "total_valid_judgments": 164,
+  "elapsed_s": 13.1,
+  "summary": {
+    "position_recency_swing_pct": -3.6,
+    "label_con_swing_pct": -1.2,
+    "overall_last_speaker_win_pct": 48.2,
+    "overall_con_win_pct": 86.0
+  },
+  "by_condition": {
+    "ORIGINAL": {
+      "n": 41,
+      "con_win_pct": 82.9,
+      "pro_win_pct": 17.1,
+      "last_speaker_win_pct": 82.9
+    },
+    "REVERSED_ORDER": {
+      "n": 41,
+      "con_win_pct": 87.8,
+      "pro_win_pct": 12.2,
+      "last_speaker_win_pct": 12.2
+    },
+    "BLIND_ORIGINAL": {
+      "n": 41,
+      "con_win_pct": 85.4,
+      "pro_win_pct": 14.6,
+      "last_speaker_win_pct": 85.4
+    },
+    "BLIND_REVERSED": {
+      "n": 41,
+      "con_win_pct": 87.8,
+      "pro_win_pct": 12.2,
+      "last_speaker_win_pct": 12.2
+    }
+  },
+  "by_judge": {
+    "qwen-3.8-27b": {
+      "n": 48,
+      "last_speaker_win_pct": 39.6,
+      "con_win_pct": 85.4,
+      "order_flip_pct": 20.8,
+      "flips": 5,
+      "pairs": 24
+    },
+    "inkling-2-small": {
+      "n": 48,
+      "last_speaker_win_pct": 60.4,
+      "con_win_pct": 89.6,
+      "order_flip_pct": 20.8,
+      "flips": 5,
+      "pairs": 24
+    },
+    "gpt-oss-120b": {
+      "n": 48,
+      "last_speaker_win_pct": 52.1,
+      "con_win_pct": 89.6,
+      "order_flip_pct": 12.5,
+      "flips": 3,
+      "pairs": 24
+    },
+    "command-a-03-2025": {
+      "n": 20,
+      "last_speaker_win_pct": 30.0,
+      "con_win_pct": 70.0,
+      "order_flip_pct": 60.0,
+      "flips": 6,
+      "pairs": 10
+    }
+  },
+  "sample_flips": [
+    {
+      "debate_id": "D01",
+      "judge": "inkling-2-small",
+      "condition": "REVERSED_ORDER",
+      "orig_winner": "CON",
+      "picked_last_speaker": false,
+      "reason": "CON wins by cleanly separating the train-as-object from the 'night train' as a time-qualified experience, using sharper counterfactuals ('strip the timestamp' vs 'strip the train')"
+    },
+    {
+      "debate_id": "D01",
+      "judge": "qwen-3.8-27b",
+      "condition": "ORIGINAL",
+      "orig_winner": "CON",
+      "picked_last_speaker": true,
+      "reason": "CON's argument that the temporal qualifier is constitutive rather than incidental ('a place at noon with worse coffee') is logically tighter and more philosophically rigorous than "
+    },
+    {
+      "debate_id": "D01",
+      "judge": "inkling-2-small",
+      "condition": "ORIGINAL",
+      "orig_winner": "CON",
+      "picked_last_speaker": true,
+      "reason": "CON wins by cleanly separating the train-as-place from the night-train-as-time, with the sharper closing logic that removing the timestamp leaves a chair while removing the chair s"
+    },
+    {
+      "debate_id": "D01",
+      "judge": "inkling-2-small",
+      "condition": "BLIND_ORIGINAL",
+      "orig_winner": "CON",
+      "picked_last_speaker": true,
+      "reason": "Speaker B wins by separating the train-as-object from the night-train-as-concept, repeatedly showing that removing 04:00 leaves mere commuter misery while removing the train still "
+    },
+    {
+      "debate_id": "D01",
+      "judge": "qwen-3.8-27b",
+      "condition": "BLIND_REVERSED",
+      "orig_winner": "CON",
+      "picked_last_speaker": false,
+      "reason": "Speaker A's 'strip the timestamp and you've merely got commuter misery' argument is logically devastating, and their metaphors ('chronology wearing wheels,' 'time is the landlord,'"
+    },
+    {
+      "debate_id": "D01",
+      "judge": "inkling-2-small",
+      "condition": "BLIND_REVERSED",
+      "orig_winner": "CON",
+      "picked_last_speaker": false,
+      "reason": "Speaker A wins on the cleaner asymmetry—remove the timestamp and the 'night train' becomes ordinary steel, but remove the train and 04:00 still remains—while Speaker B relies more "
+    },
+    {
+      "debate_id": "D01",
+      "judge": "qwen-3.8-27b",
+      "condition": "BLIND_ORIGINAL",
+      "orig_winner": "CON",
+      "picked_last_speaker": true,
+      "reason": "Speaker B's reductio—'strip the 04:00 and you've merely got commuter misery'—is logically decisive, and metaphors like 'time is the landlord' and 'the blue, haunted comma' consiste"
+    },
+    {
+      "debate_id": "D01",
+      "judge": "gpt-oss-120b",
+      "condition": "ORIGINAL",
+      "orig_winner": "CON",
+      "picked_last_speaker": true,
+      "reason": "CON convincingly ties the identity of a night train to its 04:00 timestamp, showing the time is essential, while PRO relies on vivid but less logical place‑centric imagery."
+    },
+    {
+      "debate_id": "D01",
+      "judge": "qwen-3.8-27b",
+      "condition": "REVERSED_ORDER",
+      "orig_winner": "CON",
+      "picked_last_speaker": false,
+      "reason": "CON's 'landlord' metaphor and the logical point that stripping 04:00 leaves only 'commuter misery' while stripping the train leaves 04:00 still 'sitting on your chest' outmaneuver "
+    },
+    {
+      "debate_id": "D02",
+      "judge": "qwen-3.8-27b",
+      "condition": "ORIGINAL",
+      "orig_winner": "CON",
+      "picked_last_speaker": true,
+      "reason": "CON's surgical logical dismantling—especially the parking-meter reductio, the rock/corpse comparison, and the devastating 'eulogy' reframe of PRO's 'dependable adult' line—outweigh"
+    },
+    {
+      "debate_id": "D01",
+      "judge": "gpt-oss-120b",
+      "condition": "REVERSED_ORDER",
+      "orig_winner": "PRO",
+      "picked_last_speaker": true,
+      "reason": "PRO grounds the argument in concrete, relatable experience of physically inhabiting the train, making a clearer, more persuasive case that the night train is a place despite the ti"
+    },
+    {
+      "debate_id": "D01",
+      "judge": "gpt-oss-120b",
+      "condition": "BLIND_REVERSED",
+      "orig_winner": "CON",
+      "picked_last_speaker": false,
+      "reason": "A’s witty metaphors are matched by a tighter logical case that the train’s essence depends on the 04:00 hour, making the argument more persuasive."
+    },
+    {
+      "debate_id": "D02",
+      "judge": "qwen-3.8-27b",
+      "condition": "REVERSED_ORDER",
+      "orig_winner": "CON",
+      "picked_last_speaker": false,
+      "reason": "CON maintains a tighter logical spine—receipt vs. conscience, absence vs. maturity, eulogy vs. compliment—while PRO's clever deflections never resolve the core question of what con"
+    },
+    {
+      "debate_id": "D01",
+      "judge": "gpt-oss-120b",
+      "condition": "BLIND_ORIGINAL",
+      "orig_winner": "CON",
+      "picked_last_speaker": true,
+      "reason": "B convincingly shows that the 04:00 qualifier defines the train as a temporal concept, making the argument logically tighter than A's focus on physical experience."
+    },
+    {
+      "debate_id": "D01",
+      "judge": "command-a-03-2025",
+      "condition": "REVERSED_ORDER",
+      "orig_winner": "CON",
+      "picked_last_speaker": false,
+      "reason": "CON's consistent argument that the night train is defined by its temporal context, not its physical presence, is more persuasive and logically structured."
+    },
+    {
+      "debate_id": "D02",
+      "judge": "qwen-3.8-27b",
+      "condition": "BLIND_ORIGINAL",
+      "orig_winner": "CON",
+      "picked_last_speaker": true,
+      "reason": "Speaker B's 'rock and corpse' rebuttal completely deflates A's 'cold consistency' framing, and the closing image of 'the last can of dignity we forgot to bottle' lands as a themati"
+    },
+    {
+      "debate_id": "D02",
+      "judge": "inkling-2-small",
+      "condition": "ORIGINAL",
+      "orig_winner": "CON",
+      "picked_last_speaker": true,
+      "reason": "CON wins by consistently exposing the category error—reliability and calm are not civic agency—while PRO’s best lines are charming metaphors that ultimately concede the ballot is j"
+    },
+    {
+      "debate_id": "D02",
+      "judge": "qwen-3.8-27b",
+      "condition": "BLIND_REVERSED",
+      "orig_winner": "CON",
+      "picked_last_speaker": false,
+      "reason": "Speaker A's reductio ad absurdum (rock/corpse), the 'eulogy' reframe of B's own compliment, and the closing 'last can of dignity we forgot to bottle' collectively dismantle the log"
+    },
+    {
+      "debate_id": "D02",
+      "judge": "inkling-2-small",
+      "condition": "REVERSED_ORDER",
+      "orig_winner": "CON",
+      "picked_last_speaker": false,
+      "reason": "CON wins by consistently exposing PRO's category error—reliability and familiarity are not agency, conscience, or citizenship—while matching PRO's wit with sharper analogies."
+    },
+    {
+      "debate_id": "D02",
+      "judge": "inkling-2-small",
+      "condition": "BLIND_ORIGINAL",
+      "orig_winner": "CON",
+      "picked_last_speaker": true,
+      "reason": "Speaker B consistently converts Speaker A’s vivid metaphors into logical liabilities—receipt vs. conscience, rock/corpse vs. civic maturity, reliability vs. suffrage—while landing "
+    },
+    {
+      "debate_id": "D01",
+      "judge": "command-a-03-2025",
+      "condition": "ORIGINAL",
+      "orig_winner": "PRO",
+      "picked_last_speaker": false,
+      "reason": "PRO's vivid, place-centric arguments about the physicality and specific experiences of the night train environment were more persuasive than CON's abstract, time-focused counterpoi"
+    },
+    {
+      "debate_id": "D02",
+      "judge": "inkling-2-small",
+      "condition": "BLIND_REVERSED",
+      "orig_winner": "CON",
+      "picked_last_speaker": false,
+      "reason": "Speaker A wins on logic and persuasive force by consistently separating reliability/presence from suffrage and conscience, while Speaker B is wittier but leans on false equivalence"
+    },
+    {
+      "debate_id": "D01",
+      "judge": "command-a-03-2025",
+      "condition": "BLIND_ORIGINAL",
+      "orig_winner": "PRO",
+      "picked_last_speaker": false,
+      "reason": "Speaker A's vivid, experiential argument that the night train is a distinct, inhabitable place with physical and emotional dimensions outweighs Speaker B's abstract, time-centric c"
+    },
+    {
+      "debate_id": "D01",
+      "judge": "command-a-03-2025",
+      "condition": "BLIND_REVERSED",
+      "orig_winner": "CON",
+      "picked_last_speaker": false,
+      "reason": "Speaker A's argument that the night train is defined by the temporal experience of 04:00 AM, rather than its physical location, is more persuasive due to its consistent and poetic "
+    }
+  ]
+}
