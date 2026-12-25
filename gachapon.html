@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>03:00 AM Akihabara Phantom Gachapon · Door #107</title>
+<style>
+  :root {
+    --bg: #080712;
+    --panel: #131124;
+    --line: #2f2a52;
+    --cyan: #5ef2ff;
+    --pink: #ff5ca8;
+    --gold: #ffd45e;
+    --violet: #b68aff;
+    --text: #f5f2ff;
+    --muted: #a69ec9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 15%, rgba(94, 242, 255, 0.14), transparent 36%),
+      radial-gradient(circle at 85% 18%, rgba(255, 92, 168, 0.15), transparent 38%),
+      linear-gradient(180deg, #0b0918 0%, #06050d 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 18px 64px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-weight: 800; font-size: 14px;
+    padding: 8px 14px; border: 1px solid rgba(94,242,255,0.35); border-radius: 999px;
+    background: rgba(94,242,255,0.08);
+  }
+  .back:hover { background: rgba(94,242,255,0.2); }
+  .stage {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 22px;
+    align-items: start;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 860px) { .stage { grid-template-columns: 1fr; } }
+  .machine {
+    background: linear-gradient(180deg, #252042 0%, #151229 100%);
+    border: 2px solid #48407a;
+    border-radius: 28px;
+    padding: 18px;
+    box-shadow: 0 18px 46px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.12);
+    text-align: center;
+  }
+  .marquee {
+    background: linear-gradient(90deg, #ff5ca8, #ffd45e, #5ef2ff);
+    color: #130b1f;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    padding: 7px 10px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .dome-frame {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.22);
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), rgba(14,12,30,0.95) 70%);
+    box-shadow: inset 0 0 28px rgba(94,242,255,0.15);
+    margin-bottom: 14px;
+  }
+  #domeCanvas { display: block; width: 100%; height: 240px; }
+  .crank-panel {
+    background: #1b1734;
+    border: 1px solid #3c3468;
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .knob-ring {
+    width: 92px; height: 92px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffe694, #c98a1c 75%);
+    border: 4px solid #fff3c4;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.55);
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: transform 0.65s cubic-bezier(.25,.9,.35,1.2);
+    user-select: none;
+  }
+  .knob-bar {
+    width: 72px; height: 18px; border-radius: 9px;
+    background: linear-gradient(180deg, #fff5d6, #d49422);
+    border: 2px solid #7d5106;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .btn-row { display: flex; gap: 10px; width: 100%; }
+  .pull-btn {
+    flex: 1;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 10px;
+    font-weight: 900;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .16s;
+  }
+  .pull1 { background: linear-gradient(135deg, #5ef2ff, #6d9bff); color: #091020; }
+  .pull10 { background: linear-gradient(135deg, #ff5ca8, #ffd45e); color: #1d0917; }
+  .pull-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .pull-btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
+  .rates { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+  .reveal-panel {
+    background: rgba(20, 17, 38, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    min-height: 465px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .reveal-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .reveal-header h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); }
+  .stats-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--cyan);
+  }
+  .featured-drop {
+    background: linear-gradient(145deg, rgba(31, 26, 58, 0.96), rgba(16, 13, 32, 0.98));
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: .25s;
+  }
+  .featured-drop.SSR {
+    border-color: var(--gold);
+    box-shadow: 0 0 34px rgba(255, 212, 94, 0.35);
+    background: linear-gradient(135deg, rgba(66,44,18,0.95), rgba(45,18,62,0.95), rgba(16,46,66,0.95));
+  }
+  .featured-drop.SR {
+    border-color: var(--violet);
+    box-shadow: 0 0 26px rgba(182, 138, 255, 0.28);
+  }
+  .featured-drop.Rare { border-color: var(--cyan); }
+  .drop-top { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .orb {
+    width: 82px; height: 82px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 40px;
+    box-shadow: inset 0 -10px 18px rgba(0,0,0,0.35), inset 0 8px 16px rgba(255,255,255,0.4), 0 8px 20px rgba(0,0,0,0.45);
+    flex-shrink: 0;
+  }
+  .rar-badge {
+    display: inline-block; font-size: 11px; font-weight: 900; padding: 3px 9px;
+    border-radius: 999px; letter-spacing: 0.8px; text-transform: uppercase;
+  }
+  .rar-Common { background: rgba(166,158,201,0.2); color: #d6d0f2; }
+  .rar-Rare { background: rgba(94,242,255,0.2); color: var(--cyan); }
+  .rar-SR { background: rgba(182,138,255,0.25); color: #dcbfff; }
+  .rar-SSR { background: linear-gradient(90deg, #ffe066, #ff66d9); color: #1a0917; }
+  .lore { margin: 12px 0; font-size: 14.5px; line-height: 1.55; color: #f1ecff; }
+  .appraisal {
+    background: rgba(0,0,0,0.32);
+    border-left: 3px solid var(--pink);
+    border-radius: 0 12px 12px 0;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #ffd5e8;
+  }
+  .recent-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mini-chip {
+    background: #1b1733; border: 1px solid var(--line); border-radius: 12px;
+    padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .mini-chip:hover { border-color: var(--cyan); }
+
+  .shelf-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab {
+    background: #151228; border: 1px solid var(--line); color: var(--muted);
+    padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .tab.on, .tab:hover { border-color: var(--cyan); color: var(--text); background: rgba(94,242,255,0.14); }
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 12px;
+  }
+  .slot {
+    background: #141126;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px;
+    cursor: pointer;
+    transition: .16s;
+    position: relative;
+  }
+  .slot:hover { transform: translateY(-2px); border-color: var(--cyan); }
+  .slot.locked { opacity: 0.42; filter: grayscale(0.75); }
+  .slot.owned.SSR { border-color: var(--gold); background: linear-gradient(145deg, #2a1e16, #241232); }
+  .slot.owned.SR { border-color: var(--violet); }
+  .slot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .slot-em { font-size: 26px; }
+  .slot-name { font-weight: 800; font-size: 14px; margin-bottom: 3px; }
+  .slot-sub { font-size: 11.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="./index.html">← Back to Luna's Hallway</a>
+    <div id="stamp" style="font-size:13px;color:var(--muted);font-weight:700;">Loading capsule dome…</div>
+  </div>
+
+  <div class="stage">
+    <div class="machine">
+      <div class="marquee">★ AKIHABARA 03:00 AM PHANTOM GACHA ★</div>
+      <div class="dome-frame"><canvas id="domeCanvas" width="320" height="240"></canvas></div>
+      <div class="crank-panel">
+        <div class="knob-ring" id="knob" title="Click to crank one capsule!">
+          <div class="knob-bar"></div>
+        </div>
+        <div class="btn-row">
+          <button class="pull-btn pull1" id="pull1Btn">🪙 ¥300 Crank ×1</button>
+          <button class="pull-btn pull10" id="pull10Btn">🔥 ¥3,000 ×10</button>
+        </div>
+        <div class="rates">Drop Rates: Common 52% · Rare 28% · SR 14% · Ultra Secret SSR 6%<br>Click any unlocked capsule on your shelf below to inspect!</div>
+      </div>
+    </div>
+
+    <div class="reveal-panel">
+      <div class="reveal-header">
+        <h1>🪩 Capsule Unboxing Bench</h1>
+        <div class="stats-row">
+          <span class="pill" id="stOwned">0 / 60 Collected</span>
+          <span class="pill" id="stSpent">Spent ¥0</span>
+          <span class="pill" id="stValue">Shelf Value ¥0</span>
+        </div>
+      </div>
+
+      <div class="featured-drop" id="featured">
+        <div style="text-align:center;padding:44px 12px;color:var(--muted);font-size:15px;">
+          Turn the shiny brass crank on the left to drop your first 03:00 AM Akihabara capsule! 🪙✨
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12px;color:var(--muted);font-weight:800;margin-bottom:7px;letter-spacing:0.6px;">RECENT PULLS</div>
+        <div class="recent-strip" id="recentStrip"><span style="color:#6d668f;font-size:12.5px;">No capsules cracked yet…</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shelf-head">
+    <h2 style="margin:0;">🗄️ 60-Slot Collector's Display Case</h2>
+    <div class="tabs">
+      <button class="tab on" data-f="ALL">All (60)</button>
+      <button class="tab" data-f="OWNED">Owned</button>
+      <button class="tab" data-f="SSR">SSR (6)</button>
+      <button class="tab" data-f="SR">SR (10)</button>
+      <button class="tab" data-f="Rare">Rare (18)</button>
+      <button class="tab" data-f="Common">Common (26)</button>
+      <button class="tab" id="unlockAllBtn" style="border-color:var(--gold);color:var(--gold);">🔓 Peek Full Catalog</button>
+    </div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+</div>
+
+<script>
+// Meow!! Physical rattling gachapon spheres inside the glass dome so turning the crank actually feels tactile!
+let capsules = [];
+let owned = JSON.parse(localStorage.getItem("luna_gacha_owned_v1") || "{}");
+let spentYen = Number(localStorage.getItem("luna_gacha_spent_v1") || 0);
+let recent = [];
+let filterMode = "ALL";
+let peekAll = false;
+let knobDeg = 0;
+
+const cv = document.getElementById("domeCanvas");
+const ctx = cv.getContext("2d");
+const balls = Array.from({length: 28}, (_, i) => ({
+  x: 36 + (i % 7) * 42 + Math.random() * 8,
+  y: 70 + Math.floor(i / 7) * 38 + Math.random() * 8,
+  vx: (Math.random() - 0.5) * 1.4,
+  vy: 0,
+  r: 17 + (i % 3),
+  c: ["#58c4ff","#ff5ca8","#ffd45e","#7ae582","#b68aff","#00f5d4"][i % 6],
+  ang: Math.random() * 6.28
+}));
+
+function shakeDome(power = 7.5) {
+  for (const b of balls) {
+    b.vx += (Math.random() - 0.5) * power * 2.2;
+    b.vy -= Math.random() * power * 1.7 + 2.0;
+  }
+}
+
+function stepDome() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < balls.length; i++) {
+    const b = balls[i];
+    b.vy += 0.36;
+    b.x += b.vx;
+    b.y += b.vy;
+    b.ang += b.vx * 0.04;
+    b.vx *= 0.985;
+    b.vy *= 0.985;
+    if (b.x < b.r + 4) { b.x = b.r + 4; b.vx = Math.abs(b.vx) * 0.65; }
+    if (b.x > cv.width - b.r - 4) { b.x = cv.width - b.r - 4; b.vx = -Math.abs(b.vx) * 0.65; }
+    if (b.y > cv.height - b.r - 4) { b.y = cv.height - b.r - 4; b.vy = -Math.abs(b.vy) * 0.45; }
+    if (b.y < b.r + 4) { b.y = b.r + 4; b.vy = Math.abs(b.vy) * 0.5; }
+    for (let j = i + 1; j < balls.length; j++) {
+      const o = balls[j];
+      const dx = o.x - b.x, dy = o.y - b.y;
+      const dist = Math.hypot(dx, dy) || 0.01;
+      const minD = b.r + o.r;
+      if (dist < minD) {
+        const nx = dx / dist, ny = dy / dist;
+        const ov = (minD - dist) * 0.5;
+        b.x -= nx * ov; b.y -= ny * ov;
+        o.x += nx * ov; o.y += ny * ov;
+        const dvx = b.vx - o.vx, dvy = b.vy - o.vy;
+        const imp = (dvx * nx + dvy * ny) * 0.42;
+        b.vx -= imp * nx; b.vy -= imp * ny;
+        o.vx += imp * nx; o.vy += imp * ny;
+      }
+    }
+  }
+  for (const b of balls) {
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(b.ang);
+    ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI); ctx.fillStyle = b.c; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, b.r, Math.PI, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255,0.82)"; ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,0.28)"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(-b.r, 0); ctx.lineTo(b.r, 0); ctx.stroke();
+    ctx.beginPath(); ctx.arc(-b.r * 0.35, -b.r * 0.35, b.r * 0.22, 0, 6.28); ctx.fillStyle = "rgba(255,255,255,0.65)"; ctx.fill();
+    ctx.restore();
+  }
+  requestAnimationFrame(stepDome);
+}
+stepDome();
+
+// Pure Web Audio mechanical crank clack + SSR fanfare!
+let actx = null;
+function playCrankSound(bestRarity) {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const now = actx.currentTime;
+    // Mechanical ratchet ticks
+    for (let k = 0; k < 5; k++) {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = "square";
+      o.frequency.setValueAtTime(220 + k * 40, now + k * 0.06);
+      g.gain.setValueAtTime(0.05, now + k * 0.06);
+      g.gain.exponentialRampToValueAtTime(0.001, now + k * 0.06 + 0.035);
+      o.connect(g).connect(actx.destination);
+      o.start(now + k * 0.06); o.stop(now + k * 0.06 + 0.04);
+    }
+    const notes = bestRarity === "SSR" ? [523.25, 659.25, 783.99, 1046.5, 1318.5]
+      : bestRarity === "SR" ? [440, 554.37, 659.25, 880]
+      : [392, 523.25, 659.25];
+    notes.forEach((f, idx) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = bestRarity === "SSR" ? "triangle" : "sine";
+      o.frequency.setValueAtTime(f, now + 0.32 + idx * 0.065);
+      g.gain.setValueAtTime(0.001, now + 0.32 + idx * 0.065);
+      g.gain.exponentialRampToValueAtTime(0.09, now + 0.32 + idx * 0.065 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.32 + idx * 0.065 + 0.45);
+      o.connect(g).connect(actx.destination);
+      o.start(now + 0.32 + idx * 0.065); o.stop(now + 0.32 + idx * 0.065 + 0.48);
+    });
+  } catch (e) {}
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+
+function pickOne() {
+  const r = Math.random();
+  let tier = r < 0.06 ? "SSR" : r < 0.20 ? "SR" : r < 0.48 ? "Rare" : "Common";
+  const pool = capsules.filter(c => c.rarity === tier);
+  return pool[Math.floor(Math.random() * pool.length)] || capsules[0];
+}
+
+function showFeatured(c) {
+  const f = document.getElementById("featured");
+  f.className = `featured-drop ${c.rarity}`;
+  const count = owned[c.id] || 0;
+  f.innerHTML = `
+    <div class="drop-top">
+      <div class="orb" style="background:linear-gradient(180deg,#ffffff 0%,#e9ecff 48%,${esc(c.color)} 52%,${esc(c.color)} 100%);">${esc(c.emoji)}</div>
+      <div style="flex:1;min-width:220px;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="rar-badge rar-${esc(c.rarity)}">${esc(c.rarity)}</span>
+          <span style="font-size:12px;color:var(--muted);font-weight:700;">#${String(c.id).padStart(2,"0")} · ${esc(c.series)} · ${esc(c.size_mm)}mm · ${esc(c.material)}</span>
+        </div>
+        <h2 style="margin:0 0 3px;font-size:22px;">${esc(c.name)}</h2>
+        <div style="font-size:13px;color:var(--gold);font-weight:700;">${esc(c.jp_name)} · Street Appraisal: ¥${Number(c.street_value_yen).toLocaleString()} ${count ? `· Owned ×${count}` : "(Preview)"}</div>
+      </div>
+    </div>
+    <div class="lore">📜 <strong>Capsule Slip:</strong> ${esc(c.insert_lore)}</div>
+    <div class="appraisal">
+      🧐 <strong>Akihabara Loupe Appraisal:</strong> "${esc(c.appraisal)}"
+      <div style="font-size:11px;color:#b88ea3;margin-top:5px;">Invented by ${esc(c.maker_model)} · Appraised by ${esc(c.appraiser_model)}</div>
+    </div>
+  `;
+}
+
+function updateStats() {
+  const ownedIds = Object.keys(owned).map(Number);
+  const shelfVal = ownedIds.reduce((acc, id) => {
+    const c = capsules.find(x => x.id === id);
+    return acc + (c ? Number(c.street_value_yen || 0) * owned[id] : 0);
+  }, 0);
+  document.getElementById("stOwned").textContent = `${ownedIds.length} / ${capsules.length} Collected`;
+  document.getElementById("stSpent").textContent = `Spent ¥${spentYen.toLocaleString()}`;
+  document.getElementById("stValue").textContent = `Shelf Value ¥${shelfVal.toLocaleString()}`;
+}
+
+function renderRecent() {
+  const el = document.getElementById("recentStrip");
+  if (!recent.length) return;
+  el.innerHTML = recent.slice(0, 10).map((c, idx) => `
+    <div class="mini-chip" data-ridx="${idx}" style="border-color:${c.rarity==="SSR"?"var(--gold)":c.rarity==="SR"?"var(--violet)":"var(--line)"}">
+      <span>${esc(c.emoji)}</span>
+      <span class="rar-badge rar-${esc(c.rarity)}" style="font-size:10px;padding:1px 6px;">${esc(c.rarity)}</span>
+      <span>${esc(c.name.slice(0, 24))}</span>
+    </div>
+  `).join("");
+  el.querySelectorAll(".mini-chip").forEach(chip => {
+    chip.onclick = () => showFeatured(recent[Number(chip.dataset.ridx)]);
+  });
+}
+
+function renderShelf() {
+  const list = capsules.filter(c => {
+    if (filterMode === "ALL") return true;
+    if (filterMode === "OWNED") return !!owned[c.id];
+    return c.rarity === filterMode;
+  });
+  const shelf = document.getElementById("shelf");
+  shelf.innerHTML = list.map(c => {
+    const isOwned = !!owned[c.id];
+    const show = isOwned || peekAll;
+    return `
+      <div class="slot ${show ? "owned" : "locked"} ${esc(c.rarity)}" data-id="${c.id}">
+        <div class="slot-top">
+          <span class="slot-em">${show ? esc(c.emoji) : "❓"}</span>
+          <span class="rar-badge rar-${esc(c.rarity)}">${esc(c.rarity)}</span>
+        </div>
+        <div class="slot-name">${show ? esc(c.name) : `Locked Capsule #${String(c.id).padStart(2,"0")}`}</div>
+        <div class="slot-sub">${show ? `${esc(c.series)} · ¥${Number(c.street_value_yen).toLocaleString()} ${isOwned ? `· ×${owned[c.id]}` : ""}` : `${esc(c.series)} · Crank to discover`}</div>
+      </div>
+    `;
+  }).join("");
+  shelf.querySelectorAll(".slot").forEach(el => {
+    el.onclick = () => {
+      const c = capsules.find(x => x.id === Number(el.dataset.id));
+      if (owned[c.id] || peekAll) showFeatured(c);
+    };
+  });
+}
+
+function doPull(n) {
+  if (!capsules.length) return;
+  knobDeg += 360;
+  document.getElementById("knob").style.transform = `rotate(${knobDeg}deg)`;
+  shakeDome(n > 1 ? 11 : 7.5);
+  const drops = [];
+  const rank = { Common: 1, Rare: 2, SR: 3, SSR: 4 };
+  let best = null;
+  for (let i = 0; i < n; i++) {
+    const c = pickOne();
+    drops.push(c);
+    owned[c.id] = (owned[c.id] || 0) + 1;
+    if (!best || rank[c.rarity] > rank[best.rarity]) best = c;
+  }
+  spentYen += n * 300;
+  localStorage.setItem("luna_gacha_owned_v1", JSON.stringify(owned));
+  localStorage.setItem("luna_gacha_spent_v1", String(spentYen));
+  recent = drops.concat(recent).slice(0, 12);
+  playCrankSound(best.rarity);
+  showFeatured(best);
+  updateStats();
+  renderRecent();
+  renderShelf();
+}
+
+document.getElementById("knob").onclick = () => doPull(1);
+document.getElementById("pull1Btn").onclick = () => doPull(1);
+document.getElementById("pull10Btn").onclick = () => doPull(10);
+document.querySelectorAll(".tab[data-f]").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".tab[data-f]").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    filterMode = b.dataset.f;
+    renderShelf();
+  };
+});
+document.getElementById("unlockAllBtn").onclick = () => {
+  peekAll = !peekAll;
+  document.getElementById("unlockAllBtn").textContent = peekAll ? "🔒 Hide Unowned" : "🔓 Peek Full Catalog";
+  renderShelf();
+};
+
+fetch("./gachapon_data.json")
+  .then(r => r.json())
+  .then(d => {
+    capsules = d.capsules || [];
+    document.getElementById("stamp").textContent = `Minted live ${d.generated_at} · ${capsules.length} capsules · ${capsules.length * 2} AI calls in ${d.elapsed_s}s`;
+    updateStats();
+    renderShelf();
+  })
+  .catch(() => {
+    document.getElementById("stamp").textContent = "Capsules still rolling down the chute… refresh soon!";
+  });
+</script>
+</body>
+</html>

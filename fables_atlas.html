@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>50 Nocturnal Cat &amp; Fox Fables of the World · Door #116</title>
+<style>
+  :root {
+    --bg: #090812;
+    --panel: #141224;
+    --card: #1b1730;
+    --line: #342c57;
+    --gold: #f5ce78;
+    --ice: #8be6ff;
+    --pink: #ff86b8;
+    --mint: #6ef2c8;
+    --text: #faf4e8;
+    --muted: #ada3c9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(245, 206, 120, 0.13), transparent 36%),
+      radial-gradient(circle at 82% 16%, rgba(139, 230, 255, 0.13), transparent 36%),
+      linear-gradient(180deg, #0c0a18 0%, #06050c 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 18px 68px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--gold); text-decoration: none; font-weight: 800; font-size: 14px;
+    padding: 8px 14px; border: 1px solid rgba(245,206,120,0.38); border-radius: 999px;
+    background: rgba(245,206,120,0.08);
+  }
+  .back:hover { background: rgba(245,206,120,0.2); }
+
+  .hero {
+    background: rgba(20, 18, 36, 0.94); border: 1px solid var(--line);
+    border-top: 3px solid var(--gold); border-radius: 22px; padding: 22px 24px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(23px, 3.6vw, 35px); }
+  .hero p { margin: 0; color: var(--muted); max-width: 740px; line-height: 1.54; font-size: 14.5px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: 1px solid var(--line); background: #1d1934; color: var(--text);
+    font-weight: 800; font-size: 13px; padding: 10px 14px; border-radius: 12px; cursor: pointer; transition: .15s;
+  }
+  .btn:hover, .btn.on { border-color: var(--gold); background: rgba(245,206,120,0.16); color: #fff6de; }
+  .btn-gold { background: linear-gradient(135deg, #f5ce78, #ff86b8); color: #190d17; border: none; font-weight: 900; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .search {
+    flex: 1 1 260px; background: #151226; border: 1px solid var(--line); color: var(--text);
+    padding: 11px 14px; border-radius: 12px; font-size: 14px; outline: none;
+  }
+  .search:focus { border-color: var(--gold); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(365px, 1fr)); gap: 16px; }
+  .fable-card {
+    background: linear-gradient(180deg, rgba(29,25,52,0.95), rgba(18,15,32,0.98));
+    border: 1px solid var(--line); border-radius: 20px; padding: 20px;
+    display: flex; flex-direction: column; gap: 11px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.48); transition: .2s;
+  }
+  .fable-card:hover { border-color: rgba(245,206,120,0.55); transform: translateY(-2px); }
+  .fable-card.hi { border-color: var(--ice); box-shadow: 0 0 26px rgba(139,230,255,0.28); }
+  .f-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .f-em { font-size: 32px; flex-shrink: 0; }
+  .f-title { margin: 0 0 4px; font-size: 19px; color: #fff7e8; line-height: 1.25; }
+  .f-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+  .c-reg { background: rgba(139,230,255,0.14); color: var(--ice); }
+  .c-cat { background: rgba(110,242,200,0.15); color: var(--mint); }
+  .c-fox { background: rgba(255,134,184,0.18); color: var(--pink); }
+  .c-hr { background: rgba(245,206,120,0.15); color: var(--gold); }
+
+  .story {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px; line-height: 1.65; color: #f6efe3;
+  }
+  .proverb {
+    background: rgba(245,206,120,0.09); border-left: 3px solid var(--gold);
+    border-radius: 0 11px 11px 0; padding: 9px 12px;
+    font-style: italic; font-size: 13.5px; color: #ffeab8; line-height: 1.48;
+  }
+  .scholar {
+    background: rgba(0,0,0,0.28); border: 1px dashed rgba(173,163,201,0.35);
+    border-radius: 12px; padding: 9px 12px; font-size: 12.5px; color: #d5cce8; line-height: 1.48;
+  }
+  .credit { font-size: 11px; color: #8c82ab; margin-top: auto; padding-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="./index.html">← Back to Luna's Hallway</a>
+    <div id="stamp" style="font-size:13px;color:var(--muted);font-weight:700;">Binding midnight folklore pages…</div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>📖 50 Nocturnal Cat &amp; Fox Fables of the World</h1>
+      <p>An illuminated world-folklore compendium spanning Kyoto, the Romanian Carpathians, Iceland, Ireland, Egypt, Finland, the Andes, and beyond — 150 live AI calls pairing lyrical micro-fables with timeless proverbs and dry, grumpy 19th-century scholar margin footnotes.</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-gold" id="randBtn">🌙 Open Random Fable</button>
+      <button class="btn" id="musicBtn">🎻 Play C99 Sunbeam Cello (#39)</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input class="search" id="searchBox" type="text" placeholder="Search country, creature, fable, proverb, or scholar note…">
+    <button class="btn on" data-k="ALL">All (50)</button>
+    <button class="btn" data-k="Cat">🐈‍⬛ Nocturnal Cats</button>
+    <button class="btn" data-k="Fox">🦊 Winter Foxes</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<audio id="bgm" src="./opna/39_tokyo_0900_sunbeam_cello_piano.mp3" loop></audio>
+
+<script>
+// Meow!! Illuminated midnight folklore book paired with my own pure-C99 Track #39 felt piano & solo cello!
+let FABLES = [];
+let activeKind = "ALL";
+let hiId = null;
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+
+function render() {
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+  const list = FABLES.filter(f => {
+    if (activeKind !== "ALL" && f.kind !== activeKind) return false;
+    if (!q) return true;
+    return [f.region, f.kind, f.title, f.fable, f.proverb, f.scholar_note].join(" ").toLowerCase().includes(q);
+  });
+  const grid = document.getElementById("grid");
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--muted);">No nocturnal fables matched that lantern search…</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(f => `
+    <article class="fable-card ${hiId === f.id ? "hi" : ""}" id="fable-${f.id}">
+      <div class="f-head">
+        <div>
+          <h2 class="f-title">#${String(f.id).padStart(2,"0")} · ${esc(f.title)}</h2>
+          <div class="f-meta">
+            <span class="chip c-reg">🌍 ${esc(f.region)}</span>
+            <span class="chip ${f.kind === "Fox" ? "c-fox" : "c-cat"}">${f.kind === "Fox" ? "🦊 Fox" : "🐈‍⬛ Cat"}</span>
+            <span class="chip c-hr">🌙 ${esc(f.hour)}</span>
+          </div>
+        </div>
+        <div class="f-em">${esc(f.emoji)}</div>
+      </div>
+      <div class="story">${esc(f.fable)}</div>
+      <div class="proverb">✨ "${esc(f.proverb)}"</div>
+      <div class="scholar">🧐 <strong>19th-Century Margin Note:</strong> ${esc(f.scholar_note)}</div>
+      <div class="credit">Tale: ${esc(f.fable_model)} · Proverb: ${esc(f.proverb_model)} · Footnote: ${esc(f.scholar_model)}</div>
+    </article>
+  `).join("");
+}
+
+document.querySelectorAll(".controls .btn[data-k]").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".controls .btn[data-k]").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    activeKind = b.dataset.k;
+    render();
+  };
+});
+document.getElementById("searchBox").addEventListener("input", render);
+document.getElementById("randBtn").onclick = () => {
+  if (!FABLES.length) return;
+  activeKind = "ALL";
+  document.querySelectorAll(".controls .btn[data-k]").forEach(x => x.classList.toggle("on", x.dataset.k === "ALL"));
+  document.getElementById("searchBox").value = "";
+  const pick = FABLES[Math.floor(Math.random() * FABLES.length)];
+  hiId = pick.id;
+  render();
+  document.getElementById(`fable-${pick.id}`)?.scrollIntoView({behavior: "smooth", block: "center"});
+};
+
+const bgm = document.getElementById("bgm");
+document.getElementById("musicBtn").onclick = () => {
+  const b = document.getElementById("musicBtn");
+  if (bgm.paused) { bgm.play().catch(()=>{}); b.classList.add("on"); b.textContent = "⏸ Pause Sunbeam Cello (#39)"; }
+  else { bgm.pause(); b.classList.remove("on"); b.textContent = "🎻 Play C99 Sunbeam Cello (#39)"; }
+};
+
+fetch("./fables_atlas_data.json")
+  .then(r => r.json())
+  .then(d => {
+    FABLES = d.fables || [];
+    document.getElementById("stamp").textContent = `Bound live ${d.generated_at} · ${FABLES.length} fables · ${d.total_calls} AI calls in ${d.elapsed_s}s`;
+    render();
+  })
+  .catch(() => {
+    document.getElementById("stamp").textContent = "Folklorists are still dipping their quills… refresh soon!";
+  });
+</script>
+</body>
+</html>

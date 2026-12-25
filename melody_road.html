@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Japan's Singing Melody Roads (Merodī Rōdo) · Door #111</title>
+<style>
+  :root {
+    --bg: #070910;
+    --panel: #111622;
+    --line: #28344c;
+    --cyan: #57f2ff;
+    --amber: #ffbe4f;
+    --pink: #ff5c93;
+    --mint: #5ef2c2;
+    --text: #eef5ff;
+    --muted: #93a6c4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #14223a 0%, #070910 62%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 64px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-weight: 800; font-size: 14px;
+    padding: 8px 14px; border: 1px solid rgba(87,242,255,0.35); border-radius: 999px;
+    background: rgba(87,242,255,0.08);
+  }
+  .back:hover { background: rgba(87,242,255,0.2); }
+  .hero {
+    background: rgba(17, 22, 34, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(22px, 3.4vw, 32px); }
+  .hero p { margin: 0; color: var(--muted); font-size: 14px; max-width: 760px; line-height: 1.5; }
+  .formula {
+    font-family: ui-monospace, Menlo, monospace;
+    background: #0a0f18; border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 14px; color: var(--amber); font-size: 13px; font-weight: 800;
+    line-height: 1.55;
+  }
+
+  .stage {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.62);
+    margin-bottom: 16px;
+    background: #05070e;
+  }
+  #roadCanvas { display: block; width: 100%; height: 420px; }
+  .dash-overlay {
+    position: absolute; top: 14px; left: 14px; right: 14px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    pointer-events: none;
+  }
+  .meter {
+    background: rgba(8, 12, 22, 0.82); backdrop-filter: blur(8px);
+    border: 1px solid rgba(87,242,255,0.3); border-radius: 14px;
+    padding: 8px 14px; font-family: ui-monospace, Menlo, monospace;
+  }
+  .meter-lbl { font-size: 10.5px; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
+  .meter-val { font-size: 22px; font-weight: 900; color: var(--cyan); }
+
+  .controls {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+    padding: 18px 20px; margin-bottom: 16px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  }
+  @media (max-width: 820px) { .controls { grid-template-columns: 1fr; } }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn {
+    border: 1px solid var(--line); background: #192133; color: var(--text);
+    font-weight: 800; font-size: 13px; padding: 10px 15px; border-radius: 12px; cursor: pointer; transition: .15s;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn.drive { background: linear-gradient(135deg, #5ef2c2, #57f2ff); color: #07131a; border: none; font-weight: 900; }
+  .btn.on { border-color: var(--amber); background: rgba(255,190,79,0.18); color: var(--amber); }
+
+  .speed-box { display: flex; flex-direction: column; gap: 8px; }
+  .speed-box input { width: 100%; accent-color: var(--pink); cursor: ew-resize; }
+  .speed-marks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+
+  .routes {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
+    margin-bottom: 18px;
+  }
+  .route-card {
+    background: #121826; border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; cursor: pointer; transition: .16s;
+  }
+  .route-card:hover { border-color: var(--cyan); transform: translateY(-1px); }
+  .route-card.on { border-color: var(--amber); background: #1c2438; box-shadow: 0 0 18px rgba(255,190,79,0.2); }
+  .r-pref { font-size: 11px; font-weight: 800; color: var(--mint); text-transform: uppercase; letter-spacing: 0.5px; }
+  .r-name { font-weight: 900; font-size: 15px; margin: 3px 0; }
+  .r-meta { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  .composer {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px;
+  }
+  .seq-grid {
+    display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; margin-top: 12px;
+  }
+  .seq-col {
+    background: #0b101b; border: 1px solid #243047; border-radius: 10px;
+    padding: 8px 4px; text-align: center; cursor: pointer; transition: .12s;
+  }
+  .seq-col.cur { border-color: var(--pink); box-shadow: 0 0 12px rgba(255,92,147,0.45); background: #261425; }
+  .seq-note { font-weight: 900; font-size: 13px; color: var(--cyan); }
+  .seq-mm { font-size: 10px; font-family: ui-monospace, Menlo, monospace; color: var(--amber); margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="./index.html">← Back to Luna's Hallway</a>
+    <div style="font-size:13px;color:var(--muted);font-weight:700;">Real Physics · Invented by Shizuo Shinoda (Hokkaido, 1980s)</div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>🛣️ Japan's Singing Melody Roads (メロディーロード)</h1>
+      <p>In the 1980s, Hokkaido engineer Shizuo Shinoda accidentally scraped asphalt with a bulldozer and discovered tire vibrations could sing! Japan now has over 30 real highways milled with 3–6 mm deep grooves spaced precisely by <strong>d = v / f</strong>. Hit <strong>Start Engine</strong>, roll up the windows, and slide your speed above or below the legal limit to hear pitch &amp; tempo physically stretch!</p>
+    </div>
+    <div class="formula">
+      f_tire = (v_kmh / 3.6) / d_meters<br>
+      40 km/h + A4 (440 Hz) ⇒ d = 25.25 mm<br>
+      Too fast ⇒ Chipmunk · Too slow ⇒ Sludgy!
+    </div>
+  </div>
+
+  <div class="stage">
+    <canvas id="roadCanvas" width="1140" height="420"></canvas>
+    <div class="dash-overlay">
+      <div class="meter">
+        <div class="meter-lbl">Vehicle Speed</div>
+        <div class="meter-val"><span id="hudSpeed">40</span> <small style="font-size:13px;color:var(--amber);">km/h</small></div>
+      </div>
+      <div class="meter">
+        <div class="meter-lbl">Current Groove Spacing</div>
+        <div class="meter-val" style="color:var(--amber);"><span id="hudMm">--</span> <small style="font-size:13px;">mm</small></div>
+      </div>
+      <div class="meter">
+        <div class="meter-lbl">Tire Frequency &amp; Ratio</div>
+        <div class="meter-val" style="color:var(--mint);"><span id="hudHz">0</span> <small style="font-size:13px;">Hz</small></div>
+      </div>
+      <div class="meter">
+        <div class="meter-lbl">Target Route Speed</div>
+        <div class="meter-val" style="color:var(--pink);"><span id="hudTarget">40</span> <small style="font-size:13px;">km/h</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-row">
+      <button class="btn drive" id="engineBtn">🔑 Start Engine &amp; Drive</button>
+      <button class="btn on" id="winBtn">🪟 Windows: UP (Warm Cabin)</button>
+      <button class="btn" id="cruiseBtn">🎯 Snap to Target Speed</button>
+    </div>
+    <div class="speed-box">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;">
+        <span>Accelerator Pedal (Stretch Pitch &amp; Tempo Physically!)</span>
+        <span id="pitchNote" style="color:var(--mint);">1.00× True Pitch</span>
+      </div>
+      <input id="speedSlider" type="range" min="15" max="105" step="1" value="40">
+      <div class="speed-marks"><span>15 km/h</span><span>40 km/h (Standard)</span><span>50 km/h (Fuji)</span><span>80 km/h</span><span>105 km/h!</span></div>
+    </div>
+  </div>
+
+  <div class="routes" id="routeGrid"></div>
+
+  <div class="composer">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <strong style="font-size:16px;color:var(--amber);">🔧 Live Asphalt Groove Strip (Click any concrete slab to cycle pitch!)</strong>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">Each bar below shows the exact laser-milled millimeter spacing carved into the road for this route's target speed!</div>
+      </div>
+      <button class="btn" id="randRoadBtn">🎲 Mill Random Pentatonic Highway</button>
+    </div>
+    <div class="seq-grid" id="seqGrid"></div>
+  </div>
+</div>
+
+<script>
+// Meow!! Real physics! Every slab stores a physical groove spacing d (in meters) milled for targetSpeedKmh.
+// When your car drives at speedKmh, both playback rate AND resonant tire frequency scale strictly by speedKmh / targetSpeedKmh!
+const NOTE_MAP = {
+  "REST": 0,
+  "C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23, "G4": 392.00, "A4": 440.00, "B4": 493.88,
+  "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46, "G5": 783.99, "A5": 880.00
+};
+const CYCLE_NOTES = ["REST","C4","D4","E4","G4","A4","C5","D5","E5","G5","A5"];
+
+// Real verified Japanese Melody Roads with recognizable inspired folk/classic motifs!
+const ROUTES = [
+  {
+    id: "fuji", pref: "Yamanashi · Fuji Subaru Line", name: "Mt. Fuji Melody Road (Fuji no Yama)",
+    targetKmh: 50, skyA: "#0b1a36", skyB: "#2e1d47", accent: "#66e3ff",
+    desc: "Lower non-toll section climbing Mt. Fuji's foothills — milled for 50 km/h playing the 1910 classic 'Fuji no Yama'!",
+    notes: ["G4","G4","A4","G4","E4","G4","C5","A4","G4","E4","D4","E4","G4","E4","D4","C4"]
+  },
+  {
+    id: "gunma", pref: "Gunma · National Route 353", name: "Nakanojo Mountain Whisper (40 km/h)",
+    targetKmh: 40, skyA: "#0c1d2e", skyB: "#1e3a4c", accent: "#5ef2c2",
+    desc: "Agatsuma District, Gunma — home to Japan's beloved anime-inspired mountain singing line tuned strictly to 40 km/h!",
+    notes: ["C4","D4","E4","C4","G4","E4","D4","G4","D4","C4","A4","G4","E4","D4","E4","C4"]
+  },
+  {
+    id: "hakone", pref: "Kanagawa · Ashinoko Skyline", name: "Hakone Lake Ashi Descent (2015)",
+    targetKmh: 40, skyA: "#1c0e2e", skyB: "#42163b", accent: "#ff5c93",
+    desc: "Opened April 2015 overlooking Lake Ashi & Mt. Fuji — famous steep descending anime melody road at 40 km/h!",
+    notes: ["C4","E4","F4","E4","F4","F4","F4","A4","G4","F4","E4","F4","G4","G4","C5","A4"]
+  },
+  {
+    id: "hokkaido", pref: "Hokkaido · Nakashibetsu (Birthplace!)", name: "Shizuo Shinoda's 1980s Test Strip",
+    targetKmh: 40, skyA: "#071426", skyB: "#133352", accent: "#ffbe4f",
+    desc: "Where Shizuo Shinoda accidentally scraped grooves with a bulldozer and invented singing highways with Hokkaido Industrial Research Institute!",
+    notes: ["E4","G4","A4","C5","A4","G4","E4","D4","E4","G4","A4","G4","E4","D4","C4","REST"]
+  },
+  {
+    id: "tsukuyomi", pref: "Tokyo · Luna's 03:00 AM Custom Loop", name: "Hirajoshi Midnight Cat Highway",
+    targetKmh: 45, skyA: "#0b081f", skyB: "#29144a", accent: "#b68aff",
+    desc: "My own imaginary midnight expressway milled in Japanese Hirajoshi pentatonic grooves — click any slab below to remix!",
+    notes: ["D4","E4","F4","A4","A5","F4","E4","D4","A4","F4","E4","D4","E4","F4","A4","D5"]
+  }
+];
+
+let activeRoute = ROUTES[0];
+let activeNotes = [...activeRoute.notes];
+let speedKmh = 50;
+let windowsUp = true;
+let driving = false;
+let stepIdx = 0;
+let stepAccum = 0;
+let roadZ = 0;
+
+// Pure Web Audio Tire-Groove Acoustic Synthesizer!
+let actx = null, oscMain = null, oscSub = null, toneGain = null, cabinFilter = null, rumbleGain = null;
+
+function initAudio() {
+  if (actx) return;
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+
+  // Tire contact harmonic tone (sawtooth + triangle damped inside car cabin)
+  oscMain = actx.createOscillator(); oscMain.type = "sawtooth"; oscMain.frequency.value = 220;
+  oscSub = actx.createOscillator(); oscSub.type = "triangle"; oscSub.frequency.value = 110;
+  const subMix = actx.createGain(); subMix.gain.value = 0.55;
+
+  cabinFilter = actx.createBiquadFilter();
+  cabinFilter.type = "lowpass";
+  cabinFilter.frequency.value = windowsUp ? 780 : 2100;
+  cabinFilter.Q.value = windowsUp ? 3.2 : 1.1;
+
+  toneGain = actx.createGain(); toneGain.gain.value = 0.0;
+
+  oscMain.connect(cabinFilter);
+  oscSub.connect(subMix).connect(cabinFilter);
+  cabinFilter.connect(toneGain).connect(actx.destination);
+
+  // Subtle asphalt road rumble noise
+  const len = actx.sampleRate * 2;
+  const nbuf = actx.createBuffer(1, len, actx.sampleRate);
+  const nd = nbuf.getChannelData(0);
+  let lp = 0;
+  for (let i = 0; i < len; i++) { lp = lp * 0.94 + (Math.random() * 2 - 1) * 0.06; nd[i] = lp * 2.2; }
+  const nsrc = actx.createBufferSource(); nsrc.buffer = nbuf; nsrc.loop = true;
+  rumbleGain = actx.createGain(); rumbleGain.gain.value = 0.0;
+  nsrc.connect(rumbleGain).connect(actx.destination);
+
+  oscMain.start(); oscSub.start(); nsrc.start();
+}
+
+function grooveSpacingMm(noteName, targetKmh) {
+  const f = NOTE_MAP[noteName] || 0;
+  if (!f) return null;
+  const vMps = targetKmh / 3.6;
+  return (vMps / f) * 1000.0;
+}
+
+function updateAudioForCurrentStep() {
+  const note = activeNotes[stepIdx];
+  const mm = grooveSpacingMm(note, activeRoute.targetKmh);
+  const ratio = speedKmh / activeRoute.targetKmh;
+  const actualHz = mm ? ((speedKmh / 3.6) / (mm / 1000.0)) : 0;
+
+  document.getElementById("hudSpeed").textContent = speedKmh;
+  document.getElementById("hudTarget").textContent = activeRoute.targetKmh;
+  document.getElementById("hudMm").textContent = mm ? mm.toFixed(1) : "SMOOTH";
+  document.getElementById("hudHz").textContent = actualHz ? Math.round(actualHz) : "0";
+  const pn = document.getElementById("pitchNote");
+  pn.textContent = `${ratio.toFixed(2)}× ${Math.abs(ratio - 1) < 0.04 ? "True Pitch ✨" : ratio > 1 ? "Fast Chipmunk!" : "Slow Sludgy!"}`;
+  pn.style.color = Math.abs(ratio - 1) < 0.04 ? "var(--mint)" : "var(--amber)";
+
+  if (driving && actx) {
+    const now = actx.currentTime;
+    cabinFilter.frequency.setTargetAtTime(windowsUp ? 760 : 2100, now, 0.06);
+    cabinFilter.Q.setTargetAtTime(windowsUp ? 3.5 : 1.0, now, 0.06);
+    rumbleGain.gain.setTargetAtTime((windowsUp ? 0.09 : 0.22) * (0.4 + 0.6 * (speedKmh / 60)), now, 0.08);
+    if (actualHz > 30) {
+      oscMain.frequency.setTargetAtTime(actualHz, now, 0.015);
+      oscSub.frequency.setTargetAtTime(actualHz * 0.5, now, 0.015);
+      toneGain.gain.setTargetAtTime(windowsUp ? 0.22 : 0.14, now, 0.02);
+    } else {
+      toneGain.gain.setTargetAtTime(0.0, now, 0.03);
+    }
+  }
+}
+
+function renderRoutes() {
+  const grid = document.getElementById("routeGrid");
+  grid.innerHTML = ROUTES.map(r => `
+    <div class="route-card ${r.id === activeRoute.id ? "on" : ""}" data-id="${r.id}">
+      <div class="r-pref">${r.pref}</div>
+      <div class="r-name">${r.name}</div>
+      <div class="r-meta">${r.desc}</div>
+    </div>
+  `).join("");
+  grid.querySelectorAll(".route-card").forEach(el => {
+    el.onclick = () => {
+      activeRoute = ROUTES.find(x => x.id === el.dataset.id);
+      activeNotes = [...activeRoute.notes];
+      speedKmh = activeRoute.targetKmh;
+      document.getElementById("speedSlider").value = speedKmh;
+      stepIdx = 0; stepAccum = 0;
+      renderRoutes();
+      renderSeq();
+      updateAudioForCurrentStep();
+    };
+  });
+}
+
+function renderSeq() {
+  const grid = document.getElementById("seqGrid");
+  grid.innerHTML = activeNotes.map((n, i) => {
+    const mm = grooveSpacingMm(n, activeRoute.targetKmh);
+    return `
+      <div class="seq-col ${i === stepIdx ? "cur" : ""}" data-i="${i}" title="Click to change milled note!">
+        <div class="seq-note">${n === "REST" ? "—" : n}</div>
+        <div class="seq-mm">${mm ? mm.toFixed(1) + "mm" : "flat"}</div>
+      </div>
+    `;
+  }).join("");
+  grid.querySelectorAll(".seq-col").forEach(el => {
+    el.onclick = () => {
+      const idx = Number(el.dataset.i);
+      const pos = CYCLE_NOTES.indexOf(activeNotes[idx]);
+      activeNotes[idx] = CYCLE_NOTES[(pos + 1) % CYCLE_NOTES.length];
+      renderSeq();
+      updateAudioForCurrentStep();
+    };
+  });
+}
+
+// Perspective 3D Midnight Japanese Mountain Highway Canvas!
+const cv = document.getElementById("roadCanvas");
+const ctx = cv.getContext("2d");
+let lastT = performance.now();
+
+function drawScene(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+
+  if (driving) {
+    const vMps = speedKmh / 3.6;
+    roadZ += vMps * dt * 1.4;
+    // Each musical slab is ~4.5 meters long at design speed -> ~0.40s per slab at 40 km/h!
+    const slabMeters = (activeRoute.targetKmh / 3.6) * 0.42;
+    stepAccum += vMps * dt;
+    if (stepAccum >= slabMeters) {
+      stepAccum -= slabMeters;
+      stepIdx = (stepIdx + 1) % activeNotes.length;
+      document.querySelectorAll(".seq-col").forEach((c, i) => c.classList.toggle("cur", i === stepIdx));
+      updateAudioForCurrentStep();
+    }
+  }
+
+  const W = cv.width, H = cv.height;
+  const horizon = H * 0.46;
+
+  // Sky gradient
+  const sg = ctx.createLinearGradient(0, 0, 0, horizon);
+  sg.addColorStop(0, activeRoute.skyA);
+  sg.addColorStop(1, activeRoute.skyB);
+  ctx.fillStyle = sg;
+  ctx.fillRect(0, 0, W, horizon);
+
+  // Glowing Crescent Moon + Silhouette of Mt. Fuji!
+  ctx.fillStyle = "rgba(255, 245, 214, 0.9)";
+  ctx.beginPath(); ctx.arc(W * 0.80, horizon * 0.34, 28, 0, 6.28); ctx.fill();
+  ctx.fillStyle = activeRoute.skyA;
+  ctx.beginPath(); ctx.arc(W * 0.80 + 10, horizon * 0.34 - 5, 25, 0, 6.28); ctx.fill();
+
+  // Mt. Fuji silhouette
+  ctx.fillStyle = "#10182b";
+  ctx.beginPath();
+  ctx.moveTo(W * 0.25, horizon);
+  ctx.lineTo(W * 0.45, horizon - 110);
+  ctx.lineTo(W * 0.55, horizon - 110);
+  ctx.lineTo(W * 0.75, horizon);
+  ctx.closePath(); ctx.fill();
+  // Snow cap on Fuji
+  ctx.fillStyle = "rgba(220, 240, 255, 0.75)";
+  ctx.beginPath();
+  ctx.moveTo(W * 0.45, horizon - 110);
+  ctx.lineTo(W * 0.55, horizon - 110);
+  ctx.lineTo(W * 0.59, horizon - 72);
+  ctx.lineTo(W * 0.52, horizon - 82);
+  ctx.lineTo(W * 0.48, horizon - 70);
+  ctx.lineTo(W * 0.41, horizon - 74);
+  ctx.closePath(); ctx.fill();
+
+  // Ground
+  ctx.fillStyle = "#0a111a";
+  ctx.fillRect(0, horizon, W, H - horizon);
+
+  // Perspective Asphalt Road with REAL density-proportional milled musical rumble grooves!
+  const roadTopW = 90, roadBotW = W * 0.86;
+  ctx.fillStyle = "#151a24";
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - roadTopW / 2, horizon);
+  ctx.lineTo(W / 2 + roadTopW / 2, horizon);
+  ctx.lineTo(W / 2 + roadBotW / 2, H);
+  ctx.lineTo(W / 2 - roadBotW / 2, H);
+  ctx.closePath(); ctx.fill();
+
+  // Glowing highway edge rails
+  ctx.strokeStyle = activeRoute.accent;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - roadTopW / 2, horizon); ctx.lineTo(W / 2 - roadBotW / 2, H);
+  ctx.moveTo(W / 2 + roadTopW / 2, horizon); ctx.lineTo(W / 2 + roadBotW / 2, H);
+  ctx.stroke();
+
+  // Draw milled musical groove stripes scrolling toward the car!
+  const curNote = activeNotes[stepIdx];
+  const curMm = grooveSpacingMm(curNote, activeRoute.targetKmh);
+  const grooveDensity = curMm ? Math.max(12, Math.min(48, Math.round(900 / curMm))) : 0;
+
+  for (let i = 0; i < 42; i++) {
+    const z = ((i / 42) - ((roadZ * 0.08) % (1 / 42)) + 1) % 1;
+    const p = Math.pow(z, 2.2);
+    const y = horizon + p * (H - horizon);
+    const w = roadTopW + p * (roadBotW - roadTopW);
+
+    // Center dashed yellow line
+    if (i % 3 === 0) {
+      ctx.fillStyle = "rgba(255, 196, 77, 0.72)";
+      ctx.fillRect(W / 2 - 2 * p - 1, y, 4 * p + 2, 10 * p + 1);
+    }
+
+    // Milled asphalt rumble grooves on the right lane!
+    if (grooveDensity > 0 && (i % Math.max(1, Math.round(36 / grooveDensity)) === 0)) {
+      ctx.fillStyle = `rgba(94, 242, 194, ${0.18 + 0.5 * p})`;
+      ctx.fillRect(W / 2 + w * 0.06, y, w * 0.36, Math.max(1.5, 4.2 * p));
+    }
+  }
+
+  // Painted Musical Note Sign on the asphalt!
+  ctx.save();
+  ctx.fillStyle = activeRoute.accent;
+  ctx.font = "900 26px system-ui";
+  ctx.textAlign = "center";
+  ctx.globalAlpha = curNote === "REST" ? 0.25 : 0.88;
+  ctx.fillText(curNote === "REST" ? "SMOOTH ASPHALT" : `♪ ${curNote} (${curMm.toFixed(1)} mm) ♪`, W / 2 + 120, H - 115);
+  ctx.restore();
+
+  // Retro 1986 Midnight Hatchback Silhouette with glowing crimson taillights + acoustic wheel ripples!
+  const carX = W / 2 + 105;
+  const carY = H - 56 + (driving && curNote !== "REST" ? Math.sin(now * 0.09) * 1.8 : 0);
+  // Tire acoustic waves!
+  if (driving && curNote !== "REST") {
+    for (let r = 0; r < 3; r++) {
+      const rad = ((now * 0.08 + r * 24) % 72) + 14;
+      ctx.strokeStyle = `rgba(87, 242, 255, ${Math.max(0, 0.55 - rad / 130)})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(carX, carY + 26, rad * 1.4, rad * 0.35, 0, 0, 6.28); ctx.stroke();
+    }
+  }
+  // Car body
+  ctx.fillStyle = "#1b2438";
+  ctx.beginPath();
+  ctx.roundRect(carX - 58, carY - 26, 116, 44, 10); ctx.fill();
+  ctx.fillStyle = "#0e1526";
+  ctx.beginPath();
+  ctx.roundRect(carX - 42, carY - 46, 84, 24, 8); ctx.fill();
+  // Glowing red 80s taillights
+  ctx.fillStyle = "#ff3b5c";
+  ctx.shadowColor = "#ff3b5c"; ctx.shadowBlur = 16;
+  ctx.fillRect(carX - 50, carY - 12, 24, 10);
+  ctx.fillRect(carX + 26, carY - 12, 24, 10);
+  ctx.shadowBlur = 0;
+  // License plate
+  ctx.fillStyle = "#f4f7ff";
+  ctx.fillRect(carX - 15, carY - 6, 30, 14);
+  ctx.fillStyle = "#124228";
+  ctx.font = "900 8px monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("86-25", carX, carY + 4);
+
+  requestAnimationFrame(drawScene);
+}
+
+document.getElementById("engineBtn").onclick = () => {
+  initAudio();
+  if (actx.state === "suspended") actx.resume();
+  driving = !driving;
+  const b = document.getElementById("engineBtn");
+  b.textContent = driving ? "🛑 Park Car & Kill Engine" : "🔑 Start Engine & Drive";
+  if (!driving && actx) {
+    toneGain.gain.setTargetAtTime(0, actx.currentTime, 0.04);
+    rumbleGain.gain.setTargetAtTime(0, actx.currentTime, 0.04);
+  } else {
+    updateAudioForCurrentStep();
+  }
+};
+document.getElementById("winBtn").onclick = () => {
+  windowsUp = !windowsUp;
+  const b = document.getElementById("winBtn");
+  b.classList.toggle("on", windowsUp);
+  b.textContent = windowsUp ? "🪟 Windows: UP (Warm Cabin)" : "💨 Windows: DOWN (Windy Tire)";
+  updateAudioForCurrentStep();
+};
+document.getElementById("cruiseBtn").onclick = () => {
+  speedKmh = activeRoute.targetKmh;
+  document.getElementById("speedSlider").value = speedKmh;
+  updateAudioForCurrentStep();
+};
+document.getElementById("speedSlider").addEventListener("input", e => {
+  speedKmh = Number(e.target.value);
+  updateAudioForCurrentStep();
+});
+document.getElementById("randRoadBtn").onclick = () => {
+  const penta = ["C4","D4","E4","G4","A4","C5","D5","E5","REST"];
+  activeNotes = Array.from({length: 16}, () => penta[Math.floor(Math.random() * penta.length)]);
+  renderSeq();
+  updateAudioForCurrentStep();
+};
+
+renderRoutes();
+renderSeq();
+updateAudioForCurrentStep();
+requestAnimationFrame(drawScene);
+</script>
+</body>
+</html>

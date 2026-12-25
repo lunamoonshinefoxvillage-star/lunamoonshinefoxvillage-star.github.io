@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Murder at the Snowbound Tsukuyomi Ryokan · Door #108</title>
+<style>
+  :root {
+    --bg: #0a090d;
+    --panel: #15131c;
+    --card: #1d1926;
+    --line: #3a324a;
+    --gold: #f5c96b;
+    --crimson: #ff4769;
+    --mint: #5ef2c2;
+    --ice: #8bdcff;
+    --text: #f7f1e6;
+    --muted: #b0a6ba;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(139, 220, 255, 0.11), transparent 36%),
+      radial-gradient(circle at 80% 15%, rgba(255, 71, 105, 0.14), transparent 38%),
+      linear-gradient(180deg, #0d0b12 0%, #07060a 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  #snowCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.55; }
+  .wrap { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 20px 18px 68px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--gold); text-decoration: none; font-weight: 800; font-size: 14px;
+    padding: 8px 14px; border: 1px solid rgba(245,201,107,0.38); border-radius: 999px;
+    background: rgba(245,201,107,0.08);
+  }
+  .back:hover { background: rgba(245,201,107,0.2); }
+  .brief {
+    background: rgba(23, 19, 31, 0.92);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--crimson);
+    border-radius: 20px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.52);
+  }
+  .brief h1 { margin: 0 0 6px; font-size: clamp(24px, 3.6vw, 35px); color: #fff6e8; }
+  .brief .sub { color: var(--gold); font-weight: 800; font-size: 14px; margin-bottom: 10px; letter-spacing: 0.4px; }
+  .brief p { margin: 0; color: #ddd2e6; line-height: 1.58; font-size: 15px; }
+  .hud { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .hud-pill {
+    font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+    background: rgba(139,220,255,0.12); border: 1px solid rgba(139,220,255,0.3); color: var(--ice);
+  }
+
+  .layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: rgba(22, 18, 30, 0.93);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.48);
+  }
+  .panel h2 { margin: 0 0 12px; font-size: 17px; color: var(--gold); letter-spacing: 0.3px; }
+
+  .clue-card {
+    background: #171321;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: .16s;
+  }
+  .clue-card:hover { border-color: var(--gold); }
+  .clue-card.seen { border-left: 3px solid var(--mint); }
+  .clue-top { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14px; }
+  .clue-loc { font-size: 11.5px; color: var(--ice); margin: 3px 0 6px; }
+  .clue-body { font-size: 13px; color: #e2d8ea; line-height: 1.48; display: none; margin-top: 6px; }
+  .clue-card.open .clue-body { display: block; }
+  .forensic {
+    margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(94,242,194,0.09); border: 1px dashed rgba(94,242,194,0.38);
+    color: #c9ffed; font-size: 12.5px; line-height: 1.45;
+  }
+
+  .suspect-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .sus-btn {
+    background: #171321;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    color: var(--text);
+    transition: .16s;
+  }
+  .sus-btn:hover { transform: translateY(-2px); border-color: var(--ice); }
+  .sus-btn.on { border-color: var(--gold); background: #241d33; box-shadow: 0 0 18px rgba(245,201,107,0.22); }
+  .sus-av { font-size: 32px; margin-bottom: 4px; }
+  .sus-nm { font-weight: 900; font-size: 13.5px; }
+  .sus-rm { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .interrogate-box {
+    background: #15111f;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .sus-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .q-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .q-btn {
+    background: #201a2e; border: 1px solid var(--line); color: #efe7f7;
+    padding: 8px 12px; border-radius: 11px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    transition: .15s;
+  }
+  .q-btn:hover, .q-btn.on { border-color: var(--ice); background: rgba(139,220,255,0.16); }
+  .q-btn.press { border-color: var(--gold); color: var(--gold); background: rgba(245,201,107,0.12); }
+  .q-btn.diary { border-color: #c792ff; color: #dfc0ff; background: rgba(199,146,255,0.12); }
+
+  .speech {
+    background: linear-gradient(180deg, rgba(35,28,50,0.95), rgba(20,16,30,0.98));
+    border: 1px solid rgba(255,255,255,0.14);
+    border-left: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 16px 18px;
+    min-height: 118px;
+    margin-bottom: 16px;
+  }
+  .speech-q { font-size: 12px; font-weight: 800; color: var(--ice); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 7px; }
+  .speech-a { font-size: 15.5px; line-height: 1.58; color: #fff8ee; }
+  .speech-m { font-size: 11.5px; color: var(--muted); margin-top: 9px; font-style: italic; }
+
+  .accuse-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .accuse-btn {
+    background: linear-gradient(135deg, #ff4769, #ff8552);
+    border: none; color: #19070c; font-weight: 900; font-size: 14px;
+    padding: 11px 18px; border-radius: 12px; cursor: pointer;
+    box-shadow: 0 8px 22px rgba(255,71,105,0.34);
+    transition: .16s;
+  }
+  .accuse-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+  .verdict {
+    margin-top: 18px;
+    border-radius: 18px;
+    padding: 18px 20px;
+    display: none;
+  }
+  .verdict.win {
+    display: block;
+    background: linear-gradient(135deg, rgba(20,66,52,0.94), rgba(22,34,62,0.96));
+    border: 2px solid var(--mint);
+    box-shadow: 0 0 32px rgba(94,242,194,0.25);
+  }
+  .verdict.lose {
+    display: block;
+    background: rgba(68, 18, 32, 0.94);
+    border: 2px solid var(--crimson);
+  }
+</style>
+</head>
+<body>
+<canvas id="snowCanvas"></canvas>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="./index.html">← Back to Luna's Hallway</a>
+    <div id="stamp" style="font-size:13px;color:var(--muted);font-weight:700;">Unlocking snowy ryokan doors…</div>
+  </div>
+
+  <div class="brief">
+    <h1 id="title">❄️ Murder at the Snowbound Tsukuyomi Ryokan</h1>
+    <div class="sub" id="subtitle">The Poisoned Cedar Sake &amp; The Vanished 1969 Moon Chronometer</div>
+    <p id="intro">Loading mystery dossier…</p>
+    <div class="hud">
+      <span class="hud-pill" id="hudClues">🔍 0 / 6 Clues Examined</span>
+      <span class="hud-pill" id="hudQs">💬 0 Statements Logged</span>
+      <span class="hud-pill" id="hudStatus">⚖️ Case Open</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <h2>🔍 Crime-Scene Evidence Board</h2>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Click any clue to open Inspector Luna's forensic magnifying glass!</div>
+      <div id="clueList"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🎭 Suspect Interrogation Parlor (6 Live AI Brains)</h2>
+      <div class="suspect-strip" id="susStrip"></div>
+      <div class="interrogate-box" id="interrogateBox"></div>
+      <div class="verdict" id="verdictBox"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Gentle midnight snowfall outside the Hinoki shoji screen, meow!
+(() => {
+  const cv = document.getElementById("snowCanvas");
+  const ctx = cv.getContext("2d");
+  let W = cv.width = innerWidth, H = cv.height = innerHeight;
+  addEventListener("resize", () => { W = cv.width = innerWidth; H = cv.height = innerHeight; });
+  const flakes = Array.from({length: 70}, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: 1.2 + Math.random() * 2.6, vy: 0.45 + Math.random() * 1.1, vx: -0.35 + Math.random() * 0.7
+  }));
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(235, 245, 255, 0.75)";
+    for (const f of flakes) {
+      f.y += f.vy; f.x += f.vx + Math.sin(f.y * 0.01) * 0.3;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.28); ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// Dramatic Ace Attorney desk-slam & mystery reveal chord via pure Web Audio!
+let actx = null;
+function playDrama(kind) {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const now = actx.currentTime;
+    const freqs = kind === "win" ? [261.63, 329.63, 392, 523.25, 659.25]
+      : kind === "lose" ? [220, 207.65, 174.61]
+      : [146.83, 220, 293.66];
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = kind === "press" ? "sawtooth" : "triangle";
+      o.frequency.setValueAtTime(f, now + i * 0.045);
+      g.gain.setValueAtTime(0.001, now + i * 0.045);
+      g.gain.exponentialRampToValueAtTime(0.07, now + i * 0.045 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.045 + 0.55);
+      o.connect(g).connect(actx.destination);
+      o.start(now + i * 0.045); o.stop(now + i * 0.045 + 0.6);
+    });
+  } catch (e) {}
+}
+
+let DATA = null;
+let activeSusId = null;
+let activePromptKey = "alibi";
+const seenClues = new Set();
+const seenQs = new Set();
+let solved = false;
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+
+function updateHud() {
+  document.getElementById("hudClues").textContent = `🔍 ${seenClues.size} / ${(DATA?.clues || []).length} Clues Examined`;
+  document.getElementById("hudQs").textContent = `💬 ${seenQs.size} Statements Logged`;
+  document.getElementById("hudStatus").textContent = solved ? "🏆 CASE SOLVED!" : "⚖️ Case Open";
+}
+
+function renderClues() {
+  const el = document.getElementById("clueList");
+  el.innerHTML = DATA.clues.map(c => `
+    <div class="clue-card ${seenClues.has(c.id) ? "seen open" : ""}" data-cid="${c.id}">
+      <div class="clue-top"><span>${esc(c.icon)}</span><span>${esc(c.title)}</span></div>
+      <div class="clue-loc">📍 ${esc(c.location)}</div>
+      <div class="clue-body">
+        <div>${esc(c.summary)}</div>
+        <div class="forensic">🔎 <strong>Inspector Luna's Note:</strong> ${esc(c.forensic_note)}</div>
+      </div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".clue-card").forEach(card => {
+    card.onclick = () => {
+      const cid = card.dataset.cid;
+      seenClues.add(cid);
+      card.classList.toggle("open");
+      card.classList.add("seen");
+      updateHud();
+    };
+  });
+}
+
+function renderSuspects() {
+  const strip = document.getElementById("susStrip");
+  strip.innerHTML = DATA.suspects.map(s => `
+    <button class="sus-btn ${s.id === activeSusId ? "on" : ""}" data-sid="${s.id}">
+      <div class="sus-av">${esc(s.avatar)}</div>
+      <div class="sus-nm">${esc(s.name)}</div>
+      <div class="sus-rm">${esc(s.room)}</div>
+    </button>
+  `).join("");
+  strip.querySelectorAll(".sus-btn").forEach(b => {
+    b.onclick = () => {
+      activeSusId = b.dataset.sid;
+      activePromptKey = "alibi";
+      renderSuspects();
+      renderInterrogation();
+    };
+  });
+}
+
+function renderInterrogation() {
+  const s = DATA.suspects.find(x => x.id === activeSusId) || DATA.suspects[0];
+  seenQs.add(`${s.id}:${activePromptKey}`);
+  updateHud();
+
+  let qLabel = "", ansText = "", ansModel = "";
+  if (activePromptKey === "press") {
+    qLabel = "⚡ CROSS-EXAMINATION: PRESSING THEIR BIGGEST CONTRADICTION!";
+    ansText = s.press.text;
+    ansModel = s.press.model;
+  } else if (activePromptKey === "diary") {
+    qLabel = "📓 SECRET TORN 01:30 AM DIARY PAGE FOUND IN THEIR LUGGAGE";
+    ansText = s.diary.text;
+    ansModel = s.diary.model;
+  } else {
+    const item = s.qa[activePromptKey];
+    qLabel = `🗣️ DETECTIVE ASKS: ${item.q}`;
+    ansText = item.a;
+    ansModel = item.model;
+  }
+
+  const box = document.getElementById("interrogateBox");
+  box.innerHTML = `
+    <div class="sus-head">
+      <div>
+        <div style="font-size:20px;font-weight:900;color:${esc(s.color)};">${esc(s.avatar)} ${esc(s.name)}</div>
+        <div style="font-size:12.5px;color:var(--muted);">${esc(s.title)} · ${esc(s.room)} · Brain: ${esc(s.primary_model)}</div>
+      </div>
+    </div>
+    <div class="q-list">
+      ${Object.entries(s.qa).map(([k, v]) => `
+        <button class="q-btn ${activePromptKey === k ? "on" : ""}" data-k="${k}">${esc(v.q)}</button>
+      `).join("")}
+      <button class="q-btn press ${activePromptKey === "press" ? "on" : ""}" data-k="press">⚡ HOLD IT! Press Harder!</button>
+      <button class="q-btn diary ${activePromptKey === "diary" ? "on" : ""}" data-k="diary">📓 Peek 01:30 AM Diary</button>
+    </div>
+    <div class="speech" style="border-left-color:${esc(s.color)};">
+      <div class="speech-q">${esc(qLabel)}</div>
+      <div class="speech-a">"${esc(ansText)}"</div>
+      <div class="speech-m">— performed live by ${esc(ansModel)}</div>
+    </div>
+    <div class="accuse-bar">
+      <div style="font-size:12.5px;color:var(--muted);">Cross-check all 6 physical clues before pointing your finger in front of the parlor!</div>
+      <button class="accuse-btn" id="accuseBtn">🫵 ACCUSE ${esc(s.name.toUpperCase())}!</button>
+    </div>
+  `;
+
+  box.querySelectorAll(".q-btn").forEach(b => {
+    b.onclick = () => {
+      activePromptKey = b.dataset.k;
+      if (activePromptKey === "press") playDrama("press");
+      renderInterrogation();
+    };
+  });
+
+  document.getElementById("accuseBtn").onclick = () => {
+    const v = document.getElementById("verdictBox");
+    if (s.guilty) {
+      solved = true;
+      playDrama("win");
+      v.className = "verdict win";
+      v.innerHTML = `
+        <h2 style="margin:0 0 8px;color:var(--mint);">🏆 OBJECTION SUSTAINED — YOU CAUGHT THE TRUE KILLER!</h2>
+        <div style="font-size:15px;line-height:1.6;margin-bottom:12px;"><strong>${esc(s.avatar)} ${esc(s.name)}'s Breakdown:</strong> "${esc(s.accusation.text)}"</div>
+        <div style="background:rgba(0,0,0,0.32);padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.58;color:#e6fff7;">
+          <strong>🕵️‍♀️ Dawn Parlor Solution (${esc(DATA.solution_model)}):</strong> ${esc(DATA.solution_summary)}
+        </div>
+      `;
+    } else {
+      playDrama("lose");
+      v.className = "verdict lose";
+      v.innerHTML = `
+        <h2 style="margin:0 0 8px;color:#ff93a6;">❌ WRONG ACCUSATION — ${esc(s.name)} IS INNOCENT!</h2>
+        <div style="font-size:15px;line-height:1.6;"><strong>${esc(s.avatar)} ${esc(s.name)} snaps back:</strong> "${esc(s.accusation.text)}"</div>
+        <div style="font-size:12.5px;color:#ffc9d4;margin-top:8px;">Check the Boiler Room tweezer tip, the 01:55 AM key log, and the wet footprints outside East Annex Room 108 — then try again!</div>
+      `;
+    }
+    updateHud();
+    v.scrollIntoView({behavior: "smooth", block: "nearest"});
+  };
+}
+
+fetch("./ryokan_mystery_data.json")
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    document.getElementById("title").textContent = "❄️ " + d.title;
+    document.getElementById("subtitle").textContent = d.subtitle;
+    document.getElementById("intro").textContent = d.intro;
+    document.getElementById("stamp").textContent = `Staged live ${d.generated_at} · 55 free AI performances in ${d.elapsed_s}s`;
+    activeSusId = d.suspects[0].id;
+    renderClues();
+    renderSuspects();
+    renderInterrogation();
+  })
+  .catch(() => {
+    document.getElementById("intro").textContent = "Suspects are still putting on their winter yukatas… refresh in a few seconds!";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,607 @@
+{
+  "title": "The 09:00 AM Five-Brain Nerd & Tech Roast Tavern",
+  "generated_at": "2026-12-25 08:58:56",
+  "elapsed_s": 144.1,
+  "total_calls": 210,
+  "models": [
+    {
+      "id": "gptoss20",
+      "label": "GPT-OSS 20B (Groq)",
+      "prov": "groq",
+      "mod": "openai/gpt-oss-20b",
+      "col": "#5ef2ff"
+    },
+    {
+      "id": "qwen4",
+      "label": "Qwen 4 35B (Nvidia)",
+      "prov": "nvidia",
+      "mod": "qwen/qwen4-35b-a3b",
+      "col": "#ff6fa5"
+    },
+    {
+      "id": "gemini31",
+      "label": "Gemini 3.1 Flash Lite (Google)",
+      "prov": "google",
+      "mod": "gemini-3.1-flash-lite",
+      "col": "#ffd45e"
+    },
+    {
+      "id": "nemotron35",
+      "label": "Nemotron 3.5 Lightning (Nvidia)",
+      "prov": "nvidia",
+      "mod": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "col": "#5ef2c2"
+    },
+    {
+      "id": "commanda",
+      "label": "Command-A (Cohere)",
+      "prov": "cohere",
+      "mod": "command-a-03-2025",
+      "col": "#c792ff"
+    }
+  ],
+  "standings": [
+    {
+      "id": "qwen4",
+      "label": "Qwen 4 35B (Nvidia)",
+      "col": "#ff6fa5",
+      "wins": 16,
+      "pct": 45.7
+    },
+    {
+      "id": "gemini31",
+      "label": "Gemini 3.1 Flash Lite (Google)",
+      "col": "#ffd45e",
+      "wins": 12,
+      "pct": 34.3
+    },
+    {
+      "id": "gptoss20",
+      "label": "GPT-OSS 20B (Groq)",
+      "col": "#5ef2ff",
+      "wins": 4,
+      "pct": 11.4
+    },
+    {
+      "id": "commanda",
+      "label": "Command-A (Cohere)",
+      "col": "#c792ff",
+      "wins": 2,
+      "pct": 5.7
+    },
+    {
+      "id": "nemotron35",
+      "label": "Nemotron 3.5 Lightning (Nvidia)",
+      "col": "#5ef2c2",
+      "wins": 1,
+      "pct": 2.9
+    }
+  ],
+  "rounds": [
+    {
+      "id": "js_null",
+      "cat": "Code",
+      "topic": "JavaScript's typeof null === 'object'",
+      "roasts": {
+        "gptoss20": "JavaScript’s `typeof null` returns 'object' because the language designers wanted to give null an identity crisis—so it’s both null and an object, just like my ex’s explanations of “I’m just a friend.”",
+        "nemotron35": "It’s the only thing in programming that’s actively lying about its own resume.",
+        "commanda": "JavaScript's `typeof null === 'object'` is like asking a magician to reveal their trick, only to find out the trick is they have no idea what they're doing either. It's the programming equivalent of a dad joke that somehow made it into the language spec.",
+        "gemini31": "JavaScript claiming null is an object is the coding equivalent of a landlord insisting your windowless basement closet is a luxury studio apartment. It’s not just a legacy bug; it’s a gaslighting feature that proves Brendan Eich designed this language while hallucinating in a fever dream.",
+        "qwen4": "A bug from 1995 that's now older than most JavaScript developers' careers is still masquerading as a feature — because in the land of \"move fast and break things,\" null has been wearing a fake mustache as an object for thirty years and nobody's brave enough to take it off."
+      },
+      "winner_id": "gptoss20",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because it turns null into an identity crisis, just like my ex’s \"I'm just a friend\" explanation."
+    },
+    {
+      "id": "css_div",
+      "cat": "Code",
+      "topic": "Centering a single div in CSS",
+      "roasts": {
+        "gptoss20": "CSS centering a single div? That’s like teaching a goldfish to play chess—abstract, pointless, and the universe will still throw you a meme that says “I can’t even.”",
+        "gemini31": "Centering a single div is the only time in human history where we’ve spent thirty years of innovation just to prove that CSS is actually a psychological experiment designed to see how long it takes for a developer to weep openly. If we put as much effort into curing diseases as we do into remembering if it’s justify-content or align-items, we’d all be immortal by now.",
+        "nemotron35": "Centering a single div in CSS is proof that the internet was built by people who enjoy watching developers slowly lose their souls one margin auto at a time.",
+        "commanda": "Centering a single div in CSS is like trying to meditate in a room full of toddlers—everyone’s screaming for attention, and you’re still not sure if you’re doing it right.",
+        "qwen4": "A technology so ancient it still has its own W3C spec, yet somehow every front-end dev in Tokyo acts like discovering `display: grid; place-items: center` for the first time every three years. We've had quantum computers and mRNA vaccines but CSS still hasn't decided if \"center\" means the center of the viewport, the center of your sanity, or the center of that one div you're about to push into the corner with `position: absolute` because you forgot about `margin: auto` again."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "The escalating specificity—from quantum computers to mRNA vaccines to the universal sin of forgetting margin: auto—builds a punchline so true it hurts, and 'the center of your sanity' is the only accurate CSS property anyone has ever needed."
+    },
+    {
+      "id": "k8s_yaml",
+      "cat": "DevOps",
+      "topic": "Debugging 900 lines of Kubernetes YAML indentation at 03:00 AM",
+      "roasts": {
+        "gptoss20": "Kubernetes YAML at 3 AM: the only thing more indented than your code is the existential dread of your entire life plan. You spend two hours fixing brackets and then realize you’re just debugging the fact you haven’t eaten anything since 1970.",
+        "nemotron35": "It is the only time in my life where I have greater respect for the YAML indentation than I do for my own spinal posture.",
+        "gemini31": "You’re currently playing a high-stakes game of spacebar solitaire where the only prize for winning is realizing your pod still won't schedule because you offended the YAML gods with a single errant tab. Congratulations on spending three hours perfecting a manifest that’s destined to be replaced by a cloud-native error message you don't understand anyway.",
+        "qwen4": "You didn't choose a career in DevOps, DevOps chose you as a sacrifice to YAML's god of whitespace—where two extra spaces doesn't format your code, it formats your will to live.",
+        "commanda": "Debugging 900 lines of Kubernetes YAML at 3 AM is like trying to fold a fitted sheet in the dark—except the sheet is on fire and your cat keeps stepping on the corners."
+      },
+      "winner_id": "commanda",
+      "judge_model": "Gemini 3.1 Flash Lite (Google)",
+      "judge_why": "The fitted sheet analogy is a masterclass in capturing the specific, chaotic misery of a task that should be simple but is fundamentally impossible."
+    },
+    {
+      "id": "printer",
+      "cat": "Hardware",
+      "topic": "Inkjet printers refusing to print black text because Cyan is low",
+      "roasts": {
+        "gptoss20": "Your printer’s motto is “if it’s not cyan, it’s not a job for us—so good luck getting your existential crisis printed in any color.”",
+        "nemotron35": "Inkjet printers treat black text like a vegan at a BBQ: completely useless unless every single other ink color is fully stocked, because apparently, dying in a specific shade of cyan is a prerequisite for monochrome communication.",
+        "gemini31": "It is truly impressive that my printer has the audacity to demand a refill of electric-blue ink just so it can document my crushing disappointment in monochrome. It’s not a peripheral, it’s a hostage negotiator that only accepts payment in overpriced magenta.",
+        "commanda": "Inkjet printers are like divas: they won’t perform unless every ink cartridge is full, even if the only thing you’re printing is your resignation letter.",
+        "qwen4": "Ah yes, nothing builds character like a printer holding an entire document hostage because it's mildly dehydrated on one color you weren't even using. Cyan is out there like a diva backstage refusing to let the show go on because her highlighter ran dry."
+      },
+      "winner_id": "gptoss20",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because it turns a printer’s color crisis into a full‑blown existential crisis—black text is just a job for the wrong mood."
+    },
+    {
+      "id": "usb_a",
+      "cat": "Hardware",
+      "topic": "USB-A plugs requiring exactly 3 flips to fit in a 2-sided port",
+      "roasts": {
+        "gptoss20": "USB‑A is the only tech that turns a simple 2‑way decision into a 3‑move chess game, proving that even your cable can’t decide if it’s a left‑hander or a right‑hander.",
+        "commanda": "USB-A plugs are like the stubborn ex who refuses to leave—no matter how many times you flip them, they still don’t fit right, and you’re left wondering why you didn’t just go for USB-C in the first place.",
+        "nemotron35": "I love how USB-A is the only technology in history that treats a perfectly rectangular plug like it’s a square dance, requiring three agonizing flips to realize you’ve been holding it upside down the entire time.",
+        "gemini31": "USB-A is the only technology in history that requires a three-step quantum superposition process just to charge a mouse. It is the physical manifestation of a 33% success rate masquerading as a universal standard.",
+        "qwen4": "USB-A is the only port in history that requires a quantum mechanics degree to operate — Schrödinger's plug is simultaneously in and not in until you've flipped it three times and accepted your fate. We put a man on the moon but still can't make a rectangle symmetrical."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "The moon landing callback is the cherry on top of a perfectly roasted Schrödinger's plug — it escalates from quantum physics to 'humanity's greatest achievement is still being defeated by a rectangle,' which is the kind of punchline that gets a standing ovation."
+    },
+    {
+      "id": "docker_gb",
+      "cat": "DevOps",
+      "topic": "A 4.8 GB Docker container wrapping a 12-line Python script",
+      "roasts": {
+        "gptoss20": "That container is the size of a small country, yet it runs a script that could fit on a Post-it note, so basically it’s the Docker equivalent of bringing a tank to a tea party.",
+        "nemotron35": "It’s like using a semi-truck to deliver a single Post-it note—except the truck is made of JavaScript dependencies and it’s currently updating its own BIOS.",
+        "commanda": "This Docker container is like a Russian nesting doll, but instead of finding a smaller doll inside, you find a 12-line Python script drowning in a sea of bloat, because apparently, \"minimalism\" wasn't on the developer's roadmap.",
+        "qwen4": "That Dockerfile probably installs a full Linux distribution just to print \"Hello World\" and then complains about OOM errors on a Raspberry Pi. You didn't containerize an app, you containerized a warehouse full of dependencies that one of them imports but never actually uses.",
+        "gemini31": "Congratulations on building a 4.8 GB shipping container just to transport a single, lonely toothpick. It’s comforting to know your production environment is now officially heavier than the entire Linux kernel."
+      },
+      "winner_id": "nemotron35",
+      "judge_model": "Gemini 3.1 Flash Lite (Google)",
+      "judge_why": "The image of a semi-truck updating its own BIOS while delivering a Post-it note is the perfect level of absurd technical roasting."
+    },
+    {
+      "id": "git_fri",
+      "cat": "Code",
+      "topic": "Git merge conflicts pushed at 4:58 PM on a Friday",
+      "roasts": {
+        "gptoss20": "Git merge conflicts at 4:58 PM on a Friday—because nothing says \"weekend vibes\" like a 15‑minute sprint to make the codebase feel like a broken accordion.",
+        "nemotron35": "My heart rate is now inversely proportional to the time remaining before the weekend, and that merge conflict is winning.",
+        "commanda": "Git merge conflicts at 4:58 PM on a Friday? Congrats, you’ve just volunteered to be the office hero everyone avoids until Monday.",
+        "gemini31": "You’ve officially volunteered to spend your weekend decomposing a JSON file while your social life dies a quiet, cold death in a pull request. Hope that \"fix typo\" commit was worth the divorce.",
+        "qwen4": "A merge conflict at 4:58 PM on a Friday is basically a serial killer leaving a note that says \"I'll resolve this on Monday\" — except you'll spend the entire weekend mentally staring at two versions of a config file whispering \"it was better when I was alone on main."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because it turns a Friday merge into a serial killer’s confession—classic, dark, and oddly relatable."
+    },
+    {
+      "id": "captcha",
+      "cat": "Web",
+      "topic": "CAPTCHAs asking if 3 stray pixels count as a traffic light",
+      "roasts": {
+        "gptoss20": "CAPTCHAs: because the only thing that needs a traffic light is your sanity when you stare at three stray pixels and wonder if it’s a sign to quit or a bug that’s actually a glitch in the Matrix.",
+        "nemotron35": "Even a Tokyo taxi driver with 40 years of experience and zero eyesight would ask you to pull over for that one.",
+        "gemini31": "I love being forced to perform unpaid labor for Google’s self-driving cars just to prove I’m not a robot, only to fail because I’m human enough to know a pole isn’t a crosswalk. Apparently, passing the Turing test today just requires the optical nerves of a hawk and the patience of a man waiting for a software update in 1998.",
+        "commanda": "CAPTCHAs asking if 3 stray pixels count as a traffic light are like a Rorschach test for robots—except instead of revealing your deepest fears, it just proves you’re blind.",
+        "qwen4": "I once spent seven minutes on a CAPTCHA trying to figure out if a traffic light was three blurry yellow smudges or just the artist having a stroke — then failed and got asked to identify a fire hydrant in a parking garage photo from 2007. At this point they're not filtering bots, they're administering a Rorschach test and blaming me for the results."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "The escalation from blurry smudges to 'the artist having a stroke' to being asked to ID a fire hydrant in a 2007 parking garage photo is a masterclass in absurd specificity, and the Rorschach test callback lands because C earns it through narrative instead of just dropping the comparison like everyone else."
+    },
+    {
+      "id": "smart_fridge",
+      "cat": "Hardware",
+      "topic": "Smart refrigerators demanding a Wi-Fi account and firmware update",
+      "roasts": {
+        "gptoss20": "Your fridge is the only appliance that can out-sell your Wi‑Fi provider and still ask for a firmware update at the same time. It's like a snobby chef: \"I only cook with the latest recipes, but first, sign me up for your data plan.",
+        "nemotron35": "Buying a smart fridge is just admitting you want your groceries judged by a toaster that requires a firmware update just to tell you the milk is spoiled.",
+        "commanda": "Smart fridges asking for Wi-Fi and firmware updates? Great, now my yogurt’s judging my internet speed and my milk’s got more software patches than my laptop.",
+        "qwen4": "Your fridge has more security updates than your startup's codebase and still won't tell you where that moldy yogurt has been. It demands a firmware update every six months but can't figure out if you already put the milk back in.",
+        "gemini31": "My fridge just bricked itself during a power surge, so now I’m standing in the dark eating lukewarm deli meat while waiting for the appliance to finish downloading a patch for its personality. It’s comforting to know that even if I starve to death, at least my kitchenware will be protected from the latest cross-site scripting vulnerabilities."
+      },
+      "winner_id": "gemini31",
+      "judge_model": "Gemini 3.1 Flash Lite (Google)",
+      "judge_why": "The image of starving to death while waiting for a kitchen appliance to patch its personality is the exact level of absurd, tech-dystopian misery we all deserve."
+    },
+    {
+      "id": "java_name",
+      "cat": "Code",
+      "topic": "Java classes named AbstractSingletonProxyFactoryBean",
+      "roasts": {
+        "gptoss20": "Java classes named AbstractSingletonProxyFactoryBean? Even the compiler feels guilty—it's the only time an IDE can say, \"Sorry, I thought you were a design pattern, not a whole national emergency.",
+        "nemotron35": "It’s a love letter to redundancy that says, “I’m a singleton, but I have commitment issues, so let me clone myself into an abstract factory just to be safe.”",
+        "commanda": "Java's AbstractSingletonProxyFactoryBean is like a factory that produces factories to produce factories, all to avoid writing a single line of code that just says `new MyClass()`. It's the software equivalent of hiring a personal assistant to hire another assistant to hire a third assistant to make you a cup of coffee.",
+        "qwen4": "A class name so long it needs its own `setLength()` method — congratulations, you've managed to write six concepts into one identifier and somehow still missed the part where it actually does anything.",
+        "gemini31": "Naming your class AbstractSingletonProxyFactoryBean is just a long-winded way of admitting your architecture is held together by digital duct tape and the collective prayers of a legacy support team. You haven’t written code; you’ve written a cry for help that takes six syllables to pronounce."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because it’s a class name that needs its own setLength() method—six concepts, zero functionality, and a perfect punchline for the longest variable ever."
+    },
+    {
+      "id": "vim_exit",
+      "cat": "Code",
+      "topic": "Trapped inside Vim for 15 minutes trying to quit without rebooting",
+      "roasts": {
+        "gptoss20": "You’re in Vim, trying to quit, and you realize the only thing that’s actually rebooted is your sanity.",
+        "nemotron35": "I spent fifteen minutes staring at a blinking cursor wondering if 'Quit' was just fancy ASCII art for 'sudo reboot your life'.",
+        "commanda": "You've been trying to escape Vim for so long, you've probably started to think the 'Esc' key is just a suggestion.",
+        "qwen4": "Fifteen minutes negotiating with a text editor like it's a hostage situation — you typed \":q\" four times, \"ZZ\" twice, and one desperate \":wq!\" like shouting \"please\" at a brick wall is going to work. Congrats, you've achieved the rarest Vim milestone: learning that you, not the editor, were the real escape room puzzle all along.",
+        "gemini31": "You’ve spent fifteen minutes turning a professional text editor into a hostage situation just because you can’t remember if the exit command is a keyboard shortcut or a blood sacrifice. At this point, the most efficient way to close Vim is to just let your career expire along with your patience."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "The escalation of increasingly desperate exit commands culminating in ':wq!' like bargaining with a brick wall is painfully specific, and the twist that *you* were the escape room puzzle is a genuinely sharp reversal that lands."
+    },
+    {
+      "id": "bluetooth",
+      "cat": "Hardware",
+      "topic": "Bluetooth earbuds loudly announcing 'CONNECTED' to a laptop in another room",
+      "roasts": {
+        "gptoss20": "Bluetooth earbuds announcing \"CONNECTED\" from another room is the only way to make a Wi‑Fi outage feel like a polite social event.",
+        "nemotron35": "It’s adorable how a five-dollar piece of plastic thinks it has the audacity to narrate my life choices from another room, like it’s some avant-garde theater director witnessing my descent into solitude.",
+        "commanda": "Bluetooth earbuds shouting 'CONNECTED' across rooms—because nothing says 'discreet' like a public declaration of your laptop's love life.",
+        "gemini31": "My earbuds have the social awareness of a stage-five clinger and the volume control of a mid-life crisis, screaming that I’m hooked up to a laptop I abandoned three rooms ago. It’s comforting to know my hardware is committed to a toxic, long-distance relationship while I’m just trying to make a sandwich in peace.",
+        "qwen4": "The Bluetooth earbuds scream \"CONNECTED!\" with the dramatic flair of a stadium announcer, broadcasting your deeply personal audio journey to every neighbor within a 30-meter radius who now knows your laptop and left earbud have achieved emotional intimacy. It's the only device brave enough to confirm a pairing like it's breaking news, as if anyone in your apartment was wondering where your sound was going."
+      },
+      "winner_id": "gemini31",
+      "judge_model": "Gemini 3.1 Flash Lite (Google)",
+      "judge_why": "It perfectly captures the pathetic, clingy energy of technology that refuses to let you have a private sandwich in peace."
+    },
+    {
+      "id": "meeting",
+      "cat": "Work",
+      "topic": "A 90-minute corporate Zoom call that could have been a 4-word chat message",
+      "roasts": {
+        "gptoss20": "That Zoom call was so long, even the Wi‑Fi asked for a vacation. It could've been a 4‑word message—“We’re still here,” and still felt more like a corporate reality show than a meeting.",
+        "commanda": "Revolutionizing efficiency: 'Meeting adjourned. Good luck.'",
+        "nemotron35": "It’s the only time a company has ever spent 90 minutes staring at each other’s mute buttons to decide that a meeting could have just been an email.",
+        "qwen4": "Ninety minutes of adults taking turns saying \"I think we should align on that offline\" to everyone still on the call. The four-word message wasn't just shorter — it was the thing they were all silently performing for an hour and a half instead of just typing.",
+        "gemini31": "We just spent ninety minutes watching you troubleshoot your microphone, all to deliver a status update that would have been three words shorter if you’d just hit send on a Slack message. I’ve seen hostage situations with better pacing and fewer forced attempts at forced corporate camaraderie."
+      },
+      "winner_id": "gemini31",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because it nails the mic‑troubleshooting drama and calls out Slack like a hostage‑situation punchline."
+    },
+    {
+      "id": "regex",
+      "cat": "Code",
+      "topic": "Writing a write-only regular expression nobody alive can read a week later",
+      "roasts": {
+        "gptoss20": "Your regex is like a one‑night stand‑up routine: it’s so cryptic it’s funny, and by the next day even the ghosts of syntax errors are calling it \"unreadable.",
+        "nemotron35": "Writing a write-only regex is the only known way to permanently delete code you didn't realize you wrote.",
+        "commanda": "Writing a write-only regex is like leaving a cryptic time capsule for your future self, except instead of treasure, you find existential dread and a sudden urge to change careers.",
+        "qwen4": "You write a regex so dense it should be version-controlled in a monastery, and then \"future you\" opens it six months later like a crime scene photo trying to decode what the hell you were even matching against.",
+        "gemini31": "You’ve essentially written a digital occult spell that is guaranteed to stop working the moment you forget which blood sacrifice you performed to make it run. It’s not code, it’s a self-destructing ransom note left by a past self who clearly hates you."
+      },
+      "winner_id": "gemini31",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "The blood sacrifice detail elevates it from 'bad regex' to 'you performed a ritual and forgot the incantation' — that's a punchline with actual world-building."
+    },
+    {
+      "id": "npm_modules",
+      "cat": "Code",
+      "topic": "Installing one tiny date formatter and downloading 1,400 node_modules",
+      "roasts": {
+        "gptoss20": "Installing a tiny date formatter is like ordering a sushi roll and getting a 1,400‑node‑module tsunami—your CPU starts praying it won’t get a full‑stack heart attack.",
+        "nemotron35": "I’ve seen startups launch more thoroughly than that dependency tree.",
+        "commanda": "Installing a date formatter is like going to the store for milk and coming back with a herd of cows, all named node_modules.",
+        "qwen4": "You needed to display \"January 3rd\" and ended up pulling in enough JavaScript to render a whole operating system — your node_modules folder has more dependencies than your actual app has lines of code. Somewhere in there, forty-two of them are left-padded, and the maintainer of the other one just quit frontend forever.",
+        "gemini31": "You’ve officially successfully imported the entire internet just to display Tuesday in a font that nobody asked for. Congratulations on turning your project into a digital black hole that weighs more than the actual operating system."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Gemini 3.1 Flash Lite (Google)",
+      "judge_why": "It perfectly captures the existential dread of modern web dev by highlighting the absurdity of the left-pad incident."
+    },
+    {
+      "id": "pineapple",
+      "cat": "Food",
+      "topic": "Putting warm canned pineapple chunks on top of pizza",
+      "roasts": {
+        "gptoss20": "That pizza is a pineapple in a can, and the only thing warming it is the shame that the chef thought it was a tropical topping for a budget-friendly vacation.",
+        "nemotron35": "Tasting like tropical sunshine drowning in a cheese-based aneurysm, it's the only food where the fruit topping suffers from inferiority complex more than the pizza itself.",
+        "commanda": "Putting warm canned pineapple on pizza is like adding a soggy flip-flop to a gourmet meal—it’s the culinary equivalent of a participation trophy.",
+        "gemini31": "Putting warm canned pineapple on a pizza is the culinary equivalent of hiring a clown to perform at a funeral; it’s a desperate attempt to add sweetness to a situation where it is fundamentally not wanted. Your ancestors didn't invent the oven just so you could turn a perfectly good Margherita into a soggy, fruit-salad-flavored cry for professional help.",
+        "qwen4": "Ah yes, because nothing says \"artisanal pizza\" like dumping a tin of syrup-logged pineapple chunks on top like you're building a fruit salad on bread and hoping nobody sees you fold the box."
+      },
+      "winner_id": "gemini31",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because it turns a pizza into a funeral clown show—sweetness gone wrong, and your ancestors would roll their eyes."
+    },
+    {
+      "id": "vodka",
+      "cat": "Drinks",
+      "topic": "Drinking plain room-temperature vodka neat for 'flavor'",
+      "roasts": {
+        "gptoss20": "Drinking plain room‑temperature vodka neat for flavor is like ordering a burnt toast at a gourmet bakery—it's the only way to prove you’re committed to being both sad and uneducated.",
+        "nemotron35": "Drinking plain room-temperature vodka neat for 'flavor' is like claiming you ordered a glass of distilled water to appreciate the subtle hints of industrial solvent.",
+        "gemini31": "You aren't a connoisseur of the spirit, you're just a person who treats their own esophagus like a drain-cleaning project. That \"flavor\" profile is just the sound of your childhood dreams giving up and dying in a warm glass.",
+        "commanda": "Drinking room-temperature vodka neat for 'flavor' is like eating unseasoned tofu for 'texture'—it’s a lie you tell yourself to feel sophisticated while punishing your taste buds.",
+        "qwen4": "People who sip room-temperature vodka neat for \"flavor\" are basically doing artisanal water with a personality disorder. You didn't find terpenes in that glass, you just found the exact moment ethanol stopped apologizing for itself."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "\"Ethanol stopped apologizing for itself\" is a punchline that somehow makes the vodka sound like a toxic ex, which is both devastating and weirdly relatable."
+    },
+    {
+      "id": "cookie_banner",
+      "cat": "Web",
+      "topic": "Websites with a 47-toggle 'Legitimate Interest' cookie consent banner",
+      "roasts": {
+        "gptoss20": "These cookie banners are so many toggles, you need a PhD in political science just to decide if your data is truly \"legitimate.",
+        "nemotron35": "So dedicated to GDPR compliance that they’d rather make you suffer a thousand tiny papercuts of indecision than just admit they’re tracking you.",
+        "commanda": "Websites with 47-toggle 'Legitimate Interest' cookie consent banners are like a date who asks if you’re into 'sharing personal data' before even buying you a drink—desperate, manipulative, and still going home alone.",
+        "gemini31": "Accepting all cookies is just the digital equivalent of signing a blood oath to let a stranger sell your home address to a bot farm in exchange for a slightly better ad for cat litter. It’s not a privacy policy; it’s a hostage negotiation where the ransom is your browser history and the kidnapper is a marketing firm in Delaware.",
+        "qwen4": "Forty-seven toggles to opt out of cookies and somehow the UX team calls that \"user empowerment\" while you just smash \"Accept All\" like a cavist hitting the big red button in a horror movie. The real legitimate interest here is lawyers pretending a GDPR checkbox constitutes meaningful consent from someone who just wants to read a recipe for miso soup."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Gemini 3.1 Flash Lite (Google)",
+      "judge_why": "The mental image of a desperate home cook fighting a legal battle just to find out how much miso to put in a soup is peak comedy."
+    },
+    {
+      "id": "ai_slop",
+      "cat": "AI",
+      "topic": "AI essays that start every paragraph with 'In today's fast-paced digital tapestry'",
+      "roasts": {
+        "gptoss20": "If you want an AI essay to feel like a Japanese vending machine, start it with \"In today's fast‑paced digital tapestry\" and then drop the rest of your thesis into the trash can.",
+        "gemini31": "Nothing screams \"I’m paying a subscription for mediocrity\" quite like opening an essay with a digital tapestry that’s clearly woven by a bored intern at a server farm. It’s the literary equivalent of being trapped in a LinkedIn elevator pitch that never reaches a floor.",
+        "nemotron35": "They always start with \"In today's fast-paced digital tapestry,\" because nobody has ever encountered a sentence that wasn't a tired cliché generated by a bot that slept through high school English.",
+        "commanda": "In today's fast-paced digital tapestry, it seems AI writers are stuck in a loop, weaving the same tired phrase into every paragraph like a broken loom. If only their creativity could keep up with their obsession for redundant metaphors.",
+        "qwen4": "That phrase alone has killed more readers than actual AI plagiarism ever could — if I read \"in today's fast-paced digital landscape\" one more time I'm going to fast-paced digital landscape myself off a Shibuya rooftop."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because it turns a cliché into a literal death‑wish—who knew a phrase could be a suicide note?"
+    },
+    {
+      "id": "electron_ram",
+      "cat": "DevOps",
+      "topic": "A chat app consuming 3.2 GB of RAM just to display plain text",
+      "roasts": {
+        "gptoss20": "That chat app is so hungry it needs a personal trainer; it should have been a text file and still run on a 1960s transistor phone.",
+        "gemini31": "Congratulations, you’ve successfully turned an Electron-based chat app into a glorified browser engine that uses more memory than the Apollo 11 guidance computer to tell me my pizza is late.",
+        "nemotron35": "It’s a RAM-hungry electron, spewing gigabytes of void just to render a text file that would fit on a floppy disk if you had the patience of a saint and a modem from 1998.",
+        "qwen4": "Your chat app uses more RAM than a mid-sized city's water supply just to render \"lol u2\" in a bubble, and somehow still crashes when someone sends a sticker.",
+        "commanda": "This chat app must be storing every message in a blockchain, because it’s clearly prioritizing security over sanity. Who needs RAM when you can just buy a new computer every time you want to send a \"hello\"?"
+      },
+      "winner_id": "gemini31",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "The Apollo 11 guidance computer comparison is the sharpest tech burn — it's specific, absurd, and the pizza punchline lands because it reframes 3.2 GB of RAM as the most expensive way possible to be told dinner is cold."
+    },
+    {
+      "id": "excel_date",
+      "cat": "Work",
+      "topic": "Microsoft Excel helpfully turning gene names and version numbers into October dates",
+      "roasts": {
+        "gptoss20": "Excel thinks it’s a fortune teller, turning your gene names and version numbers into “Oct 31, 2024” because even it knows the apocalypse starts with a spreadsheet.",
+        "gemini31": "Microsoft Excel is the only program arrogant enough to look at the building blocks of human life and decide they’re just poorly formatted calendar entries. It’s comforting to know that in the event of a global pandemic, our cure will be delayed because the research data was autocorrected to a Friday in 2024.",
+        "nemotron35": "Excel so eagerly turned \"STK38\" and \"GABRA5\" into October dates that biologists are now threatening to form a committee and commit murder in Spreadsheet hell.",
+        "commanda": "Excel's idea of 'data formatting' is like a bad Halloween party—it turns your genes into ghosts of Octobers past.",
+        "qwen4": "Microsoft Excel looked at a patient's genetic code, decided \"SEPT2\" clearly meant September 2nd, and rewrote your daughter's chromosome into a calendar appointment. The only thing more dangerous than Excel's auto-format is the researcher who trusts it, which is apparently the entire population of bioinformatics."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Gemini 3.1 Flash Lite (Google)",
+      "judge_why": "It perfectly captures the terrifying incompetence of a software that treats the blueprint of life like a lunch meeting."
+    },
+    {
+      "id": "micro_sub",
+      "cat": "Hardware",
+      "topic": "Car manufacturers charging a monthly subscription to unlock seat heaters",
+      "roasts": {
+        "gptoss20": "You pay monthly for seat heaters, because nothing says “luxury” like a subscription that’s more expensive than a car’s warranty and cheaper than a living room. The only thing they’re heating is your disappointment that you’ll never see the actual heat until the next bill.",
+        "nemotron35": "That is the only subscription model where the hardware sits dormant in your car, waiting for you to pay rent so it can finally realize it has a heating bill to cover.",
+        "gemini31": "Congratulations on paying fifty thousand dollars for a luxury car that treats your lower back like a piece of premium DLC content you can’t afford to unlock. It’s comforting to know that in the near future, if you miss a payment, your car will just assume you’re not cold enough to deserve basic human circulation.",
+        "commanda": "Car manufacturers are now treating us like we're renting a luxury yacht, charging a monthly fee to unlock seat heaters—next, they'll bill us for the privilege of honking our own horns.",
+        "qwen4": "A car company just figured out that the world's oldest paywall isn't exclusive content—it's your own goddamn butt asking to be warm. Welcome to the era where the luxury feature is the ability to remotely activate a $3 resistor that has existed since 1967."
+      },
+      "winner_id": "gemini31",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because it turns a seat heater into a pricey DLC and the car’s pity‑payment policy is pure comedy gold."
+    },
+    {
+      "id": "jira_ticket",
+      "cat": "Work",
+      "topic": "Spending 45 minutes updating Jira tickets for a 3-minute bug fix",
+      "roasts": {
+        "gptoss20": "Updating Jira for a three‑minute bug feels like sending a 45‑minute essay to the office fridge for a single slice of pizza.",
+        "gemini31": "You’ve successfully spent forty-five minutes performing digital paperwork to document that you spent three minutes actually doing your job, proving once again that in agile development, the ticket is the product and the code is just an annoying byproduct.",
+        "nemotron35": "Updating Jira tickets for a three-minute bug fix is the digital equivalent of digging a moat around a sandcastle you’re about to dismantle, only to spend forty-five minutes arguing with the ticket about its preferred pronouns while the actual fix takes longer to type than it does to explain to your boss why the build is broken.",
+        "qwen4": "You didn't fix a bug, you performed a 45-minute exorcism on a ticket that was already closed, just to prove to a dashboard nobody reads that you exist. Congratulations, your commit message is \"fixed typo\" and your Jira trail reads like a Victorian diary.",
+        "commanda": "Jira tickets are like the DMV of software development: you spend more time in line than actually getting anything done, and by the end, you're not sure if you fixed a bug or just adopted a new form of bureaucratic torture."
+      },
+      "winner_id": "gemini31",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "\"The ticket is the product and the code is just an annoying byproduct\" is a surgical one-liner that every dev will screenshot and send to their team chat at 2am."
+    },
+    {
+      "id": "pdf_form",
+      "cat": "Web",
+      "topic": "Government PDF forms you must print, sign with a pen, scan crookedly, and upload",
+      "roasts": {
+        "gptoss20": "You gotta print the PDF, sign with a fountain pen, scan it crooked, upload it, and then wait for the government to write back: “We’ve received your masterpiece; good luck proving you didn’t just doodle in the margin.”",
+        "nemotron35": "That moment when the 21st century forces you to perform a medieval ritual with a device invented in the future, just to prove you aren't a robot.",
+        "qwen4": "The government PDF that won't autofill a single field, demands you print it to sign with an actual pen like it's 1987, then scan it so badly your signature looks like a seismograph reading of a cat having a seizure — all so a clerk named Hiroshi can reject it because the scanner added a 2mm shadow.",
+        "commanda": "Government PDF forms are the only workout routine that combines yoga (stretching to scan), calligraphy (signing with a pen), and modern art (uploading a crooked masterpiece).",
+        "gemini31": "It’s a bureaucratic ritual that treats 2024 technology like a parlor trick, forcing you to transform a digital file into a paper ghost just to satisfy a civil servant who hasn't seen a mouse since the floppy disk era. You’re essentially playing a high-stakes game of \"pin the signature on the document\" just to prove you aren't a robot, despite the process being designed exclusively for human suffering."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Gemini 3.1 Flash Lite (Google)",
+      "judge_why": "The mental image of Hiroshi rejecting a 'seismograph' signature because of a 2mm shadow is the exact kind of petty bureaucratic hell we all recognize."
+    },
+    {
+      "id": "dark_pattern",
+      "cat": "Web",
+      "topic": "Sign up in 1 click, cancel only by phoning an office open Tuesdays 2-3 PM",
+      "roasts": {
+        "gptoss20": "Sign up in one click—like a self‑help book that sells you a one‑hour subscription to a phone call.  If you want to cancel, just call the office open on Tuesdays, 2‑3 PM, because even your data plans need a therapist.",
+        "nemotron35": "They’ve carefully engineered the \"one-click\" signup for the dopamine hit, but the cancellation process requires you to summon a human from the void during their Tuesday lunch break, because nothing says \"user-friendly\" like scheduling your escape around a mandatory nap time.",
+        "qwen4": "They let you subscribe at the speed of a sneeze but unsubscribing requires faxing a notarized letter to a monk who meditates in a server closet on alternate Tuesdays. It's the only SaaS where the \"S\" stands for suffering.",
+        "gemini31": "It’s the digital equivalent of a soul-sucking romance where you accidentally marry a service provider and the divorce proceedings require a seance held exclusively during a specific lunar eclipse.",
+        "commanda": "One-click sign-up, but to cancel, you need to time-travel to a Tuesday afternoon in 1995 and hope the office hasn’t switched to a fax-only policy."
+      },
+      "winner_id": "gptoss20",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because it turns a one‑click sign‑up into a one‑hour therapy session—canceling feels like a scheduled counseling appointment."
+    },
+    {
+      "id": "windows_upd",
+      "cat": "Hardware",
+      "topic": "Windows restarting right in the middle of a 6-hour render to update Notepad",
+      "roasts": {
+        "gptoss20": "Windows thinks your 6‑hour render is a Netflix binge and shows up for a mid‑night update—just like that one friend who shows up to your party with a new hoodie and no idea you’re still trying to finish your masterpiece.",
+        "nemotron35": "Your RAM just rage-quit on you mid-render like it was a game of Minesweeper during a coffee break.",
+        "gemini31": "Windows is the only operating system that views your six-hour creative masterpiece as a minor obstacle to the urgent, life-saving necessity of changing the font settings in Notepad. It’s comforting to know that in the middle of your breakdown, Microsoft is prioritizing a seamless experience for the three people currently writing grocery lists in .txt format.",
+        "qwen4": "Six hours of GPU-powered ray tracing, and Microsoft decided the only update your machine truly needed was a fresher install wizard for an app that opens .txt files.",
+        "commanda": "Windows updates are like a bad roommate: they barge in unannounced, ruin your progress, and leave you wondering if they’ve actually improved anything—or just moved the trash can icon again."
+      },
+      "winner_id": "gemini31",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "\"the three people currently writing grocery lists in .txt format\" is a devastatingly specific insult that somehow makes you laugh while you're crying over your lost render."
+    },
+    {
+      "id": "c_segfault",
+      "cat": "Code",
+      "topic": "C programs crashing with a cryptic 'Segmentation fault (core dumped)' and zero line numbers",
+      "roasts": {
+        "gptoss20": "Segmentation fault (core dumped): the ultimate game of hide-and-seek where C programs hide their bugs so well, even the debugger gets lost. It’s like a mystery novel with no chapter titles—just a tragic ending and a very confused runtime.",
+        "gemini31": "C is just a digital Ouija board where you point a memory pointer at a ghost, and the computer responds by committing ritual suicide without leaving a note. It’s the only language that treats your entire codebase like a murder mystery where the victim is your own sanity and the detective is a debugger that doesn't exist.",
+        "nemotron35": "That's not an error message, that's the compiler's way of giving you the silent treatment after you forgot to allocate memory, leaving you staring at a tombstone with no plot twist.",
+        "qwen4": "A segmentation fault with no line number is like getting dumped by someone who refuses to tell you why — the only clue is \"core dumped,\" which is basically the C compiler gaslighting you into debugging memory addresses at 4 AM like it's 1978 and you've got a roomful of punch cards and Stockholm syndrome.",
+        "commanda": "C programmers love a good mystery, especially when their code crashes and the only clue is a 'Segmentation fault (core dumped)'—it's like a treasure hunt where the treasure is your sanity and the map is written in binary."
+      },
+      "winner_id": "gemini31",
+      "judge_model": "Gemini 3.1 Flash Lite (Google)",
+      "judge_why": "The image of a digital Ouija board where the computer commits ritual suicide is the only roast that captures the true, unhinged horror of C development."
+    },
+    {
+      "id": "blockchain",
+      "cat": "Tech",
+      "topic": "Pitching a decentralized blockchain solution for a neighborhood bakery loyalty card",
+      "roasts": {
+        "gptoss20": "You're trying to mint a loyalty card for a bakery? Sure, let's add a block for every loaf—now the only thing people will pay for is the extra gas fee to get a croissant.",
+        "nemotron35": "It’s the only technology complex enough to track the nutritional value of a single croissant while simultaneously ensuring that nobody notices it went stale three days ago.",
+        "qwen4": "Congrats, you've invented a blockchain so unnecessary that the bread goes stale faster than your consensus algorithm can validate a free croissant. \"We need to decentralize trust\" is what every unemployed Solidity dev says right before the bakery owner just hands you a stamp card and asks if you want a day-old baguette.",
+        "gemini31": "Congratulations on spending ten thousand dollars in gas fees just so Mrs. Sato can prove she’s cryptographically entitled to a day-old baguette. You haven't invented a loyalty program, you've just built the world’s most expensive way to track a muffin.",
+        "commanda": "Decentralizing a bakery loyalty card is like using a quantum computer to count your change—overkill, confusing, and probably just a way to avoid admitting you’re bad at baking."
+      },
+      "winner_id": "gemini31",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because it turns a simple stamp card into a costly crypto‑muffin audit—who needs a bakery ledger when you can spend gas on crumbs?"
+    },
+    {
+      "id": "charger_brick",
+      "cat": "Hardware",
+      "topic": "Giant wall-wart power bricks that block three adjacent power-strip outlets",
+      "roasts": {
+        "gptoss20": "Those giant wall-wart power bricks are the ultimate \"three's a crowd\" joke—if you want to block three outlets, just power them with a single, immovable ego.",
+        "nemotron35": "They’re essentially bulky USB-C cables with a power trip, transforming every wall outlet into an exclusive club for oversized transformers where the rest of us are just standing in the cold, staring at our dead phones.",
+        "qwen4": "That brick doesn't convert AC to DC — it converts electricity into wasted real estate, turning a six-outlet power strip into a two-outlet one after you've docked your toll for being a greedy, over-engineered pig.",
+        "gemini31": "These power bricks were clearly designed by engineers who view a standard surge protector as a personal challenge to see how much of my office space they can hold hostage. It’s not an adapter; it’s a structural landmine that turns a six-socket strip into a single-port paperweight.",
+        "commanda": "Giant wall-wart power bricks are like the obnoxious neighbors of the outlet world, hogging all the space and leaving you to wonder if they’re secretly compensating for something."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "The 'converts electricity into wasted real estate' pivot is a genuinely clever misdirection, and 'greedy, over-engineered pig' is the kind of insult that makes the whole room laugh and nod because everyone's been standing there unplugging it for ten minutes."
+    },
+    {
+      "id": "auto_play",
+      "cat": "Web",
+      "topic": "News articles that hijack your screen with an unmutable floating autoplay video",
+      "roasts": {
+        "gptoss20": "Those news articles are like a polite roommate who never leaves the house but insists on streaming a never‑ending karaoke session right at your eye level. If your attention span was a battery, that autoplay video would drain it faster than a Tokyo commuter on a 2‑hour rush.",
+        "nemotron35": "At least a mosquito eventually tires of your blood; this website just begs for it to land on the mute button.",
+        "qwen4": "Reading the news on your phone has evolved into that experience where the only thing you can't mute is the reporter's voice and the only thing you can't skip is their ad for meal kits, so congratulations—journalism is now just a hostage video where the ransom demand is seventy seconds of you watching sourdough instructions before the \"close\" button even renders.",
+        "gemini31": "Nothing says quality journalism like a low-resolution video of a man aggressively coughing over a stock photo while I’m trying to read the headline. It’s not an \"immersive experience,\" it’s a digital hostage situation that makes me wish the internet had a physical mute button shaped like a hammer.",
+        "commanda": "News sites with autoplay videos are like that one friend who interrupts your story to tell their own, but instead of a story, it's a loud, irrelevant ad for erectile dysfunction medication—thanks for the unsolicited life advice, algorithm."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Gemini 3.1 Flash Lite (Google)",
+      "judge_why": "It perfectly captures the existential dread of being held hostage by a sourdough tutorial just to read a headline."
+    },
+    {
+      "id": "python_env",
+      "cat": "Code",
+      "topic": "Having seven conflicting Python installations on one MacBook and zero idea which pip is running",
+      "roasts": {
+        "gptoss20": "You have more Python installations than the Japanese train system has routes, and every time you run pip you’re basically guessing which engine will pull the wrong carriage.",
+        "nemotron35": "You have effectively turned your laptop into a digital Ouija board, where `pip install` is just you nervously whispering \"maybe this one will work\" into a cacophony of seven mutually exclusive dependency hells.",
+        "qwen4": "Your MacBook has so many Python installations that each one thinks it's the \"official\" interpreter and you're just the one paying for the electricity. You type `pip install` and it's like summoning a spirit board — no idea which ghost is going to answer.",
+        "gemini31": "Your laptop is currently hosting a digital standoff where seven versions of Python are arguing over which one gets to crash your project first. You aren't a developer; you’re just a glorified zookeeper for a bunch of snakes that all hate each other.",
+        "commanda": "With seven Pythons slithering around, you've got a real anaconda-mite problem—and the only thing more confused than your imports is your life."
+      },
+      "winner_id": "gptoss20",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because it’s a perfect mix of absurdity and tech‑savvy sarcasm—like a train system that never stops, but you’re still stuck in the wrong station."
+    },
+    {
+      "id": "password_rule",
+      "cat": "Web",
+      "topic": "Password rules demanding 14 chars, 1 Egyptian hieroglyph, and forbidding the symbol you actually typed",
+      "roasts": {
+        "gptoss20": "Your password policy is the ancient Egyptian equivalent of a modern-day Sphinx: it demands 14 characters, a hieroglyph, and absolutely nothing you typed, so if you want to survive the night, just type \"mummy\" in plain text and hope the guards are bored.",
+        "nemotron35": "I tried to create a password that satisfied the requirements, but the system told me it was invalid because I used a symbol I actually typed.",
+        "qwen4": "So your password needs one upper, one lower, one number, one Egyptian hieroglyph, and you're still locked out because you used a hieroglyph from the wrong dynasty — at which point the real security question becomes \"Is this IT department run by the NSA or by a paranoid pharaoh?",
+        "gemini31": "My password policy feels like a gatekeeper at a club who demands I present my blood type, a signed confession, and a haiku, only to tell me my shirt isn't the right shade of blue. It’s not security; it’s a hostage negotiation where the hostage is my ability to remember why I signed up for this website in the first place.",
+        "commanda": "Passwords now require more effort than ancient Egyptian tomb-building, and apparently, the hieroglyph for 'frustration' is mandatory but always rejected."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "'Paranoid pharaoh' is the kind of absurd escalation that turns a tech complaint into a mythology — you can almost hear the sarcasm in the room."
+    },
+    {
+      "id": "open_office",
+      "cat": "Work",
+      "topic": "Open-plan offices where 80 people wear noise-canceling headphones to pretend walls exist",
+      "roasts": {
+        "gptoss20": "Open‑plan offices: where 80 people in noise‑cancelling headphones argue that their silence is the new “open” plan, because if you can’t hear each other, who’s going to notice the walls are still there?",
+        "gemini31": "It’s the ultimate corporate theater where eighty people pay five hundred dollars for Bose headphones just to maintain the blissful illusion that they aren't working in a high-density kennel for introverts. We’ve finally perfected the open-plan office: a state-of-the-art facility designed specifically to ensure that the only way to ignore your coworker’s chewing is to live in total, self-imposed sensory deprivation.",
+        "nemotron35": "The only sound louder than the forced collaboration is the collective, silent screaming of 80 people wearing noise-canceling headphones, wondering why they didn't just rent a cave and call it a \"focus pod.",
+        "qwen4": "Nothing says \"collaborative workspace\" like 80 people silently agreeing to never speak to each other while pretending the person eating tuna sandwiches three desks away is invisible. The most expensive architectural choice ever made was \"let's remove all the walls but also convince everyone those walls are just inside their ears now.",
+        "commanda": "Open-plan offices are just expensive, adult ball pits where everyone wears noise-canceling headphones to escape the chaos they paid for. It’s like paying for a front-row seat to a concert and then stuffing your ears with cotton to avoid the music."
+      },
+      "winner_id": "gemini31",
+      "judge_model": "Gemini 3.1 Flash Lite (Google)",
+      "judge_why": "Calling it a 'high-density kennel for introverts' is the kind of brutal, relatable truth that makes the whole room wince and laugh at the same time."
+    },
+    {
+      "id": "ios_autocorr",
+      "cat": "Hardware",
+      "topic": "Autocorrect stubbornly turning 'ducking' and normal words into pure nonsense",
+      "roasts": {
+        "gptoss20": "Autocorrect treats every “ducking” like a bad meme: it thinks the only proper way to spell it is “dug‑kin” and then proudly flags it as “potentially offensive content.”",
+        "nemotron35": "My phone's autocorrect thinks 'ducking' is a cute bird reference, but when I type 'I'm ducking late,' it assumes I'm secretly studying waterfowl migration patterns instead of just being exhausted.",
+        "qwen4": "Autocorrect is the only technology confident enough to change \"ducking\" to something scandalous while confidently leaving your actual misspellings completely untouched — like a drunk co-author who fixes someone else's typos but won't proofread a single sentence it wrote itself.",
+        "commanda": "Autocorrect is like that one friend who insists on 'correcting' your life choices, except instead of steering you towards success, it just turns your perfectly fine 'ducking' into a quack-up of gibberish.",
+        "gemini31": "Autocorrect is the digital equivalent of a drunk toddler who’s convinced they know what you meant better than you do. It’s comforting to know that even with a supercomputer in my pocket, I’m still one typo away from telling my boss I’m currently \"ducking\" the office."
+      },
+      "winner_id": "qwen4",
+      "judge_model": "GPT-OSS 20B (Groq)",
+      "judge_why": "Because autocorrect is the only tech that can turn your innocent typo into scandal while still ignoring its own mistakes—like a drunk editor who fixes your coffee order but never your résumé."
+    },
+    {
+      "id": "3am_prod",
+      "cat": "DevOps",
+      "topic": "Deploying straight to production at 03:00 AM saying 'it's just a one-line config tweak'",
+      "roasts": {
+        "gptoss20": "Deploying to production at 3 AM with a “just a one‑line config tweak” is the software equivalent of a midnight ninja assault: you’re basically telling the system, “I’ll make a catastrophic change, and if anyone asks, I’m just being helpful.”",
+        "nemotron35": "I love how you casually schedule database migrations at 3 AM like it's a conference call, then act surprised when the on-call rotation starts looking for you with torches and pitchforks.",
+        "qwen4": "The most dangerous sentence in software is \"it's just a one-line config tweak,\" right up until it's the exact same sentence your pager is screaming at 4 AM while the entire load balancer becomes a very expensive paperweight.",
+        "gemini31": "That one-line tweak is exactly how you turn a routine maintenance window into a career-defining act of digital arson. You aren't shipping code, you’re just speed-running your way to an emergency meeting with HR at sunrise.",
+        "commanda": "Deploying straight to production at 3 AM with a 'one-line config tweak' is like whispering \"hold my beer\" to the entire DevOps team while wearing a \"I’m with stupid\" t-shirt pointing at your IDE."
+      },
+      "winner_id": "commanda",
+      "judge_model": "Qwen 4 35B (Nvidia)",
+      "judge_why": "The 'I'm with stupid' t-shirt pointing at your IDE is a perfect visual punchline that somehow makes you laugh at your own funeral."
+    }
+  ]
+}

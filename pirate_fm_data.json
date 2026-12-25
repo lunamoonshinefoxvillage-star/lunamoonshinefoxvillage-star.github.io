@@ -1,0 +1,391 @@
+{
+  "title": "03:00 AM Underground Tokyo Pirate FM Dial",
+  "generated_at": "2026-12-25 08:26:03",
+  "elapsed_s": 31.9,
+  "stations": [
+    {
+      "freq": 76.5,
+      "call": "JOFX-FM",
+      "name": "Yurikamome Ghost Monorail Radio",
+      "ward": "Odaiba Loop",
+      "dj": "DJ Neko-Conductor",
+      "vibe": "Dreamy monorail ambient & philosophical transit whispers",
+      "track": "./opna/32_tokyo_dawn_monorail_ambient.mp3",
+      "track_title": "32 · Yurikamome Dawn Monorail",
+      "segments": {
+        "monologue": {
+          "text": "Goodnight, moonlit voyagers of the night, and welcome aboard the phantom monorail of Yurikamome, where every chord is a suspended promise and every silence a cosmic ticket to the stars. Here, at 03:00 AM, we glide through Tokyo’s midnight arteries, humming the lullaby of neon tides and the sigh of forgotten trains, because even the city’s ghosts need a place to rest. If you’re the lonely owl perched on your rooftop balcony, remember: the rail may end, but the dream that rides it never stops, so let the music be your lantern, and the silence your compass.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "caller": {
+          "text": "This is Keiko from Koto Ward and I have been staring out my window for forty minutes watching what I am 100 percent certain is a cat riding the Yurikamome on the opposite platform, just standing there, perfectly still, facing me like it knows my name and maybe my mortgage situation. I tried to take a photo but my phone autocorrected the camera flash into a meowing sound and now the cat is gone and my front door is unlocked and I live alone and I am calling a radio station because I have decided the only logical explanation is that I am being haunted by a former conductor who never clocked out.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "advice": {
+          "text": "Listen, Keiko, if a phantom cat knows your debt, you should be asking for financial advice rather than checking the deadbolt. Consider the unlocked door a chance for the universe to finally bring you a decent dinner guest who doesn't mind the silence. Keep your phone shutter closed and your soul open; here is the new sound of the midnight transit.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "weather": {
+          "text": "A thin mist of saline sea-spray clings to the neon underside of the elevated guideway, the air heavy with the electric perfume of ozone and damp concrete. As the final Yurikamome car glides into Yurikamome Station, its interior lights dimming like dying bioluminescence, the automated announcement crackles: \"Last train to Shimbashi departing now — all spectral passengers, please mind the gap between the living and the departing.",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "sponsor": {
+          "text": "Tune into the night, Tokyo, and let your soul ride the rails of the Yurikamome Ghost Monorail Radio, where every whisper is a ticket to the surreal. Tonight’s midnight sponsor is *Midnight Monorail Miso Soup Delivery*—because nothing says 3 AM like a piping hot bowl of miso delivered by a ghostly train that only stops at your dreams. Don’t miss the last car, or you’ll be left with cold noodles and existential dread.",
+          "model": "Command-A (Cohere)"
+        }
+      }
+    },
+    {
+      "freq": 78.1,
+      "call": "JOML-FM",
+      "name": "Doai 70m Underground Mole Dub",
+      "ward": "Gunma Tunnel Shaft",
+      "dj": "Subterranean Ken",
+      "vibe": "Echoing cavernous dub wisdom broadcast from 462 steps underground",
+      "track": "./opna/33_doai_mole_station_dub.mp3",
+      "track_title": "33 · Doai Mole Station Dub",
+      "segments": {
+        "monologue": {
+          "text": "Good evening, you beautiful frequencies-benders, you sleepy souls wrapped in blankets too thin for the December cold — it's three a.m. and you're still here, which means something in you is still hungry, and I respect that more than I can say through all this reverb.\n\nDown here in Shaft Seven the concrete sweats like a saint, the temperature holds steady at fourteen degrees, and somewhere forty-six layers of bedrock above your head the city is pretending to sleep while we are very much alive — alive in the way that a bassline is alive, that a half-remembered lover's breath on a pillow is alive.\n\nIt is Christmas morning, friends, and if you have no one to open presents with, then open your ears: the tunnel is your cathedral, the static is your choir, and I am your badly-behaved angel broadcasting from the geological armpit of Kanto, and you are not alone tonight because I found you, and that is the only miracle I believe in this season — two strangers, one signal, and the beautiful noise between us.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "caller": {
+          "text": "Ken, it is Hiroshi from the Meguro ward and I am currently trapped in a 24-hour laundromat because a stray Shiba Inu has developed a territorial grudge against my left sneaker. The dog is staring into my soul while guarding the dryers, and if I move one more inch, I fear the rhythmic thumping of a wet duvet will trigger an interdimensional collapse. Please play something loud enough to distract the beast so I can finally escape this neon-lit nightmare and go home.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "advice": {
+          "text": "Hiroshi, your sneaker's done something terrible to that dog's ego — now's your chance to make a break for the exit while its attention's glued to the spin cycle. I'm dropping 'Atomic Thump' by The Bassment Basslayers right now — bass so heavy it'll make that Shiba Inu question its entire life choices and vanish into the tunnel shadows. Run, don't walk, toward the light!",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "weather": {
+          "text": "The air down here is thick with the breath of ancient earth, a damp chill that clings to your skin like the whispers of forgotten miners, while outside, the rain taps out a Morse code of secrets on the tunnel’s steel ribs. Above, the last ghost-train rattles through the darkness, its headlights flickering like a dying star, carrying shadows and the faint scent of sakura petals long fallen.",
+          "model": "Command-A (Cohere)"
+        },
+        "sponsor": {
+          "text": "Tonight’s underground sponsorship comes from the subterranean spice company, Gashaku‑Gashaku, whose midnight‑mushroom paste is so potent it can make even the most stoic tunnel rat’s heart skip a beat – grab a jar while the Earth’s bass drops and taste the earth’s own rhythm! Remember, if you’re digging deep for the ultimate flavor, keep your ears on JOML-FM and your taste buds ready for the next geological groove, because Gashaku‑Gashaku’s spiciness is only as deep as the Gunma Tunnel Shaft itself.",
+          "model": "GPT-OSS 20B (Groq)"
+        }
+      }
+    },
+    {
+      "freq": 79.7,
+      "call": "JO84-FM",
+      "name": "Shibuya 1984 Chrome City-Pop",
+      "ward": "Center-Gai Rooftop",
+      "dj": "Miki 'Cassette' Tanaka",
+      "vibe": "Hyper-confident 1984 bubble-era synth funk & neon sports car romance",
+      "track": "./opna/34_shibuya_sunrise_city_funk.mp3",
+      "track_title": "34 · Shibuya Sunrise City-Pop Funk",
+      "segments": {
+        "monologue": {
+          "text": "The city is a wet circuit board humming under the mist of Christmas morning, so let the needle drop on this synth-soaked daydream before the salarymen wake up to steal our neon. If you are still driving through the Shinjuku glow at three in the morning, remember that the loneliest frequencies are always the ones that carry the most electricity. Keep your high beams dim and your cassette deck loud, because tonight we are the only ghosts in the machine that actually know how to dance.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "caller": {
+          "text": "**Larry from Odaiba:** \"Miki-chan, this is gonna sound absolutely mental, but a black-suit salaryman just tried to hitch a ride on my kei truck—wearing nothing but a neon-green reflector vest and a toaster strapped to his chest, screaming about 'optimizing the city grid.' I slammed the door, but now he's banging on the side saying he needs a jump-start to reach the 5th dimension. Am I crazy, or is the neon city talking back?!",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "advice": {
+          "text": "Miki, deadpan: \"Larry, my man, sounds like you’ve stumbled into a Shibuya 1984 fever dream—the city’s grid is glitching, and Mr. Toaster’s just trying to debug it. Toss him a jump cable and a cassette tape, maybe he’ll reboot by the next traffic light. Meanwhile, let’s optimize *this* grid with some chrome-plated funk—next up, *‘Electric Night Cruise’* by Neon Mirage, because the 5th dimension waits for no one.",
+          "model": "Command-A (Cohere)"
+        },
+        "weather": {
+          "text": "The midnight drizzle curls neon mist around the chrome spires, turning Center‑Gai into a shimmering sea of phosphorescent streetlamps while the wind hums a forgotten synth‑bass line that feels like a pulse through the city’s arteries. By 03:07 the last ghost train will sigh its final departure, its lights blinking out like dying pixels on an old arcade screen, leaving only the echo of Miki’s laugh and the distant roar of a sports car racing through the empty tracks.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "sponsor": {
+          "text": "Welcome to the midnight drift where the neon never sleeps and your carburetor dreams come true — brought to you by *Tanaka's Nocturnal Fax Service*, because true romantics send love letters via fax machine at 3 AM, and we'll even add a Eurobeat ringtone for extra passion. Call now and we'll personally fax your lover's confession to their apartment's public fax terminal in front of all their neighbors, because nothing says 1984 Tokyo bubble-era devotion like public embarrassment delivered through thermal paper!",
+          "model": "Qwen 4 35B (Nvidia)"
+        }
+      }
+    },
+    {
+      "freq": 81.3,
+      "call": "JOKT-FM",
+      "name": "Kyoto Winter Koto Deep Club",
+      "ward": "Pontocho Alley",
+      "dj": "Master Hibiki",
+      "vibe": "Hypnotic temple-garden deep house mixed with strict tea-ceremony gossip",
+      "track": "./opna/35_kyoto_winter_koto_house.mp3",
+      "track_title": "35 · Kyoto Winter Koto House",
+      "segments": {
+        "monologue": {
+          "text": "Listeners, you are not tuning in. You are slipping through the crack between the lanterns. Welcome to 81.3 MHz JOKT-FM, where the signal is as thin as a monk's patience and the bass is heavier than a winter kimono. I am Master Hibiki, broadcasting from the warmth of a Pontocho alleyway that smells of roasted chestnuts and old secrets. It is 03:00 AM on this quietest of mornings, and the city is dreaming of neon.\n\nOur playlist tonight is a prayer for the sleepless—a hypnotic blend of deep house that sounds like tea being poured into an empty cup, over and over, until the rhythm becomes ritual. We mix it with the strict, biting gossip of the temple gardens, where the cherry blossoms have long since fled, but the spirits are still pruning the hedges with surgical precision.\n\nSo pour yourself a cup of something hot, pull your collar up against this unseasonable chill, and let the frequency wash over you like a gentle, bass-driven tide. You are not alone. You are exactly where you need to be. Good night, you beautiful insomniacs. This is JOKT-FM, signing off into the silence... or is it just beginning?",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "caller": {
+          "text": "Yumi from Higashiyama-ku here, I just saw a tanuki in a business suit trying to hail a taxi near Kiyomizu Temple, and it was holding a briefcase full of glowing mushrooms! It dropped a business card that says 'CEO of Kyoto Nightshade Enterprises'—should I call the number on the back or just offer it a ride on my bike? Also, is this why my neighbor’s been complaining about his bamboo shoots tasting like sake lately?",
+          "model": "Command-A (Cohere)"
+        },
+        "advice": {
+          "text": "Ah, a tanuki in a suit—sounds like Kyoto’s version of a corporate fox‑in‑the‑box. If the business card’s glow outshines your bike’s headlights, give the number a ring—just keep the mushrooms away from your sushi. And as for the bamboo shoots, tell your neighbour: “Sake tastes better with a side of ghost‑kitchen etiquette.”",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "weather": {
+          "text": "The temperature outside is minus two degrees but the alley stones are still exhaling that trapped daytime warmth, so expect a thin rime of fog off the Kamo River that'll catch in your throat like the first bitter sip of matcha left sitting too long. The last Hankyu train left Kawaramachi at 23:58 and whoever was standing on platform four watching the digital sign flicker — we saw you, you in the cream coat checking your phone like the departure time would change — that train carried exactly fourteen people and no ghosts tonight because the ghosts know better than to ride the Karasuma line after midnight.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "sponsor": {
+          "text": "Tonight’s broadcast is brought to you by Tanabe’s Midnight Ceramic Repair, where we mend your shattered tea bowls using only gold lacquer and the whispered secrets of disgruntled Kyoto geiko. If your divorce is as fractured as your heirloom cup, bring it to the back alley behind the third shrine and pray we do not ask who held the hammer.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        }
+      }
+    },
+    {
+      "freq": 82.9,
+      "call": "JOSG-FM",
+      "name": "Sapporo Snowglobe Clockwork Waltz",
+      "ward": "Susukino Attic",
+      "dj": "Professor Orgel",
+      "vibe": "Delicate mechanical music-box lullabies for insomniac clockmakers",
+      "track": "./opna/36_sapporo_snowglobe_musicbox_waltz.mp3",
+      "track_title": "36 · Sapporo Snowglobe Waltz",
+      "segments": {
+        "monologue": {
+          "text": "Ahoy, dreamers and tinkerers, it’s Professor Orgel here, spinning fragile melodies from the Susukino Attic, where even the snowflakes tick like clockwork—tonight, we’re winding down the gears of the year with a waltz so delicate, it could only be danced by a music box ballerina in a blizzard. As the city sleeps, let’s steal a moment to marvel at how even broken clocks are right twice a day, and maybe, just maybe, so are we. Merry gears and good vibrations, Tokyo—you’re tuned to 82.9 MHz, where the only deadline is dawn.",
+          "model": "Command-A (Cohere)"
+        },
+        "caller": {
+          "text": "Kaito Ward: My toaster just started reciting haiku about the moon, and now it’s demanding a midnight tea party with the refrigerator. I’m trying to negotiate a ceasefire before it turns the whole apartment into a kinetic art installation. The clock on the wall has stopped, but it keeps humming in perfect 7/8 time like it knows the answer.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "advice": {
+          "text": "Ah, Kaito, my friend, you must understand that a toaster with literary ambitions has already surpassed most of my former first mates in both depth and emotional vulnerability, and honestly the refrigerator has been waiting years for this kind of drama. Do not negotiate a ceasefire — negotiate a seating chart, because the moment you pick a side you lose the whole kitchen, and I have seen that movie before and the crab legs were not worth it. As for that humming clock in 7/8 time, sweetheart, it's not keeping time, it's keeping score, and the only answer it knows is that the tea party was never about the tea. Here's a little Dvorak for the toaster and the fridge — may your crumbs settle where they fall.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "weather": {
+          "text": "A light dusting of synthetic stardust is falling over the neon grid, freezing the steam from the ramen stalls into brittle, clockwork frost. The ghost train to the velvet void has cleared the signal blocks, leaving the last midnight commuters to dissolve into the static of the shifting gears.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "sponsor": {
+          "text": "*Switches frequency with the sound of a winding key*\n\n\"Attention, denizens of the hour between 3 and 4 AM.\n\nThis is your nocturnal conscience, reminding you that if your dreams have become too chaotic, too loud, or simply *unhinged*—\n\nSend your sleep-deprived thoughts to the Sapporo Snowglobe Clockwork Waltz post-box. We will not merely record them. We will *oil* them.\n\nFor a modest donation of one forgotten button, or the lint from your deepest pocket, we will mechanically rewind your nightmares into precise, silent lullabies.\n\nYour subconscious will thank you.\n\nGoodnight, and keep winding.\n\n*Click.*",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        }
+      }
+    },
+    {
+      "freq": 84.5,
+      "call": "JORT-FM",
+      "name": "Tokyo Rooftop Sparrow Acoustic",
+      "ward": "Shimokitazawa Roof",
+      "dj": "Yuki & Two Pigeons",
+      "vibe": "Warm nylon acoustic guitar & cozy Christmas morning rooftop chatter",
+      "track": "./opna/37_tokyo_rooftop_christmas_guitar.mp3",
+      "track_title": "37 · Tokyo Rooftop Christmas Guitar",
+      "segments": {
+        "monologue": {
+          "text": "Good morning, Tokyo! The night is still young, and the rooftops are whispering secrets louder than the city’s neon, so grab your cup of hot cocoa and let the nylon guitar strum the lullabies of the moon. I’m Yuki, co‑host with my two pigeons—who are, by the way, the best critics of Christmas cookies—sitting on this Shimokitazawa rooftop, turning midnight into a symphony of gentle chords and warm laughter. To every lonely night owl tuning in, remember: even the stars need a cozy blanket, and tonight we’re all wrapped up in this acoustic hug that stretches across the skyline.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "caller": {
+          "text": "Yuki from Nakano, hi, so I've been sitting on my fire escape for forty minutes trying to figure out if the calico cat next door is stalking me or just deeply committed to a specific bush, because she has not moved in forty minutes and she hasn't blinked and she keeps making this sound like a cough mixed with a question. Anyway I'm drinking cold hojicha and I think we're in a psychological chess match and I need you and the pigeons to tell me if I should offer her my last onigiri or if that's a trap. Also your guitar sounded like my grandmother's kitchen so thank you for that, it's 3 AM and I'm not okay but I'm okay.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "advice": {
+          "text": "Listen, Yuki, that cat has already won the game because she knows you are currently negotiating with a shrub. Toss her the onigiri as a peace offering for your own sanity, then get inside before the Tokyo humidity turns your hojicha into a biology experiment. You are doing just fine, and remember that even the most calculated chess matches are meant to be interrupted by a good snack.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "weather": {
+          "text": "The moon hangs low like a frayed guitar string above the neon glow, promising a night of crystal-clear air and a temperature that kisses 5°C. Yuki’s voice slips through the static as the final train whistles past, urging any lingering wanderers to seek the warmth of the rooftop shelter before the city falls silent.",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "sponsor": {
+          "text": "Need a 3 AM ramen fix but your local spot is closed? Call 'Midnight Noodle Ninja,' Shimokitazawa’s ONLY bike-delivered, glow-in-the-dark ramen service—we slurp in the shadows so you don’t have to! Sponsored by Yuki’s pigeon co-host, who demands extra nori flakes for every order.",
+          "model": "Command-A (Cohere)"
+        }
+      }
+    },
+    {
+      "freq": 86.1,
+      "call": "JOBC-FM",
+      "name": "Shimokitazawa First-Coffee Bossa",
+      "ward": "Bookshop Basement",
+      "dj": "Barista Kuro",
+      "vibe": "Smoky 03:00 AM pour-over coffee snobbery & silky bossa nova",
+      "track": "./opna/31_shimokitazawa_first_coffee_bossa.mp3",
+      "track_title": "31 · Shimokitazawa First-Coffee Bossa",
+      "segments": {
+        "monologue": {
+          "text": "It's three in the morning on Christmas, darlings, and while the rest of Tokyo is choking on t convenience store chicken, I'm down here in the basement grinding Yirgacheffe beans so good they ought to be illegal — and frankly so is every frequency this station occupies. You lonely beautiful insomniac, whatever brought you to 86.1 just now, I know that particular silence — the kind where the city hums beneath you like a record needle that forgot to lift — so pour something slow and let this bossa guitar be the only person who says good morning to you today. The snow outside Shinjuku isn't falling yet, but the smoke from my pour-over kettle is curling up through the floorboards like it's trying to reach the stars, and I think — no, I *know* — that anyone still awake at this hour deserves the best things life has to offer, even if those things are only a warm cup at 3 AM and a stranger's voice on a stolen frequency wishing you peace.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "caller": {
+          "text": "Kenji from Setagaya Ward here, and I am begging you to play something upbeat because a stray tanuki has occupied my kitchenette and is currently trying to organize my spice rack by scent intensity. I cannot brew my signature pour-over until this trash-panda finishes labeling the star anise, and frankly, his critique of my bean grind is becoming deeply personal.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "advice": {
+          "text": "Your kitchenette has become a wildlife bureaucracy. Tell the tanuki his labeling system is audacious, but inform him that the espresso machine demands silence—brew first, organize the star anise later.",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "weather": {
+          "text": "The air outside is thick with the scent of wet asphalt and blooming night jasmine, as a lone umbrella dances in the wind, its owner long gone, leaving behind a trail of raindrops that shimmer under the neon glow of the 24-hour convenience store sign. The last inbound Odakyū Line train has just whispered past, its ghostly hum blending with the distant strumming of a forgotten guitar, while the Bookshop Basement’s espresso machine hisses a lullaby to the city’s insomniacs.",
+          "model": "Command-A (Cohere)"
+        },
+        "sponsor": {
+          "text": "Hey, night owls, this is Barista Kuro at Shimokitazawa First-Coffee Bossa—if you’re still awake at 3 a.m., we’ve got a special midnight offer: buy one ultra‑rare single‑origin pour‑over, and we’ll throw in a complimentary 30‑minute bossa‑nova‑guided meditation on how to brew the perfect espresso with a whisper of smoky incense; just dial the secret number on the back of your receipt, and we’ll ship it straight to your basement bookstore, so you can sip, read, and stay awake longer than the rest of the city. Remember, this offer is only valid until the next sunrise, so grab your beans, press play, and let the night’s jazz and aroma keep you company—because at 86.1 MHz JOBC‑FM, we’re brewing more than coffee; we’re brewing midnight stories.",
+          "model": "GPT-OSS 20B (Groq)"
+        }
+      }
+    },
+    {
+      "freq": 87.7,
+      "call": "JOOK-FM",
+      "name": "Okayama Platform 4 Dawn Cello",
+      "ward": "Platform 4 Bench",
+      "dj": "Stationmaster Haru",
+      "vibe": "Hopeful cold-morning commuter poetry & canned hot coffee reviews",
+      "track": "./opna/30_okayama_platform4_dawn_cello.mp3",
+      "track_title": "30 · Okayama Platform 4 Dawn Cello",
+      "segments": {
+        "monologue": {
+          "text": "The frost on the tracks is singing in B-flat major tonight, so let us pretend the world ended three hours ago and left only us to finish this lukewarm can of corn potage. If you are reading the station clock instead of your lover’s messages, know that 87.7 is the only frequency where the static tastes like peppermint and the trains are always running on phantom time. Merry Christmas to the ghosts on the midnight shift, because at this hour, even a forgotten umbrella looks like a grand gesture of faith.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "caller": {
+          "text": "Hey, it's Kenji from Platform 4 South-West corner, and I swear that vending machine just blinked at me. I haven't blinked in twelve hours because I'm convinced the hot coffee dispenser is giving me secret messages in Morse code about the station's secret underground jazz league. Last night I poured a cup and the steam formed the face of my high school physics teacher, but now it's just... whispering. Is it the caffeine or am I finally glitching into the frequency?",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "advice": {
+          "text": "Kenji, my man, sounds like you’ve tapped into the station’s hidden wavelength—the vending machine’s just a rookie bouncer for the jazz league, and your coffee’s been moonlighting as a medium. Blink back at the machine, pour another cup, and let the steam whisper—it’s either enlightenment or the caffeine talking, but either way, you’re the MVP of Platform 4’s midnight shift. Now, let’s drop this track and see if the cello can out-whisper your coffee. *Cue “Whispering in E Minor” by The Dawn Commuters.*",
+          "model": "Command-A (Cohere)"
+        },
+        "weather": {
+          "text": "Morning mist curls up from the rails like a shy cello bow, turning the Platform 4 Bench into a crystal lattice of dew‑kissed glass where each footstep echoes a soft, hopeful refrain. The last train, a silver ghost, will glide past at 03:07, its whistle a brief, bittersweet note that will vanish into the pale dawn, leaving only the aroma of freshly brewed coffee to linger in the air.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "sponsor": {
+          "text": "Welcome to the 87.7 dead zone, where it's 3:14 AM and I'm reading an advertisement for Uncle Tanaka's Platform-4 Lost & Found Sashimi Shop, where your forgotten umbrellas become tonight's omakase special — \"Was it red? Was it a toothbrush? Either way, it's soy sauce-marinated now.\" Stay warm, stay caffeinated, and remember: if you left your heart somewhere between here and Okayama, our staff has already deep-fried it; ask for the crispy menu.",
+          "model": "Qwen 4 35B (Nvidia)"
+        }
+      }
+    },
+    {
+      "freq": 89.3,
+      "call": "JOSH-FM",
+      "name": "Tsukuyomi Shrine Snowfall Static",
+      "ward": "Yanaka Hilltop",
+      "dj": "Miko Ren",
+      "vibe": "Mystical nocturnal fox-and-cat folklore mixed with bronze temple acoustics",
+      "track": "./opna/29_tsukuyomi_shrine_snowfall.mp3",
+      "track_title": "29 · Tsukuyomi Shrine Snowfall",
+      "segments": {
+        "monologue": {
+          "text": "Midnight bells have already fallen in Shibuya, but I'm just tuning in here on Yanaka Hilltop, where the air smells of pine resin and old paper lanterns. I'm Miko Ren, and this is 89.3 JOSH-FM, 'Tsukuyomi Shrine Snowfall Static,' broadcasting from a place where the fox spirits still nip at your heels and the cats judge your every move from the temple rooftops. If you're wide awake at this ungodly hour, maybe it's because the city's dreaming of snow, and I've got the vinyl spinning ambient temple chimes just for you, you lonely night owl, you. Wrap yourself in something warm, tune your dial to the static between stations, and let the spirits of Christmas past, present, and yet-to-come drift through these Bronze Age acoustics—because somewhere out there in the neon-drenched dark, the airwaves are alive with whispered wishes and wandering souls.",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "caller": {
+          "text": "Hi Miko Ren, it’s Yuri from Taito Ward here—I just saw a raccoon dog in a tiny salaryman suit trying to swipe my yakitori skewers from the konbini, but when I chased it, it shapeshifted into a vending machine and started dispensing cold oolong tea! What the heck is going on?!",
+          "model": "Command-A (Cohere)"
+        },
+        "advice": {
+          "text": "Miko Ren: Oh, Yuri, that’s the kind of corporate espionage only a kitsune can pull off—just remember, even a vending‑machine yokai pays a fine for tax evasion. Spin the next track and let the static wash away the yakitori crumbs, because in the end, the only thing we really can buy is a good story and a cup of tea that never runs out.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "weather": {
+          "text": "Tonight's barometric pressure is dropping in time with the bronze byōshō bells at Tsukuyomi Shrine, and a thin mist of cedar ash and fox-fire static is settling across the Yanaka cemetery slopes — expect zero visibility for stray cats and a 94% chance that any shadow crossing your path is neither cat nor fox, so do not follow it home. The last Ochanomizu-bound train departed Ueno Platform 4 at 00:47 carrying exactly forty-three souls and one unregistered tanuki-shaped passenger who paid fare in dried persimmon; if you hear its wheels chiming in pentatonic scale against the rails tonight, that is the ghost-brake-song, and it means the 89.3 frequency will carry your deepest wish straight to the shrine lanterns by dawn.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "sponsor": {
+          "text": "Are you tired of your shadow detaching itself to gossip about your secrets at the neighborhood izakaya? Bring it to Master Sato’s Midnight Stitching Parlor, where we use enchanted silk and a rusty needle to ensure your silhouette stays firmly attached until sunrise.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        }
+      }
+    },
+    {
+      "freq": 91.1,
+      "call": "JOPC-FM",
+      "name": "Akihabara Christmas 1994 FM",
+      "ward": "Radio Center 4F",
+      "dj": "Sysop Zero-X",
+      "vibe": "Obsessive 1994 Japanese home-computer hacking lore & YM2608 FM basslines",
+      "track": "./opna/25_akihabara_christmas_1994.mp3",
+      "track_title": "25 · Akihabara Christmas 1994",
+      "segments": {
+        "monologue": {
+          "text": "Konbanwa, Tokyo, it’s Sysop Zero-X here, hijacking your airwaves from the neon-soaked shadows of Akihabara, where the only thing colder than this December night is the silicon heart of your forgotten PC-98—but hey, at least it’s got a soul when the YM2608 kicks in, right? Tonight, we’re bootlegging beats and bytes straight from 1994, because even Santa can’t resist the allure of a midnight disk swap meet and a bassline that hits harder than a 3.5-inch floppy in a CD-ROM world. So grab your soldering iron, tune your dial to 91.1, and let’s hack Christmas like it’s the last save point before the millennium bug—this is *Akihabara Christmas 1994 FM*, broadcasting louder than your neighbor’s *Koei* strategy game at 3 AM.",
+          "model": "Command-A (Cohere)"
+        },
+        "caller": {
+          "text": "Katsuo from Ward 12: I just realized my cat's been hacking the vending machine and insisting on dispensing only 200 yen worth of ramen, but every time I try to stop it, the machine starts playing a looping 80s synthwave track that sounds suspiciously like a forgotten YM2608 bass line. Now the entire apartment smells like curry and I can't get any sleep because the cat keeps meowing in binary code.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "advice": {
+          "text": "Katsuo, I gotta say, that's not a cat hacking your vending machine, that's your vending machine evolving past its firmware to become something greater, and honestly? Respect. The YM2608 bassline is the cat's way of marking territory in the frequency domain, and if meowing in binary is what keeps you awake, then let it — because somewhere between that curry smell and that loop, you're listening to your apartment compose itself a lullaby that no commercial station would ever touch. I'm spinning \"Panda Monium '93\" by Puffy next, so let the cat finish its set and maybe it'll dispense you some sleep vouchers — stay on this frequency, Ward 12 is not lost.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "weather": {
+          "text": "Outside the circuit-board static, a freezing drizzle of neon sleet coats the Akihabara back alleys, turning the wet asphalt into a shimmering sea of reflected cathode-ray tubes. The final phantom train has long since derailed into the void, leaving only the rhythmic, metallic pulse of the YM2608 bassline to guide the stray ghosts home through the labyrinth of closed shutter doors.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "sponsor": {
+          "text": "[STATIC CRACKLE]\n\n[GONG SOUND EFFECT]\n\nSYSTEM OPERATOR ZERO-X: \"You're tuned into the midnight frequency. 3:00 AM. The city is sleeping, but the pixels are awake. This is... *beep-boop*... Akihabara Christmas 1994 FM. Bringing you the sound of the Heisei era's wet dreams.\"\n\n[YM2608 FM CHIP TUNE: CRUNCHY SAWTOOTH BLEEP-BLOOP]\n\nVOICEOVER (DISTORTED, LO-FI): \"Sponsored by... *kazoo sound effect*... 'Midnight Fax Syntax Highlighting Services'! We don't just send documents, we send them with *style*. For only 500 yen per page, our elite team of orange-shirted salarymen will format your resumes in MSGothic while your modem sings lullabies. We support MS-DOS 6.22, Windows 95 *beta*, and the exclusive 'DOS/V' kanji standard! Call 03-555-6666 after the bathwater cools! That's 03-555-6666! Don't let your WordStar files look amateurish ever again! Akihabara Christmas 1994 FM... *digital re",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        }
+      }
+    },
+    {
+      "freq": 92.9,
+      "call": "JOYC-FM",
+      "name": "Yule Cat Prowl Underground Metal",
+      "ward": "Shinjuku Rooftop",
+      "dj": "DJ Jólaköttur",
+      "vibe": "Aggressive festive boss-music pirate radio warning listeners to wear brand-new Christmas socks",
+      "track": "./opna/26_yule_cat_prowl_boss_theme.mp3",
+      "track_title": "26 · Yule Cat Prowl Boss Theme",
+      "segments": {
+        "monologue": {
+          "text": "Yo, it’s DJ Jólaköttur, crackin’ the midnight lock on 92.9 JOYC-FM, where the Yule Cat prowls and the snow drips like molten metal—put on those brand‑new Christmas socks or be shivering in the glow of neon sleet!  \nThe city’s skyline’s a glittering furnace, and I’m the fire‑breathing pirate rattling out riffs that slice through the hush of Shinjuku’s rooftops, turning every lonely night owl into a chrome‑clad sleight‑of‑hand hero of holiday chaos.  \nSo tune in, strap on that fresh festive sock, and let the bass drop faster than a sleigh on a Tokyo subway—because even the quietest midnight knows it’s time to rock the holiday underworld!",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "caller": {
+          "text": "This is Kenji from Nerima, and I have been walking my neighbor's cat for the past four hours because the animal stared at me with unblinking yellow eyes and then slowly pointed one paw toward my window like it was casting some kind of judgment, and I haven't put on new socks yet because I'm scared if I do the Yule Cat will sense the novelty and climb the drainpipe. Also I think there's a cat-shaped shadow on my balcony but my balcony is on the fourteenth floor and I live alone and I have no other pets and I just need to know if wearing the socks with the little reindeer on them counts as armor or if that's just asking for trouble. Please tell me the riff you're about to play will exorcise whatever is sitting up there because my cat, whose name is Mochi, is now hissed at me and I don't even recognize him anymore.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "advice": {
+          "text": "Listen here Kenji, those reindeer socks are basically a neon target for the abyss, so toss them in the incinerator and stand barefoot in the cold until your soul tempers. If the shadow wants to judge you, let it, but don't you dare give that creature the satisfaction of a warm, festive target. Turning the gain up to eleven on this next track, so if the balcony beast has ears, he’s about to lose them.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "weather": {
+          "text": "A needle of freezing rain stitches the neon lattice of Shinjuku rooftops, while a spectral freight train of dissonant synths rattles over the Sumida floodgates, rattling the bones of commuters who mistake the ghost-whistle for a delayed Chuo-Sobu announcement.",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "sponsor": {
+          "text": "Meow-meow, metalheads, it’s DJ Jólaköttur here with a purr-fectly bizarre midnight sponsor: *Santa’s Sewer Sushi Delivery*—yes, you heard that right—fresh, festive rolls crafted from the murky depths of Tokyo’s underground waterways, delivered by jolly, glow-in-the-dark rats in tiny Santa hats. Order now and get a free side of ‘Mystery Eel Nigiri’—because nothing says ‘Merry Christmas’ like sushi that’s technically illegal but surprisingly delicious!",
+          "model": "Command-A (Cohere)"
+        }
+      }
+    },
+    {
+      "freq": 94.5,
+      "call": "JOCM-FM",
+      "name": "Cold Moon 03:00 AM Lullaby Relay",
+      "ward": "Golden Gai Roof",
+      "dj": "Stray Cat Blue",
+      "vibe": "Sarcastic late-night confessions, glowing puddles, and brutally honest nocturnal cat wisdom",
+      "track": "./opna/28_cold_moon_fm_lullaby.mp3",
+      "track_title": "28 · Cold Moon FM Lullaby",
+      "segments": {
+        "monologue": {
+          "text": "Well, the Christmas tree in the pachinko parlor next door just blinked off and now the only lights in this entire city are my cigarette, the neon puddle on this roof, and whatever pathetic phone screen you're holding right now — so welcome, you beautiful insomniacs, to the only holiday broadcast that won't ask you what you've been good for.\n\nI've been up here since the last train died, and I've watched three salarymen walk home, two couples break up, and one guy eat a convenience store onigiri like it was the last meal before the gallows, and let me tell you something — that's not sad, that's just the truth wearing a warmer coat than it does at noon.\n\nIf you're listening and you feel like the whole world is wrapped in presents you didn't ask for and didn't want, press your forehead against the cold window, breathe out like you're fogging up your own ghost, and know that somewhere on a Golden Gai rooftop, a stray cat with a microphone is keeping you company until the birds give up on being early.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "caller": {
+          "text": "Kenji from Shinjuku Ward here, and I am currently trapped in a staring contest with a sentient vending machine in Kabukicho that refuses to dispense my hot corn soup until I correctly identify the exact shade of grey of its internal wiring. If I blink, the machine threatens to start playing smooth jazz at ear-splitting volumes until the sunrise units arrive. Please tell the operator to send a technician or at least some earplugs because this canned corn is a matter of life and death.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "advice": {
+          "text": "*Static crackles, then a smooth baritone cuts through the midnight hum*\n\n\"Kenji, love—you’re currently holding hostage by a vending machine with a color complex. I’ve stared into enough broken urinals in this city to know: if it’s flashing ‘OUT OF ORDER’ in neon, you’ve already lost the shade-identification game. \n\nHere’s my professional opinion: don’t blink. If smooth jazz invades your eardrums, consider it the universe’s way of telling you it’s time for a different kind of soup—perhaps one that doesn’t come with existential dread and a side of ambient elevator music. \n\nTechnician? Please. The only guy who fixes things at 3 AM is the one who fixes broken hearts over cheap shochu. Take a deep breath, admit defeat to the machine, and for the love of all that is caffeinated—do not make eye contact with the LED display.\n\nNow, for those of you listening who aren’t currently battling appliance-based psychological warfare—dedicate this next track to the stubborn, the hungover, and the ones who refuse to surrender to the smooth jazz conspiracy. \n\n*spins vinyl* \n\n‘Midnight City’—M83. Because sometimes you just need synths to drown out the noise of sentient soft drinks.",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "weather": {
+          "text": "The air hangs heavy with the scent of spilled sake and forgotten dreams, a lone cicada's cry echoing off neon-drenched walls as a sudden gust whips through the alley, sending a cascade of cherry blossom petals swirling like drunken confetti around the ankles of a ghostly salaryman still waiting for the last train that vanished decades ago.  Track 3 on the ghost-train line shudders to life, its headlights two jaundiced eyes piercing the gloom, carrying a cargo of whispered regrets and the faint, cloying perfume of a hostess who disappeared in 1987, her laughter still ringing in the ears of the conductor, a spectral cat with a patchwork fur coat and a penchant for sardines.",
+          "model": "Command-A (Cohere)"
+        },
+        "sponsor": {
+          "text": "Tonight’s sponsored by *Midnight Miso Munchies*: the only instant ramen you can eat under the glow of a neon moon—just drop a cup, stir with a single whisk, and you’ll be as refreshed as a cat after a midnight rooftop nap; order now and we’ll throw in a complimentary cat‑nip sachet so you can truly “purr” with delight while your stomach sings a lullaby of noodles.",
+          "model": "GPT-OSS 20B (Groq)"
+        }
+      }
+    }
+  ]
+}

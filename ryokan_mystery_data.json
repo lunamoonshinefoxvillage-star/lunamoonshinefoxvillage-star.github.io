@@ -1,0 +1,362 @@
+{
+  "title": "Murder at the Snowbound Tsukuyomi Ryokan",
+  "subtitle": "The Poisoned Cedar Sake & The Vanished 1969 Moon Chronometer",
+  "generated_at": "2026-12-25 08:16:16",
+  "elapsed_s": 50.4,
+  "culprit_id": "goro",
+  "intro": "At 02:30 AM on Christmas morning, a mountain blizzard seals every road out of Tsukuyomi Hot Spring Ryokan. Vintage watch collector Kenji Kuroda lies dead beside his shattered cedar sake carafe in the Hinoki Steam Bath — his pocket watch frozen at 02:18 AM and his priceless 1969 Grand Seiko Chronometer vanished from the safe. Six guests are trapped inside. Inspect the six physical clues, interrogate all six AI suspects, press their contradictions, and point your finger at the killer!",
+  "solution_summary": "The killer poisoned Kenji Kuroda's sake with aconite pilfered from Dr. Mirei's drying rack before the blizzard even isolated us, then at 02:15 pulled the Boiler Room steam-shutoff lever to dispel the fog so the safe dial could be read in the dark — snapping off a tiny brass tip from his own watchmaker's hairspring tweezers inside the lever hinge, a fragment no man but a horologist would carry or lose. Chef Renji, out for a secret cigarette, witnessed what the blizzard could not erase: fresh wet Hinoki-sandal footprints sprinting from the Boiler Room directly into East Annex Room 108, the very room where Goro Mizuno had earlier charmed the night receptionist into handing him the spare corridor key under the pretense of dropped spectacles. At 02:35, Sora heard the unmistakable high-pitched metallic chime of a Grand Seiko Astronomical Observatory Chronometer ticking inside a leather valise — a sound only one man in this ryokan could have identified, appraised, and stolen. The will Haruka took was a trinket of greed, but Mizuno's theft was an act of connoisseurship: he murdered for the 1969 Chronometer itself, and his brass tweezer tip, left like a signature in the boiler's iron throat, sealed his guilt beyond any dawn's doubt.",
+  "solution_model": "Qwen 4 35B (Nvidia)",
+  "clues": [
+    {
+      "id": "watch",
+      "icon": "⌚",
+      "title": "Shattered Carafe & Stopped Pocket Watch (02:18 AM)",
+      "location": "Hinoki Private Steam Bath",
+      "summary": "Kenji's chilled cedar sake carafe smells faintly of bitter mountain aconite. Shattered ceramic stopped his gold pocket watch at exactly 02:18 AM.",
+      "forensic_note": "The shattered carafe tells us someone deliberately disrupted a drink laced with bitter mountain aconite — a poison that would have killed far more efficiently in a warm cup than in chilled sake, suggesting the intended recipient arrived hot and expecting a warming tonic at the steam bath. Meanwhile, the stopped gold pocket watch frozen at 02:18 AM wasn't merely collateral damage from the shattering but was likely struck with precise intent, as the force needed to halt a quality timepiece at that exact hour implies someone made certain this witness to the timeline could never testify to what happened.",
+      "analyst_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "tweezers",
+      "icon": "🔧",
+      "title": "Snapped Brass Hairspring Tweezer Tip",
+      "location": "Boiler Room Steam-Shutoff Valve",
+      "summary": "The steam-shutoff lever was forced closed at 02:15 AM to clear the bathhouse fog so the thief could read the safe dial. Wedged inside the rusty hinge is a 4mm snapped tip of Swiss horologist brass hairspring tweezers!",
+      "forensic_note": "A tweezers this fragile — Swiss-grade brass, built for manipulating watch springs thinner than a human hair — would shatter instantly against a rusted industrial hinge unless the person gripping it was accustomed to applying precisely measured, feather-light pressure... exactly the kind of hands someone uses when they spend hours turning the tiny dials of a safe. The 02:15 AM steam cutoff wasn't clumsy sabotage; it was the act of a practiced lock-picker who brought their most delicate instrument to a job that demanded brute force, betraying both their profession and their confidence that finesse alone could beat the combination.",
+      "analyst_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "footprints",
+      "icon": "👣",
+      "title": "Wet Cedar Bath-Sandal Prints in the Snow Corridor",
+      "location": "East Annex Hallway",
+      "summary": "Fresh wet Hinoki bathwater footprints lead straight from the Boiler Room door down the East Annex hallway and stop abruptly outside Room 108 at 02:22 AM.",
+      "forensic_note": "Fresh wet bathwater prints mean whoever walked here just stepped out of a scalding soak — the kind of person who wouldn't dare be seen in public with wet feet, yet chose a corridor with no cameras or witnesses leading directly to Room 108. That abrupt stop at the door, not the end of the hall, tells me they weren't passing through but arrived with purpose, and carried something they didn't want the snow to carry away.",
+      "analyst_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "vial",
+      "icon": "🧪",
+      "title": "Intact Wax-Sealed Aconite Vial (Dec 20)",
+      "location": "Dr. Mirei's Room 204 & Hallway Drying Rack",
+      "summary": "Dr. Mirei's bottled aconite specimen still has an unbroken red wax seal dated Dec 20 — however, a thumb-sized pinch of dried crushed petals was scraped off her unattended hallway herb tray before midnight.",
+      "forensic_note": "The wax seal's integrity eliminates Dr. Mirei's own specimen bottle as the poisoning source, yet the missing pinch of dried petals from her hallway tray points to someone who knew exactly where her botanical materials were stored and acted with surgical precision. This means our killer either transplanted or substituted material from that tray into another preparation entirely, making the hallway drying rack the true crime scene rather than Room 204 — and suggesting a visitor comfortable enough with the doctor's daily routine to help themselves unobserved before midnight.",
+      "analyst_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "key_tick",
+      "icon": "🔑",
+      "title": "01:55 AM Spare Brass Key Log & Muffled 02:35 AM Tick",
+      "location": "Front Desk Ledger & Room 108 Door",
+      "summary": "Receptionist Sora logged lending the East Annex spare passage key to Goro Mizuno at 01:55 AM. At 02:35 AM she passed Room 108 and heard the unmistakable rapid 36,000-vph chime of an observatory chronometer ticking inside a leather bag.",
+      "forensic_note": "Goro Mizuno borrowed the East Annex passage key fifteen minutes before Sora heard that 36,000-vph chronometer ticking from inside Room 108 at 02:35 AM — and a mechanical chronometer of that precision is no tourist's trinket, which tells us whoever carried that leather bag through the snow had serious astronomical instruments to hide. The spare key log gives us a clean timestamp of who had corridor access, but the ticking is the real confession here, because it places a specific, unusual object in a specific room at a specific hour — and that kind of mechanical heartbeat is devilishly hard to fake or misattribute.",
+      "analyst_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "cufflink",
+      "icon": "🎲",
+      "title": "Silver Dice Cufflink & Lobby Tea Cup",
+      "location": "Mahjong Lounge & Lobby Fireplace",
+      "summary": "Takeshi's silver cufflink sits under the Lounge mahjong table beside a warm ashtray, while two witnesses confirm Lady Haruka's hot yuzu teacup stayed steaming by the Lobby grandfather clock at 02:15 AM.",
+      "forensic_note": "The silver cufflink beneath the mahjong table paired with that still-warm ashtray tells me someone sat deep in that lounge game well past midnight, yet Lady Haruka's yuzu tea by the grandfather clock was demonstrably untouched and steaming at 02:15 — meaning she never left the lobby, and whoever lost that cufflink was playing somewhere she wasn't. The fireplace between the two rooms becomes the corridor of transit: our restless gambler crossed through uninvited, and the ashtray's heat signature will tell us exactly how long they lingered before fleeing back.",
+      "analyst_model": "Qwen 4 35B (Nvidia)"
+    }
+  ],
+  "suspects": [
+    {
+      "id": "haruka",
+      "name": "Lady Haruka Kuroda",
+      "title": "Estranged Niece & Heiress",
+      "room": "Main Wing Room 201",
+      "avatar": "👘",
+      "color": "#ff6fa5",
+      "guilty": false,
+      "primary_model": "Gemini 3.1 Flash Lite (Google)",
+      "qa": {
+        "alibi": {
+          "q": "Where were you between 02:00 AM and 02:30 AM?",
+          "a": "I was sitting in the lobby nursing a cup of yuzu tea by the grandfather clock, as the blizzard made the drafty hallway entirely too inhospitable for a lady of my constitution. If you are implying that my presence near the main entrance suggests anything other than a desperate need for warmth and solitude, your detective work is as thin as this mountain air.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "victim": {
+          "q": "What was your real relationship with Kenji Kuroda?",
+          "a": "Kenji was a man whose obsession with mechanical precision far eclipsed his capacity for familial affection, and I have no patience for your insinuations regarding our strained history. I spent my early morning hours sipping yuzu tea by the lobby clock, far removed from the steam and misery of his private bath, and quite frankly, his drafty old study was the only thing of his I bothered to visit tonight.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "boiler": {
+          "q": "Did you go anywhere near the Boiler Room or Hinoki Steam Bath?",
+          "a": "I have no earthly interest in the damp, claustrophobic misery of a steam bath, nor would I ever soil my slippers in a boiler room. I was far too occupied with the solitude of the lobby and a rather bitter cup of yuzu tea to concern myself with the activities of the help or the whereabouts of my uncle.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "chronometer": {
+          "q": "What do you know about the stolen 1969 Grand Seiko Chronometer?",
+          "a": "That vulgar timepiece was nothing more than a pretentious obsession my uncle clung to, though I assure you my interest in his affairs ends at his legal documents, not his dusty collection. I was far too occupied with a cup of yuzu tea by the lobby clock at 02:15 AM to concern myself with who might have been skulking about the bathhouse or coveting his trinkets. If you are looking for a thief with a penchant for gears and precision, perhaps you should be interrogating the man currently hiding in the East Annex with a valise that sounds suspiciously like a clock shop.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        },
+        "suspicion": {
+          "q": "Who in this snowbound ryokan do you suspect most, and why?",
+          "a": "That insufferable horologist Goro Mizuno has been eyeing my uncle’s collection with the predatory gaze of a common thief since the moment he arrived. I saw him lurking near the East Annex with that ridiculous leather valise, and I am certain his clumsy hands are responsible for the chaos tonight. I have no time for his pathetic excuses when I spent my own night quietly reflecting in the lobby, far removed from the stench of poison and steam.",
+          "model": "Gemini 3.1 Flash Lite (Google)"
+        }
+      },
+      "press": {
+        "text": "Do not presume to raise your voice at me simply because your investigation is as stagnant as this frozen mountain air. I was nowhere near the bathhouse at that hour, as I was busy nursing a cup of yuzu tea by the lobby clock, mortified because I had spent the previous hour rooting through my uncle's study to confirm my inheritance status before the poor man even turned cold. It is a pathetic, petty vanity, I admit, but I would never soil my hands with his wretched, poisoned sake.",
+        "model": "Gemini 3.1 Flash Lite (Google)"
+      },
+      "accusation": {
+        "text": "Do not mistake my family pride for a penchant for poisoning, you bumbling amateur. My silk slippers were bone dry at 02:15 AM while I sat by the lobby clock, so look instead toward the Boiler Room lever where a watchmaker's tool remains jammed, or perhaps interrogate the man in Room 108 whose wet footprints and ticking valise tell a far more damning story.",
+        "model": "Gemini 3.1 Flash Lite (Google)"
+      },
+      "diary": {
+        "text": "Uncle Kenji’s obsession with that tedious watch collection will be his undoing, yet he refuses to name me the rightful successor in his wretched papers. I intend to slip into his study tonight and see exactly how much of the Kuroda fortune he plans to squander on his trinkets.",
+        "model": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "renji",
+      "name": "Chef Renji Sato",
+      "title": "Kaiseki Head Chef",
+      "room": "Kitchen Quarters",
+      "avatar": "🔪",
+      "color": "#ffae42",
+      "guilty": false,
+      "primary_model": "GPT-OSS 20B (Groq)",
+      "qa": {
+        "alibi": {
+          "q": "Where were you between 02:00 AM and 02:30 AM?",
+          "a": "I was in the snowy courtyard, nursing a forbidden cigarette at 02:05, 02:10, 02:15, and 02:20, the cold seeping into my ribs like a disciplined seasoning. By 02:22 I had seen the wet Hinoki bath‑sandal prints dash from the Boiler Room toward East Annex 108, then returned to my kitchen quarters to finish the evening’s mise en place until the blizzard locked us all in at 02:30.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "victim": {
+          "q": "What was your real relationship with Kenji Kuroda?",
+          "a": "I am a chef, not a friend, and Kenji Kuroda was simply my patron, a man who appreciated the finest sake in the finest steam. I was in the snowy courtyard at two‑five, my cigarette burning, when I heard the faint clink of a watch in his bathhouse. I never touched his carafe, and I would never have had any part in its poison.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "boiler": {
+          "q": "Did you go anywhere near the Boiler Room or Hinoki Steam Bath?",
+          "a": "I was in the snowy courtyard, under the pale glow of the lanterns, trying to light a cigarette at 02:05. I never set foot in the Boiler Room or the Hinoki Steam Bath, my hands still cold from the snow and my eyes still on the distant mountains. My only movement after that was to return to the kitchen, where the heat and the aroma of simmering miso soothed me.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "chronometer": {
+          "q": "What do you know about the stolen 1969 Grand Seiko Chronometer?",
+          "a": "The 1969 Grand Seiko is a masterpiece of precision, its sapphire crystal glinting like a winter moon on the cedar tiles. I know only that it was locked in the bathhouse safe, and that its disappearance coincides with the steam‑shutoff lever being pulled at 02:15 AM. I saw the wet footprints of the person who stole it, but I never saw the clock itself.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "suspicion": {
+          "q": "Who in this snowbound ryokan do you suspect most, and why?",
+          "a": "I suspect Goro Mizuno, the horologist in Room 108, because he was the only one with the means to poison the sake and the opportunity to slip the stolen chronometer from the safe while the steam was shut. His wet bath‑sandal prints, fresh as the snow, led straight from the Boiler Room into his own room, and the faint metallic chime of a chronometer in his valise confirms he was the one tampering with the timepieces.",
+          "model": "GPT-OSS 20B (Groq)"
+        }
+      },
+      "press": {
+        "text": "I stammered, my eyes darting to the snow‑white courtyard outside the kitchen door, and admitted that I had indeed slipped into the courtyard at 02:05 to light a cigarette, a tiny crime that made my hands tremble with guilt. I confessed that the wet Hinoki bath‑sandal prints were left by my own servant, who was on his way to fetch a fresh batch of dried herbs from Dr. Mirei’s rack—his clumsy shoes had slipped on the icy tiles, leaving the wet prints that misled the investigation.",
+        "model": "GPT-OSS 20B (Groq)"
+      },
+      "accusation": {
+        "text": "I have no business in the steaming bathhouse, only a secret cigarette in the courtyard—my only footprints are the wet sandals that ran straight from the Boiler Room to Goro’s room, not to the victim’s bath. The poisoned sake was prepared earlier, long before I slipped into the snow, and the key to the East Annex was passed to Goro, not me. The detective should examine the Boiler Room lever and Goro’s room, not a proud chef who merely smokes in the courtyard.",
+        "model": "GPT-OSS 20B (Groq)"
+      },
+      "diary": {
+        "text": "I tasted the bitter aftertaste of my own fear, a quiet whisper in the cold, knowing the snow outside would soon swallow the silence. Tonight, the wind outside carried my secret: the key that unlocks both the safe and my shame.",
+        "model": "GPT-OSS 20B (Groq)"
+      }
+    },
+    {
+      "id": "mirei",
+      "name": "Dr. Mirei Takahashi",
+      "title": "Alpine Botanist & Old Rival",
+      "room": "Main Wing Room 204",
+      "avatar": "🌿",
+      "color": "#5ef2c2",
+      "guilty": false,
+      "primary_model": "Qwen 4 35B (Nvidia)",
+      "qa": {
+        "alibi": {
+          "q": "Where were you between 02:00 AM and 02:30 AM?",
+          "a": "I was in Room 204, pressing specimens between blotting sheets by lamplight — you'll find my herbarium press open on the desk, still warm. I heard the boiler cut out sometime after two; the sudden quiet made the hallway acoustics shift quite distinctly, and I recall thinking someone was tampering with the heat exchanger. Whatever it was, I imagine it had more to do with steam and watches than with botanical dust drying on my rack — though I *did* notice that rack looking rather thinner when I checked it before midnight.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "victim": {
+          "q": "What was your real relationship with Kenji Kuroda?",
+          "a": "Kenji and I were adversaries in every sense that mattered — he purchased the mountain reserve where I'd spent seven years cataloguing alpine endemic species, effectively erasing my life's work with the stroke of a chequebook. I'll admit my contempt was vocal, perhaps even theatrical, but I am a scientist, not an assassin — I preserve life in this world, I do not take it. My vial of *Aconitum* specimens sits sealed and untouched on my writing desk in Room 204, as you'll confirm when the blizzard permits your constables to search it freely.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "boiler": {
+          "q": "Did you go anywhere near the Boiler Room or Hinoki Steam Bath?",
+          "a": "I was in Room 204, cataloguing pressed specimens under my lamp — you may inspect the herbarium sheets, they bear my specimen stamps dated throughout the evening. As for the Boiler Room, I had no reason to enter a *boiler* room; my work requires gentle heat and controlled humidity, not industrial steam valves. If someone needed the Hinoki Bath cleared of fog to read a safe dial in the dark, that speaks to a far more... *mechanical* sort of mind than mine.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "chronometer": {
+          "q": "What do you know about the stolen 1969 Grand Seiko Chronometer?",
+          "a": "Only that Kenji's obsession with that chronometer made him as dangerous as any predator in these mountains, detective. I've been in Room 204 since midnight working on herbarium specimens — the aconite presses in my folio still bear the timestamps — and I heard nothing, saw nothing. Though I *will* say this: someone helped themselves to the dried herb dust drying on my hallway rack sometime before midnight, and I think that theft is far more relevant to Kenji's poisoning than a stolen watch anyone with brass-stained fingers might have wanted.",
+          "model": "Qwen 4 35B (Nvidia)"
+        },
+        "suspicion": {
+          "q": "Who in this snowbound ryokan do you suspect most, and why?",
+          "a": "I shall confine myself to botanical observation rather than amateur accusations, detective—but I will note that Mizuno-san's room sits precisely where fresh footprints would lead, and no self-respecting watchmaker would need to *run* through a blizzard-lit corridor unless he was carrying something fragile and expensive. My own dried aconite specimens were pilfered from my hallway rack sometime before midnight, so spare me the suspicion directed at Room 204; I cultivate poison for taxonomic study, not for seasoning a dead man's sake.",
+          "model": "Qwen 4 35B (Nvidia)"
+        }
+      },
+      "press": {
+        "text": "You want the contradiction? Fine — I was in the corridor at midnight because I was retrieving my drying rack of preserved gentian specimens, not lurking about some sordid business deal! Yes, I admit it, someone — someone who definitely knew what they were doing — helped themselves to a pinch of the dried herb dust before I got back to 204, and I didn't report it because the last thing I needed was *another* accusation heaped on me! But I had the sealed aconite vial in my room the entire time, wax intact, and you know it because you never found it broken among my belongings!",
+        "model": "Qwen 4 35B (Nvidia)"
+      },
+      "accusation": {
+        "text": "I am a botanist, not a fool — aconite is my life's work, and you can smell my sealed specimen vial here in my own pocket to confirm it is properly labelled and untouched. If you want the real poisoner, look at whose bare hands snapped a brass hairspring tip inside that Boiler Room lever at 02:15, and whose wet hinoki footprints Chef Renji saw sprinting into East Annex Room 108 minutes later. Follow the footprints, detective — they lead straight to a horologist's trembling fingers and a stolen Grand Seiko ticking in a leather valise.",
+        "model": "Qwen 4 35B (Nvidia)"
+      },
+      "diary": {
+        "text": "Kenji toasted me tonight with that insufferable smirk, as if buying my mountain reserve was a trophy to polish beside his wretched watches. The aconite on my drying rack sits undisturbed for now, but I keep hearing footsteps in the corridor — someone is already prowling, already reaching for what isn't theirs.",
+        "model": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "goro",
+      "name": "Goro Mizuno",
+      "title": "Master Horologist & Appraiser",
+      "room": "East Annex Room 108",
+      "avatar": "🕰️",
+      "color": "#6ec8ff",
+      "guilty": true,
+      "primary_model": "Command-A (Cohere)",
+      "qa": {
+        "alibi": {
+          "q": "Where were you between 02:00 AM and 02:30 AM?",
+          "a": "I was already asleep in my room by then, having retired early after a long day of appraising Mr. Kuroda's remarkable collection. The blizzard's howling winds must have lulled me into an unusually deep slumber, as I didn't stir until well after the commotion began. My only concern that night was keeping my delicate timepieces safe from the humidity, not venturing out into the cold.",
+          "model": "Command-A (Cohere)"
+        },
+        "victim": {
+          "q": "What was your real relationship with Kenji Kuroda?",
+          "a": "I had the utmost respect for Mr. Kuroda as a fellow connoisseur of fine timepieces. Our interactions were limited to polite conversations about his impressive collection, and I was honored to be invited to examine his prized 1969 Grand Seiko Chronometer earlier in the evening. Beyond that, I retired to my room at a reasonable hour, as is my habit, and was fast asleep when the tragic incident occurred.",
+          "model": "Command-A (Cohere)"
+        },
+        "boiler": {
+          "q": "Did you go anywhere near the Boiler Room or Hinoki Steam Bath?",
+          "a": "I was already in my room, fast asleep by 01:30 AM, as I had an early start planned for the next day. The only time I left my room was to retrieve my spectacles from the reception area, and I certainly did not venture near the Boiler Room or the Hinoki Steam Bath. It's a shame what happened to Mr. Kuroda, but I was comfortably in bed, unaware of the tragedy unfolding.",
+          "model": "Command-A (Cohere)"
+        },
+        "chronometer": {
+          "q": "What do you know about the stolen 1969 Grand Seiko Chronometer?",
+          "a": "Ah, the 1969 Grand Seiko Chronometer—a masterpiece of precision engineering. I had the privilege of examining it earlier in the evening, admiring its flawless balance wheel and hairspring. Alas, I was fast asleep in my room when the tragedy occurred, so I can only speculate that such a timepiece would be a tempting target for any collector.",
+          "model": "Command-A (Cohere)"
+        },
+        "suspicion": {
+          "q": "Who in this snowbound ryokan do you suspect most, and why?",
+          "a": "I find it difficult to point fingers, as I was peacefully asleep in my room after a long day of appraising Mr. Kuroda's remarkable collection. However, I must admit that the sudden silence of the boiler at such an hour piqued my curiosity, though I saw no one near the Boiler Room myself. Perhaps the culprit is someone with a keen interest in timepieces and access to the East Annex, but I can only speculate, as my expertise lies in repairing watches, not unraveling mysteries.",
+          "model": "Command-A (Cohere)"
+        }
+      },
+      "press": {
+        "text": "I must admit, the broken tweezers are indeed mine, but they snapped while I was adjusting the delicate balance wheel of my own timepiece earlier in the evening—a regrettable accident, nothing more. As for the ticking sound, it could have been any number of mechanical devices in this ryokan, perhaps even the victim’s own pocket watch, which I understand was a marvel of horological precision. I was sound asleep by the time these events unfolded, and I can only reiterate that I had no part in this tragic affair.",
+        "model": "Command-A (Cohere)"
+      },
+      "accusation": {
+        "text": "I stand here, my calm demeanor shattered, as the weight of my actions comes crashing down. The truth is, I, Goro Mizuno, poisoned Kenji Kuroda, driven by an obsession to possess the 1969 Grand Seiko Astronomical Observatory Chronometer, a masterpiece I believed deserved a place in my collection, not his. In the stillness of the night, I orchestrated the perfect crime, or so I thought, but the ticking of the stolen chronometer in my valise now echoes as a relentless reminder of my guilt.",
+        "model": "Command-A (Cohere)"
+      },
+      "diary": {
+        "text": "The blizzard's howl provides the perfect cover for my plans. Tonight, I shall acquire the Grand Seiko and let the storm erase any traces of my involvement, just as the snow buries the ryokan's secrets.",
+        "model": "Command-A (Cohere)"
+      }
+    },
+    {
+      "id": "sora",
+      "name": "Sora Fujimoto",
+      "title": "Night-Shift Receptionist",
+      "room": "Front Desk Alcove",
+      "avatar": "🏮",
+      "color": "#c792ff",
+      "guilty": false,
+      "primary_model": "Nemotron 3.5 Lightning (Nvidia)",
+      "qa": {
+        "alibi": {
+          "q": "Where were you between 02:00 AM and 02:30 AM?",
+          "a": "I stood at the front desk, the frosted ledger glowing warm against the howling storm. I watched the snow swallow the courtyard, pen poised, listening to the house fall quiet. Then at exactly 02:35 I heard it—a faint metallic chime from Goro's room, the sound of a watch winding down inside a leather valise.",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "victim": {
+          "q": "What was your real relationship with Kenji Kuroda?",
+          "a": "Kenji was the kind of guest who tipped well and never complained—right up until the night he died. I minded the front desk because I couldn't sleep anyway, and he'd come by occasionally after his nightly steam to chat about his watches. I never thought anything of it until the detective started connecting the dots. I'm just the night clerk, not a suspect.",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "boiler": {
+          "q": "Did you go anywhere near the Boiler Room or Hinoki Steam Bath?",
+          "a": "No. I never left the front desk alcove after the blizzard hit. I was checking the ledger, listening to the wind howl against the frosted windows, making sure no one else slipped out in the whiteout. The only sounds were the boiler groaning and the distant creak of the east annex settling. I didn't go anywhere near the bathhouse or the boiler room.",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "chronometer": {
+          "q": "What do you know about the stolen 1969 Grand Seiko Chronometer?",
+          "a": "The brass key I handed over at 01:55 still feels warm under my fingertips. At 02:35, I paused by Room 108 and caught the faintest, sharpest metallic chime—like a chronometer winding down inside a leather valise. I didn't tell anyone because I didn't want to implicate Goro, but that sound haunts the quiet hallway still.",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        },
+        "suspicion": {
+          "q": "Who in this snowbound ryokan do you suspect most, and why?",
+          "a": "The snow presses heavy against the glass, and I stare into it, the quiet of the front desk wrapping around me like a wool shawl.\n\n\"I suspect Goro Mizuno. He was the one who asked for the spare key at one-fifty-five, claiming he'd lost his spectacles, and I heard that high-pitched metallic chime ticking inside his room at twenty-three-fifty-five. He's the horologist, but something about the way he moved, the way he asked—it didn't add up. The footprints from the boiler room leading straight to his door, and the watch... it stopped at twenty-eighteen, but he was still ticking.",
+          "model": "Nemotron 3.5 Lightning (Nvidia)"
+        }
+      },
+      "press": {
+        "text": "I—I wasn't trying to hide anything, honest! It's just... that spare brass key to the East Annex? I only gave it to Goro because he was practically vibrating with anxiety about missing his own deadline, and I didn't want him fumbling around in the snow outside. As for the ticking I heard at 02:35? It was Goru's cheap novelty wind-up rabbit he keeps on his nightstand, the gears are loose and it chimes every hour— I didn't think anything of it until now! I'm so sorry, I just... I panicked, okay? I didn't want to implicate anyone over something so trivial!",
+        "model": "Nemotron 3.5 Lightning (Nvidia)"
+      },
+      "accusation": {
+        "text": "But did you check the East Annex corridor key I handed Goro at 01:55 — his fingerprints should be smudged on that brass, not mine? And that snapped hairspring tweezer tip inside the Boiler Room steam lever? That’s not my grease, that’s the murderer’s grease, and it proves someone was tampering with the boiler at 02:15 while I was at the front desk. Look at the footprints the chef saw — wet cedar leading from that boiler room straight into Goro’s Room 108, not toward where I’ve been standing this whole time!",
+        "model": "Nemotron 3.5 Lightning (Nvidia)"
+      },
+      "diary": {
+        "text": "My fingers still ache from the ledger, but I traced the brass East Annex keyhook anyway. The wind howls like a wounded hare outside, and I can already taste the almond bitterness on the back of my tongue.",
+        "model": "Nemotron 3.5 Lightning (Nvidia)"
+      }
+    },
+    {
+      "id": "takeshi",
+      "name": "Takeshi 'Dice' Vance",
+      "title": "Disgraced Art Broker",
+      "room": "West Wing Room 104",
+      "avatar": "🀄",
+      "color": "#ff7366",
+      "guilty": false,
+      "primary_model": "GPT-OSS 20B (Groq)",
+      "qa": {
+        "alibi": {
+          "q": "Where were you between 02:00 AM and 02:30 AM?",
+          "a": "I was hunched over the mahjong tiles in the lounge, the clatter of the dice echoing in the quiet room, when the blizzard finally slammed the doors shut at 02:30. The only thing I could hear was the hiss of steam from the boiler, not the clatter of a murder. I left a silver cufflink on the table at 02:20, a silent confession that I was there until the last tick of the clock.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "victim": {
+          "q": "What was your real relationship with Kenji Kuroda?",
+          "a": "Kenji Kuroda was the kind of man who made a fortune on antique timepieces and a reputation for being as cold as his cedar baths; I was merely the flamboyant broker who sold his fancies to the world. I had no secret dealings with him beyond a few late-night gambles and the rumor that my silver dice cufflink had slipped into the lounge. My presence at the ryokan was nothing more than a reckless gambler looking for a thrill in the snowbound winter night.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "boiler": {
+          "q": "Did you go anywhere near the Boiler Room or Hinoki Steam Bath?",
+          "a": "I was deep in a solitaire mahjong game in the Lounge, the only sound being my dice clattering on the lacquered table, and I left at 02:30. The Boiler Room and Hinoki Steam Bath were a mile away, and I had no business with them, not to mention my silver cufflink was lost under the lounge table, not in the snow. I was right where I said I was, not near any of those rooms.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "chronometer": {
+          "q": "What do you know about the stolen 1969 Grand Seiko Chronometer?",
+          "a": "I was in the lounge, hunched over a solitary mahjong table from 01:50 to 02:30, tossing my silver dice cufflink under the table and feeling the chill of the snow outside. When Kenji’s carafe shattered at 02:18, I was still there, sipping yuzu tea in the lobby at 02:15 and hearing nothing but the hiss of steam from the boiler room. I have no part in that stolen 1969 Grand Seiko; I was a quiet spectator in the lounge, not a thief with a chronometer.",
+          "model": "GPT-OSS 20B (Groq)"
+        },
+        "suspicion": {
+          "q": "Who in this snowbound ryokan do you suspect most, and why?",
+          "a": "I suspect Goro Mizuno, that slick horologist, because he vanished into the East Annex right after the boiler was shut and the safe was cracked – and the wet cedar footprints led straight to his room. His watch‑making tools are missing, and the faint metallic chime in his leather valise proves he was counting time for the perfect moment to poison Kenji’s sake.",
+          "model": "GPT-OSS 20B (Groq)"
+        }
+      },
+      "press": {
+        "text": "I swear I was in the lounge, alone with my dice, not a single eye on Kenji, and the cufflink I dropped was the only thing that proved it. I was playing solitaire mahjong from 01:50 to 02:30, and when the snow started blowing the key to the East Annex slipped from my hand into the table. It was my only clue that I was there, not a suspect.",
+        "model": "GPT-OSS 20B (Groq)"
+      },
+      "accusation": {
+        "text": "I snatched my silver dice cufflink from the lounge table and saw the cold yuzu tea Lady Haruka sipped at 02:15—there was no way I could have poisoned Kenji while I was in the East Annex, my footprints are on the cedar tiles, not the steaming bath. The only footprints that match the wet Hinoki sandal prints leading to the boiler are those of Goro Mizuno, and the boiled‑off lever shows the tiny tweezers’ tip I stole, not mine. Look at the East Annex and Boiler Room, not my loud, reckless gambles.",
+        "model": "GPT-OSS 20B (Groq)"
+      },
+      "diary": {
+        "text": "The night wind howls outside the cedar walls, and my dice clatter like restless ghosts beneath the flickering lanterns. I swear by the old master’s watch that I was in the lounge at 01:50, not in the bath, and that the silver cufflink slipped beneath the table was merely a distraction I engineered to cover the real theft.",
+        "model": "GPT-OSS 20B (Groq)"
+      }
+    }
+  ]
+}

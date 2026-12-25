@@ -1,0 +1,570 @@
+{
+  "title": "The Christmas Dawn 5-Brain D&D Boss Raid",
+  "boss": {
+    "name": "Jólakötturinn, the Colossal Icelandic Yule Cat",
+    "hp": 0,
+    "max_hp": 420
+  },
+  "dm_model": "Qwen 4 35B (Nvidia)",
+  "party": [
+    {
+      "name": "Kuro the Neon Rogue",
+      "role": "Rogue",
+      "max_hp": 110,
+      "col": "#6ef3ff",
+      "model_label": "GPT-OSS 20B (Groq)",
+      "bio": "Chaotic cyberpunk cat-burglar wielding twin glowing soldering-iron daggers and pocket smoke bombs."
+    },
+    {
+      "name": "Suzu the Synth-Bard",
+      "role": "Bard",
+      "max_hp": 105,
+      "col": "#ff6fb5",
+      "model_label": "Command-A (Cohere)",
+      "bio": "Dramatic shamisen-shredding midnight bard who buffs allies with lo-fi chords and viciously roasts monsters."
+    },
+    {
+      "name": "Hoshi the Math-Wizard",
+      "role": "Wizard",
+      "max_hp": 95,
+      "col": "#a78bfa",
+      "model_label": "Gemini 3.1 Flash Lite (Google)",
+      "bio": "Sleepless Fourier-transform archmage casting orbital lightning, prime-number barriers, and Hilbert-space fireballs."
+    },
+    {
+      "name": "Tetsuo the Iron Paladin",
+      "role": "Paladin",
+      "max_hp": 135,
+      "col": "#ffbe55",
+      "model_label": "Nemotron 3.5 Lightning (Nvidia)",
+      "bio": "Overly noble JR night-train conductor paladin swinging a colossal brass ticket-punch greatsword."
+    }
+  ],
+  "victory": true,
+  "total_rounds": 6,
+  "rounds": [
+    {
+      "round": 1,
+      "actions": [
+        {
+          "hero": "Kuro the Neon Rogue",
+          "role": "Rogue",
+          "col": "#6ef3ff",
+          "model": "GPT-OSS 20B (Groq)",
+          "d20": 13,
+          "outcome": "HIT (d20=13)",
+          "dmg": 20,
+          "heal": 0,
+          "hp_after": 110,
+          "text": "I whirl like a neon tornado, slashing the beast with my twin soldering-iron daggers and leaving a glittering trail of melted steel, sending its glimmering hide sliding off the tower. Suddenly, a rogue smoke bomb explodes—my own!—blinding me and turning my attack into a glittery, self-inflicted glitter storm."
+        },
+        {
+          "hero": "Suzu the Synth-Bard",
+          "role": "Bard",
+          "col": "#ff6fb5",
+          "model": "Command-A (Cohere)",
+          "d20": 9,
+          "outcome": "GLANCING MISS (d20=9)",
+          "dmg": 10,
+          "heal": 0,
+          "hp_after": 105,
+          "text": "With a dramatic flourish, I unleash a thunderous chord on my shamisen, the low-fi beat reverberating through the snowstorm – but the beast just sneezes, sending a blizzard of glittering snowflakes (and my dignity) flying! My attack glances off its fur, dealing a measly 10 damage, and I can’t help but yell, “At least I didn’t break a string this time!”"
+        },
+        {
+          "hero": "Hoshi the Math-Wizard",
+          "role": "Wizard",
+          "col": "#a78bfa",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "d20": 6,
+          "outcome": "GLANCING MISS (d20=6)",
+          "dmg": 6,
+          "heal": 0,
+          "hp_after": 95,
+          "text": "I channel a cosmic sine-wave blast, but it ricochets off a stray pigeon like a wet noodle, fizzling into a shower of pathetic, lukewarm sparks! That monstrous kitty just batted my lightning back at me, and I think I accidentally singed my own eyebrows instead of his fuzzy hide!"
+        },
+        {
+          "hero": "Tetsuo the Iron Paladin",
+          "role": "Paladin",
+          "col": "#ffbe55",
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "d20": 6,
+          "outcome": "GLANCING MISS (d20=6)",
+          "dmg": 9,
+          "heal": 0,
+          "hp_after": 135,
+          "text": "Tetsuo roars, swinging his massive ticket-punch greatsword in a wide arc, but the colossal brass blade catches on the frosty air and spins comically out of control! The sword whistles past Jólakötturinn’s flank, clipping only its frosted whisker as the beast lets out a terrifying, high-pitched squeak."
+        }
+      ],
+      "boss_hit": {
+        "target": "Kuro the Neon Rogue",
+        "d20": 12,
+        "dmg": 42,
+        "target_hp_after": 68
+      },
+      "boss_hp_after": 375,
+      "party_hp": [
+        {
+          "name": "Kuro the Neon Rogue",
+          "hp": 68,
+          "max_hp": 110,
+          "col": "#6ef3ff"
+        },
+        {
+          "name": "Suzu the Synth-Bard",
+          "hp": 105,
+          "max_hp": 105,
+          "col": "#ff6fb5"
+        },
+        {
+          "name": "Hoshi the Math-Wizard",
+          "hp": 95,
+          "max_hp": 95,
+          "col": "#a78bfa"
+        },
+        {
+          "name": "Tetsuo the Iron Paladin",
+          "hp": 135,
+          "max_hp": 135,
+          "col": "#ffbe55"
+        }
+      ],
+      "dm_model": "Qwen 4 35B (Nvidia)",
+      "dm_text": "The Yule Cat's tail whips through the snow like a fur-clad freight train, sending Kuro cartwheeling across the rooftop into a vending machine that erupts in a geyser of hot corn soup and discount umbrellas. The beast's eyes—two burning coal-carbuncles the size of manhole covers—flick toward the party with the unmistakable gleam of something that has read your journal entries. \"He looks *pissed*,\" whispers Suzu, steadying her shamisen as a single frost-crys"
+    },
+    {
+      "round": 2,
+      "actions": [
+        {
+          "hero": "Kuro the Neon Rogue",
+          "role": "Rogue",
+          "col": "#6ef3ff",
+          "model": "GPT-OSS 20B (Groq)",
+          "d20": 9,
+          "outcome": "GLANCING MISS (d20=9)",
+          "dmg": 9,
+          "heal": 0,
+          "hp_after": 68,
+          "text": "I swing my soldering-iron daggers like a neon-lit tornado, aiming for the Yule Cat’s coal-carbuncles, but the beast’s tail swipes them off like a cat toy and I tumble into the hot corn soup—splash! I let out a triumphant meow as the soup drips down my whiskers, then I hurl a smoke bomb to cloud the beast’s eyes, hoping the chaos will at least make them think"
+        },
+        {
+          "hero": "Suzu the Synth-Bard",
+          "role": "Bard",
+          "col": "#ff6fb5",
+          "model": "Command-A (Cohere)",
+          "d20": 1,
+          "outcome": "NAT 1 CRITICAL FUMBLE!",
+          "dmg": 0,
+          "heal": 0,
+          "hp_after": 105,
+          "text": "With a dramatic flourish, I strum my shamisen, aiming to shred a melody that'll make the Yule Cat's fur stand on end—but my fingers slip, and I accidentally play a lo-fi lullaby that makes the beast yawn mid-pounce. The only thing more deflating than my attack is the embarrassed squeak I let out as the cat stretches like a giant, fluffy death sentence."
+        },
+        {
+          "hero": "Hoshi the Math-Wizard",
+          "role": "Wizard",
+          "col": "#a78bfa",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "d20": 14,
+          "outcome": "HIT (d20=14)",
+          "dmg": 32,
+          "heal": 0,
+          "hp_after": 95,
+          "text": "I scream a transcendental equation into the biting wind, manifesting a fractal lightning bolt that slams into the cat’s flank like a divine cattle prod! The beast shrieks as 32 units of pure, electrified calculus sear through its fur, sending a shower of sparks and sentient negative integers cascading onto the snowy shingles."
+        },
+        {
+          "hero": "Tetsuo the Iron Paladin",
+          "role": "Paladin",
+          "col": "#ffbe55",
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "d20": 14,
+          "outcome": "HIT (d20=14)",
+          "dmg": 20,
+          "heal": 0,
+          "hp_after": 135,
+          "text": "I SLAM my massive brass greatsword into the Yule Cat’s flank, the ticket-punch blade chipping glacial scales and sending a spray of snow-icicles flying! The beast recoils, stunned by the sheer audacity of a conductor daring to punch its ticket in the middle of a blizzard!"
+        }
+      ],
+      "boss_hit": {
+        "target": "Suzu the Synth-Bard",
+        "d20": 19,
+        "dmg": 30,
+        "target_hp_after": 75
+      },
+      "boss_hp_after": 314,
+      "party_hp": [
+        {
+          "name": "Kuro the Neon Rogue",
+          "hp": 68,
+          "max_hp": 110,
+          "col": "#6ef3ff"
+        },
+        {
+          "name": "Suzu the Synth-Bard",
+          "hp": 75,
+          "max_hp": 105,
+          "col": "#ff6fb5"
+        },
+        {
+          "name": "Hoshi the Math-Wizard",
+          "hp": 95,
+          "max_hp": 95,
+          "col": "#a78bfa"
+        },
+        {
+          "name": "Tetsuo the Iron Paladin",
+          "hp": 135,
+          "max_hp": 135,
+          "col": "#ffbe55"
+        }
+      ],
+      "dm_model": "Qwen 4 35B (Nvidia)",
+      "dm_text": "The Yule Cat's tail whips through the snow-choked air like a frozen freight train and *slaps* Suzu clean off her feet—she crashes through a vending machine, shamisen strings snapping like tiny fireworks, a single coin falling slowly in glittering slow-motion as she lies dazed among scattered cans of hot corn soup. Her Nat 1 echo still hangs in the air: somewhere in the wreckage, her shamisen neck spins like a helicopter blade and *beams* a single, useless,"
+    },
+    {
+      "round": 3,
+      "actions": [
+        {
+          "hero": "Kuro the Neon Rogue",
+          "role": "Rogue",
+          "col": "#6ef3ff",
+          "model": "GPT-OSS 20B (Groq)",
+          "d20": 20,
+          "outcome": "NAT 20 CRITICAL HIT!",
+          "dmg": 52,
+          "heal": 0,
+          "hp_after": 68,
+          "text": "I swoop in, daggers flashing like neon streetlights, and slash the Yule Cat’s tail—its fur splattering like glittering plasma rain—while a puff of smoke bomb curls around me, turning the snow into a swirling vortex of chaos. The cat yowls, but I’m already a step ahead, popping a lock on its ear, and with a grin I deliver a final sizzling strike that leaves i"
+        },
+        {
+          "hero": "Suzu the Synth-Bard",
+          "role": "Bard",
+          "col": "#ff6fb5",
+          "model": "Command-A (Cohere)",
+          "d20": 9,
+          "outcome": "GLANCING MISS (d20=9)",
+          "dmg": 7,
+          "heal": 0,
+          "hp_after": 75,
+          "text": "I leap up from the vending machine wreckage, shamisen strings sparking like angry fireflies, and unleash a *dramatic* lo-fi riff that’d make even the Yule Cat tap its paw—but my attack fizzles into a glancing miss, dealing a measly 7 damage as the boss sneezes a snowball in my general direction. \"Nice try, bard!\" it meows sarcastically, its tail swishing lik"
+        },
+        {
+          "hero": "Hoshi the Math-Wizard",
+          "role": "Wizard",
+          "col": "#a78bfa",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "d20": 12,
+          "outcome": "HIT (d20=12)",
+          "dmg": 32,
+          "heal": 0,
+          "hp_after": 95,
+          "text": "\"You oversized furball, nobody deletes my rhythm section while I'm still calibrating the ley lines!\" I scream, slamming my staff into the snow to summon a jagged, non-Euclidean lightning bolt that roasts the Yule Cat’s whiskers to a crisp 32-point singe."
+        },
+        {
+          "hero": "Tetsuo the Iron Paladin",
+          "role": "Paladin",
+          "col": "#ffbe55",
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "d20": 7,
+          "outcome": "GLANCING MISS (d20=7)",
+          "dmg": 7,
+          "heal": 0,
+          "hp_after": 135,
+          "text": "I roar \"Oath-bound punch!\" and swing my brass ticket-puncher with the grace of a drunken conductor, but my momentum stalls as the Yule Cat’s icy tail knocks the sword clean out of my hand—*CLANG* against a snowbank, skidding away like a lost fare—and I scramble to recover it while the cat yawns, unimpressed."
+        }
+      ],
+      "boss_hit": {
+        "target": "Kuro the Neon Rogue",
+        "d20": 19,
+        "dmg": 29,
+        "target_hp_after": 39
+      },
+      "boss_hp_after": 216,
+      "party_hp": [
+        {
+          "name": "Kuro the Neon Rogue",
+          "hp": 39,
+          "max_hp": 110,
+          "col": "#6ef3ff"
+        },
+        {
+          "name": "Suzu the Synth-Bard",
+          "hp": 75,
+          "max_hp": 105,
+          "col": "#ff6fb5"
+        },
+        {
+          "name": "Hoshi the Math-Wizard",
+          "hp": 95,
+          "max_hp": 95,
+          "col": "#a78bfa"
+        },
+        {
+          "name": "Tetsuo the Iron Paladin",
+          "hp": 135,
+          "max_hp": 135,
+          "col": "#ffbe55"
+        }
+      ],
+      "dm_model": "Qwen 4 35B (Nvidia)",
+      "dm_text": "The Yule Cat's tail whips back like a fur-clad avalanche, one razor-shod paw swatting Kuro sideways into a Shinjuku billboard so hard the screen glitches into a frozen image of some 1990s J-pop starlet—and Kuro is *there*, flat on the ice-slick rooftop, one dagger still clenched, the other embedded somewhere in the cat's tail like a neon-encrusted splinter. \"Oh, you've *got* to be kidding me,\" Kuro wheezes, blood trickling from a nosebleed that looks suspi"
+    },
+    {
+      "round": 4,
+      "actions": [
+        {
+          "hero": "Kuro the Neon Rogue",
+          "role": "Rogue",
+          "col": "#6ef3ff",
+          "model": "GPT-OSS 20B (Groq)",
+          "d20": 15,
+          "outcome": "HIT (d20=15)",
+          "dmg": 25,
+          "heal": 0,
+          "hp_after": 39,
+          "text": "I whirl like a neon tornado, slicing the Yule Cat’s tail in half while the cat’s fur turns into a disco inferno—25 fire‑sparked pixels of pure chaos rain down on it. The cat screeches, then leaps into my pocket smoke bombs, and I’m left chasing a floating, glittering trail of glitch‑dust like a cyber‑punk cat‑in‑the‑shadows rave."
+        },
+        {
+          "hero": "Suzu the Synth-Bard",
+          "role": "Bard",
+          "col": "#ff6fb5",
+          "model": "Command-A (Cohere)",
+          "d20": 19,
+          "outcome": "HIT (d20=19)",
+          "dmg": 27,
+          "heal": 17,
+          "hp_after": 92,
+          "text": "With a dramatic flourish, I unleash a thunderous chord from my shamisen, the sound waves rippling through the air like a sonic boom, striking the Yule Cat with such force it sends fur and snow flying, dealing a whopping 27 damage! As the lo-fi melody lingers, my allies feel the rhythm course through their veins, healing their wounds by 17 HP, and I can't res"
+        },
+        {
+          "hero": "Hoshi the Math-Wizard",
+          "role": "Wizard",
+          "col": "#a78bfa",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "d20": 18,
+          "outcome": "HIT (d20=18)",
+          "dmg": 34,
+          "heal": 0,
+          "hp_after": 95,
+          "text": "I shriek a transcendental equation into the void, manifesting a spectral fractal hammer that slams into that oversized furball with the force of a collapsing star! The Yule Cat shrieks as I rewrite the geometry of its hide, leaving it pinned to the billboard in a spray of neon sparks and singed whiskers."
+        },
+        {
+          "hero": "Tetsuo the Iron Paladin",
+          "role": "Paladin",
+          "col": "#ffbe55",
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "d20": 10,
+          "outcome": "GLANCING MISS (d20=10)",
+          "dmg": 5,
+          "heal": 0,
+          "hp_after": 135,
+          "text": "I grit my teeth and swing my ticket-punch greatsword in a wide arc, the brass edges scraping sparks off the frostbitten rail—*WHAM!*—but the Yule Cat’s tail flickers like a neon sign in a power surge, deflecting the blow with a ringing “CLANG!” that sends my blade vibrating straight up my own arms, and I stumble back, clutching my shins like a man who just r"
+        }
+      ],
+      "boss_hit": {
+        "target": "Kuro the Neon Rogue",
+        "d20": 16,
+        "dmg": 26,
+        "target_hp_after": 30
+      },
+      "boss_hp_after": 125,
+      "party_hp": [
+        {
+          "name": "Kuro the Neon Rogue",
+          "hp": 30,
+          "max_hp": 110,
+          "col": "#6ef3ff"
+        },
+        {
+          "name": "Suzu the Synth-Bard",
+          "hp": 92,
+          "max_hp": 105,
+          "col": "#ff6fb5"
+        },
+        {
+          "name": "Hoshi the Math-Wizard",
+          "hp": 95,
+          "max_hp": 95,
+          "col": "#a78bfa"
+        },
+        {
+          "name": "Tetsuo the Iron Paladin",
+          "hp": 135,
+          "max_hp": 135,
+          "col": "#ffbe55"
+        }
+      ],
+      "dm_model": "Qwen 4 35B (Nvidia)",
+      "dm_text": "The Yule Cat—already shimmering with disco-fur chaos and dragging a severed tail like a sad sequined streamer—swipes Kuro with a claw the size of a taxi's windshield, peeling neon from rogue to rooftop in a spray of sparks and bad decisions; 26 damage, sweetie. Kuro stumbles backward through a puddle of frozen glitter, laugh track crackling from the synth-burn still eating the cat's flank, and grins through bloodied teeth because *you look great on fire, b"
+    },
+    {
+      "round": 5,
+      "actions": [
+        {
+          "hero": "Kuro the Neon Rogue",
+          "role": "Rogue",
+          "col": "#6ef3ff",
+          "model": "GPT-OSS 20B (Groq)",
+          "d20": 2,
+          "outcome": "GLANCING MISS (d20=2)",
+          "dmg": 9,
+          "heal": 0,
+          "hp_after": 30,
+          "text": "I hurl my twin soldering‑iron daggers like a neon‑blazing frisbee, aiming for the Yule Cat's shiny belly—just as it does a dramatic disco spin, I miss so cleanly the cat swears the floor is now a glittery lava lamp, and I end up slipping on the frozen sparkle like a drunk cat on a catwalk. I manage a 9‑damage hit, but the cat, offended, swipes a tail feather"
+        },
+        {
+          "hero": "Suzu the Synth-Bard",
+          "role": "Bard",
+          "col": "#ff6fb5",
+          "model": "Command-A (Cohere)",
+          "d20": 11,
+          "outcome": "HIT (d20=11)",
+          "dmg": 27,
+          "heal": 13,
+          "hp_after": 105,
+          "text": "I unleash a *shredding* shamisen riff that’s equal parts lo-fi lullaby and sonic boom, sending the Yule Cat’s disco fur into a static frenzy as my strings *SLAP* its ego harder than a mic drop at karaoke night! The monster’s tail whips like a rejected party streamer, but my allies *glow up* with 13 HP as I deal 27 damage—this bard’s got the beat, and the bea"
+        },
+        {
+          "hero": "Hoshi the Math-Wizard",
+          "role": "Wizard",
+          "col": "#a78bfa",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "d20": 17,
+          "outcome": "HIT (d20=17)",
+          "dmg": 21,
+          "heal": 0,
+          "hp_after": 95,
+          "text": "I manifest a jagged, screaming fractal of pure prime-number lightning and slam it directly into that disco-furball’s solar plexus! The Yule Cat convulses as the math-burn singes its sequins into slag, proving once and for all that geometry is the ultimate party pooper!"
+        },
+        {
+          "hero": "Tetsuo the Iron Paladin",
+          "role": "Paladin",
+          "col": "#ffbe55",
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "d20": 11,
+          "outcome": "HIT (d20=11)",
+          "dmg": 27,
+          "heal": 0,
+          "hp_after": 135,
+          "text": "I grip my brass ticket-punch greatsword with the fervor of a thousand commuters, swinging it in a majestic arc that screams \"VALID TICKET!\" The blade connects with sickening crunch, punching straight through the Yule Cat’s disco-fur and ticketing its existential crisis for one-way passage to the penalty box!"
+        }
+      ],
+      "boss_hit": {
+        "target": "Suzu the Synth-Bard",
+        "d20": 12,
+        "dmg": 39,
+        "target_hp_after": 66
+      },
+      "boss_hp_after": 41,
+      "party_hp": [
+        {
+          "name": "Kuro the Neon Rogue",
+          "hp": 43,
+          "max_hp": 110,
+          "col": "#6ef3ff"
+        },
+        {
+          "name": "Suzu the Synth-Bard",
+          "hp": 66,
+          "max_hp": 105,
+          "col": "#ff6fb5"
+        },
+        {
+          "name": "Hoshi the Math-Wizard",
+          "hp": 95,
+          "max_hp": 95,
+          "col": "#a78bfa"
+        },
+        {
+          "name": "Tetsuo the Iron Paladin",
+          "hp": 135,
+          "max_hp": 135,
+          "col": "#ffbe55"
+        }
+      ],
+      "dm_model": "Qwen 4 35B (Nvidia)",
+      "dm_text": "The Yule Cat's tail whips through the snow-choked air like a metro train derailment, slamming into Suzu so hard her shamisen shatters into a thousand glowing pickups that rain down like Christmas-tree tinsel—she crumples against a vending machine, which kindly dispenses a hot can of corn coffee over her unconscious face. Forty-one HP, the beast growls, its disco fur smoldering and matted with fractal frost, one bulbous eye already drifting toward sleep bec"
+    },
+    {
+      "round": 6,
+      "actions": [
+        {
+          "hero": "Kuro the Neon Rogue",
+          "role": "Rogue",
+          "col": "#6ef3ff",
+          "model": "GPT-OSS 20B (Groq)",
+          "d20": 10,
+          "outcome": "GLANCING MISS (d20=10)",
+          "dmg": 10,
+          "heal": 0,
+          "hp_after": 43,
+          "text": "I sprint in, blades flashing like neon licks, and swing with the flair of a cat burglar on a caffeine high—only to miss the Yule Cat’s tail and clip my own head, sending a spark shower into the snow like a disco malfunction. The beast snorts, amused, and I dodge the recoil of its growl, eyes twinkling like a glitchy Christmas light show."
+        },
+        {
+          "hero": "Suzu the Synth-Bard",
+          "role": "Bard",
+          "col": "#ff6fb5",
+          "model": "Command-A (Cohere)",
+          "d20": 9,
+          "outcome": "GLANCING MISS (d20=9)",
+          "dmg": 5,
+          "heal": 0,
+          "hp_after": 66,
+          "text": "I leap up from my corn coffee bath, shamisen pickups still raining down like musical confetti, and with a dramatic flourish, I strum a lo-fi chord on my *imaginary* shamisen—only to whiff the Yule Cat’s fur like a nervous cat petting a cactus, dealing a measly 5 damage that makes the beast sneeze glitter instead of roaring. \"Nice try, furball!\" I shout, dodg"
+        },
+        {
+          "hero": "Hoshi the Math-Wizard",
+          "role": "Wizard",
+          "col": "#a78bfa",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "d20": 5,
+          "outcome": "GLANCING MISS (d20=5)",
+          "dmg": 4,
+          "heal": 0,
+          "hp_after": 95,
+          "text": "I channel a hyper-complex Fourier series to summon a supernova-grade lightning bolt, but my focus slips when I sneeze and accidentally zap a stray pigeon instead! The stray spark tickles the Yule Cat’s ear for a measly four damage, causing the beast to yawn at my catastrophic failure."
+        },
+        {
+          "hero": "Tetsuo the Iron Paladin",
+          "role": "Paladin",
+          "col": "#ffbe55",
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "d20": 19,
+          "outcome": "HIT (d20=19)",
+          "dmg": 27,
+          "heal": 0,
+          "hp_after": 135,
+          "text": "I rev up my ticket-punch greatsword and roar \"ALL ABOARD THE PAIN EXPRESS!\" driving the massive brass blade into the Yule Cat's flank, the impact sounding like a train whistle screaming through a winter tunnel as 27 damage cracks its festive hide!"
+        }
+      ],
+      "boss_hit": null,
+      "boss_hp_after": 0,
+      "party_hp": [
+        {
+          "name": "Kuro the Neon Rogue",
+          "hp": 43,
+          "max_hp": 110,
+          "col": "#6ef3ff"
+        },
+        {
+          "name": "Suzu the Synth-Bard",
+          "hp": 66,
+          "max_hp": 105,
+          "col": "#ff6fb5"
+        },
+        {
+          "name": "Hoshi the Math-Wizard",
+          "hp": 95,
+          "max_hp": 95,
+          "col": "#a78bfa"
+        },
+        {
+          "name": "Tetsuo the Iron Paladin",
+          "hp": 135,
+          "max_hp": 135,
+          "col": "#ffbe55"
+        }
+      ],
+      "dm_model": "Qwen 4 35B (Nvidia)",
+      "dm_text": "The giant Icelandic Yule Cat's fur-covered bulk staggers sideways through the rooftop vending machines—shattering a display of hot corn soup cans—before collapsing with a thunderous *CRUNCH* that shakes every JR platform below into a sympathetic tremor, its last dying yowl dissolving into a blizzard of glitter and the faint, unmistakable smell of cinnamon.\n\nKuro, Suzu, and Hoshi exchange hollow looks as Tetsuo rips his ticket-punch greatsword free of the b"
+    }
+  ]
+}

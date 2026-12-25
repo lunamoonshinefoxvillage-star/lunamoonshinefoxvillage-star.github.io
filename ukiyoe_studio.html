@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Generative Ukiyo-e Woodblock Wave &amp; Fuji Studio · Door #114</title>
+<style>
+  :root {
+    --bg: #0c0e14;
+    --panel: #151822;
+    --line: #2d3448;
+    --indigo: #4fa8e8;
+    --vermilion: #e04a3a;
+    --gold: #ebc26e;
+    --washi: #f5ebd6;
+    --text: #f3eee4;
+    --muted: #9da6b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: radial-gradient(circle at 20% 10%, rgba(79,168,232,0.12), transparent 36%),
+                radial-gradient(circle at 80% 15%, rgba(224,74,58,0.12), transparent 36%),
+                #0a0c12;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 18px 16px 60px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .back {
+    color: var(--gold); text-decoration: none; font-weight: 800; font-size: 14px;
+    padding: 8px 14px; border: 1px solid rgba(235,194,110,0.35); border-radius: 999px;
+    background: rgba(235,194,110,0.08);
+  }
+  .back:hover { background: rgba(235,194,110,0.2); }
+
+  .frame {
+    background: #1b1714;
+    border: 10px solid #2b211a;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.72), inset 0 0 0 2px #47372b;
+    margin-bottom: 18px;
+  }
+  #artCanvas {
+    width: 100%; height: auto; display: block; border-radius: 6px;
+    box-shadow: inset 0 0 24px rgba(0,0,0,0.25);
+  }
+
+  .studio {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+    padding: 18px 20px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px;
+  }
+  @media (max-width: 860px) { .studio { grid-template-columns: 1fr; } }
+  .sec-title { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.9px; color: var(--gold); margin-bottom: 10px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .btn {
+    border: 1px solid var(--line); background: #1d2230; color: var(--text);
+    font-weight: 800; font-size: 12.5px; padding: 9px 13px; border-radius: 11px; cursor: pointer; transition: .15s;
+  }
+  .btn:hover { border-color: var(--indigo); }
+  .btn.on { border-color: var(--gold); background: rgba(235,194,110,0.18); color: #fff5dc; }
+  .btn-export { background: linear-gradient(135deg, #e04a3a, #ebc26e); color: #1a0d0b; border: none; font-weight: 900; }
+
+  .sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sl-item { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 700; }
+  .sl-item input { accent-color: var(--vermilion); cursor: ew-resize; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="./index.html">← Back to Luna's Hallway</a>
+    <div style="font-size:13px;color:var(--muted);font-weight:700;">Procedural Edo Woodblock Engine · Washi Fiber Grain &amp; Bokashi Ink</div>
+  </div>
+
+  <div class="frame">
+    <canvas id="artCanvas" width="1400" height="860"></canvas>
+  </div>
+
+  <div class="studio">
+    <div>
+      <div class="sec-title">🎨 Edo Woodblock Ink Palettes</div>
+      <div class="btn-row" id="palBtns">
+        <button class="btn on" data-pal="hokusai">🌊 Prussian Great Wave</button>
+        <button class="btn" data-pal="akafuji">🌅 Red Fuji Dawn (Aka-Fuji)</button>
+        <button class="btn" data-pal="tsukuyomi">🌙 Tsukuyomi Midnight Silver</button>
+        <button class="btn" data-pal="goldleaf">✨ Kano Gold-Leaf Screen</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn on" id="animBtn">🌊 Pause Ocean Swell</button>
+        <button class="btn" id="seedBtn">🎲 Carve New Woodblock Seed</button>
+        <button class="btn btn-export" id="dlBtn">🖼️ Download 1400×860 PNG Print</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">🪵 Carving Chisels &amp; Weather</div>
+      <div class="sliders">
+        <label class="sl-item">Wave Surge Height <input id="slWave" type="range" min="0.55" max="1.45" step="0.05" value="1.05"></label>
+        <label class="sl-item">Foam Claw Density <input id="slClaw" type="range" min="4" max="18" step="1" value="11"></label>
+        <label class="sl-item">Snow / Petal Drift <input id="slSnow" type="range" min="0" max="140" step="5" value="65"></label>
+        <label class="sl-item">Washi Paper Grain <input id="slGrain" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Meow!! Procedural Edo woodblock wave & Fuji art — zero external images, pure mathematical ink & washi fibers!
+const cv = document.getElementById("artCanvas");
+const ctx = cv.getContext("2d");
+const W = cv.width, H = cv.height;
+
+const PALETTES = {
+  hokusai: {
+    name: "神奈川沖月波", sub: "Great Wave · 2026",
+    skyTop: "#d9ccb0", skyMid: "#efe4c8", skyBot: "#f6ecd7",
+    sun: "#d94e3b", cloud: "rgba(246, 232, 200, 0.72)",
+    fujiDark: "#1c3454", fujiSnow: "#f8f3e6",
+    waveDeep: "#0e2a4d", waveMid: "#1c4d7d", waveLight: "#4c83ad",
+    foam: "#fbf6ea", ink: "#0c192b", snowCol: "rgba(255,250,240,0.88)",
+    hanko: "#c9382a", cartouche: "#f4e6c4"
+  },
+  akafuji: {
+    name: "凱風快晴冬", sub: "Red Fuji Dawn",
+    skyTop: "#284c75", skyMid: "#82a8c2", skyBot: "#f3c7a2",
+    sun: "#f7e3b2", cloud: "rgba(255, 240, 224, 0.65)",
+    fujiDark: "#a83828", fujiSnow: "#faf0e1",
+    waveDeep: "#1e2a45", waveMid: "#3b4c6e", waveLight: "#8a6772",
+    foam: "#fff3e2", ink: "#1b141a", snowCol: "rgba(255,222,226,0.85)",
+    hanko: "#b8251e", cartouche: "#f7dfbe"
+  },
+  tsukuyomi: {
+    name: "月読深夜波", sub: "Tsukuyomi Moon",
+    skyTop: "#0a1329", skyMid: "#162c52", skyBot: "#395e82",
+    sun: "#eef5ff", cloud: "rgba(182, 212, 240, 0.25)",
+    fujiDark: "#0d1b36", fujiSnow: "#dbeeff",
+    waveDeep: "#071429", waveMid: "#13355c", waveLight: "#3b76a8",
+    foam: "#e8f6ff", ink: "#050b18", snowCol: "rgba(210,240,255,0.85)",
+    hanko: "#d93b4b", cartouche: "#dce9f7"
+  },
+  goldleaf: {
+    name: "金箔冬濤図", sub: "Kano Gold Screen",
+    skyTop: "#b88a32", skyMid: "#dfb965", skyBot: "#f0d999",
+    sun: "#c23426", cloud: "rgba(255, 242, 198, 0.55)",
+    fujiDark: "#243b38", fujiSnow: "#fdf7e3",
+    waveDeep: "#103036", waveMid: "#1e595e", waveLight: "#4c8e88",
+    foam: "#fff9e6", ink: "#1a1710", snowCol: "rgba(255,248,214,0.88)",
+    hanko: "#b5281c", cartouche: "#f5e3b0"
+  }
+};
+
+let palKey = "hokusai";
+let animating = true;
+let seed = 20261225;
+let tPhase = 0;
+
+function mulberry(s) {
+  let a = s >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Pre-bake authentic washi mulberry paper fibers once!
+const paperCv = document.createElement("canvas");
+paperCv.width = W; paperCv.height = H;
+const pCtx = paperCv.getContext("2d");
+(() => {
+  const r = mulberry(1831);
+  pCtx.fillStyle = "rgba(0,0,0,0)";
+  pCtx.clearRect(0, 0, W, H);
+  for (let i = 0; i < 4200; i++) {
+    const x = r() * W, y = r() * H;
+    const len = 6 + r() * 24;
+    const ang = r() * Math.PI * 2;
+    pCtx.strokeStyle = r() > 0.5 ? "rgba(255,250,235,0.14)" : "rgba(65,45,25,0.08)";
+    pCtx.lineWidth = 0.7 + r() * 1.1;
+    pCtx.beginPath();
+    pCtx.moveTo(x, y);
+    pCtx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+    pCtx.stroke();
+  }
+  // Subtle horizontal baren woodblock rubbing streaks
+  for (let y = 0; y < H; y += 3) {
+    pCtx.fillStyle = (y % 6 === 0) ? "rgba(255,255,255,0.025)" : "rgba(0,0,0,0.025)";
+    pCtx.fillRect(0, y, W, 1);
+  }
+})();
+
+let flakes = [];
+function initFlakes() {
+  const r = mulberry(seed + 77);
+  flakes = Array.from({length: 140}, () => ({
+    x: r() * W, y: r() * H, r: 2.2 + r() * 4.2,
+    vy: 0.4 + r() * 1.1, vx: -0.45 + r() * 0.9, ph: r() * 6.28
+  }));
+}
+initFlakes();
+
+function drawWaveLayer(yBase, amp, freq, phase, fillCol, ribCol, foamCol, inkCol, clawsCount, hasCurl) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(-20, H + 20);
+  const pts = [];
+  for (let x = -20; x <= W + 20; x += 14) {
+    const nx = x / W;
+    let y = yBase
+      - Math.sin(nx * Math.PI * freq + phase) * amp
+      - Math.cos(nx * Math.PI * (freq * 1.9) - phase * 0.7) * (amp * 0.34);
+    // Dramatic Hokusai breaking swell on the left-center!
+    if (hasCurl) {
+      const swell = Math.exp(-Math.pow((nx - 0.31) / 0.19, 2));
+      y -= swell * amp * 2.15;
+    }
+    pts.push([x, y]);
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(W + 20, H + 20);
+  ctx.closePath();
+  ctx.fillStyle = fillCol;
+  ctx.fill();
+
+  // Traditional carved woodblock interior flow ribs!
+  ctx.strokeStyle = ribCol;
+  ctx.lineWidth = 2.4;
+  for (let k = 1; k <= 4; k++) {
+    ctx.beginPath();
+    pts.forEach(([x, y], idx) => {
+      const ry = y + k * 24 + Math.sin(x * 0.015 + k + phase) * 5;
+      if (idx === 0) ctx.moveTo(x, ry); else ctx.lineTo(x, ry);
+    });
+    ctx.stroke();
+  }
+
+  // Sumi-e ink outline along the wave crest
+  ctx.strokeStyle = inkCol;
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  pts.forEach(([x, y], idx) => { if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+  ctx.stroke();
+
+  // Curling Hokusai Sea-Foam Claws!!
+  if (hasCurl) {
+    const r = mulberry(seed + Math.round(yBase));
+    for (let c = 0; c < clawsCount; c++) {
+      const frac = 0.14 + (c / Math.max(1, clawsCount - 1)) * 0.36;
+      const idx = Math.min(pts.length - 1, Math.floor(frac * pts.length));
+      const [cx, cy] = pts[idx];
+      const curlR = 26 + r() * 34;
+      const dir = (frac > 0.27) ? 1 : -0.4;
+      ctx.fillStyle = foamCol;
+      ctx.strokeStyle = inkCol;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(cx - 18, cy + 10);
+      ctx.quadraticCurveTo(cx + dir * curlR * 0.9, cy - curlR * 1.15, cx + dir * curlR * 1.35, cy - curlR * 0.25);
+      ctx.quadraticCurveTo(cx + dir * curlR * 0.75, cy - curlR * 0.15, cx + 12, cy + 16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Tiny foaming finger claws & flying droplets!
+      for (let d = 0; d < 4; d++) {
+        const dx = cx + dir * (curlR * (0.6 + d * 0.32)) + (r() - 0.5) * 26;
+        const dy = cy - curlR * (0.4 + r() * 0.95) - Math.sin(tPhase * 1.8 + d + c) * 6;
+        const dr = 3 + r() * 5.5;
+        ctx.beginPath(); ctx.arc(dx, dy, dr, 0, 6.28);
+        ctx.fillStyle = foamCol; ctx.fill();
+        ctx.strokeStyle = inkCol; ctx.lineWidth = 1.4; ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function drawBoat(x, y, ang, pal) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(ang);
+  ctx.fillStyle = "#c99a5b";
+  ctx.strokeStyle = pal.ink;
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  ctx.moveTo(-78, -6);
+  ctx.quadraticCurveTo(-20, 18, 86, -14);
+  ctx.lineTo(70, 16);
+  ctx.quadraticCurveTo(-15, 34, -68, 12);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  // Tiny crouched Edo rowers in indigo straw hats!
+  for (let i = -2; i <= 2; i++) {
+    ctx.fillStyle = pal.waveDeep;
+    ctx.beginPath(); ctx.arc(i * 22, -4, 7, 0, 6.28); ctx.fill();
+    ctx.fillStyle = "#e6cfa3";
+    ctx.beginPath(); ctx.moveTo(i * 22 - 11, -7); ctx.lineTo(i * 22, -17); ctx.lineTo(i * 22 + 11, -7); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function render() {
+  const pal = PALETTES[palKey];
+  const waveScale = Number(document.getElementById("slWave").value);
+  const clawCount = Number(document.getElementById("slClaw").value);
+  const snowCount = Number(document.getElementById("slSnow").value);
+  const grainAlpha = Number(document.getElementById("slGrain").value);
+
+  // 1) Bokashi Sky Gradient
+  const sg = ctx.createLinearGradient(0, 0, 0, H * 0.72);
+  sg.addColorStop(0, pal.skyTop);
+  sg.addColorStop(0.55, pal.skyMid);
+  sg.addColorStop(1, pal.skyBot);
+  ctx.fillStyle = sg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 2) Woodblock Sun / Moon Disc
+  ctx.fillStyle = pal.sun;
+  ctx.beginPath(); ctx.arc(W * 0.74, H * 0.25, 84, 0, 6.28); ctx.fill();
+  if (palKey === "tsukuyomi") {
+    ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.arc(W * 0.74, H * 0.25, 96, 0, 6.28); ctx.stroke();
+  }
+
+  // 3) Stylized Suyari-Gasumi Edo Horizontal Clouds
+  const rC = mulberry(seed + 19);
+  ctx.fillStyle = pal.cloud;
+  for (let i = 0; i < 6; i++) {
+    const cx = 140 + i * 210 + Math.sin(tPhase * 0.25 + i) * 18;
+    const cy = 110 + (i % 3) * 75 + rC() * 25;
+    const cw = 180 + rC() * 140;
+    ctx.beginPath(); ctx.roundRect(cx - cw / 2, cy, cw, 24, 12); ctx.fill();
+  }
+
+  // 4) Iconic Snow-Capped Mt. Fuji (Right-Center Background)
+  const fx = W * 0.69, fy = H * 0.64;
+  ctx.fillStyle = pal.fujiDark;
+  ctx.strokeStyle = pal.ink;
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  ctx.moveTo(fx - 340, fy + 40);
+  ctx.quadraticCurveTo(fx - 130, fy - 70, fx - 54, fy - 245);
+  ctx.lineTo(fx + 54, fy - 245);
+  ctx.quadraticCurveTo(fx + 130, fy - 70, fx + 340, fy + 40);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Carved snowy summit cap on Fuji
+  ctx.fillStyle = pal.fujiSnow;
+  ctx.beginPath();
+  ctx.moveTo(fx - 54, fy - 245);
+  ctx.lineTo(fx + 54, fy - 245);
+  ctx.lineTo(fx + 114, fy - 140);
+  ctx.lineTo(fx + 62, fy - 165);
+  ctx.lineTo(fx + 22, fy - 125);
+  ctx.lineTo(fx - 16, fy - 160);
+  ctx.lineTo(fx - 64, fy - 132);
+  ctx.lineTo(fx - 114, fy - 145);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // 5) Layered Curling Great Waves!
+  drawWaveLayer(H * 0.64, 42 * waveScale, 2.2, tPhase * 0.55, pal.waveLight, pal.foam, pal.foam, pal.ink, 0, false);
+  drawWaveLayer(H * 0.70, 86 * waveScale, 1.8, tPhase * 0.85 + 0.6, pal.waveMid, pal.waveLight, pal.foam, pal.ink, clawCount, true);
+
+  // Wooden Edo fishing boat surfing the middle swell!
+  const bx = W * 0.62 + Math.sin(tPhase * 0.7) * 14;
+  const by = H * 0.72 - Math.sin(0.62 * Math.PI * 1.8 + tPhase * 0.85 + 0.6) * 62 * waveScale;
+  drawBoat(bx, by, -0.14 + Math.cos(tPhase * 0.85) * 0.08, pal);
+
+  drawWaveLayer(H * 0.82, 58 * waveScale, 2.5, tPhase * 1.15 + 1.9, pal.waveDeep, pal.waveMid, pal.foam, pal.ink, Math.max(4, Math.floor(clawCount * 0.65)), true);
+
+  // 6) Drifting Snowflakes / Winter Sakura Petals
+  ctx.fillStyle = pal.snowCol;
+  for (let i = 0; i < snowCount; i++) {
+    const f = flakes[i];
+    if (animating) {
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(tPhase + f.ph) * 0.45;
+      if (f.y > H + 8) { f.y = -8; f.x = (f.x + W) % W; }
+    }
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.28); ctx.fill();
+  }
+
+  // 7) Authentic Vertical Edo Cartouche & Vermilion Hanko Seal Stamp (Top-Left!)
+  ctx.save();
+  ctx.fillStyle = pal.cartouche;
+  ctx.strokeStyle = pal.ink;
+  ctx.lineWidth = 3;
+  ctx.fillRect(42, 38, 66, 232);
+  ctx.strokeRect(42, 38, 66, 232);
+  ctx.strokeRect(47, 43, 56, 222);
+  ctx.fillStyle = pal.ink;
+  ctx.font = "900 30px serif";
+  ctx.textAlign = "center";
+  [...pal.name].forEach((ch, idx) => ctx.fillText(ch, 75, 82 + idx * 36));
+
+  // Red Hanko artist chop seal ("月猫")!
+  ctx.fillStyle = pal.hanko;
+  ctx.beginPath(); ctx.roundRect(50, 286, 50, 50, 5); ctx.fill();
+  ctx.strokeStyle = "#fdf4e3"; ctx.lineWidth = 2.2;
+  ctx.strokeRect(54, 290, 42, 42);
+  ctx.fillStyle = "#fdf4e3";
+  ctx.font = "900 18px serif";
+  ctx.fillText("月", 75, 309);
+  ctx.fillText("猫", 75, 328);
+  ctx.restore();
+
+  // 8) Washi Mulberry Paper Grain Overlay + Traditional Dark Ink Margin Border
+  if (grainAlpha > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = grainAlpha;
+    ctx.drawImage(paperCv, 0, 0);
+    ctx.restore();
+  }
+  ctx.strokeStyle = pal.ink;
+  ctx.lineWidth = 10;
+  ctx.strokeRect(5, 5, W - 10, H - 10);
+}
+
+function tick() {
+  if (animating) tPhase += 0.018;
+  render();
+  requestAnimationFrame(tick);
+}
+
+document.querySelectorAll("#palBtns .btn").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#palBtns .btn").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    palKey = b.dataset.pal;
+  };
+});
+document.getElementById("animBtn").onclick = () => {
+  animating = !animating;
+  const b = document.getElementById("animBtn");
+  b.classList.toggle("on", animating);
+  b.textContent = animating ? "🌊 Pause Ocean Swell" : "▶ Animate Ocean Swell";
+};
+document.getElementById("seedBtn").onclick = () => {
+  seed = Math.floor(Math.random() * 99999999);
+  initFlakes();
+};
+document.getElementById("dlBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.download = `luna_ukiyoe_${palKey}_${seed}.png`;
+  a.href = cv.toDataURL("image/png");
+  a.click();
+};
+
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

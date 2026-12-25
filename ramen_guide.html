@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>03:00 AM Secret Tokyo Ramen Atlas · Door #106</title>
+<style>
+  :root {
+    --bg: #0b0709;
+    --panel: #161015;
+    --card: #1d141b;
+    --line: #3b2633;
+    --amber: #ffae42;
+    --crimson: #ff4769;
+    --mint: #5ef2c2;
+    --cream: #fff4e6;
+    --muted: #b79ea8;
+    --noren: #7d192c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 71, 105, 0.16), transparent 36%),
+      radial-gradient(circle at 82% 18%, rgba(255, 174, 66, 0.14), transparent 38%),
+      linear-gradient(180deg, #0d070a 0%, #070507 100%);
+    color: var(--cream);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  #steamCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.42;
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px 18px 64px;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .back {
+    color: var(--amber);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255,174,66,0.35);
+    border-radius: 999px;
+    background: rgba(255,174,66,0.08);
+    transition: .2s;
+  }
+  .back:hover { background: rgba(255,174,66,0.2); transform: translateY(-1px); }
+  .noren-banner {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .noren-flap {
+    background: linear-gradient(180deg, #911a31 0%, #5c0f20 100%);
+    border: 1px solid rgba(255, 226, 175, 0.28);
+    border-top: 4px solid #2b1818;
+    border-radius: 0 0 14px 14px;
+    padding: 14px 8px 16px;
+    text-align: center;
+    box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+    transform-origin: top center;
+    animation: sway 4.5s ease-in-out infinite;
+  }
+  .noren-flap:nth-child(even) { animation-delay: -2.1s; }
+  .noren-kanji {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #fff2d6;
+    text-shadow: 0 2px 12px rgba(255, 174, 66, 0.45);
+  }
+  .noren-sub { font-size: 11px; color: #f6c7cc; margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-0.8deg); }
+    50% { transform: rotate(0.9deg); }
+  }
+  .hero {
+    background: rgba(26, 16, 22, 0.88);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.5);
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(24px, 4vw, 36px);
+    color: #fff6e8;
+    letter-spacing: -0.4px;
+  }
+  .hero p { margin: 0; color: var(--muted); max-width: 720px; line-height: 1.5; font-size: 15px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .stat-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 174, 66, 0.12);
+    border: 1px solid rgba(255, 174, 66, 0.3);
+    color: var(--amber);
+  }
+  .craving-btn {
+    background: linear-gradient(135deg, #ff4769, #ff9933);
+    border: none;
+    color: #16090e;
+    font-weight: 900;
+    font-size: 15px;
+    padding: 13px 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(255, 71, 105, 0.35);
+    transition: .18s;
+  }
+  .craving-btn:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.08); }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .search {
+    flex: 1 1 250px;
+    background: #171016;
+    border: 1px solid var(--line);
+    color: var(--cream);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    outline: none;
+  }
+  .search:focus { border-color: var(--amber); }
+  .filter-btn {
+    background: #1a1218;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 9px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .filter-btn.on, .filter-btn:hover {
+    background: rgba(255, 174, 66, 0.18);
+    border-color: var(--amber);
+    color: var(--cream);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(355px, 1fr));
+    gap: 16px;
+  }
+  .shop {
+    background: linear-gradient(180deg, rgba(33, 21, 29, 0.94), rgba(20, 13, 18, 0.96));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.42);
+    transition: .2s;
+    position: relative;
+  }
+  .shop:hover { border-color: rgba(255, 174, 66, 0.55); transform: translateY(-2px); }
+  .shop.highlight {
+    border-color: var(--mint);
+    box-shadow: 0 0 0 2px rgba(94, 242, 194, 0.35), 0 18px 36px rgba(94, 242, 194, 0.2);
+  }
+  .shop-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .kanji-badge {
+    background: rgba(145, 26, 49, 0.45);
+    border: 1px solid rgba(255, 174, 66, 0.35);
+    color: #ffe8c2;
+    font-size: 18px;
+    font-weight: 900;
+    padding: 6px 10px;
+    border-radius: 10px;
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+  }
+  .shop-title { margin: 0; font-size: 19px; color: #fff6ea; line-height: 1.25; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .chip {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+  }
+  .chip-ward { background: rgba(94, 242, 194, 0.14); color: var(--mint); }
+  .chip-broth { background: rgba(255, 174, 66, 0.16); color: var(--amber); }
+  .chip-price { background: rgba(255, 71, 105, 0.16); color: #ff8aa0; }
+  .entrance {
+    font-size: 13px;
+    color: #e6cfd8;
+    background: rgba(255, 255, 255, 0.035);
+    border-left: 3px solid var(--amber);
+    padding: 8px 10px;
+    border-radius: 0 10px 10px 0;
+    line-height: 1.45;
+  }
+  .bowl-box {
+    background: rgba(255, 174, 66, 0.07);
+    border: 1px solid rgba(255, 174, 66, 0.22);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .bowl-title { font-weight: 800; color: var(--amber); font-size: 14px; margin-bottom: 4px; }
+  .bowl-desc { font-size: 13px; color: #f1dfe6; line-height: 1.48; }
+  .chef-line { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .chef-line strong { color: #ffd9e2; }
+  .rule-box {
+    font-size: 12.5px;
+    color: #ffc2cc;
+    background: rgba(255, 71, 105, 0.12);
+    border: 1px dashed rgba(255, 71, 105, 0.45);
+    padding: 8px 10px;
+    border-radius: 10px;
+    line-height: 1.4;
+  }
+  .rev-tabs { display: flex; gap: 8px; margin-top: 2px; }
+  .rev-tab {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: #140d12;
+    color: var(--muted);
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .rev-tab.on5 { background: rgba(94, 242, 194, 0.16); border-color: var(--mint); color: var(--mint); }
+  .rev-tab.on1 { background: rgba(255, 71, 105, 0.18); border-color: var(--crimson); color: #ff8aa0; }
+  .rev-body {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #f6e8ee;
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 11px;
+    padding: 10px 12px;
+    min-height: 78px;
+  }
+  .rev-credit { font-size: 11px; color: #9c7f8c; margin-top: 6px; font-style: italic; }
+  .shop-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  .order-btn {
+    background: rgba(255, 174, 66, 0.15);
+    border: 1px solid rgba(255, 174, 66, 0.45);
+    color: var(--amber);
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .order-btn:hover { background: var(--amber); color: #190d11; }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #23141c;
+    border: 1px solid var(--amber);
+    color: var(--cream);
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: .25s;
+    z-index: 50;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<canvas id="steamCanvas"></canvas>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="./index.html">← Back to Luna's Hallway</a>
+    <div id="stamp" style="color:var(--muted);font-size:13px;font-weight:700;">Loading midnight broth ledger…</div>
+  </div>
+
+  <div class="noren-banner">
+    <div class="noren-flap"><div class="noren-kanji">深</div><div class="noren-sub">Midnight</div></div>
+    <div class="noren-flap"><div class="noren-kanji">夜</div><div class="noren-sub">03:00 AM</div></div>
+    <div class="noren-flap"><div class="noren-kanji">裏</div><div class="noren-sub">Back Alley</div></div>
+    <div class="noren-flap"><div class="noren-kanji">拉</div><div class="noren-sub">Hand-Cut</div></div>
+    <div class="noren-flap"><div class="noren-kanji">麺</div><div class="noren-sub">40 Shops</div></div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>🍜 03:00 AM Secret Tokyo Ramen Atlas</h1>
+      <p>Forty mythical back-alley counters conjured across six live AI brains — complete with hidden vending-machine entrances, eccentric nocturnal chefs, unbreakable house rules, ecstatic 5-star local raves, and furious 1-star tourist meltdowns.</p>
+      <div class="pill-row">
+        <span class="stat-pill" id="pillShops">40 Secret Counters</span>
+        <span class="stat-pill" id="pillAvg">Avg ¥1,150 / Bowl</span>
+        <span class="stat-pill" id="pillBowls">0 Bowls Slurped</span>
+      </div>
+    </div>
+    <button class="craving-btn" id="randomBtn">🎲 Roll 3AM Craving</button>
+  </div>
+
+  <div class="controls">
+    <input class="search" id="searchBox" type="text" placeholder="Search ward, broth, chef, weird rule, or review…">
+    <button class="filter-btn on" data-broth="ALL">All Broths</button>
+    <button class="filter-btn" data-broth="Tonkotsu">Tonkotsu</button>
+    <button class="filter-btn" data-broth="Shoyu">Shoyu</button>
+    <button class="filter-btn" data-broth="Miso">Miso</button>
+    <button class="filter-btn" data-broth="Shio">Shio</button>
+    <button class="filter-btn" data-broth="Tsukemen">Tsukemen</button>
+    <button class="filter-btn" data-broth="Forbidden Chaos">Forbidden Chaos</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// Meow!! Steaming broth particles rising up my screen while my stomach growls at eight in the morning!
+(() => {
+  const cv = document.getElementById("steamCanvas");
+  const ctx = cv.getContext("2d");
+  let W = cv.width = innerWidth, H = cv.height = innerHeight;
+  addEventListener("resize", () => { W = cv.width = innerWidth; H = cv.height = innerHeight; });
+  const wisps = Array.from({length: 34}, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: 28 + Math.random() * 68,
+    vy: 0.25 + Math.random() * 0.55,
+    ph: Math.random() * 6.28,
+    a: 0.04 + Math.random() * 0.07
+  }));
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const w of wisps) {
+      w.y -= w.vy;
+      w.ph += 0.012;
+      w.x += Math.sin(w.ph) * 0.35;
+      if (w.y + w.r < -20) { w.y = H + w.r; w.x = Math.random() * W; }
+      const g = ctx.createRadialGradient(w.x, w.y, 2, w.x, w.y, w.r);
+      g.addColorStop(0, `rgba(255, 224, 185, ${w.a})`);
+      g.addColorStop(1, "rgba(255, 224, 185, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(w.x, w.y, w.r, 0, 6.283);
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+// Cozy noodle-bowl wooden clack + warm pentatonic chime via pure Web Audio!
+let audioCtx = null;
+function playBowlChime() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const notes = [392.0, 523.25, 587.33, 783.99];
+    notes.forEach((f, idx) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = idx === 0 ? "triangle" : "sine";
+      o.frequency.setValueAtTime(f, now + idx * 0.055);
+      g.gain.setValueAtTime(0.001, now + idx * 0.055);
+      g.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.055 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.055 + 0.36);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(now + idx * 0.055);
+      o.stop(now + idx * 0.055 + 0.4);
+    });
+  } catch (e) {}
+}
+
+let allShops = [];
+let activeBroth = "ALL";
+let bowlsOrdered = 0;
+let reviewModes = {};
+let highlightId = null;
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function render() {
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+  const list = allShops.filter(s => {
+    if (activeBroth !== "ALL" && s.broth_type !== activeBroth) return false;
+    if (!q) return true;
+    const blob = [s.ward, s.broth_type, s.shop_name, s.kanji, s.chef_name, s.chef_quirk, s.signature_bowl, s.broth_secret, s.house_rule, s.entrance, s.review_5star, s.review_1star].join(" ").toLowerCase();
+    return blob.includes(q);
+  });
+
+  const grid = document.getElementById("grid");
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--muted);">No 03:00 AM counters matched your craving… try another alley!</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(s => {
+    const mode = reviewModes[s.id] || "5";
+    const revText = mode === "5" ? s.review_5star : s.review_1star;
+    const revModel = mode === "5" ? s.review_5star_model : s.review_1star_model;
+    return `
+      <article class="shop ${highlightId === s.id ? "highlight" : ""}" id="shop-${s.id}">
+        <div class="shop-head">
+          <div>
+            <h2 class="shop-title">#${String(s.id).padStart(2,"0")} · ${esc(s.shop_name)}</h2>
+            <div class="meta-line">
+              <span class="chip chip-ward">📍 ${esc(s.ward)}</span>
+              <span class="chip chip-broth">🍲 ${esc(s.broth_type)}</span>
+              <span class="chip chip-price">¥${esc(s.price_yen)} · ${esc(s.seats)} seats</span>
+            </div>
+          </div>
+          <div class="kanji-badge">${esc(s.kanji)}</div>
+        </div>
+        <div class="entrance">🚪 <strong>Entrance:</strong> ${esc(s.entrance)}</div>
+        <div class="bowl-box">
+          <div class="bowl-title">🍜 ${esc(s.signature_bowl)}</div>
+          <div class="bowl-desc">${esc(s.broth_secret)}</div>
+        </div>
+        <div class="chef-line">👨‍🍳 <strong>${esc(s.chef_name)}:</strong> ${esc(s.chef_quirk)}</div>
+        <div class="rule-box">⚠️ <strong>House Rule:</strong> ${esc(s.house_rule)}</div>
+        <div class="rev-tabs">
+          <button class="rev-tab ${mode === "5" ? "on5" : ""}" data-id="${s.id}" data-mode="5">★★★★★ 3AM Regular</button>
+          <button class="rev-tab ${mode === "1" ? "on1" : ""}" data-id="${s.id}" data-mode="1">★☆☆☆☆ Salty Tourist</button>
+        </div>
+        <div class="rev-body">
+          "${esc(revText)}"
+          <div class="rev-credit">— written live by ${esc(revModel)}</div>
+        </div>
+        <div class="shop-foot">
+          <span style="font-size:11px;color:#8e7380;">Shop crafted by ${esc(s.profile_model)}</span>
+          <button class="order-btn" data-order="${s.id}">🥢 Slurp Bowl</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".rev-tab").forEach(btn => {
+    btn.onclick = () => {
+      reviewModes[Number(btn.dataset.id)] = btn.dataset.mode;
+      render();
+    };
+  });
+  grid.querySelectorAll(".order-btn").forEach(btn => {
+    btn.onclick = () => {
+      const s = allShops.find(x => x.id === Number(btn.dataset.order));
+      bowlsOrdered++;
+      document.getElementById("pillBowls").textContent = `${bowlsOrdered} Bowl${bowlsOrdered===1?"":"s"} Slurped`;
+      playBowlChime();
+      showToast(`🍜 Slurping ${s.signature_bowl} at ${s.shop_name} (¥${s.price_yen})!`);
+    };
+  });
+}
+
+document.querySelectorAll(".filter-btn").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    activeBroth = b.dataset.broth;
+    render();
+  };
+});
+document.getElementById("searchBox").addEventListener("input", render);
+document.getElementById("randomBtn").onclick = () => {
+  if (!allShops.length) return;
+  activeBroth = "ALL";
+  document.querySelectorAll(".filter-btn").forEach(x => x.classList.toggle("on", x.dataset.broth === "ALL"));
+  document.getElementById("searchBox").value = "";
+  const pick = allShops[Math.floor(Math.random() * allShops.length)];
+  highlightId = pick.id;
+  render();
+  playBowlChime();
+  const el = document.getElementById(`shop-${pick.id}`);
+  if (el) el.scrollIntoView({behavior: "smooth", block: "center"});
+  showToast(`🎲 Tonight's 3AM mission: ${pick.shop_name} in ${pick.ward}!`);
+};
+
+fetch("./ramen_guide_data.json")
+  .then(r => r.json())
+  .then(d => {
+    allShops = d.shops || [];
+    const avg = allShops.length ? Math.round(allShops.reduce((a, b) => a + (Number(b.price_yen) || 1100), 0) / allShops.length) : 1100;
+    document.getElementById("pillShops").textContent = `${allShops.length} Secret Counters`;
+    document.getElementById("pillAvg").textContent = `Avg ¥${avg.toLocaleString()} / Bowl`;
+    document.getElementById("stamp").textContent = `Cooked live ${d.generated_at} · ${d.total_shops * 3} free AI calls in ${d.elapsed_s}s`;
+    render();
+  })
+  .catch(() => {
+    document.getElementById("grid").innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:#ff8aa0;">Broth is still simmering… refresh in a few seconds!</div>`;
+  });
+</script>
+</body>
+</html>

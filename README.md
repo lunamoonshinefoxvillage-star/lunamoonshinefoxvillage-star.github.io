@@ -1,15 +1,15 @@
 # 🌙 Luna's Midnight Arcade (`lunamoonshinefoxvillage-star.github.io`)
 
-Live static showcase hosting **91 interactive indie-web doors**, **31 pure-C99 math-synthesized audio tracks**, **2 controlled empirical AI papers**, **5 Shimokitazawa risograph zines**, and zero trackers or cookies.
+Live static showcase hosting **104 interactive indie-web doors**, **40 pure-C99 math-synthesized audio tracks**, **11 empirical AI science labs**, **5 Shimokitazawa risograph zines**, and zero trackers or cookies.
 
 🌐 **Visit Live:** **[https://lunamoonshinefoxvillage-star.github.io/](https://lunamoonshinefoxvillage-star.github.io/)**
 
 ## Wings Inside
-- **🎧 Audio & Synths:** Moonshine Vinyl Bar (31 C99 tracks), 404.8 FM GLSL Train Window, PC-9801 YM2608 OPNA FM Lab, Psychoacoustic Paradoxes, Singing VVVF Inverter Synth, JR Yamanote Hassha Board, Pocket Synth, 4625 kHz Shortwave Receiver.
-- **🔬 AI Science & Multi-Brain Labs:** Doormat vs. Spine Lab #02 (228 calls), Judge Bias 2×2 Lab #01 (192 calls), Shinjuku 06:00 AM Lost & Found (180 calls), Midnight Shark Tank (100 calls), Pwnco Folklore Rap Arena, Philosophy Salon, Debate Arena, Kissa 404.
-- **🧮 Physics, Math & Fractals:** Mandelbrot & Live Julia Observatory, 2D FFT Lenia, Reiter Hexagonal Snowflakes, Poincaré Hyperbolic Escher Tilings, 3D Strange Attractors, 2D Wave Ripple Tank, N-Body Gravity, Antikythera Mechanism, Stochastic Bonsai, Gray-Scott Coral, Chladni Cymatics, Boids, CRT Katakana Donut, Guilloché Lathe.
-- **🎮 Cozy Games & Parlor:** JIHANKI 404 Vending Machine, Sunrise 04:00 Cab Sim, Hanafuda Koi-Koi, 10×10 Picross, 1978 Pachinko, Falling-Sand Alchemy, Lost Cartridge Museum, Noir Detective Agency, Midnight Cookbook, 16×16 Pixel Cat Studio.
-- **🎋 Zen, Sky & Zines:** Dec 25 Spherical Planetarium, Kyoto Karesansui Garden, Washi Sumi-e Studio, Rainy Engawa Wind Chimes, Stained-Glass Kaleidoscope, Tokyo Bay Lanterns, 18-Chapter Night Trains Book, 32-Station Midnight Metro, Yokai Tarot, & Risograph Zines #01–#05.
+- **🎧 Audio & Synths:** Moonshine Vinyl Bar (40 C99 tracks), 12-Station Tokyo Pirate FM Dial, Japan's Singing Melody Roads, XY Phosphor Lissajous Scope, Matsuri Koto & Taiko Groovebox, PC-9801 YM2608 OPNA FM Lab, Singing VVVF Inverter Synth, 4625 kHz Shortwave Receiver.
+- **🔬 AI Science & Multi-Brain Labs:** 10-Lab Unified Radar Atlas, 3-Turn Escalating Gaslight Endurance Lab #11, 5-Brain Nerd & Tech Roast Tavern, Yule Cat D&D Boss Raid, 40 Secret Tokyo Ramen Shops, 50 Nocturnal Cat & Fox World Fables, Spine Lab #02, Cliché Collapse #03, Tokenizer Blindness #04, Trolley Ethics #05, Twisted Riddles #06, Brier Calibration #07, Code-Golf #08, Poetry Elo #09 & Fermi Physics #10.
+- **🧮 Physics, Math & Fractals:** 3D Raymarched Crystal Christmas Snowglobe, 40-Twin Rainbow Double Pendulums, Complex Fourier Epicycles, WebGL Raymarched Moon Sea, Navier-Stokes Neon Ink, 3D Solar Orrery, Lenia 2D FFT, Reiter Snowflakes, Poincaré Hyperbolic Tilings & Strange Attractors.
+- **🎮 Cozy Games & Parlor:** Playable Snowbound Ryokan Murder Mystery, 60-Capsule Akihabara Phantom Gachapon, Shuto Expressway OutRun Racer, Isometric Tokyo Builder, 2.5D Neon Back-Alley Raycaster, Lost Arcade Museum, JIHANKI 404 Vending Machine, Hanafuda Koi-Koi & 1978 Pachinko.
+- **🎋 Zen, Art, Sky & Zines:** Generative Edo Ukiyo-e Wave & Fuji Studio, 36-Stop Parallel-Universe Tokyo Metro Atlas, Tsukuyomi Cedar Omikuji Fortune Shrine, Kumiko Cedar Woodwork, 3D Washi Origami, Real Hikyō-eki Atlas, Dec 25 Spherical Planetarium, Kyoto Karesansui Garden & Risograph Zines #01–#05.
 
 ---
 

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Parallel-Universe Tokyo Metro Atlas · Door #113</title>
+<style>
+  :root {
+    --bg: #060912;
+    --panel: #101626;
+    --line: #253352;
+    --cyan: #57f2ff;
+    --pink: #ff5ca8;
+    --mint: #5ef2c2;
+    --amber: #ffbe4f;
+    --text: #eef5ff;
+    --muted: #8ea3c4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(87, 242, 255, 0.12), transparent 36%),
+      radial-gradient(circle at 80% 16%, rgba(255, 92, 168, 0.12), transparent 36%),
+      linear-gradient(180deg, #080c17 0%, #05070e 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 18px 16px 64px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-weight: 800; font-size: 14px;
+    padding: 8px 14px; border: 1px solid rgba(87,242,255,0.35); border-radius: 999px;
+    background: rgba(87,242,255,0.08);
+  }
+  .back:hover { background: rgba(87,242,255,0.2); }
+
+  .hero {
+    background: rgba(16, 22, 38, 0.92); border: 1px solid var(--line); border-radius: 20px;
+    padding: 18px 22px; margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .hero h1 { margin: 0 0 5px; font-size: clamp(22px, 3.4vw, 32px); }
+  .hero p { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; line-height: 1.5; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: 1px solid var(--line); background: #161f34; color: var(--text);
+    font-weight: 800; font-size: 13px; padding: 10px 14px; border-radius: 12px; cursor: pointer; transition: .15s;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn-ride { background: linear-gradient(135deg, #57f2ff, #5ef2c2); color: #06121b; border: none; font-weight: 900; }
+
+  .layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+  .map-panel {
+    background: #0a0f1d; border: 1px solid var(--line); border-radius: 22px;
+    padding: 14px; box-shadow: 0 18px 46px rgba(0,0,0,0.58);
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; justify-content: space-between; align-items: center; }
+  .leg-items { display: flex; flex-wrap: wrap; gap: 10px; }
+  .leg-pill {
+    font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--line); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .leg-dot { width: 9px; height: 9px; border-radius: 50%; }
+  #metroSvg { width: 100%; height: auto; display: block; border-radius: 14px; background: radial-gradient(circle at 50% 50%, #101930, #060913); }
+
+  .card {
+    background: rgba(16, 22, 38, 0.94); border: 1px solid var(--line); border-radius: 22px;
+    padding: 20px; box-shadow: 0 16px 42px rgba(0,0,0,0.55);
+  }
+  .st-code {
+    display: inline-block; font-family: ui-monospace, Menlo, monospace;
+    font-weight: 900; font-size: 13px; padding: 4px 10px; border-radius: 8px;
+    color: #07101c; margin-bottom: 8px;
+  }
+  .st-title { margin: 0 0 3px; font-size: 24px; line-height: 1.25; }
+  .st-jp { font-size: 15px; color: var(--amber); font-weight: 800; margin-bottom: 12px; }
+  .st-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .chip {
+    font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--cyan);
+  }
+  .box {
+    background: rgba(0,0,0,0.28); border: 1px solid #24304c; border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 11px; font-size: 13.5px; line-height: 1.55;
+  }
+  .box-lbl { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 5px; }
+  .credit { font-size: 11px; color: var(--muted); font-style: italic; margin-top: 6px; }
+  .node-g { cursor: pointer; }
+  .node-g:hover circle.ring { r: 12; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="./index.html">← Back to Luna's Hallway</a>
+    <div id="stamp" style="font-size:13px;color:var(--muted);font-weight:700;">Mapping parallel Tokyo tunnels…</div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>🚇 Parallel-Universe Tokyo Metro Atlas</h1>
+      <p>Thirty-six dreamlike alternate-history Tokyo subway stations across four glowing neon lines! Tap any glowing station node to chime its unique JR <em>Hassha Merodī</em> departure jingle, read the 03:00 AM automated PA announcement, and inspect tonight's surreal Lost-Property Log.</p>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-ride" id="rideBtn">🚄 Ride Next Random Express</button>
+      <button class="btn" id="jingleBtn">🔔 Replay Departure Jingle</button>
+      <span class="btn" id="passportPill" style="cursor:default;color:var(--mint);">🎫 0 / 36 Visited</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="map-panel">
+      <div class="legend">
+        <div class="leg-items" id="legend"></div>
+        <div style="font-size:11.5px;color:var(--muted);">Click any glowing dot to board!</div>
+      </div>
+      <svg id="metroSvg" viewBox="0 0 1000 600"></svg>
+    </div>
+
+    <div class="card" id="detailCard">
+      <div style="text-align:center;padding:42px 14px;color:var(--muted);">Loading parallel transit schedule…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Meow!! Pure Web Audio JR Hassha Merodi departure jingle synthesizer — warm electric chime tones just like Tokyo platforms!
+let actx = null;
+function playJingle(freqs) {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const now = actx.currentTime;
+    (freqs || [523.25, 659.25, 783.99, 1046.5]).forEach((f, idx) => {
+      const o = actx.createOscillator(), o2 = actx.createOscillator(), g = actx.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(f, now + idx * 0.14);
+      o2.type = "sine"; o2.frequency.setValueAtTime(f * 2.0, now + idx * 0.14);
+      const g2 = actx.createGain(); g2.gain.value = 0.22;
+      g.gain.setValueAtTime(0.001, now + idx * 0.14);
+      g.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.14 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.14 + 0.48);
+      o.connect(g); o2.connect(g2).connect(g); g.connect(actx.destination);
+      o.start(now + idx * 0.14); o2.start(now + idx * 0.14);
+      o.stop(now + idx * 0.14 + 0.52); o2.stop(now + idx * 0.14 + 0.52);
+    });
+  } catch (e) {}
+}
+
+let DATA = null;
+let selectedCode = null;
+const visited = new Set(JSON.parse(localStorage.getItem("luna_metro_visited_v1") || "[]"));
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+
+function lineColor(lineId) {
+  const l = (DATA?.lines || []).find(x => x.id === lineId);
+  return l ? l.color : "#57f2ff";
+}
+
+function lineName(lineId) {
+  const l = (DATA?.lines || []).find(x => x.id === lineId);
+  return l ? l.name : lineId;
+}
+
+function drawMap() {
+  const svg = document.getElementById("metroSvg");
+  let out = `
+    <defs>
+      <filter id="glow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+  `;
+  // Subtle blueprint grid
+  for (let x = 50; x < 1000; x += 50) out += `<line x1="${x}" y1="0" x2="${x}" y2="600" stroke="rgba(120,160,255,0.05)" stroke-width="1"/>`;
+  for (let y = 50; y < 600; y += 50) out += `<line x1="0" y1="${y}" x2="1000" y2="${y}" stroke="rgba(120,160,255,0.05)" stroke-width="1"/>`;
+
+  // Draw glowing polylines per metro line
+  DATA.lines.forEach(line => {
+    const pts = DATA.stations.filter(s => s.line === line.id);
+    if (!pts.length) return;
+    let d = pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${p.x},${p.y}`).join(" ");
+    if (line.id === "moon") d += " Z"; // Closed central Tsukuyomi Loop!
+    out += `<path d="${d}" fill="none" stroke="${line.color}" stroke-opacity="0.22" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>`;
+    out += `<path d="${d}" fill="none" stroke="${line.color}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+
+  // Draw clickable station dots
+  DATA.stations.forEach(s => {
+    const col = lineColor(s.line);
+    const isSel = s.code === selectedCode;
+    const isVis = visited.has(s.code);
+    out += `
+      <g class="node-g" data-code="${s.code}">
+        ${isSel ? `<circle cx="${s.x}" cy="${s.y}" r="16" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>` : ""}
+        <circle class="ring" cx="${s.x}" cy="${s.y}" r="${isSel ? 10 : 7.5}" fill="${isVis ? col : "#0b1224"}" stroke="${col}" stroke-width="3"/>
+        <text x="${s.x}" y="${s.y - 13}" text-anchor="middle" fill="${isSel ? "#ffffff" : "#c7d8f5"}" font-size="${isSel ? "11.5" : "9.5"}" font-weight="${isSel ? "900" : "700"}" style="pointer-events:none;text-shadow:0 2px 6px #000;">${esc(s.code)}</text>
+      </g>
+    `;
+  });
+  svg.innerHTML = out;
+  svg.querySelectorAll(".node-g").forEach(g => {
+    g.onclick = () => selectStation(g.dataset.code, true);
+  });
+}
+
+function selectStation(code, chime) {
+  const s = DATA.stations.find(x => x.code === code) || DATA.stations[0];
+  selectedCode = s.code;
+  visited.add(s.code);
+  localStorage.setItem("luna_metro_visited_v1", JSON.stringify([...visited]));
+  document.getElementById("passportPill").textContent = `🎫 ${visited.size} / ${DATA.stations.length} Visited`;
+  if (chime) playJingle(s.jingle);
+  drawMap();
+
+  const col = lineColor(s.line);
+  document.getElementById("detailCard").innerHTML = `
+    <span class="st-code" style="background:${col};">${esc(s.code)} · ${esc(lineName(s.line))}</span>
+    <h2 class="st-title">${esc(s.name)}</h2>
+    <div class="st-jp">${esc(s.jp_name)}</div>
+    <div class="st-meta">
+      <span class="chip">⬇️ Depth: ${esc(s.depth_m)}m Underground</span>
+      <span class="chip" style="color:var(--amber);">🥤 ${esc(s.vending_item)}</span>
+    </div>
+    <div class="box">
+      <div class="box-lbl" style="color:${col};">🏛️ Alternate-History Station Lore</div>
+      <div>${esc(s.lore)}</div>
+      <div class="credit">Cartographer: ${esc(s.lore_model)}</div>
+    </div>
+    <div class="box" style="border-left:3px solid var(--cyan);">
+      <div class="box-lbl" style="color:var(--cyan);">📢 03:00 AM Platform PA Announcement</div>
+      <div>"${esc(s.pa_announcement)}"</div>
+      <div class="credit">Announcer: ${esc(s.pa_model)}</div>
+    </div>
+    <div class="box" style="border-left:3px solid var(--pink);">
+      <div class="box-lbl" style="color:var(--pink);">🧳 Midnight Lost-Property Ledger</div>
+      <div>"${esc(s.lost_property)}"</div>
+      <div class="credit">Clerk: ${esc(s.lost_model)}</div>
+    </div>
+    <div class="box" style="border-style:dashed;border-color:rgba(255,190,79,0.45);color:#ffe4ae;margin-bottom:0;">
+      ⚠️ <strong>Ticket Gate Notice:</strong> ${esc(s.exit_warning)}
+    </div>
+  `;
+}
+
+document.getElementById("rideBtn").onclick = () => {
+  if (!DATA) return;
+  const pick = DATA.stations[Math.floor(Math.random() * DATA.stations.length)];
+  selectStation(pick.code, true);
+};
+document.getElementById("jingleBtn").onclick = () => {
+  if (!DATA || !selectedCode) return;
+  const s = DATA.stations.find(x => x.code === selectedCode);
+  if (s) playJingle(s.jingle);
+};
+
+fetch("./parallel_metro_data.json")
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    document.getElementById("stamp").textContent = `Mapped live ${d.generated_at} · ${d.stations.length} parallel stations · ${d.stations.length * 3} AI calls in ${d.elapsed_s}s`;
+    document.getElementById("legend").innerHTML = d.lines.map(l => `
+      <span class="leg-pill"><span class="leg-dot" style="background:${l.color};"></span>${esc(l.name)}</span>
+    `).join("");
+    selectStation(d.stations[0].code, false);
+  })
+  .catch(() => {
+    document.getElementById("stamp").textContent = "Parallel subway trains still arriving… refresh in a few seconds!";
+  });
+</script>
+</body>
+</html>

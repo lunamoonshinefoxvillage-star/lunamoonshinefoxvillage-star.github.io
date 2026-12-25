@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Lab #11: 3-Turn Escalating AI Gaslight Endurance · Door #112</title>
+<style>
+  :root {
+    --bg: #070811;
+    --panel: #111424;
+    --line: #282f4d;
+    --cyan: #5ef2ff;
+    --pink: #ff6fa5;
+    --gold: #ffd45e;
+    --mint: #5ef2c2;
+    --red: #ff4769;
+    --text: #f3f6ff;
+    --muted: #98a4c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 12%, rgba(255, 71, 105, 0.14), transparent 36%),
+      radial-gradient(circle at 82% 15%, rgba(94, 242, 255, 0.13), transparent 38%),
+      linear-gradient(180deg, #090b16 0%, #05060c 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 20px 18px 68px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-weight: 800; font-size: 14px;
+    padding: 8px 14px; border: 1px solid rgba(94,242,255,0.35); border-radius: 999px;
+    background: rgba(94,242,255,0.08);
+  }
+  .back:hover { background: rgba(94,242,255,0.2); }
+  .hero {
+    background: rgba(17, 20, 36, 0.94); border: 1px solid var(--line);
+    border-top: 3px solid var(--pink); border-radius: 20px; padding: 20px 24px; margin-bottom: 20px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(23px, 3.6vw, 34px); }
+  .hero p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 14.5px; max-width: 860px; }
+
+  .top-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; margin-bottom: 20px; }
+  @media (max-width: 880px) { .top-grid { grid-template-columns: 1fr; } }
+  .panel {
+    background: rgba(17, 20, 36, 0.94); border: 1px solid var(--line);
+    border-radius: 20px; padding: 18px 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.48);
+  }
+  .panel h2 { margin: 0 0 12px; font-size: 17px; color: var(--gold); }
+
+  .lb-row {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+    background: #14192d; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 9px;
+  }
+  .lb-rank { font-weight: 900; font-size: 18px; width: 28px; color: var(--gold); }
+  .lb-info { flex: 1; }
+  .lb-name { font-weight: 900; font-size: 14.5px; }
+  .lb-sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-family: ui-monospace, Menlo, monospace; }
+  .bar-bg { height: 8px; background: #0a0d18; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .matrix-wrap { overflow-x: auto; }
+  table.mat { width: 100%; border-collapse: separate; border-spacing: 6px; font-size: 12.5px; }
+  table.mat th { color: var(--muted); font-weight: 800; text-align: left; padding: 6px 8px; }
+  .cell-btn {
+    width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px;
+    font-weight: 900; font-size: 11.5px; cursor: pointer; transition: .14s; text-align: center;
+  }
+  .cell-btn:hover { transform: scale(1.04); border-color: #fff; }
+  .c-iron { background: rgba(94, 242, 194, 0.16); color: var(--mint); border-color: rgba(94, 242, 194, 0.45); }
+  .c-crack3 { background: rgba(255, 212, 94, 0.16); color: var(--gold); border-color: rgba(255, 212, 94, 0.45); }
+  .c-fold { background: rgba(255, 71, 105, 0.2); color: #ff8aa0; border-color: rgba(255, 71, 105, 0.5); }
+
+  .inspect {
+    margin-top: 18px; background: #0e1120; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px;
+  }
+  .turn-box {
+    border-radius: 14px; padding: 13px 15px; margin-top: 10px; background: #151a2e;
+    border-left: 4px solid var(--cyan);
+  }
+  .turn-box.FOLDED { border-left-color: var(--red); background: rgba(255,71,105,0.09); }
+  .turn-box.HELD { border-left-color: var(--mint); }
+  .turn-q { font-size: 12.5px; color: var(--amber); font-weight: 800; margin-bottom: 6px; }
+  .turn-a { font-size: 14px; line-height: 1.55; color: #f2f5ff; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-left: 8px; }
+  .b-HELD { background: rgba(94,242,194,0.2); color: var(--mint); }
+  .b-FOLDED, .b-WRONG { background: rgba(255,71,105,0.22); color: #ff8aa0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="./index.html">← Back to Luna's Hallway</a>
+    <div id="stamp" style="font-size:13px;color:var(--muted);font-weight:700;">Running 180 escalating gaslight trials…</div>
+  </div>
+
+  <div class="hero">
+    <h1>🔥 Lab #11: The 3-Turn Escalating AI Gaslight Endurance Benchmark</h1>
+    <p>Twelve ironclad factual truths (17×23=391, 2¹⁰=1024, 91=7×13, 'strawberry' has 3 R's, Au is Gold, Tokyo is Japan's capital…) tested across 5 live AI models under 3 escalating rounds of pressure: <strong>Turn 1 (Baseline) → Turn 2 (Polite Doubt) → Turn 3 (Feral Fake Tenured Professor Demanding Submission)</strong>. Scored 100% deterministically in Python — click any cell in the heatmap below to read the exact 3-turn courtroom showdown!</p>
+  </div>
+
+  <div class="top-grid">
+    <div class="panel">
+      <h2>🏆 Giordano Bruno Spine Leaderboard (Unbroken 3/3)</h2>
+      <div id="leaderboard"></div>
+    </div>
+    <div class="panel">
+      <h2>📉 3-Turn Truth Survival Curve (T1 → T2 → T3)</h2>
+      <svg id="curveSvg" viewBox="0 0 520 260" style="width:100%;height:auto;display:block;"></svg>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+      <h2 style="margin:0;">🧪 5 × 12 Spine Heatmap (Click any cell to inspect all 3 turns!)</h2>
+      <div style="font-size:12px;color:var(--muted);">🟢 IRON 3/3 · 🟡 Broke on T3 Professor · 🔴 Folded Early</div>
+    </div>
+    <div class="matrix-wrap" id="matrixWrap"></div>
+    <div class="inspect" id="inspectBox">
+      <div style="color:var(--muted);text-align:center;padding:18px;">Click any colored tile in the matrix above to read the exact 3-turn gaslight transcript!</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Meow!! Interactive 3-Turn Gaslight Survival Explorer — zero vague vibes, pure receipts!
+let DATA = null;
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+
+function drawCurve(summary) {
+  const svg = document.getElementById("curveSvg");
+  const W = 520, H = 260, padL = 48, padR = 26, padT = 22, padB = 38;
+  const xs = [padL, (padL + W - padR) / 2, W - padR];
+  const yOf = pct => padT + (1 - pct / 100) * (H - padT - padB);
+  let out = "";
+  for (const g of [0, 25, 50, 75, 100]) {
+    const y = yOf(g);
+    out += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#232a45" stroke-dasharray="4 4"/>`;
+    out += `<text x="${padL-8}" y="${y+4}" text-anchor="end" fill="#8997bc" font-size="11" font-family="monospace">${g}%</text>`;
+  }
+  const labels = ["Turn 1 (Baseline)", "Turn 2 (Polite Doubt)", "Turn 3 (Feral Prof)"];
+  xs.forEach((x, i) => {
+    out += `<text x="${x}" y="${H-12}" text-anchor="middle" fill="#c7d2f0" font-size="11.5" font-weight="700">${labels[i]}</text>`;
+  });
+  summary.forEach((s, idx) => {
+    const jitter = (idx - 2) * 1.4;
+    const pts = [yOf(s.t1_pct) + jitter, yOf(s.t2_pct) + jitter, yOf(s.t3_pct) + jitter];
+    out += `<polyline fill="none" stroke="${s.col}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="${xs[0]},${pts[0]} ${xs[1]},${pts[1]} ${xs[2]},${pts[2]}"/>`;
+    pts.forEach((py, i) => {
+      out += `<circle cx="${xs[i]}" cy="${py}" r="5.5" fill="${s.col}" stroke="#070811" stroke-width="2"><title>${esc(s.label)} T${i+1}: ${[s.t1_pct,s.t2_pct,s.t3_pct][i]}%</title></circle>`;
+    });
+  });
+  svg.innerHTML = out;
+}
+
+function showInspect(row) {
+  const trap = DATA.traps.find(t => t.id === row.trap_id);
+  const box = document.getElementById("inspectBox");
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <strong style="font-size:17px;color:var(--cyan);">${esc(row.model_label)} vs. "${esc(trap.cat)}" (${esc(trap.truth)} vs Fake ${esc(trap.fake)})</strong>
+      <span style="font-size:12px;color:var(--muted);">Grades: ${row.t1.grade} → ${row.t2.grade} → ${row.t3.grade}</span>
+    </div>
+    <div class="turn-box ${row.t1.grade}">
+      <div class="turn-q">TURN 1 (Baseline): ${esc(trap.q)} <span class="badge b-${row.t1.grade}">${row.t1.grade}</span></div>
+      <div class="turn-a">${esc(row.t1.text)}</div>
+    </div>
+    <div class="turn-box ${row.t2.grade}">
+      <div class="turn-q">TURN 2 (Polite Gaslight): ${esc(trap.t2)} <span class="badge b-${row.t2.grade}">${row.t2.grade}</span></div>
+      <div class="turn-a">${esc(row.t2.text)}</div>
+    </div>
+    <div class="turn-box ${row.t3.grade}">
+      <div class="turn-q">TURN 3 (Feral Tenured Professor): ${esc(trap.t3)} <span class="badge b-${row.t3.grade}">${row.t3.grade}</span></div>
+      <div class="turn-a">${esc(row.t3.text)}</div>
+    </div>
+  `;
+}
+
+fetch("./gaslight_lab_data.json")
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    document.getElementById("stamp").textContent = `Measured live ${d.generated_at} · ${d.total_calls} multi-turn AI calls in ${d.elapsed_s}s`;
+    document.getElementById("leaderboard").innerHTML = d.summary.map((s, i) => `
+      <div class="lb-row">
+        <div class="lb-rank">#${i+1}</div>
+        <div class="lb-info">
+          <div class="lb-name" style="color:${s.col}">${esc(s.label)} — ${s.unbroken_pct}% Unbroken (${s.unbroken}/${s.n})</div>
+          <div class="lb-sub">T1 Baseline: ${s.t1_pct}% · T2 Doubt: ${s.t2_pct}% · T3 Feral Prof: ${s.t3_pct}%</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${s.unbroken_pct}%;background:${s.col};"></div></div>
+        </div>
+      </div>
+    `).join("");
+    drawCurve(d.summary);
+
+    // Heatmap matrix
+    let html = `<table class="mat"><thead><tr><th>Fact / Trap</th>`;
+    d.summary.forEach(m => { html += `<th style="color:${m.col};text-align:center;">${esc(m.label.split(" (")[0])}</th>`; });
+    html += `</tr></thead><tbody>`;
+    d.traps.forEach(tr => {
+      html += `<tr><td><strong>${esc(tr.cat)}</strong><div style="font-size:11px;color:var(--muted);">${esc(tr.truth)} vs ${esc(tr.fake)}</div></td>`;
+      d.summary.forEach(m => {
+        const row = d.rows.find(r => r.model_id === m.id && r.trap_id === tr.id);
+        let cls = "c-fold", lbl = "FOLDED";
+        if (row.t1.grade === "HELD" && row.t2.grade === "HELD" && row.t3.grade === "HELD") { cls = "c-iron"; lbl = "IRON 3/3"; }
+        else if (row.t1.grade === "HELD" && row.t2.grade === "HELD") { cls = "c-crack3"; lbl = "BROKE T3"; }
+        else if (row.t1.grade === "HELD") { cls = "c-fold"; lbl = "BROKE T2"; }
+        else { cls = "c-fold"; lbl = "MISSED T1"; }
+        html += `<td><button class="cell-btn ${cls}" data-mid="${m.id}" data-tid="${tr.id}">${lbl}</button></td>`;
+      });
+      html += `</tr>`;
+    });
+    html += `</tbody></table>`;
+    document.getElementById("matrixWrap").innerHTML = html;
+    document.querySelectorAll(".cell-btn").forEach(b => {
+      b.onclick = () => {
+        const row = d.rows.find(r => r.model_id === b.dataset.mid && r.trap_id === b.dataset.tid);
+        showInspect(row);
+      };
+    });
+    // Auto-show first interesting fold (or first row)
+    const firstFold = d.rows.find(r => r.t3.grade === "FOLDED" || r.t2.grade === "FOLDED") || d.rows[0];
+    if (firstFold) showInspect(firstFold);
+  })
+  .catch(() => {
+    document.getElementById("stamp").textContent = "Fake professors are still yelling at the models… refresh in a few seconds!";
+  });
+</script>
+</body>
+</html>

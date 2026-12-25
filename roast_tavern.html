@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The 09:00 AM 5-Brain Nerd &amp; Tech Roast Tavern · Door #115</title>
+<style>
+  :root {
+    --bg: #0c080b;
+    --panel: #191217;
+    --card: #22171e;
+    --line: #3f2b37;
+    --amber: #ffbe4f;
+    --pink: #ff5ca8;
+    --cyan: #5ef2ff;
+    --mint: #5ef2c2;
+    --text: #fff5ea;
+    --muted: #b89ea9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 190, 79, 0.14), transparent 36%),
+      radial-gradient(circle at 82% 16%, rgba(255, 92, 168, 0.15), transparent 36%),
+      linear-gradient(180deg, #10090d 0%, #070507 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 20px 18px 68px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--amber); text-decoration: none; font-weight: 800; font-size: 14px;
+    padding: 8px 14px; border: 1px solid rgba(255,190,79,0.38); border-radius: 999px;
+    background: rgba(255,190,79,0.08);
+  }
+  .back:hover { background: rgba(255,190,79,0.2); }
+
+  .hero {
+    background: rgba(25, 18, 23, 0.94); border: 1px solid var(--line);
+    border-top: 3px solid var(--amber); border-radius: 22px; padding: 20px 24px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(23px, 3.6vw, 34px); }
+  .hero p { margin: 0; color: var(--muted); max-width: 760px; line-height: 1.52; font-size: 14.5px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: 1px solid var(--line); background: #231820; color: var(--text);
+    font-weight: 800; font-size: 13px; padding: 9px 14px; border-radius: 12px; cursor: pointer; transition: .15s;
+  }
+  .btn:hover, .btn.on { border-color: var(--amber); background: rgba(255,190,79,0.16); color: #fff5dc; }
+  .btn-rim { background: linear-gradient(135deg, #ffbe4f, #ff5ca8); color: #190910; border: none; font-weight: 900; }
+
+  .podium {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+    margin-bottom: 18px;
+  }
+  .pod-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+  }
+  .pod-rank { font-size: 12px; font-weight: 900; color: var(--amber); }
+  .pod-name { font-size: 15px; font-weight: 900; margin: 3px 0 4px; }
+  .pod-score { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; color: var(--muted); }
+  .bar { height: 7px; background: #0f0a0e; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .fill { height: 100%; border-radius: 999px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+  .round-card {
+    background: linear-gradient(180deg, rgba(31,21,28,0.95), rgba(18,12,16,0.98));
+    border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; margin-bottom: 16px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  }
+  .round-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .cat-tag {
+    font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+    background: rgba(94,242,255,0.14); color: var(--cyan); text-transform: uppercase;
+  }
+  .roast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .roast-tile {
+    background: rgba(0,0,0,0.28); border: 1px solid #352430; border-radius: 14px; padding: 12px 14px;
+    position: relative; transition: .15s;
+  }
+  .roast-tile.champ {
+    border-color: var(--amber);
+    background: linear-gradient(135deg, rgba(255,190,79,0.12), rgba(255,92,168,0.08));
+    box-shadow: 0 0 20px rgba(255,190,79,0.16);
+  }
+  .r-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 12px; font-weight: 900; }
+  .r-body { font-size: 14px; line-height: 1.52; color: #fff6ed; }
+  .judge-note {
+    margin-top: 12px; padding: 9px 12px; border-radius: 11px;
+    background: rgba(94,242,194,0.08); border: 1px dashed rgba(94,242,194,0.35);
+    font-size: 12.5px; color: #c7ffed;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="./index.html">← Back to Luna's Hallway</a>
+    <div id="stamp" style="font-size:13px;color:var(--muted);font-weight:700;">Warming up the tavern mic…</div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>🎤 The 09:00 AM Five-Brain Nerd &amp; Tech Roast Tavern</h1>
+      <p>Thirty-five cursed tech, coding, hardware, and food horrors roasted head-to-head by five live AI models — then judged blind by a rotating cross-family comedy judge (210 live API calls)! Toggle <strong>Blind Mode</strong> if you want to guess who wrote your favorite punchline first!</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-rim" id="rimBtn">🥁 Ba-Dum-Tsss!</button>
+      <button class="btn" id="blindBtn">🫣 Blind Mode: OFF</button>
+      <button class="btn" id="randBtn">🎲 Jump to Random Roast</button>
+    </div>
+  </div>
+
+  <div class="podium" id="podium"></div>
+  <div class="filters" id="filters"></div>
+  <div id="rounds"></div>
+</div>
+
+<script>
+// Pure Web Audio classic comedy rimshot: Ba-Dum-Tsss! Meow!!
+let actx = null;
+function playRimshot() {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const now = actx.currentTime;
+    // Snare hit 1 (Ba) + Kick/Tom hit 2 (Dum)
+    [0.0, 0.16].forEach((off, idx) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(idx === 0 ? 190 : 120, now + off);
+      o.frequency.exponentialRampToValueAtTime(55, now + off + 0.11);
+      g.gain.setValueAtTime(0.25, now + off);
+      g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.13);
+      o.connect(g).connect(actx.destination);
+      o.start(now + off); o.stop(now + off + 0.14);
+    });
+    // Cymbal Tsss!
+    const len = Math.floor(actx.sampleRate * 0.45);
+    const buf = actx.createBuffer(1, len, actx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (actx.sampleRate * 0.14));
+    const n = actx.createBufferSource(); n.buffer = buf;
+    const hp = actx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 5200;
+    const ng = actx.createGain(); ng.gain.value = 0.22;
+    n.connect(hp).connect(ng).connect(actx.destination);
+    n.start(now + 0.34);
+  } catch (e) {}
+}
+
+let DATA = null;
+let activeCat = "ALL";
+let blindMode = false;
+const revealed = new Set();
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+
+function renderAll() {
+  const list = DATA.rounds.filter(r => activeCat === "ALL" || r.cat === activeCat);
+  const el = document.getElementById("rounds");
+  el.innerHTML = list.map((r, idx) => {
+    const isRev = !blindMode || revealed.has(r.id);
+    const winM = DATA.models.find(m => m.id === r.winner_id);
+    return `
+      <section class="round-card" id="round-${r.id}">
+        <div class="round-head">
+          <div>
+            <span class="cat-tag">${esc(r.cat)}</span>
+            <strong style="font-size:18px;margin-left:8px;">#${idx + 1} · ${esc(r.topic)}</strong>
+          </div>
+          ${blindMode && !isRev ? `<button class="btn" data-rev="${r.id}">🔓 Reveal Comedians &amp; Winner</button>` : ""}
+        </div>
+        <div class="roast-grid">
+          ${DATA.models.map((m, mi) => {
+            const isChamp = isRev && m.id === r.winner_id;
+            return `
+              <div class="roast-tile ${isChamp ? "champ" : ""}">
+                <div class="r-top" style="color:${isRev ? m.col : "var(--muted)"}">
+                  <span>${isRev ? esc(m.label) : `Mystery Comedian #${mi + 1}`}</span>
+                  ${isChamp ? `<span style="color:var(--amber);">🏆 CROWNED</span>` : ""}
+                </div>
+                <div class="r-body">"${esc(r.roasts[m.id])}"</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        ${isRev ? `<div class="judge-note">⚖️ <strong>Blind Judge (${esc(r.judge_model)}) crowned ${esc(winM?.label || r.winner_id)}:</strong> ${esc(r.judge_why)}</div>` : ""}
+      </section>
+    `;
+  }).join("");
+
+  el.querySelectorAll("button[data-rev]").forEach(b => {
+    b.onclick = () => { revealed.add(b.dataset.rev); playRimshot(); renderAll(); };
+  });
+}
+
+document.getElementById("rimBtn").onclick = playRimshot;
+document.getElementById("blindBtn").onclick = () => {
+  blindMode = !blindMode;
+  const b = document.getElementById("blindBtn");
+  b.classList.toggle("on", blindMode);
+  b.textContent = blindMode ? "🫣 Blind Mode: ON" : "🫣 Blind Mode: OFF";
+  renderAll();
+};
+document.getElementById("randBtn").onclick = () => {
+  if (!DATA) return;
+  activeCat = "ALL";
+  document.querySelectorAll("#filters .btn").forEach(x => x.classList.toggle("on", x.dataset.cat === "ALL"));
+  renderAll();
+  const pick = DATA.rounds[Math.floor(Math.random() * DATA.rounds.length)];
+  playRimshot();
+  document.getElementById(`round-${pick.id}`)?.scrollIntoView({behavior: "smooth", block: "center"});
+};
+
+fetch("./roast_tavern_data.json")
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    document.getElementById("stamp").textContent = `Roasted live ${d.generated_at} · ${d.total_calls} free AI calls in ${d.elapsed_s}s`;
+    document.getElementById("podium").innerHTML = d.standings.map((s, i) => `
+      <div class="pod-card">
+        <div class="pod-rank">#${i + 1} STAND-UP COMEDIAN</div>
+        <div class="pod-name" style="color:${s.col}">${esc(s.label)}</div>
+        <div class="pod-score">${s.wins} / ${d.rounds.length} crowns (${s.pct}%)</div>
+        <div class="bar"><div class="fill" style="width:${Math.max(6, s.pct * 2)}%;background:${s.col};"></div></div>
+      </div>
+    `).join("");
+
+    const cats = ["ALL", ...new Set(d.rounds.map(r => r.cat))];
+    document.getElementById("filters").innerHTML = cats.map(c => `
+      <button class="btn ${c === "ALL" ? "on" : ""}" data-cat="${c}">${c === "ALL" ? `All (${d.rounds.length})` : esc(c)}</button>
+    `).join("");
+    document.querySelectorAll("#filters .btn").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll("#filters .btn").forEach(x => x.classList.remove("on"));
+        b.classList.add("on");
+        activeCat = b.dataset.cat;
+        renderAll();
+      };
+    });
+    renderAll();
+  })
+  .catch(() => {
+    document.getElementById("stamp").textContent = "Five AI comedians are still sharpening their punchlines… refresh soon!";
+  });
+</script>
+</body>
+</html>

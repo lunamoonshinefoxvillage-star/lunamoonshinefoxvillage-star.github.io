@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tsukuyomi Cedar Omikuji Fortune Shrine · Door #117</title>
+<style>
+  :root {
+    --bg: #0c070a;
+    --panel: #191015;
+    --line: #422530;
+    --vermilion: #e84545;
+    --gold: #f5cd6d;
+    --washi: #fbf3e2;
+    --ink: #241918;
+    --ice: #8be6ff;
+    --text: #fff5ea;
+    --muted: #b89ea8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(232, 69, 69, 0.16), transparent 36%),
+      radial-gradient(circle at 80% 15%, rgba(245, 205, 109, 0.14), transparent 38%),
+      linear-gradient(180deg, #12090d 0%, #070406 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 18px 68px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .back {
+    color: var(--gold); text-decoration: none; font-weight: 800; font-size: 14px;
+    padding: 8px 14px; border: 1px solid rgba(245,205,109,0.38); border-radius: 999px;
+    background: rgba(245,205,109,0.08);
+  }
+  .back:hover { background: rgba(245,205,109,0.2); }
+
+  .shrine-grid { display: grid; grid-template-columns: 350px 1fr; gap: 22px; align-items: start; margin-bottom: 24px; }
+  @media (max-width: 840px) { .shrine-grid { grid-template-columns: 1fr; } }
+
+  .shaker-panel {
+    background: linear-gradient(180deg, #24151b 0%, #160c10 100%);
+    border: 2px solid #592e3b; border-radius: 24px; padding: 22px;
+    text-align: center; box-shadow: 0 18px 46px rgba(0,0,0,0.62);
+  }
+  .torii-top { font-size: 38px; margin-bottom: 6px; }
+  .cedar-box-wrap {
+    height: 220px; display: grid; place-items: center; position: relative; margin: 10px 0 14px;
+  }
+  .cedar-box {
+    width: 108px; height: 168px;
+    background: linear-gradient(90deg, #8c5a32 0%, #bd824d 42%, #7d4c27 100%);
+    border: 3px solid #4a2a12; border-radius: 12px;
+    box-shadow: 0 16px 32px rgba(0,0,0,0.58), inset 0 0 0 4px rgba(255,228,180,0.18);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; position: relative;
+    transition: transform 0.15s;
+  }
+  .cedar-box.shaking { animation: rattle 0.65s ease-in-out; }
+  @keyframes rattle {
+    0% { transform: rotate(0deg) translateY(0); }
+    15% { transform: rotate(-18deg) translateY(-16px); }
+    35% { transform: rotate(16deg) translateY(8px); }
+    55% { transform: rotate(-14deg) translateY(-14px); }
+    75% { transform: rotate(12deg) translateY(6px); }
+    100% { transform: rotate(0deg) translateY(0); }
+  }
+  .box-kanji {
+    writing-mode: vertical-rl; font-family: serif; font-weight: 900; font-size: 26px;
+    color: #261408; background: #f5e6c8; padding: 10px 7px; border-radius: 5px;
+    border: 2px solid #b83227; letter-spacing: 3px;
+  }
+  .stick {
+    position: absolute; top: -28px; width: 12px; height: 42px;
+    background: linear-gradient(90deg, #e8cfa0, #cfa667);
+    border: 1px solid #6b491c; border-radius: 4px 4px 0 0;
+    opacity: 0; transform: translateY(20px); transition: .35s;
+  }
+  .stick.out { opacity: 1; transform: translateY(0); }
+  .shake-btn {
+    width: 100%; border: none; border-radius: 14px; padding: 13px 16px;
+    background: linear-gradient(135deg, #e84545, #f5cd6d);
+    color: #1c0b0d; font-weight: 900; font-size: 15px; cursor: pointer;
+    box-shadow: 0 10px 24px rgba(232,69,69,0.35); transition: .16s;
+  }
+  .shake-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .sub-btn {
+    width: 100%; margin-top: 9px; border: 1px solid var(--line); background: #211419;
+    color: var(--gold); font-weight: 800; font-size: 12.5px; padding: 9px; border-radius: 11px; cursor: pointer;
+  }
+  .sub-btn:hover { border-color: var(--gold); }
+
+  /* Crisp Cream Washi Paper Fortune Slip! */
+  .slip-stage { display: flex; flex-direction: column; gap: 16px; }
+  .washi-slip {
+    background: linear-gradient(180deg, #fdf6e7 0%, #f5e8cc 100%);
+    color: var(--ink);
+    border: 3px solid #c9382b;
+    outline: 6px solid #fdf6e7;
+    border-radius: 8px;
+    padding: 24px 26px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    position: relative;
+  }
+  .slip-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    border-bottom: 2px solid #c9382b; padding-bottom: 14px; margin-bottom: 16px;
+  }
+  .rank-seal {
+    background: #c9382b; color: #fff8eb; font-family: serif; font-weight: 900;
+    font-size: 38px; padding: 8px 18px; border-radius: 8px; letter-spacing: 4px;
+    box-shadow: 0 4px 14px rgba(201,56,43,0.35);
+  }
+  .rank-seal.curse { background: #3b2038; }
+  .poem-box {
+    font-family: Georgia, serif; font-size: 18px; line-height: 1.6; font-style: italic;
+    text-align: center; padding: 14px 18px; margin-bottom: 16px;
+    background: rgba(201, 56, 43, 0.06); border-top: 1px dashed #c9382b; border-bottom: 1px dashed #c9382b;
+    color: #3a1816;
+  }
+  .omen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 620px) { .omen-grid { grid-template-columns: 1fr; } }
+  .omen {
+    background: rgba(255,255,255,0.55); border: 1px solid rgba(160,115,80,0.35);
+    border-radius: 10px; padding: 11px 13px; font-size: 13.5px; line-height: 1.5;
+  }
+  .omen strong { display: block; color: #b52d24; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; }
+  .cat-warn {
+    margin-top: 12px; padding: 10px 13px; border-radius: 10px;
+    background: rgba(36,25,24,0.08); border-left: 4px solid #3d2438;
+    font-size: 13.5px; line-height: 1.5;
+  }
+  .tie-btn {
+    margin-top: 14px; width: 100%; border: none; border-radius: 12px; padding: 12px;
+    background: #3b2038; color: #fff5ea; font-weight: 900; font-size: 14px; cursor: pointer;
+  }
+  .tie-btn:hover { background: #542d50; }
+
+  .rack {
+    background: rgba(22, 13, 18, 0.94); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px;
+  }
+  .rack-wires {
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 10px;
+    border-top: 2px solid #593c28; border-bottom: 2px solid #593c28;
+    min-height: 68px; align-items: center; margin-top: 10px;
+  }
+  .tied-knot {
+    background: #fbf3e2; color: #2b1a19; font-family: serif; font-weight: 900;
+    font-size: 12px; padding: 6px 10px; border-radius: 4px; border: 1px solid #c9382b;
+    transform: rotate(-3deg); box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+  }
+  .tied-knot:nth-child(even) { transform: rotate(4deg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="./index.html">← Back to Luna's Hallway</a>
+    <div id="stamp" style="font-size:13px;color:var(--muted);font-weight:700;">Polishing the cedar fortune box…</div>
+  </div>
+
+  <div class="shrine-grid">
+    <div class="shaker-panel">
+      <div class="torii-top">⛩️🌙</div>
+      <h1 style="margin:0 0 6px;font-size:22px;">Tsukuyomi Moon Shrine</h1>
+      <div style="font-size:13px;color:var(--muted);line-height:1.45;">Toss a lucky ¥100 coin and shake the cedar cylinder to draw one of 40 AI-inscribed Japanese <em>Omikuji</em> paper fortunes!</div>
+
+      <div class="cedar-box-wrap">
+        <div class="cedar-box" id="cedarBox" title="Click to shake!">
+          <div class="stick" id="stick"></div>
+          <div class="box-kanji">御神籤</div>
+        </div>
+      </div>
+
+      <button class="shake-btn" id="shakeBtn">🎋 Toss ¥100 &amp; Shake Cedar Box!</button>
+      <button class="sub-btn" id="curseBtn">😈 Draw Guaranteed Petty Curse (Test Rack)</button>
+      <div id="drawStats" style="font-size:12px;color:var(--muted);margin-top:12px;">0 fortunes drawn · 0 curses tied away</div>
+    </div>
+
+    <div class="slip-stage">
+      <div class="washi-slip" id="slipCard">
+        <div style="text-align:center;padding:54px 16px;color:#6e5045;font-size:16px;">
+          Shake the hexagonal cedar box on the left to draw your Christmas morning fortune slip! 🎋✨
+        </div>
+      </div>
+
+      <div class="rack">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong style="color:var(--gold);font-size:15px;">🌲 Shrine Pine Rack (Tied Bad-Luck Fortunes Neutralized Here!)</strong>
+          <span style="font-size:12px;color:var(--muted);">Traditional ritual: leave curses on the pine!</span>
+        </div>
+        <div class="rack-wires" id="rackWires">
+          <span style="color:#78606b;font-size:13px;">No curses tied to the pine wire yet — lucky dawn!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Pure Web Audio ¥100 coin clink + bamboo shaker rattle + temple bronze bell chime! Meow!!
+let actx = null;
+function playShrineSound(isCurse) {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const now = actx.currentTime;
+    // Wooden box bamboo stick rattles
+    for (let k = 0; k < 6; k++) {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(340 + (k % 3) * 140, now + k * 0.08);
+      g.gain.setValueAtTime(0.08, now + k * 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, now + k * 0.08 + 0.045);
+      o.connect(g).connect(actx.destination);
+      o.start(now + k * 0.08); o.stop(now + k * 0.08 + 0.05);
+    }
+    // Serene shrine bronze bell chime (or cheeky low gong for a curse!)
+    const freqs = isCurse ? [220, 207.65] : [523.25, 783.99, 1046.5];
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(f, now + 0.52 + i * 0.07);
+      g.gain.setValueAtTime(0.001, now + 0.52 + i * 0.07);
+      g.gain.exponentialRampToValueAtTime(0.09, now + 0.52 + i * 0.07 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.52 + i * 0.07 + 0.9);
+      o.connect(g).connect(actx.destination);
+      o.start(now + 0.52 + i * 0.07); o.stop(now + 0.52 + i * 0.07 + 0.95);
+    });
+  } catch (e) {}
+}
+
+let SLIPS = [];
+let curSlip = null;
+let drawCount = 0;
+let tiedList = JSON.parse(localStorage.getItem("luna_omikuji_tied_v1") || "[]");
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+
+function renderRack() {
+  const el = document.getElementById("rackWires");
+  document.getElementById("drawStats").textContent = `${drawCount} fortunes drawn · ${tiedList.length} curses tied away`;
+  if (!tiedList.length) {
+    el.innerHTML = `<span style="color:#78606b;font-size:13px;">No curses tied to the pine wire yet — lucky dawn!</span>`;
+    return;
+  }
+  el.innerHTML = tiedList.map(x => `<div class="tied-knot">🎀 #${String(x.id).padStart(2,"0")} ${esc(x.kanji)}</div>`).join("");
+}
+
+function showSlip(s) {
+  curSlip = s;
+  const lines = s.poem.split(/\s*\/\s*/);
+  document.getElementById("slipCard").innerHTML = `
+    <div class="slip-head">
+      <div>
+        <div style="font-size:12px;font-weight:900;color:#b52d24;letter-spacing:1px;">BAMBOO STICK #${String(s.id).padStart(2,"0")} · TSUKUYOMI MOON SHRINE</div>
+        <h2 style="margin:4px 0 2px;font-size:26px;">${esc(s.romaji)} — ${esc(s.english)}</h2>
+        <div style="font-size:12px;color:#73564c;">Inscribed live by ${esc(s.oracle_model)}</div>
+      </div>
+      <div class="rank-seal ${s.is_curse ? "curse" : ""}">${esc(s.kanji)}</div>
+    </div>
+    <div class="poem-box">${lines.map(l => esc(l)).join("<br>")}</div>
+    <div class="omen-grid">
+      <div class="omen"><strong>💻 Code &amp; Builds</strong>${esc(s.code_luck)}</div>
+      <div class="omen"><strong>💞 Companionship</strong>${esc(s.heart_luck)}</div>
+      <div class="omen"><strong>🍜 Midnight Craving</strong>${esc(s.craving)}</div>
+      <div class="omen"><strong>🍀 Lucky Object</strong>${esc(s.lucky_item)}</div>
+    </div>
+    <div class="cat-warn">🐈‍⬛ <strong>Shrine Cat's Whisper:</strong> ${esc(s.cat_warning)}</div>
+    ${s.is_curse ? `<button class="tie-btn" id="tieBtn">🎀 Tie This Petty Curse to the Shrine Pine Rack &amp; Banish It!</button>` : ""}
+  `;
+  const tb = document.getElementById("tieBtn");
+  if (tb) {
+    tb.onclick = () => {
+      tiedList.push({ id: s.id, kanji: s.kanji });
+      localStorage.setItem("luna_omikuji_tied_v1", JSON.stringify(tiedList));
+      renderRack();
+      tb.disabled = true;
+      tb.textContent = "✨ Curse Neatly Tied to the Pine Rack — Bad Luck Neutralized!";
+    };
+  }
+}
+
+function drawFortune(forceCurse) {
+  if (!SLIPS.length) return;
+  const box = document.getElementById("cedarBox");
+  const stick = document.getElementById("stick");
+  box.classList.remove("shaking");
+  stick.classList.remove("out");
+  void box.offsetWidth;
+  box.classList.add("shaking");
+  const pool = forceCurse ? SLIPS.filter(s => s.is_curse) : SLIPS;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  playShrineSound(pick.is_curse);
+  setTimeout(() => {
+    stick.classList.add("out");
+    drawCount++;
+    showSlip(pick);
+    renderRack();
+  }, 540);
+}
+
+document.getElementById("shakeBtn").onclick = () => drawFortune(false);
+document.getElementById("cedarBox").onclick = () => drawFortune(false);
+document.getElementById("curseBtn").onclick = () => drawFortune(true);
+
+fetch("./omikuji_shrine_data.json")
+  .then(r => r.json())
+  .then(d => {
+    SLIPS = d.slips || [];
+    document.getElementById("stamp").textContent = `Inscribed live ${d.generated_at} · ${SLIPS.length} cedar fortunes in ${d.elapsed_s}s`;
+    renderRack();
+  })
+  .catch(() => {
+    document.getElementById("stamp").textContent = "Oracles still brushing ink on washi paper… refresh soon!";
+  });
+</script>
+</body>
+</html>
