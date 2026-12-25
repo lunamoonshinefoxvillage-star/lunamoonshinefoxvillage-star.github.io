@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Multi-Brain Idiom Telephone Game — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #050814; --card: #0e152c; --line: rgba(110,243,255,0.22);
+    --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55; --green: #4dff9e;
+    --ink: #f1f6ff; --muted: #93a7ce;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #231f54 0%, #070b18 55%, #04060d 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 20px 16px 76px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(110,243,255,0.08);
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(16,24,54,0.95), rgba(44,16,44,0.92));
+    border: 1px solid rgba(255,190,85,0.34); border-radius: 20px; padding: 24px 26px; margin-bottom: 20px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.55);
+  }
+  .kicker { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--pink); letter-spacing: 2px; font-weight: 800; }
+  h1 { font-size: clamp(26px, 4vw, 38px); margin: 4px 0 8px; color: #fff6e6; }
+  .sub { color: var(--muted); font-size: 14px; max-width: 760px; line-height: 1.55; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .pill.active, .pill:hover { background: rgba(110,243,255,0.18); color: #fff; border-color: var(--cyan); }
+
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+  .chain {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.42);
+  }
+  .c-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .lang { font-family: ui-monospace, monospace; font-size: 11px; color: var(--amber); font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+  .orig { font-size: 21px; font-weight: 900; color: #fff6e6; }
+  .mean { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .drift {
+    background: rgba(255,92,168,0.16); border: 1px solid rgba(255,92,168,0.45);
+    color: var(--pink); font-family: ui-monospace, monospace; font-weight: 900;
+    padding: 6px 12px; border-radius: 12px; font-size: 13px;
+  }
+  .final-box {
+    background: rgba(77,255,158,0.09); border-left: 4px solid var(--green); border-radius: 8px;
+    padding: 12px 14px; margin: 12px 0; font-size: 15px; color: #eafff2; font-weight: 700;
+  }
+  .final-box small { display: block; font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--green); margin-bottom: 4px; text-transform: uppercase; }
+  .verdict { font-size: 12.8px; color: var(--amber); font-style: italic; margin-bottom: 12px; }
+  details summary {
+    cursor: pointer; font-family: ui-monospace, monospace; font-size: 12px; color: var(--cyan);
+    font-weight: 800; padding: 6px 0;
+  }
+  .hops { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-left: 12px; border-left: 2px dashed rgba(110,243,255,0.28); }
+  .hop { background: rgba(6,10,24,0.72); border-radius: 10px; padding: 9px 12px; font-size: 13px; }
+  .hop b { display: block; font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--pink); margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)" id="metaLine">120 FREE-API CALLS · 7-HOP MUTATION CHAIN</span>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">LINGUISTIC CHAOS LAB · 15 IDIOMS × 8 MULTI-BRAIN HOPS</div>
+    <h1>☎️ Multi-Brain Idiom Telephone Game</h1>
+    <p class="sub">
+      We whispered 15 real Japanese, Romanian, Welsh, German, French &amp; English idioms through a 7-hop chain of wildly unhinged personas (19th-Century French Poet → 1998 Startup Pitch → Edo Zen Master → 2099 Shinjuku Hacker → Victorian Botanist → Tokyo Radio DJ → Modern Proverb) across 4 frontier AI models!
+    </p>
+  </section>
+
+  <div class="pills" id="pills"></div>
+  <div class="stack" id="stack"></div>
+</div>
+
+<script>
+let CHAINS = [];
+let langFilter = "All";
+function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+
+function render() {
+  const list = CHAINS.filter(c => langFilter === "All" || c.language === langFilter);
+  document.getElementById("stack").innerHTML = list.map(c => `
+    <article class="chain">
+      <div class="c-top">
+        <div>
+          <div class="lang">${esc(c.id)} · ${esc(c.language)}</div>
+          <div class="orig">${esc(c.original)}</div>
+          <div class="mean">${esc(c.meaning)}</div>
+        </div>
+        <div class="drift">🌪️ ${c.drift_pct}% DRIFT</div>
+      </div>
+      <div class="final-box"><small>After 7 Multi-Brain Hops:</small>“${esc(c.final_proverb)}”</div>
+      <div class="verdict">⚖️ Linguist Verdict: ${esc(c.judge_verdict)}</div>
+      <details>
+        <summary>🔎 Unfold all 7 mutation hops</summary>
+        <div class="hops">
+          ${(c.hops || []).map(h => `
+            <div class="hop">
+              <b>HOP #${h.hop} · ${esc(h.persona)} · [${esc(h.model)}]</b>
+              ${esc(h.text)}
+            </div>`).join("")}
+        </div>
+      </details>
+    </article>`).join("");
+}
+
+async function init() {
+  const res = await fetch("./telephone_data.json");
+  const d = await res.json();
+  CHAINS = d.chains || [];
+  document.getElementById("metaLine").textContent = `${d.total_idioms} IDIOMS · ${d.total_api_calls} API CALLS · AVG DRIFT ${d.avg_drift_pct}%`;
+  const langs = ["All", ...new Set(CHAINS.map(x => x.language))];
+  const pills = document.getElementById("pills");
+  pills.innerHTML = langs.map(l => `<button class="pill ${l==='All'?'active':''}" data-l="${esc(l)}">${esc(l)}</button>`).join("");
+  pills.querySelectorAll(".pill").forEach(b => {
+    b.addEventListener("click", () => {
+      langFilter = b.dataset.l;
+      pills.querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x === b));
+      render();
+    });
+  });
+  render();
+}
+init();
+</script>
+</body>
+</html>

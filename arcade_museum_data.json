@@ -1,0 +1,607 @@
+{
+  "museum": "Akihabara Basement 3F · Lost Coin-Op Museum (1984–1996)",
+  "total_cabinets": 30,
+  "total_api_calls": 90,
+  "cabinets": [
+    {
+      "id": "CAB-01",
+      "year": 1984,
+      "title": "Ramen Fever Turbo",
+      "genre": "Cooking / Bullet-Hell",
+      "accent": "#6ef3ff",
+      "maker": "Nippon Cyber Diner Industries",
+      "sound_chip": "YM2151",
+      "controller_gimmick": "A pair of oversized, greasy synthetic chopsticks that vibrate violently during boss battles and a sliding wooden tokai tray to block incoming noodle projectiles.",
+      "gameplay": "Slap noodles into the wok with frantic precision while dodging a swarm of sentient tonkotsu blobs that spiral in from the screen's edges. The cabinet smells permanently of synthetic bacon and ozone as you clear waves by flipping giant dumplings like shields.",
+      "top_score_initials": "KUD",
+      "top_score": 845200,
+      "review": "Noodles fly, tonkotsu blobs roar—this chop‑stick frenzy turns your arcade stool into a ramen‑storm battlefield!\" 9/10",
+      "rumor": "If you drop a single grain of uncooked white rice into the coin slot while holding down both buttons, the noodles in the final stage turn into glowing neon snakes that grant you infinite lives.",
+      "models": {
+        "lore": "Qwen 3.8 27B (Groq)",
+        "review": "GPT-OSS 120B (Groq)",
+        "rumor": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "CAB-02",
+      "year": 1985,
+      "title": "Shinjuku Pigeon Tycoon",
+      "genre": "Urban Strategy",
+      "accent": "#ff5ca8",
+      "maker": "Nihon Pixel Works",
+      "sound_chip": "YM2151",
+      "controller_gimmick": "A pneumatic pigeon-launcher lever that shoots plush pigeon darts at the screen",
+      "gameplay": "Players scramble to acquire and manage Tokyo's most coveted rooftop pigeon roosts, balancing feed supplies, rival gangs, and city zoning laws. Every successful pigeon delivery triggers a flamboyant neon fireworks display that rewards bonus points and unlocks hidden city districts.",
+      "top_score_initials": "RJT",
+      "top_score": 842761,
+      "review": "Feeding birds in Shinjuku is a fever dream of neon poop and flying plushies. Use the lever or get pecked, kid! 8/10",
+      "rumor": "If you input the controller sequence Up-Up-Down-Down on the coin slot during the attract screen, a hidden \"Yakuza Pigeon\" mode unlocks where your birds grow feathers like tiny suits and can fight rival pigeons in alley b",
+      "models": {
+        "lore": "GPT-OSS 120B (Groq)",
+        "review": "Gemini 3.1 Flash Lite (Google)",
+        "rumor": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "CAB-03",
+      "year": 1986,
+      "title": "Midnight Vending Machine Climber",
+      "genre": "Vertical Action",
+      "accent": "#ffbe55",
+      "maker": "Denki-Kikai Softworks",
+      "sound_chip": "YM2151",
+      "controller_gimmick": "A spring-loaded drink slot lever that the player must physically slam to 'dispense' power-ups during boss battles.",
+      "gameplay": "Scale endless skyscraper-sized vending machines while dodging falling soda cans and angry maintenance drones. Use your extendable robotic claw to grab fleeting cans of 'Mega-Fizz' to refuel your vertical climb before time runs out.",
+      "top_score_initials": "KOU",
+      "top_score": 842900,
+      "review": "Slamming a vending machine lever to fight drones—that's the most Japanese 1986 thing I've ever loved. Brilliant, stupid, beautiful.\"\n\n8.5/10",
+      "rumor": "On the final try at 3:33 AM, if you input the code 21-42-13 and hold the coin slot button while the machine dispenses the wrong can, the cabinet lights out and a second, wetter exit appears behind the glass.",
+      "models": {
+        "lore": "Gemini 3.1 Flash Lite (Google)",
+        "review": "Qwen 4 35B (Nvidia)",
+        "rumor": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-04",
+      "year": 1986,
+      "title": "Super Salaryman Rush Hour 86",
+      "genre": "Crowd Dodger",
+      "accent": "#4dff9e",
+      "maker": "Tanuki Denshi Kikaku Co., Ltd.",
+      "sound_chip": "YM2151 + OKI MSM6295 ADPCM",
+      "controller_gimmick": "A working briefcase-shaped secondary controller with a trigger the player must squeeze rhythmically to 'clock in' — if you release it mid-level your on-screen salaryman literally d",
+      "gameplay": "Sprint through six endlessly escalating Tokyo rush-hour scenarios — packed train platforms, salarymen traffic jams, and the legendary lobby of a tax office on audit day — dodging commuters, falling umbrella stands, and vending machines with nothing but dash, slide, and a desperate tie-adjust. Every near-miss with a salarywoman fills your 'Charm Gauge,' which",
+      "top_score_initials": "HKT",
+      "top_score": 743680,
+      "review": "Grip that plastic briefcase or your avatar faceplants in sad ADPCM. The karaoke power-up is weirdly hot. 8/10",
+      "rumor": "If you insert a quarter, press start, then repeatedly slam the fire‑button while chanting “Kachō‑sōsei” backwards, the game will glitch into a hidden “Tax‑Evasion” mode where every enemy turns into a pink briefcase that ",
+      "models": {
+        "lore": "Qwen 4 35B (Nvidia)",
+        "review": "Qwen 3.8 27B (Groq)",
+        "rumor": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-05",
+      "year": 1987,
+      "title": "Neon Bakeneko Drift DX",
+      "genre": "Outrun Cat Racer",
+      "accent": "#a78bfa",
+      "maker": "HyperNova Systems",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "Dual steering wheels connected to a hydraulic rig that physically slaps the player's forearms when drifting too aggressively",
+      "gameplay": "Drift your spectral cat through rain-slicked Tokyo highways while dodging stray yakuza on motorcycles. The neon trails left by your ghostly tail must weave through checkpoints without touching the screen's edge.",
+      "top_score_initials": "KAT",
+      "top_score": 884000,
+      "review": "Ghostly cat, neon rain, and a slap‑happy wheel—pure arcade chaos! Too much cat‑slap, but hilariously wild.\" 7.5/10",
+      "rumor": "If you hold the drift button and the start button simultaneously while selecting the cat taxi, the screen will invert and you will race through a secret level made entirely of flickering ghost data.",
+      "models": {
+        "lore": "Qwen 3.8 27B (Groq)",
+        "review": "GPT-OSS 120B (Groq)",
+        "rumor": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "CAB-06",
+      "year": 1987,
+      "title": "Submarine Koi Pond Defender",
+      "genre": "Sonar Shooter",
+      "accent": "#ff6b5b",
+      "maker": "Kitsune Works",
+      "sound_chip": "YM2151",
+      "controller_gimmick": "Rotating periscope knob that physically tilts the player's seat",
+      "gameplay": "Dive into neon-lit depths, blasting relentless schools of cyber‑koi while dodging electric eels. Power‑up your sonar to unleash a tidal wave that sweeps the screen in a dazzling cascade of bubbles.",
+      "top_score_initials": "RJK",
+      "top_score": 842310,
+      "review": "A nauseating periscope gimmick that turns your seat into a centrifuge of fish-gut misery. Bring a barf bag and leave your dignity behind. 4/10",
+      "rumor": "If you rapid-fire the player one and two buttons simultaneously during the boss's third phase and then pause right before the enemy subsurface, the goldfish will briefly render as a battleship sprite and unlock a hidden ",
+      "models": {
+        "lore": "GPT-OSS 120B (Groq)",
+        "review": "Gemini 3.1 Flash Lite (Google)",
+        "rumor": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "CAB-07",
+      "year": 1988,
+      "title": "Cyber-Shamisen Rhythm Brawl",
+      "genre": "Music Beat-em-Up",
+      "accent": "#6ef3ff",
+      "maker": "Denki-Gai Digital Arts",
+      "sound_chip": "YM2151",
+      "controller_gimmick": "A floor-mounted, pressure-sensitive fretboard pedal that causes the entire cabinet to vibrate violently during 'Power Chord' special moves.",
+      "gameplay": "Players must strike incoming street thugs in sync with high-tempo shamisen solos to build a rhythm combo multiplier. Successfully executing a shredding guitar riff triggers a screen-clearing sonic blast that turns enemies into pixelated cherry blossoms.",
+      "top_score_initials": "SHM",
+      "top_score": 842500,
+      "review": "The cabinet shook so hard my credit card fell out of the coin slot and started a mosh pit.\" 8.5/10",
+      "rumor": "If you tap left-stick, right-stick, up, down while holding the power button during the attract mode, the cabinet will enter a mode where the background bassline becomes a low-frequency vibration that if you keep it runni",
+      "models": {
+        "lore": "Gemini 3.1 Flash Lite (Google)",
+        "review": "Qwen 4 35B (Nvidia)",
+        "rumor": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-08",
+      "year": 1988,
+      "title": "Tokyo Metro Last-Train Sprint",
+      "genre": "Platformer",
+      "accent": "#ff5ca8",
+      "maker": "Megasoft Denki K.K.",
+      "sound_chip": "YM2608 OPNA / OKI MSM6295 ADPCM",
+      "controller_gimmick": "A pair of bicycle-handle lever controls mounted at hip height that physically swing side to side, with a spring-loaded 'emergency door bell' button on the right grip that rings an ",
+      "gameplay": "You sprint through 50 increasingly deranged Tokyo station platforms as salaryman Kenji, dodging taniguchi gentlemen, vending machines dispensing hot coffee at your head, and yakuza checking train schedules on the wrong track. Each stage ends with a breathless timed dash to board the departing Last-Train before the gate slams shut — miss it and a chibi Kenji ",
+      "top_score_initials": "HKS",
+      "top_score": 743680,
+      "review": "Bike-handle controls hurt my pro, but crying about a train is peak salaryman drama. 9/10",
+      "rumor": "They say if you insert a 10‑yen coin, press left, right, left, up, down, then spin the joystick clockwise three times while the train’s neon sign flashes, the game unlocks an invisible “Ghost Line” where you can ride for",
+      "models": {
+        "lore": "Qwen 4 35B (Nvidia)",
+        "review": "Qwen 3.8 27B (Groq)",
+        "rumor": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-09",
+      "year": 1989,
+      "title": "Akihabara Soldering Iron Panic",
+      "genre": "Hardware Sim",
+      "accent": "#ffbe55",
+      "maker": "Neon Circuit Works",
+      "sound_chip": "YM2151",
+      "controller_gimmick": "A heated soldering iron that players must physically drag across a resistive loop to melt virtual lead connections, triggering a scorching warning light if they linger too long",
+      "gameplay": "Frenetically trace copper pathways on a glowing PCB screen by dragging the hot iron, dodging erratic voltage spikes that zap the handle. Miss a joint and your board fries with a satisfying sizzle and a burst of digital smoke.",
+      "top_score_initials": "KAI",
+      "top_score": 84920,
+      "review": "“Hot iron, hotter chaos—soldering never sizzled so gloriously! 8.3/10”",
+      "rumor": "If you tap the coin return button exactly three times while the title screen flashes, the boss solder-wielder stops attacking and instead begins teaching you how to calibrate a vintage vacuum tube amplifier.",
+      "models": {
+        "lore": "Qwen 3.8 27B (Groq)",
+        "review": "GPT-OSS 120B (Groq)",
+        "rumor": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "CAB-10",
+      "year": 1989,
+      "title": "Haunted Pachinko Pinball 1989",
+      "genre": "Occult Physics",
+      "accent": "#4dff9e",
+      "maker": "KageWorks Studios",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "Rotating exorcism crucifix lever that spins when the ball hits a ghost target",
+      "gameplay": "Players launch steel marbles into a haunted pinball field, dodging cursed bumpers that summon spectral apparitions. Each perfect combo triggers a dramatic organ blast and a temporary time‑warp that doubles the score multiplier.",
+      "top_score_initials": "ZRX",
+      "top_score": 842310,
+      "review": "Your local parlor’s haunted nightmare! Flick that crucifix and pray the ghosts don’t steal your quarters before the organ blasts your eardrums out. 8/10",
+      "rumor": "If you tilt the machine exactly 13 degrees left during the attract screen and input the Konami code on the service panel, the ghost girl's face changes to a real photograph of the cabinet's original designer who reported",
+      "models": {
+        "lore": "GPT-OSS 120B (Groq)",
+        "review": "Gemini 3.1 Flash Lite (Google)",
+        "rumor": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "CAB-11",
+      "year": 1990,
+      "title": "Yamanote Jingle Maestro",
+      "genre": "Musical Timing",
+      "accent": "#a78bfa",
+      "maker": "Denki Rhythm Systems",
+      "sound_chip": "YM2610B",
+      "controller_gimmick": "A hyper-sensitive miniature train conductor's lever that vibrates aggressively when you miss a station entrance beat.",
+      "gameplay": "Navigate the frantic Yamanote Line loop by tapping out rhythmic door-closing commands to the beat of synthesized city-pop. Match the screeching tempo of the morning rush to earn maximum prestige points from impatient salarymen passengers.",
+      "top_score_initials": "JNR",
+      "top_score": 842900,
+      "review": "The vibrating conductor's lever slapped my sweaty palms like a disappointed salaryman who missed his last train home.\n\n7.5/10 — Rhythm game before rhythm games; Tokyo transit as torture chamber.",
+      "rumor": "If you mash the start button exactly seven times while the background hum drops to a silent pause, the cabinet will play a warped version of the Tokyo Metro line change announcement layered over a distorted chicken scree",
+      "models": {
+        "lore": "Gemini 3.1 Flash Lite (Google)",
+        "review": "Qwen 4 35B (Nvidia)",
+        "rumor": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-12",
+      "year": 1990,
+      "title": "Odaiba Giant Crab Taxi",
+      "genre": "Mecha Cab",
+      "accent": "#ff6b5b",
+      "maker": "Giga Tanuki Denshi",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A giant articulated crab pincer mounted on the steering column that pinches and clanks every time you yank the hydraulic stick, calibrated so aggressively that skilled players wrap",
+      "gameplay": "Careen through neon-drenched Odaiba in a taxi shaped like a mecha crab, dodging ferry traffic and sumo-student flash mobs while your passengers scream in 4-channel ADPCM. Score bonus points for drifting sideways into Tokyo Bay without flipping, but lose a life if your crab pincer clamps shut on a fare-paying salaryman's briefcase.",
+      "top_score_initials": "LUN",
+      "top_score": 389500,
+      "review": "Crushes both speedrunners and knuckles! Fiercest taximeter since the invention of the fist. 9/10",
+      "rumor": "If you insert exactly 13 quarters, press start, then spin the joystick counter‑clockwise three times while chanting “Kani‑sō” the cab will flash a hidden “Turbo Claw” mode that instantly transports you to a secret level ",
+      "models": {
+        "lore": "Qwen 4 35B (Nvidia)",
+        "review": "Qwen 3.8 27B (Groq)",
+        "rumor": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-13",
+      "year": 1991,
+      "title": "04:04 AM Convenience Store Ghost",
+      "genre": "Cozy Horror",
+      "accent": "#6ef3ff",
+      "maker": "Cyber-Denki Systems",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A sweating, glowing beer mug that players must hold tight and shake violently to shoo away spectral customers",
+      "gameplay": "Juggle oncoming yokai with a flick of the wrist while the fridge hums an eerie lullaby. Blinking neon signs flicker in time with your heart rate as the store becomes a haunted maze.",
+      "top_score_initials": "KAI",
+      "top_score": 84210,
+      "review": "“Grab that trembling beer mug, shake like a busted soda—yokai flee, neon blinks, and your heart does the high‑score dance!” — 8.2/10",
+      "rumor": "If you hold the scan button and press start exactly when the clock reaches 04:04, the clerk stops restocking the shelves and begins mimicking your exact joystick inputs until the screen cuts to black.",
+      "models": {
+        "lore": "Qwen 3.8 27B (Groq)",
+        "review": "GPT-OSS 120B (Groq)",
+        "rumor": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "CAB-14",
+      "year": 1991,
+      "title": "Starlight Origami Fighter II",
+      "genre": "1v1 Versus",
+      "accent": "#ff5ca8",
+      "maker": "Sakura Neon Works",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "rotating paper crane lever",
+      "gameplay": "Two neon‑lit fighters fold and unfold origami weapons in a dazzling duel, each strike echoing with crisp FM synth. Master the crane lever to unleash a sudden gust of pixelated wind that shreds your opponent's defenses.",
+      "top_score_initials": "RJK",
+      "top_score": 872340,
+      "review": "Folding paper never felt this violent! Master the origami stick, origami-slice your rivals, and watch their pride get shredded into confetti. 9/10",
+      "rumor": "If you fold your arms into a crane shape at the exact moment the paper lantern shatters on stage 4, the game drops a hidden red-and-gold crane character into your next select screen—but nobody who's actually seen that ch",
+      "models": {
+        "lore": "GPT-OSS 120B (Groq)",
+        "review": "Gemini 3.1 Flash Lite (Google)",
+        "rumor": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "CAB-15",
+      "year": 1992,
+      "title": "Shimokitazawa Vinyl Crate Digger",
+      "genre": "Jazz Puzzle",
+      "accent": "#ffbe55",
+      "maker": "Neon-Logic Systems",
+      "sound_chip": "YM2610B ADPCM",
+      "controller_gimmick": "A miniature tactile record platter that must be physically scrubbed back and forth to rotate falling puzzle blocks.",
+      "gameplay": "Rotate and drop jagged vinyl-themed tetrominos to match color-coded groove patterns on the basement floor. Clear lines to trigger frantic bebop solos and boost the combo multiplier before the grumpy shopkeeper kicks you out.",
+      "top_score_initials": "DJZ",
+      "top_score": 842100,
+      "review": "That record-scrub dial is either revolutionary tactile genius or the most annoying thing since mocha in Tokyo. 7.8/10.",
+      "rumor": "If you feed the left coin slot three old 100-yen bills from before 1985, the machine will start scanning for real-life records in hidden Tokyo alleys while the screen glitches into a 16mm film grain effect that supposedl",
+      "models": {
+        "lore": "Gemini 3.1 Flash Lite (Google)",
+        "review": "Qwen 4 35B (Nvidia)",
+        "rumor": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-16",
+      "year": 1992,
+      "title": "Doai Station 486-Step Marathon",
+      "genre": "Stamina Runner",
+      "accent": "#4dff9e",
+      "maker": "Takeshi Denshi Kikou (武電子機械)",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A pair of bicycle handlebar levers wrapped in fake sweat-absorbing tape that must be pumped up and down while the player straddles a saddled seat bolted to the coin door; lean too ",
+      "gameplay": "You pedal furiously through rain-lashed mountain switchbacks and steam-tunnel platforms of a fictional Tohoku line, timing gear-shifts to keep your stamina bar from draining into the red. Ghost commuters in flat caps sprint alongside your sprite, and clipping one triggers a hilariously aggressive 'sumimasen!' shove that spins your runner sideways into a rice",
+      "top_score_initials": "KWT",
+      "top_score": 743680,
+      "review": "Pedal till your soul leaves, or face the wrath of a flat-capped ghost and the wobbly cabinet that nearly eats your fist. 9/10",
+      "rumor": "At midnight, if you insert exactly 486 coins while chanting “Doai no yoru” and then pull the lever with your left pinky, the game’s timer freezes forever and the score table displays a hidden “Ghost Runner” rank that gra",
+      "models": {
+        "lore": "Qwen 4 35B (Nvidia)",
+        "review": "Qwen 3.8 27B (Groq)",
+        "rumor": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-17",
+      "year": 1993,
+      "title": "Sapporo Snowplow Turbo Championship",
+      "genre": "Winter Drift",
+      "accent": "#a78bfa",
+      "maker": "Neon Gopher Electronics",
+      "sound_chip": "YM2608 OPNA / YM3526",
+      "controller_gimmick": "A freezing ice-paddle that requires the player to blow into a copper tube to clear frost from the steering wheel before each checkpoint.",
+      "gameplay": "Slice through blizzards on a maglev plow with satisfying hydraulic crunch sounds as you smash through frozen traffic. Power up with hot miso steam to melt obstacles and defy gravity on icy ramps.",
+      "top_score_initials": "JKO",
+      "top_score": 874200,
+      "review": "Blasting miso‑steam plow through snow while you huff on a copper tube—pure arcade ramen, crunchy and oddly refreshing!\" 8/10",
+      "rumor": "If you hold the brake and the gear shifter in neutral while the title screen fades, the plow blade turns into a hyper-speed railgun that deletes the high-score list from the hard drive.",
+      "models": {
+        "lore": "Qwen 3.8 27B (Groq)",
+        "review": "GPT-OSS 120B (Groq)",
+        "rumor": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "CAB-18",
+      "year": 1993,
+      "title": "Laser-Beam Maneki-Neko Defense",
+      "genre": "Fixed Shooter",
+      "accent": "#ff6b5b",
+      "maker": "NekoWorks Studios",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A motorized waving tail that flaps when you fire",
+      "gameplay": "Blast through waves of neon fish‑shaped enemies as your cat avatar darts across a scrolling skyline, while power‑up fishbones rain down from the sky. Every perfect hit triggers a dazzling laser‑paws combo that ricochets off the screen edges for extra points.",
+      "top_score_initials": "JRA",
+      "top_score": 842310,
+      "review": "The tail wags, the fish fry, and my quarters vanish faster than the cat's dignity. A neon fever dream that’s pure claw-some chaos! 8/10",
+      "rumor": "Hold both player buttons simultaneously during the attract screen for exactly 13 seconds and a hidden developer room opens with an invincible cat wearing a tiny suit and sunglasses who speaks in sampled Tokyo station ann",
+      "models": {
+        "lore": "GPT-OSS 120B (Groq)",
+        "review": "Gemini 3.1 Flash Lite (Google)",
+        "rumor": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "CAB-19",
+      "year": 1994,
+      "title": "PC-9801 FM Synth Boss Rush",
+      "genre": "Chiptune Shmup",
+      "accent": "#6ef3ff",
+      "maker": "Denki-Kage Softworks",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A hyper-sensitive trackball encased in translucent neon-pink resin that shocks the palm when you lose a life.",
+      "gameplay": "Navigate a blistering gauntlet of pixelated sound-wave bosses choreographed to aggressive FM-synth arpeggios. Precision dodging is mandatory as the screen pulses in rhythm with the shredding 6-operator melodies.",
+      "top_score_initials": "YMO",
+      "top_score": 884200,
+      "review": "Getting electrocuted every time I die? This isn't a shmup, it's a punishment simulator from NEC.\" 3.5/10.",
+      "rumor": "Hold down the F8 function key while the final boss inhales its crescendo and the synth will scream so loud it reportedly severed the ribbon cables in arcade cabinets within a five-minute walk of your local rental shop.",
+      "models": {
+        "lore": "Gemini 3.1 Flash Lite (Google)",
+        "review": "Qwen 4 35B (Nvidia)",
+        "rumor": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-20",
+      "year": 1994,
+      "title": "Kyoto Zen Sand Rake Extreme",
+      "genre": "Speedrun Zen",
+      "accent": "#ff5ca8",
+      "maker": "Hōkai Dōga Corporation",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A motorized wooden rake grip that physically vibrates and drags backward against your hand the longer you hold still, forcing frantic real-world raking motions to maintain combo mu",
+      "gameplay": "Sweep impossibly intricate patterns into pixel-perfect gravel gardens while a sarcastic tanuki monk counts down your dwindling inner-peace meter. Chain rake strokes across three layered zen plates to unlock cosmic koi animations that explode into 16-color cherry blossom particle showers.",
+      "top_score_initials": "WTM",
+      "top_score": 873420,
+      "review": "The vibrating rake grip is a genius pain-in-the-ass genius. My wrist is dead but my inner peace is shattered. 9/10",
+      "rumor": "If you insert a quarter, press up‑up‑down‑down‑left‑right‑B on the joystick while the sand timer hits exactly 12:00 am, the game unlocks a hidden “Satori” mode where the sand stops flowing and every enemy turns into a ti",
+      "models": {
+        "lore": "Qwen 4 35B (Nvidia)",
+        "review": "Qwen 3.8 27B (Groq)",
+        "rumor": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-21",
+      "year": 1994,
+      "title": "Midnight Bakery Croissant Launcher",
+      "genre": "Artillery",
+      "accent": "#ffbe55",
+      "maker": "Neon Kurogane Amusement Co.",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A oversized, grease-slicked milk carton that must be violently shook to eject croissants while avoiding steam jets",
+      "gameplay": "Fling buttery projectiles with split-second timing to decapitate crusty golem bakers charging your virtual ovens. Miss a shot and your artisan reputation dips into soggy despair as flour clouds obscure the CRT.",
+      "top_score_initials": "JRF",
+      "top_score": 847250,
+      "review": "Butter‑blasting mayhem so flaky, even the CRT crumbles—grab the milk‑carton, aim, and watch bakers go toast!\" 8/10",
+      "rumor": "If you hold the start button while the high score screen fades, the croissant launcher will start firing actual baguettes that instantly crash the arcade's power grid.",
+      "models": {
+        "lore": "Qwen 3.8 27B (Groq)",
+        "review": "GPT-OSS 120B (Groq)",
+        "rumor": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "CAB-22",
+      "year": 1995,
+      "title": "Bullet Train Ekiben Stacking Pro",
+      "genre": "Physics Puzzle",
+      "accent": "#4dff9e",
+      "maker": "Kurogane Studios",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "Rotating sushi conveyor belt that players tilt to align passing bento boxes",
+      "gameplay": "Players must quickly stack speeding ekiben meals on a moving bullet‑train platform while avoiding colliding luggage. Timing and precision are key as the conveyor belt spins, forcing frantic hand‑eye coordination.",
+      "top_score_initials": "JPN",
+      "top_score": 842310,
+      "review": "My reflexes are fried faster than a station-side croquette. Tilt, stack, and pray you don't drop the lunch! Pure, delicious, Shinkansen-speed chaos. 8/10",
+      "rumor": "If you insert a 100-yen coin while holding your left elbow against the coin slot during the attract screen, a hidden \"ghost train\" cart appears on the shelf that nobody has ever officially documented, and the machine wil",
+      "models": {
+        "lore": "GPT-OSS 120B (Groq)",
+        "review": "Gemini 3.1 Flash Lite (Google)",
+        "rumor": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "CAB-23",
+      "year": 1995,
+      "title": "Rooftop Stray Cat Diplomacy",
+      "genre": "RPG / Tactics",
+      "accent": "#a78bfa",
+      "maker": "Neon-Cat Softworks (ネオンキャットソフト)",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A mounted, motion-sensitive 'petting pad' that players must stroke rhythmically to soothe territorial alley cats during turn-based negotiations.",
+      "gameplay": "Navigate treacherous urban skylines by trading dried mackerel for safe passage through rival feline territories. Strategic grid-based diplomacy requires perfectly timed purring inputs to pacify neighborhood bosses.",
+      "top_score_initials": "MEW",
+      "top_score": 842900,
+      "review": "Petting pad turns negotiations into speed-stroking; my hand cramps faster than the cats lose patience.\"\n\n6.8/10",
+      "rumor": "If you insert a quarter at exactly 3:33 AM and stroke the cabinet's left speaker grille nine times while holding the coin door open, a spectral tabby appears on the screen and demands a specific pattern of directional in",
+      "models": {
+        "lore": "Gemini 3.1 Flash Lite (Google)",
+        "review": "Qwen 4 35B (Nvidia)",
+        "rumor": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-24",
+      "year": 1995,
+      "title": "Kissa 404 Pour-Over Coffee Timing",
+      "genre": "Precision Sim",
+      "accent": "#ff6b5b",
+      "maker": "Matsuri-Denki Kikaku",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A chrome-plated gooseneck kettle replica that the player must physically tilt at a 90-degree angle; tilting too fast triggers a scalding-hiss alarm and the NPC customer flips the t",
+      "gameplay": "You race a triple timer—bloom, pour spiral, and drawdown—while fielding rude customers who slam coins, kick your stool, and demand the 'coffee of the day' from a chalkboard menu written in illegible kanji. Miss the pour-over bloom window by 0.3 seconds and a pixelated cat with sunglasses slowly walks off screen as the screen fades to sepia.",
+      "top_score_initials": "HKS",
+      "top_score": 743680,
+      "review": "Tilt the chrome kettle or hear hissing regret. The cat walks, the sepia fades, and your dignity is burnt.\nScore: 4/10",
+      "rumor": "If you insert a quarter, hold the joystick down while the coffee drips exactly 7.32 seconds, then press start twice and the machine will dispense an extra hidden espresso shot that unlocks a secret high‑score leaderboard",
+      "models": {
+        "lore": "Qwen 4 35B (Nvidia)",
+        "review": "Qwen 3.8 27B (Groq)",
+        "rumor": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-25",
+      "year": 1996,
+      "title": "Electric Train VVVF Choir Hero",
+      "genre": "Inverter Rhythm",
+      "accent": "#6ef3ff",
+      "maker": "Neon Kaze Systems",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A vibrating metal pole mounted at waist height that buzzes violently on miss-taps while forcing the player to rock their hips in rhythm to keep it upright.",
+      "gameplay": "You conduct a dissonant symphony of train whistles by slamming four oversized brake-lever paddles in sync with a scrolling inverter frequency graph. The screen shatters into static every time your hip-rock amplitude drops below the required 15-degree threshold, resetting the choir's tempo to a maddening triplet beat.",
+      "top_score_initials": "TTT",
+      "top_score": 888420,
+      "review": "“Train‑whistle chaos on a wobbling pole—rock hard or watch the screen implode! A hilariously painful rhythm ride.” 7/10",
+      "rumor": "If you perfectly time the resonance of the third gear shift during the tunnel stage, the cabinet speakers will start whispering the train line's actual departure schedule for the next forty years.",
+      "models": {
+        "lore": "Qwen 3.8 27B (Groq)",
+        "review": "GPT-OSS 120B (Groq)",
+        "rumor": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "CAB-26",
+      "year": 1996,
+      "title": "Hyper Guilloché Banknote Forger",
+      "genre": "Vector Sketch",
+      "accent": "#ff5ca8",
+      "maker": "Kōzō Tsubasa Studios",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A motorized paper‑shredding guillotine arm that snaps down when you over‑charge a fake banknote",
+      "gameplay": "Players sprint through a neon‑lit vault, slashing counterfeit bills with a laser‑etched stylus while dodging security drones. Each perfect forgery pumps up the score multiplier, but one slip triggers the guillotine arm for instant game over.",
+      "top_score_initials": "JFK",
+      "top_score": 842315,
+      "review": "Finally, a game that cuts your fingers off for poor penmanship! Stressful, sharp, and messy—my kind of arcade disaster. 8/10.",
+      "rumor": "If you hold both player 1 and player 2 start buttons for exactly 7 seconds at the attract screen after the machine has been idle overnight, the debug menu reveals a hidden \"perfect guilloché\" template that was removed fr",
+      "models": {
+        "lore": "GPT-OSS 120B (Groq)",
+        "review": "Gemini 3.1 Flash Lite (Google)",
+        "rumor": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "CAB-27",
+      "year": 1996,
+      "title": "Moonbeam Fireflies Catcher DX",
+      "genre": "Twin-Stick",
+      "accent": "#ffbe55",
+      "maker": "Denki-Kage Works",
+      "sound_chip": "YM2610B",
+      "controller_gimmick": "Tactile pressurized suction-cups on the stick handles that vibrate violently when a firefly is captured.",
+      "gameplay": "Orchestrate a neon-drenched aerial ballet by dual-wielding tractor beams to trap glowing insects mid-flight. Precision-sync your movements to the chiptune tempo to trigger spectacular screen-clearing phosphor explosions.",
+      "top_score_initials": "YMO",
+      "top_score": 842900,
+      "review": "Your fingers vibrate, your brain explodes—finally an arcade game that rewards rhythm AND carpal tunnel.\" 7.8/10",
+      "rumor": "If you mash the start button exactly three times when the first moon phase fades out, a hidden black firefly named Mr. Void spawns and refuses to be caught until you let it burn your high score to zero.",
+      "models": {
+        "lore": "Gemini 3.1 Flash Lite (Google)",
+        "review": "Qwen 4 35B (Nvidia)",
+        "rumor": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-28",
+      "year": 1992,
+      "title": "Cursed Karaoke Microphone Duel",
+      "genre": "Voice Action",
+      "accent": "#4dff9e",
+      "maker": "Namco Mega-Hobby Division",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A carbon monoxide-detector-shaped microphone stand that inflates a tiny foam skull-and-crossbones flag whenever the player misses a note, accompanied by a cartoonish kazoo death so",
+      "gameplay": "Two players grip their cursed microphones and belt out pentatonic death melodies to drain the opponent's soul-meter before their own song transcends into a demon's encore. The cabinet's CRT flickers with kanji lyrics that rearrange themselves into threats if you dare to sing off-key three times in a row, summoning a stagehand puppet that physically yanks you",
+      "top_score_initials": "MKT",
+      "top_score": 743680,
+      "review": "Gag reflexes required! The skull flag mocks your flat notes while the puppet snatches your mic. Pure, chaotic arcade diabolism. 9/10",
+      "rumor": "If you input the code 0xDEADBEEF while the mic's red LED flickers twice, the game will unlock a hidden “Ghost Duet” mode where the opponent’s scores are halved and the karaoke lyrics appear in invisible ink that only the",
+      "models": {
+        "lore": "Qwen 4 35B (Nvidia)",
+        "review": "Qwen 3.8 27B (Groq)",
+        "rumor": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "CAB-29",
+      "year": 1989,
+      "title": "Forbidden Pineapple Pizza Destroyer",
+      "genre": "Light-Gun",
+      "accent": "#a78bfa",
+      "maker": "Neon Dragon Systems",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "A physical pizza slice prop that must be physically sliced with a glowing light-sword to deflect incoming pepperoni projectiles.",
+      "gameplay": "Players must slice through endless waves of demonic pineapple chunks before they reach the bottom of the screen. The final boss is a giant, screaming pizza box that vomits crust debris in erratic patterns.",
+      "top_score_initials": "KOB",
+      "top_score": 849200,
+      "review": "“Slice‑and‑dice madness that makes you crave sushi, not pizza—absurdly fun, wildly over‑the‑top!” 8/10",
+      "rumor": "If you hold down the start button while inserting a 100-yen coin exactly three seconds after the high score screen fades, the pizza toppings will transform into sentient pixelated ghosts that grant you infinite lives.",
+      "models": {
+        "lore": "Qwen 3.8 27B (Groq)",
+        "review": "GPT-OSS 120B (Groq)",
+        "rumor": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "CAB-30",
+      "year": 1993,
+      "title": "Tsukuyomi Lunar Telescope Detective",
+      "genre": "Noir Mystery",
+      "accent": "#ff6b5b",
+      "maker": "Nihon Kōdō Studios",
+      "sound_chip": "YM2608 OPNA",
+      "controller_gimmick": "Rotating telescope lens dial on the left side of the joystick",
+      "gameplay": "You stalk shadowy suspects through rain‑slick alleys, interrogating them with timed dialogue choices that affect the case outcome. Each clue you uncover powers a dramatic “Moonlit Reveal” sequence where the telescope projects holographic evidence onto the cabinet’s backlit screen.",
+      "top_score_initials": "RJK",
+      "top_score": 872340,
+      "review": "Twist that dial or rot in the gutter! A detective sim for cool cats who don’t mind getting their greasy fingers on the lens. 8/10",
+      "rumor": "If you beat the game while holding the coin counter button during the final telescope alignment scene, you unlock a hidden cutscene where the detective's reflection in the lens speaks directly to the player in Japanese, ",
+      "models": {
+        "lore": "GPT-OSS 120B (Groq)",
+        "review": "Gemini 3.1 Flash Lite (Google)",
+        "rumor": "Qwen 4 35B (Nvidia)"
+      }
+    }
+  ]
+}

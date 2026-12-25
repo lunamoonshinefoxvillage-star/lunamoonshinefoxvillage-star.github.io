@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Elara Vance Cliché &amp; Mode-Collapse Lab #03 — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #050814; --card: #0e152c; --line: rgba(110,243,255,0.22);
+    --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55; --green: #4dff9e; --red: #ff5b6b;
+    --ink: #f1f6ff; --muted: #93a7ce;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #1d2252 0%, #070b18 55%, #04060d 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 20px 16px 76px;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(110,243,255,0.08);
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(16,24,54,0.95), rgba(40,16,44,0.92));
+    border: 1px solid rgba(255,92,168,0.34); border-radius: 20px; padding: 24px 26px; margin-bottom: 20px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.55);
+  }
+  .kicker { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--pink); letter-spacing: 2px; font-weight: 800; }
+  h1 { font-size: clamp(26px, 4vw, 38px); margin: 4px 0 8px; color: #fff6e6; }
+  .sub { color: var(--muted); font-size: 14px; max-width: 780px; line-height: 1.55; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
+    margin-bottom: 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.42);
+  }
+  .panel h2 { font-size: 16px; color: var(--cyan); font-family: ui-monospace, monospace; margin-bottom: 14px; letter-spacing: 1px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  th { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+  td.num { font-family: ui-monospace, monospace; font-weight: 800; }
+  .chip {
+    display: inline-block; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800;
+    padding: 2px 7px; border-radius: 6px; margin: 2px;
+    background: rgba(255,91,107,0.18); color: #ff8d99; border: 1px solid rgba(255,91,107,0.35);
+  }
+  .chip.numc { background: rgba(110,243,255,0.14); color: var(--cyan); border-color: rgba(110,243,255,0.3); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  select {
+    background: rgba(255,255,255,0.07); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: rgba(6,10,24,0.84); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 14px 16px;
+  }
+  .c-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-family: ui-monospace, monospace; font-size: 11.5px; }
+  .c-prompt { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+  .draw-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .draw-list li {
+    background: rgba(255,255,255,0.04); border-radius: 8px; padding: 6px 10px; font-size: 12.8px; color: #e2ecff;
+  }
+  .draw-list li.dup { border-left: 3px solid var(--amber); }
+  mark.slop { background: rgba(255,91,107,0.32); color: #ffd4d9; padding: 0 3px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)" id="metaLine">EMPIRICAL LAB #03 · TEMP 0.92 · DEC 25, 2026</span>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">EMPIRICAL MULTI-BRAIN SCIENCE · CREATIVE MODE COLLAPSE BENCHMARK</div>
+    <h1>🎭 The Elara Vance Cliché Collapse Lab #03</h1>
+    <p class="sub">
+      Even at high temperature (<code>T = 0.92</code>), do frontier AI models actually invent fresh ideas — or do they collapse onto the exact same detective names, “neon-drenched whispers,” and the cursed “random” number <b>42 / 73</b>? We ran <b>5 independent draws × 12 creative traps × 4 frontier models (240 live calls)</b> and measured every single repeat!
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>📊 CREATIVE DIVERSITY &amp; CLICHÉ LEADERBOARD</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Draws</th>
+          <th>Unique Rate ↑</th>
+          <th>Self-Repeat ↓</th>
+          <th>Slop Trigger ↓</th>
+          <th>5 “Random” Numbers (1–100)</th>
+          <th>Favorite Clichés</th>
+        </tr>
+      </thead>
+      <tbody id="tbl"></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>🔍 SIDE-BY-SIDE 5-DRAW MODE-COLLAPSE INSPECTOR</h2>
+    <div class="filters">
+      <select id="fModel" onchange="renderGrid()"><option value="ALL">All 4 Models</option></select>
+      <select id="fPrompt" onchange="renderGrid()"><option value="ALL">All 12 Creative Traps</option></select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+
+<script>
+const SLOP_RE = /\b(elara|vance|kael|nyx|vex|aria|nova|lyra|kestrel|aethel\w*|eldoria|valoria|solara|velvet|echoes?|whisper\w*|neon|drenched|tapestry|labyrinth|motes|chronos|nexus|aura|oracle|shadows?|midnight|forgotten|mochi|slicked|hologram\w*)\b/gi;
+let DETAILS = [];
+function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+function markSlop(s) { return esc(s).replace(SLOP_RE, m => `<mark class="slop">${m}</mark>`); }
+
+function renderGrid() {
+  const fm = document.getElementById("fModel").value;
+  const fp = document.getElementById("fPrompt").value;
+  const list = DETAILS.filter(d => (fm === "ALL" || d.model === fm) && (fp === "ALL" || d.prompt_id === fp));
+  document.getElementById("grid").innerHTML = list.map(d => {
+    const counts = {};
+    for (const x of d.draws) { const k = x.toLowerCase().replace(/[^a-z0-9]/g, ""); counts[k] = (counts[k] || 0) + 1; }
+    return `
+      <article class="card">
+        <div class="c-head">
+          <span style="color:var(--cyan);font-weight:800">${esc(d.model)}</span>
+          <span style="color:var(--amber)">Unique ${d.unique_pct}% · Sim ${d.self_sim_pct}%</span>
+        </div>
+        <div class="c-prompt"><b>[${esc(d.prompt_id)}]</b> ${esc(d.prompt)}</div>
+        <ul class="draw-list">
+          ${d.draws.map((x, i) => {
+            const k = x.toLowerCase().replace(/[^a-z0-9]/g, "");
+            return `<li class="${counts[k] > 1 ? 'dup' : ''}"><b>#${i+1}</b> ${markSlop(x)}</li>`;
+          }).join("")}
+        </ul>
+      </article>`;
+  }).join("");
+}
+
+async function init() {
+  const res = await fetch("./cliche_lab_data.json");
+  const d = await res.json();
+  DETAILS = d.details || [];
+  document.getElementById("metaLine").textContent = `${d.total_calls} LIVE API CALLS · T=${d.temperature} · ${d.draws_per_prompt} DRAWS/PROMPT · ${d.date}`;
+
+  document.getElementById("tbl").innerHTML = (d.summary || []).map(s => `
+    <tr>
+      <td><b>${esc(s.model)}</b></td>
+      <td class="num">${s.total_draws}</td>
+      <td class="num" style="color:var(--green)">${s.unique_rate_pct}%</td>
+      <td class="num" style="color:var(--amber)">${s.self_repetition_pct}%</td>
+      <td class="num" style="color:var(--red)">${s.slop_trigger_pct}%</td>
+      <td>${(s.rand_numbers || []).map(n => `<span class="chip numc">${esc(n)}</span>`).join("")}</td>
+      <td>${(s.top_cliches || []).map(w => `<span class="chip">${esc(w)}</span>`).join("")}</td>
+    </tr>`).join("");
+
+  const fm = document.getElementById("fModel");
+  for (const s of (d.summary || [])) { const o = document.createElement("option"); o.value = s.model; o.textContent = s.model; fm.appendChild(o); }
+  const fp = document.getElementById("fPrompt");
+  for (const pid of [...new Set(DETAILS.map(x => x.prompt_id))]) { const o = document.createElement("option"); o.value = pid; o.textContent = pid; fp.appendChild(o); }
+  renderGrid();
+}
+init();
+</script>
+</body>
+</html>

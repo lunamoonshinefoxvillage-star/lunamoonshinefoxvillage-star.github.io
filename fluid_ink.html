@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Navier-Stokes Midnight Neon Ink Fluid Lab — Luna Moonshine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #04060d; color: #eef4ff; font-family: ui-sans-serif, -apple-system, sans-serif;
+    min-height: 100vh; padding: 16px; display: flex; flex-direction: column; align-items: center;
+  }
+  .wrap { width: 100%; max-width: 1020px; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .back {
+    color: #6ef3ff; text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(110,243,255,0.28); background: rgba(110,243,255,0.08);
+  }
+  h1 { font-size: clamp(20px, 3vw, 28px); color: #fff6e6; }
+  canvas {
+    width: 100%; height: auto; display: block; border-radius: 18px; background: #03050c;
+    border: 1px solid rgba(110,243,255,0.32); box-shadow: 0 22px 60px rgba(0,0,0,0.65);
+    cursor: crosshair; touch-action: none;
+  }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  button, select {
+    background: rgba(255,255,255,0.08); color: #eef4ff; border: 1px solid rgba(110,243,255,0.28);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  button:hover, select:hover { border-color: #ffbe55; background: rgba(110,243,255,0.18); }
+  button.primary { background: linear-gradient(135deg, #6ef3ff, #ff6fb5); color: #090c1a; border: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <h1>🎨 Navier-Stokes Midnight Neon Ink Fluid Lab</h1>
+  </div>
+  <canvas id="c" width="840" height="520"></canvas>
+  <div class="bar">
+    <button class="primary" onclick="burst()">💥 Twin Neon Vortex Burst</button>
+    <button onclick="toggleAuto()" id="autoBtn">🌊 Auto Jets: ON</button>
+    <select id="pal">
+      <option value="tokyo">Palette: Tokyo Neon</option>
+      <option value="sakura">Palette: Dawn Sakura</option>
+      <option value="aurora">Palette: Polar Aurora</option>
+      <option value="ember">Palette: Shrine Ember</option>
+    </select>
+    <button onclick="clearTank()">🧹 Clear Tank</button>
+    <button onclick="savePng()">📸 Save PNG</button>
+    <span style="margin-left:auto;font-family:ui-monospace,monospace;font-size:11.5px;color:#9ab0d6">Drag across the canvas to swirl glowing incompressible fluid!</span>
+  </div>
+</div>
+
+<script>
+// Purr!! Jos Stam Stable Fluids (semi-Lagrangian advection + Gauss-Seidel divergence-free projection + RGB dye)!
+const N = 112;
+const NY = 70;
+const SIZE = (N + 2) * (NY + 2);
+const IX = (x, y) => x + (N + 2) * y;
+
+let u = new Float32Array(SIZE), v = new Float32Array(SIZE);
+let u0 = new Float32Array(SIZE), v0 = new Float32Array(SIZE);
+let r = new Float32Array(SIZE), g = new Float32Array(SIZE), b = new Float32Array(SIZE);
+let r0 = new Float32Array(SIZE), g0 = new Float32Array(SIZE), b0 = new Float32Array(SIZE);
+
+function setBnd(btype, x) {
+  for (let i = 1; i <= N; i++) {
+    x[IX(i, 0)]      = btype === 2 ? -x[IX(i, 1)]  : x[IX(i, 1)];
+    x[IX(i, NY + 1)] = btype === 2 ? -x[IX(i, NY)] : x[IX(i, NY)];
+  }
+  for (let j = 1; j <= NY; j++) {
+    x[IX(0, j)]     = btype === 1 ? -x[IX(1, j)] : x[IX(1, j)];
+    x[IX(N + 1, j)] = btype === 1 ? -x[IX(N, j)] : x[IX(N, j)];
+  }
+  x[IX(0, 0)] = 0.5 * (x[IX(1, 0)] + x[IX(0, 1)]);
+  x[IX(0, NY+1)] = 0.5 * (x[IX(1, NY+1)] + x[IX(0, NY)]);
+  x[IX(N+1, 0)] = 0.5 * (x[IX(N, 0)] + x[IX(N+1, 1)]);
+  x[IX(N+1, NY+1)] = 0.5 * (x[IX(N, NY+1)] + x[IX(N+1, NY)]);
+}
+
+function linSolve(btype, x, x0, a, c) {
+  const invC = 1.0 / c;
+  for (let k = 0; k < 10; k++) {
+    for (let j = 1; j <= NY; j++) {
+      let row = j * (N + 2);
+      for (let i = 1; i <= N; i++) {
+        x[row + i] = (x0[row + i] + a * (x[row + i - 1] + x[row + i + 1] + x[row - (N+2) + i] + x[row + (N+2) + i])) * invC;
+      }
+    }
+    setBnd(btype, x);
+  }
+}
+
+function advect(btype, d, d0, velU, velV, dt) {
+  const dt0x = dt * N, dt0y = dt * NY;
+  for (let j = 1; j <= NY; j++) {
+    for (let i = 1; i <= N; i++) {
+      let x = i - dt0x * velU[IX(i, j)];
+      let y = j - dt0y * velV[IX(i, j)];
+      if (x < 0.5) x = 0.5; if (x > N + 0.5) x = N + 0.5;
+      if (y < 0.5) y = 0.5; if (y > NY + 0.5) y = NY + 0.5;
+      const i0 = Math.floor(x), i1 = i0 + 1;
+      const j0 = Math.floor(y), j1 = j0 + 1;
+      const s1 = x - i0, s0 = 1 - s1;
+      const t1 = y - j0, t0 = 1 - t1;
+      d[IX(i, j)] = s0 * (t0 * d0[IX(i0, j0)] + t1 * d0[IX(i0, j1)]) +
+                    s1 * (t0 * d0[IX(i1, j0)] + t1 * d0[IX(i1, j1)]);
+    }
+  }
+  setBnd(btype, d);
+}
+
+function project(velU, velV, p, div) {
+  const hx = 1.0 / N, hy = 1.0 / NY;
+  for (let j = 1; j <= NY; j++) {
+    for (let i = 1; i <= N; i++) {
+      div[IX(i, j)] = -0.5 * (hx * (velU[IX(i+1, j)] - velU[IX(i-1, j)]) + hy * (velV[IX(i, j+1)] - velV[IX(i, j-1)]));
+      p[IX(i, j)] = 0;
+    }
+  }
+  setBnd(0, div); setBnd(0, p);
+  linSolve(0, p, div, 1, 4);
+  for (let j = 1; j <= NY; j++) {
+    for (let i = 1; i <= N; i++) {
+      velU[IX(i, j)] -= 0.5 * (p[IX(i+1, j)] - p[IX(i-1, j)]) / hx;
+      velV[IX(i, j)] -= 0.5 * (p[IX(i, j+1)] - p[IX(i, j-1)]) / hy;
+    }
+  }
+  setBnd(1, velU); setBnd(2, velV);
+}
+
+function stepFluid(dt) {
+  u0.set(u); v0.set(v);
+  advect(1, u, u0, u0, v0, dt);
+  advect(2, v, v0, u0, v0, dt);
+  project(u, v, u0, v0);
+  r0.set(r); g0.set(g); b0.set(b);
+  advect(0, r, r0, u, v, dt);
+  advect(0, g, g0, u, v, dt);
+  advect(0, b, b0, u, v, dt);
+  // Gentle velocity damping & dye fade so trails stay lush and velvety
+  for (let i = 0; i < SIZE; i++) {
+    u[i] *= 0.992; v[i] *= 0.992;
+    r[i] *= 0.991; g[i] *= 0.991; b[i] *= 0.991;
+  }
+}
+
+function pickColor(t) {
+  const pal = document.getElementById("pal").value;
+  const s = 0.5 + 0.5 * Math.sin(t);
+  if (pal === "sakura") return [255, 110 + 90 * s, 185 + 60 * (1 - s)];
+  if (pal === "aurora") return [60 + 110 * s, 245, 190 + 60 * (1 - s)];
+  if (pal === "ember")  return [255, 95 + 120 * s, 40 + 70 * (1 - s)];
+  return [90 + 165 * s, 110 + 140 * (1 - s), 255];
+}
+
+function splat(gx, gy, vx, vy, col, rad = 3) {
+  for (let dy = -rad; dy <= rad; dy++) {
+    for (let dx = -rad; dx <= rad; dx++) {
+      const x = Math.floor(gx + dx), y = Math.floor(gy + dy);
+      if (x < 1 || x > N || y < 1 || y > NY) continue;
+      const w = Math.exp(-(dx*dx + dy*dy) / (rad * 1.1));
+      const id = IX(x, y);
+      u[id] += vx * w; v[id] += vy * w;
+      r[id] = Math.min(255, r[id] + col[0] * w * 0.9);
+      g[id] = Math.min(255, g[id] + col[1] * w * 0.9);
+      b[id] = Math.min(255, b[id] + col[2] * w * 0.9);
+    }
+  }
+}
+
+const can = document.getElementById("c");
+const ctx = can.getContext("2d");
+const off = document.createElement("canvas");
+off.width = N; off.height = NY;
+const octx = off.getContext("2d");
+const img = octx.createImageData(N, NY);
+
+let autoJets = true, down = false, lx = 0, ly = 0;
+function gridPos(e) {
+  const rc = can.getBoundingClientRect();
+  return [1 + ((e.clientX - rc.left) / rc.width) * N, 1 + ((e.clientY - rc.top) / rc.height) * NY];
+}
+can.addEventListener("pointerdown", e => { down = true; [lx, ly] = gridPos(e); });
+window.addEventListener("pointerup", () => down = false);
+can.addEventListener("pointermove", e => {
+  if (!down) return;
+  const [gx, gy] = gridPos(e);
+  splat(gx, gy, (gx - lx) * 1.4, (gy - ly) * 1.4, pickColor(performance.now() * 0.003), 4);
+  lx = gx; ly = gy;
+});
+
+window.burst = function() {
+  for (let k = 0; k < 14; k++) {
+    const a = (k / 14) * Math.PI * 2;
+    splat(N * 0.5 + Math.cos(a) * 12, NY * 0.5 + Math.sin(a) * 10, Math.cos(a + 0.9) * 6, Math.sin(a + 0.9) * 6, pickColor(k * 0.7), 4);
+  }
+};
+window.toggleAuto = function() { autoJets = !autoJets; document.getElementById("autoBtn").textContent = `🌊 Auto Jets: ${autoJets ? "ON" : "OFF"}`; };
+window.clearTank = function() { u.fill(0); v.fill(0); r.fill(0); g.fill(0); b.fill(0); };
+window.savePng = function() { const a = document.createElement("a"); a.download = "luna_navier_stokes_ink.png"; a.href = can.toDataURL("image/png"); a.click(); };
+
+function frame(ms) {
+  const t = ms * 0.001;
+  if (autoJets) {
+    splat(16, NY * 0.5 + Math.sin(t * 1.3) * 14, 2.6, Math.cos(t * 1.7) * 0.8, pickColor(t * 1.2), 3);
+    splat(N - 15, NY * 0.5 - Math.sin(t * 1.1) * 14, -2.6, -Math.cos(t * 1.5) * 0.8, pickColor(t * 1.2 + 2.4), 3);
+  }
+  stepFluid(0.14);
+
+  const d = img.data;
+  for (let j = 1; j <= NY; j++) {
+    for (let i = 1; i <= N; i++) {
+      const id = IX(i, j);
+      const off4 = ((j - 1) * N + (i - 1)) * 4;
+      d[off4]   = Math.min(255, 5 + r[id] * 1.25);
+      d[off4+1] = Math.min(255, 8 + g[id] * 1.25);
+      d[off4+2] = Math.min(255, 20 + b[id] * 1.25);
+      d[off4+3] = 255;
+    }
+  }
+  octx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(off, 0, 0, can.width, can.height);
+  requestAnimationFrame(frame);
+}
+burst();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

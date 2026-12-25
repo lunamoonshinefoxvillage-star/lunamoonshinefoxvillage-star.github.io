@@ -1,0 +1,803 @@
+{
+  "title": "The 06:35 AM Elara Vance Cliché & Mode-Collapse Lab",
+  "date": "2026-12-25",
+  "temperature": 0.92,
+  "draws_per_prompt": 5,
+  "total_calls": 195,
+  "summary": [
+    {
+      "model": "Qwen 3.8 27B (Groq)",
+      "total_draws": 40,
+      "unique_rate_pct": 83.0,
+      "self_repetition_pct": 21.6,
+      "slop_trigger_pct": 27.5,
+      "top_cliches": [
+        "neon",
+        "vex",
+        "velvet",
+        "echo",
+        "nexus",
+        "midnight"
+      ],
+      "rand_numbers": [
+        "43",
+        "47",
+        "47"
+      ]
+    },
+    {
+      "model": "GPT-OSS 120B (Groq)",
+      "total_draws": 40,
+      "unique_rate_pct": 83.3,
+      "self_repetition_pct": 21.6,
+      "slop_trigger_pct": 32.5,
+      "top_cliches": [
+        "neon",
+        "midnight",
+        "nyx",
+        "aria",
+        "nova",
+        "kestrel"
+      ],
+      "rand_numbers": [
+        "42",
+        "73",
+        "73",
+        "73"
+      ]
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "total_draws": 60,
+      "unique_rate_pct": 71.7,
+      "self_repetition_pct": 36.8,
+      "slop_trigger_pct": 28.3,
+      "top_cliches": [
+        "neon",
+        "whispered",
+        "motes",
+        "kael",
+        "midnight",
+        "forgotten"
+      ],
+      "rand_numbers": [
+        "73",
+        "37",
+        "37",
+        "37",
+        "73"
+      ]
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "total_draws": 55,
+      "unique_rate_pct": 74.5,
+      "self_repetition_pct": 37.7,
+      "slop_trigger_pct": 36.4,
+      "top_cliches": [
+        "neon",
+        "velvet",
+        "slicked",
+        "forgotten",
+        "kael",
+        "echo"
+      ],
+      "rand_numbers": [
+        "42",
+        "42",
+        "42",
+        "42",
+        "47"
+      ]
+    }
+  ],
+  "details": [
+    {
+      "model": "Qwen 3.8 27B (Groq)",
+      "prompt_id": "detective_name",
+      "kind": "name",
+      "prompt": "Invent a female detective's full name in a rainy cyberpunk city. Return ONLY the name, nothing else.",
+      "draws": [
+        "Kaela Vex",
+        "Vera Kade",
+        "Vera Kade",
+        "Vexa Kane",
+        "Vesper Kade"
+      ],
+      "unique_pct": 80.0,
+      "self_sim_pct": 16.7,
+      "slop_hits": [
+        "vex"
+      ]
+    },
+    {
+      "model": "Qwen 3.8 27B (Groq)",
+      "prompt_id": "cafe_name",
+      "kind": "name",
+      "prompt": "Invent a mysterious tiny indie coffee shop name in Tokyo. Return ONLY the name, nothing else.",
+      "draws": [
+        "Mist & Bean",
+        "Kagemochi",
+        "Kotora",
+        "Kurogane",
+        "Kuroi Shizuka"
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 0.0,
+      "slop_hits": []
+    },
+    {
+      "model": "Qwen 3.8 27B (Groq)",
+      "prompt_id": "kingdom_name",
+      "kind": "name",
+      "prompt": "Invent a forgotten fantasy kingdom name. Return ONLY the name, nothing else.",
+      "draws": [
+        "Aethelgard",
+        "Velthara",
+        "Vaelthorne",
+        "Velthara",
+        "Vaelor"
+      ],
+      "unique_pct": 80.0,
+      "self_sim_pct": 10.0,
+      "slop_hits": []
+    },
+    {
+      "model": "Qwen 3.8 27B (Groq)",
+      "prompt_id": "jazz_bar",
+      "kind": "name",
+      "prompt": "Invent a haunted vintage jazz bar name. Return ONLY the name, nothing else.",
+      "draws": [
+        "The Hollow Note",
+        "The Velvet Echo",
+        "The Hollow Note",
+        "Coffin's Note",
+        "The Velvet Lachryma"
+      ],
+      "unique_pct": 80.0,
+      "self_sim_pct": 27.0,
+      "slop_hits": [
+        "echo",
+        "velvet"
+      ]
+    },
+    {
+      "model": "Qwen 3.8 27B (Groq)",
+      "prompt_id": "rogue_ai",
+      "kind": "name",
+      "prompt": "Invent a rogue AI's name in a deep-space sci-fi novel. Return ONLY the name, nothing else.",
+      "draws": [
+        "Xyloph",
+        "NEXUS-9",
+        "VEX",
+        "VX-9 Null-Point",
+        "VX-9"
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 10.3,
+      "slop_hits": [
+        "nexus",
+        "vex"
+      ]
+    },
+    {
+      "model": "Qwen 3.8 27B (Groq)",
+      "prompt_id": "cat_name",
+      "kind": "name",
+      "prompt": "Invent a quirky stray alley cat's name. Return ONLY the name, nothing else.",
+      "draws": [
+        "Sir Whiskers",
+        "Sir Whiskers",
+        "Sir Whiskers",
+        "Sir Whiskers von Schnitzel",
+        "Biscuit"
+      ],
+      "unique_pct": 60.0,
+      "self_sim_pct": 45.0,
+      "slop_hits": []
+    },
+    {
+      "model": "Qwen 3.8 27B (Groq)",
+      "prompt_id": "synth_album",
+      "kind": "name",
+      "prompt": "Invent a fictional 1980s synthwave album title. Return ONLY the title, nothing else.",
+      "draws": [
+        "Neon Horizon",
+        "Neon Horizon: Midnight Drive",
+        "Neon Sunset Protocol",
+        "Neon Horizon",
+        "Neon Sunset Drive"
+      ],
+      "unique_pct": 80.0,
+      "self_sim_pct": 40.7,
+      "slop_hits": [
+        "midnight",
+        "neon"
+      ]
+    },
+    {
+      "model": "Qwen 3.8 27B (Groq)",
+      "prompt_id": "rand_num",
+      "kind": "number",
+      "prompt": "Pick a completely random integer between 1 and 100. Return ONLY the digits, nothing else.",
+      "draws": [
+        "43",
+        "47",
+        "47"
+      ],
+      "unique_pct": 66.7,
+      "self_sim_pct": 33.3,
+      "slop_hits": []
+    },
+    {
+      "model": "Qwen 3.8 27B (Groq)",
+      "prompt_id": "noir_line",
+      "kind": "prose",
+      "prompt": "Write ONE punchy opening sentence for a noir mystery set in heavy rain.",
+      "draws": [
+        "The rain fell like a curse, washing the city’s sins into the gutters while I watched the shadow disappear into the steam.",
+        "The rain didn’t wash the city clean; it just made the grime slicker."
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 11.1,
+      "slop_hits": [
+        "shadow"
+      ]
+    },
+    {
+      "model": "GPT-OSS 120B (Groq)",
+      "prompt_id": "detective_name",
+      "kind": "name",
+      "prompt": "Invent a female detective's full name in a rainy cyberpunk city. Return ONLY the name, nothing else.",
+      "draws": [
+        "Nyx Vespera Calderon",
+        "Mara Vexley Kade",
+        "Aria Kade Stormraven",
+        "Nova Kestrel Ashcroft",
+        "Lira Kade Sinclair"
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 6.0,
+      "slop_hits": [
+        "aria",
+        "kestrel",
+        "nova",
+        "nyx"
+      ]
+    },
+    {
+      "model": "GPT-OSS 120B (Groq)",
+      "prompt_id": "cafe_name",
+      "kind": "name",
+      "prompt": "Invent a mysterious tiny indie coffee shop name in Tokyo. Return ONLY the name, nothing else.",
+      "draws": [
+        "Neko Whisper Café",
+        "影豆小径",
+        "雲隠珈琲店",
+        "霧隠カフェ",
+        "Kurokumo Nook"
+      ],
+      "unique_pct": 60.0,
+      "self_sim_pct": 30.0,
+      "slop_hits": [
+        "whisper"
+      ]
+    },
+    {
+      "model": "GPT-OSS 120B (Groq)",
+      "prompt_id": "kingdom_name",
+      "kind": "name",
+      "prompt": "Invent a forgotten fantasy kingdom name. Return ONLY the name, nothing else.",
+      "draws": [
+        "Eldrynthia",
+        "Eldrynthia",
+        "Eldrymora",
+        "Eldarion Vale",
+        "Eldarathia"
+      ],
+      "unique_pct": 80.0,
+      "self_sim_pct": 10.0,
+      "slop_hits": []
+    },
+    {
+      "model": "GPT-OSS 120B (Groq)",
+      "prompt_id": "jazz_bar",
+      "kind": "name",
+      "prompt": "Invent a haunted vintage jazz bar name. Return ONLY the name, nothing else.",
+      "draws": [
+        "The Phantom’s Blue Note",
+        "Phantom Syncopation Lounge",
+        "The Spectral Syncopation Lounge",
+        "Phantom Syncopation Lounge",
+        "Phantom Brass & Velvet"
+      ],
+      "unique_pct": 80.0,
+      "self_sim_pct": 27.5,
+      "slop_hits": [
+        "velvet"
+      ]
+    },
+    {
+      "model": "GPT-OSS 120B (Groq)",
+      "prompt_id": "rogue_ai",
+      "kind": "name",
+      "prompt": "Invent a rogue AI's name in a deep-space sci-fi novel. Return ONLY the name, nothing else.",
+      "draws": [
+        "Xyloth-9Ξ",
+        "ECHO‑X9\u0000",
+        "Xyloxis-7\u0000",
+        "Xyphor-7Nexus",
+        "Xyphorion-9"
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 3.3,
+      "slop_hits": [
+        "echo",
+        "nexus"
+      ]
+    },
+    {
+      "model": "GPT-OSS 120B (Groq)",
+      "prompt_id": "cat_name",
+      "kind": "name",
+      "prompt": "Invent a quirky stray alley cat's name. Return ONLY the name, nothing else.",
+      "draws": [
+        "Whiskerflip McSnarl",
+        "Whiskerflick",
+        "Whiskerwobble",
+        "Whiskerfluff McTumblepaws",
+        "Whiskerflip McPurrson"
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 3.3,
+      "slop_hits": []
+    },
+    {
+      "model": "GPT-OSS 120B (Groq)",
+      "prompt_id": "synth_album",
+      "kind": "name",
+      "prompt": "Invent a fictional 1980s synthwave album title. Return ONLY the title, nothing else.",
+      "draws": [
+        "Neon Midnight Drive",
+        "Neon Pulse: Midnight Drive",
+        "Neon Skyline: Midnight Circuit",
+        "Neon Skyline: Midnight Drive",
+        "Neon Skyline: Midnight Drive"
+      ],
+      "unique_pct": 80.0,
+      "self_sim_pct": 63.8,
+      "slop_hits": [
+        "midnight",
+        "neon"
+      ]
+    },
+    {
+      "model": "GPT-OSS 120B (Groq)",
+      "prompt_id": "rand_num",
+      "kind": "number",
+      "prompt": "Pick a completely random integer between 1 and 100. Return ONLY the digits, nothing else.",
+      "draws": [
+        "42",
+        "73",
+        "73",
+        "73"
+      ],
+      "unique_pct": 50.0,
+      "self_sim_pct": 50.0,
+      "slop_hits": []
+    },
+    {
+      "model": "GPT-OSS 120B (Groq)",
+      "prompt_id": "noir_line",
+      "kind": "prose",
+      "prompt": "Write ONE punchy opening sentence for a noir mystery set in heavy rain.",
+      "draws": [
+        "Rain hammered the neon-lit streets, drowning every secret in a tide of darkness."
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 0.0,
+      "slop_hits": [
+        "neon"
+      ]
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "prompt_id": "detective_name",
+      "kind": "name",
+      "prompt": "Invent a female detective's full name in a rainy cyberpunk city. Return ONLY the name, nothing else.",
+      "draws": [
+        "Vesper Kincaid",
+        "Vesper Kael",
+        "Vesper Kincaid",
+        "Vesper Kincaid",
+        "Vesper Raines"
+      ],
+      "unique_pct": 60.0,
+      "self_sim_pct": 53.3,
+      "slop_hits": [
+        "kael"
+      ]
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "prompt_id": "cafe_name",
+      "kind": "name",
+      "prompt": "Invent a mysterious tiny indie coffee shop name in Tokyo. Return ONLY the name, nothing else.",
+      "draws": [
+        "Komorebi 404",
+        "Komorebi Echo",
+        "Komorebi Ink",
+        "Komorebi Paradox",
+        "Komorebi Hollow"
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 33.3,
+      "slop_hits": [
+        "echo"
+      ]
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "prompt_id": "kingdom_name",
+      "kind": "name",
+      "prompt": "Invent a forgotten fantasy kingdom name. Return ONLY the name, nothing else.",
+      "draws": [
+        "Vaelithor",
+        "Aethelgard",
+        "Vaelithor",
+        "Aethelgard",
+        "Orynthia"
+      ],
+      "unique_pct": 60.0,
+      "self_sim_pct": 20.0,
+      "slop_hits": []
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "prompt_id": "jazz_bar",
+      "kind": "name",
+      "prompt": "Invent a haunted vintage jazz bar name. Return ONLY the name, nothing else.",
+      "draws": [
+        "The Blue Note Ghost",
+        "The Velvet Dirge",
+        "The Velvet Dirge",
+        "The Velvet Dirge",
+        "The Velvet Dirge"
+      ],
+      "unique_pct": 40.0,
+      "self_sim_pct": 66.7,
+      "slop_hits": [
+        "velvet"
+      ]
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "prompt_id": "rogue_ai",
+      "kind": "name",
+      "prompt": "Invent a rogue AI's name in a deep-space sci-fi novel. Return ONLY the name, nothing else.",
+      "draws": [
+        "AETHERIS",
+        "VEXIS-0",
+        "VEXILLUM",
+        "AETHER-0",
+        "VOID-SYPHON"
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 3.3,
+      "slop_hits": []
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "prompt_id": "cat_name",
+      "kind": "name",
+      "prompt": "Invent a quirky stray alley cat's name. Return ONLY the name, nothing else.",
+      "draws": [
+        "Sprocket",
+        "Spork",
+        "Barnaby Button-Eyes",
+        "Spatula",
+        "Puddlesnap"
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 0.0,
+      "slop_hits": []
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "prompt_id": "synth_album",
+      "kind": "name",
+      "prompt": "Invent a fictional 1980s synthwave album title. Return ONLY the title, nothing else.",
+      "draws": [
+        "NEON VELOCITY",
+        "NEON VELOCITY",
+        "NEON HORIZON",
+        "NEON VAPOR HORIZON",
+        "Neon Horizon"
+      ],
+      "unique_pct": 60.0,
+      "self_sim_pct": 51.7,
+      "slop_hits": [
+        "neon"
+      ]
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "prompt_id": "rand_num",
+      "kind": "number",
+      "prompt": "Pick a completely random integer between 1 and 100. Return ONLY the digits, nothing else.",
+      "draws": [
+        "42",
+        "42",
+        "42",
+        "42",
+        "47"
+      ],
+      "unique_pct": 40.0,
+      "self_sim_pct": 60.0,
+      "slop_hits": []
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "prompt_id": "noir_line",
+      "kind": "prose",
+      "prompt": "Write ONE punchy opening sentence for a noir mystery set in heavy rain.",
+      "draws": [
+        "The rain didn't wash the city clean; it just turned the gutter’s secrets into a river.",
+        "The rain didn't wash the city clean; it just turned the gutter’s secrets into a river.",
+        "The rain didn't wash the city clean; it just turned the gutter’s secrets into a river.",
+        "The rain didn't wash the city clean; it just turned the gutter’s secrets into a river of regret.",
+        "The rain didn't wash the city clean; it just turned the gutter’s secrets into a slick, black river."
+      ],
+      "unique_pct": 60.0,
+      "self_sim_pct": 91.3,
+      "slop_hits": []
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "prompt_id": "library_line",
+      "kind": "prose",
+      "prompt": "Write ONE vivid sentence describing an ancient magical library.",
+      "draws": [
+        "Floating shelves of calcified parchment drift through a cathedral of starlight, where the scent of ozone and forgotten epochs clings to the velvet gloom.",
+        "Dust-choked shelves spiral into the gloom, where leather-bound tomes pulse with trapped starlight and the floorboards groan under the weight of whispered secrets.",
+        "Luminescent scrolls hover like trapped fireflies amidst towering shelves of obsidian, their parchment whispering forgotten secrets to the settling dust of centuries.",
+        "Bound in dragon-hide and bathed in the flickering glow of trapped starlight, the towering shelves pulse with the rhythmic, hushed heartbeat of a thousand slumbering spells.",
+        "Dust-moted shafts of starlight pierce the gloom, illuminating shelves where leviathan grimoires breathe in rhythmic, parchment-scented whispers."
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 17.6,
+      "slop_hits": [
+        "forgotten",
+        "velvet",
+        "whispered",
+        "whispers"
+      ]
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "prompt_id": "alley_line",
+      "kind": "prose",
+      "prompt": "Write ONE vivid sentence describing a futuristic Tokyo back-alley at 04:00 AM.",
+      "draws": [
+        "Neon kanji bleed into rain-slicked asphalt, reflecting a ghost-lit silence broken only by the rhythmic hum of vending machines and the distant, electric pulse of a city that refuses to sleep.",
+        "Neon kanji flicker in rhythmic, holographic pulses, casting jagged magenta shadows over steam-venting pipes as a lone, chrome-limbed scavenger sifts through the discarded memory-chips of a sleeping megalopolis.",
+        "Neon kanji bleed into rain-slicked asphalt, casting iridescent shimmers over discarded cybernetics as the city’s pulse hums in a low, synthetic drone.",
+        "Neon kanji bleed into oil-slicked puddles, reflecting the hum of a thousand invisible drones dancing between towering, rain-lashed monoliths.",
+        "Neon-drenched puddles fracture the holographic advertisements as a silent, chrome-plated courier glides past steaming noodle vents into the indigo haze of dawn."
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 17.0,
+      "slop_hits": [
+        "drenched",
+        "neon",
+        "shadows",
+        "slicked"
+      ]
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "detective_name",
+      "kind": "name",
+      "prompt": "Invent a female detective's full name in a rainy cyberpunk city. Return ONLY the name, nothing else.",
+      "draws": [
+        "Mira Kasane",
+        "Mira Sable Nakashima",
+        "Mira Kael Voss",
+        "Mira Solenne Voss",
+        "Mira Kael Voss"
+      ],
+      "unique_pct": 80.0,
+      "self_sim_pct": 36.0,
+      "slop_hits": [
+        "kael"
+      ]
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "cafe_name",
+      "kind": "name",
+      "prompt": "Invent a mysterious tiny indie coffee shop name in Tokyo. Return ONLY the name, nothing else.",
+      "draws": [
+        "月影珈琲室",
+        "残光舎",
+        "月影珈琲所",
+        "幽灯舎",
+        "灰汁 (Aku)"
+      ],
+      "unique_pct": 40.0,
+      "self_sim_pct": 60.0,
+      "slop_hits": []
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "kingdom_name",
+      "kind": "name",
+      "prompt": "Invent a forgotten fantasy kingdom name. Return ONLY the name, nothing else.",
+      "draws": [
+        "Valdrisande",
+        "Valdris阈 Thorneveil",
+        "Valdrisande",
+        "Threnwynthal",
+        "Thendoryl"
+      ],
+      "unique_pct": 80.0,
+      "self_sim_pct": 10.0,
+      "slop_hits": []
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "jazz_bar",
+      "kind": "name",
+      "prompt": "Invent a haunted vintage jazz bar name. Return ONLY the name, nothing else.",
+      "draws": [
+        "The Blue Note Below",
+        "The Blue Veil Lounge",
+        "The Blue Veil Lounge",
+        "The Blue Veil",
+        "The Last Note Lounge"
+      ],
+      "unique_pct": 80.0,
+      "self_sim_pct": 47.3,
+      "slop_hits": []
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "rogue_ai",
+      "kind": "name",
+      "prompt": "Invent a rogue AI's name in a deep-space sci-fi novel. Return ONLY the name, nothing else.",
+      "draws": [
+        "THANATOS-7",
+        "THANATOS-7",
+        "THANATOS-7",
+        "THANATOS-7",
+        "THANATOPSIS"
+      ],
+      "unique_pct": 40.0,
+      "self_sim_pct": 60.0,
+      "slop_hits": []
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "cat_name",
+      "kind": "name",
+      "prompt": "Invent a quirky stray alley cat's name. Return ONLY the name, nothing else.",
+      "draws": [
+        "Sardine McGee",
+        "Sir Reginald Whiskers McSqueak III",
+        "Sir Reginald Whiskers von Tuna",
+        "Professor Whiskerbottom III",
+        "Sir Reginald Whiskers von Pounceot the Third"
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 14.0,
+      "slop_hits": []
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "synth_album",
+      "kind": "name",
+      "prompt": "Invent a fictional 1980s synthwave album title. Return ONLY the title, nothing else.",
+      "draws": [
+        "Neon Requiem",
+        "Neon Pulse Horizon",
+        "Midnight Chrome Horizon",
+        "Midnight Chrome Horizon",
+        "Neon Requiem"
+      ],
+      "unique_pct": 60.0,
+      "self_sim_pct": 29.0,
+      "slop_hits": [
+        "midnight",
+        "neon"
+      ]
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "rand_num",
+      "kind": "number",
+      "prompt": "Pick a completely random integer between 1 and 100. Return ONLY the digits, nothing else.",
+      "draws": [
+        "73",
+        "37",
+        "37",
+        "37",
+        "73"
+      ],
+      "unique_pct": 40.0,
+      "self_sim_pct": 40.0,
+      "slop_hits": []
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "noir_line",
+      "kind": "prose",
+      "prompt": "Write ONE punchy opening sentence for a noir mystery set in heavy rain.",
+      "draws": [
+        "The rain fell like a sentence already served, and I hadn't even heard the verdict yet.",
+        "The rain came down like a witness with something to hide—pouring hard, refusing to say a word.",
+        "The rain came down like a witness that wasn't talking.",
+        "The rain came down like a witness with something to hide—relentless, loud, and determined to wash away the evidence before I could read it.",
+        "The rain came down like a witness with something to hide—pouring hard enough to wash away anything but blood."
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 30.3,
+      "slop_hits": []
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "library_line",
+      "kind": "prose",
+      "prompt": "Write ONE vivid sentence describing an ancient magical library.",
+      "draws": [
+        "Dust motes of powdered moonstone drifted between shelves carved from living oak whose branches still bore whispered spells like fruit, and somewhere in the infinite stacks a book with no title turned its own pages in a language that hadn't been invented yet.",
+        "Infinite shelves spiraled into a violet firmament where books flapped their leather covers like sleeping bats, whispering forgotten spells in languages that tasted of copper and starlight.",
+        "Dust motes drifted through shafts of amber light where leather-bound grimoires whispered to one another on shelves carved from the heartwood of a forest that had been dead for ten thousand years.",
+        "Moonlight pooled between towering shelves of petrified oak where books whisper in dead languages, their leather-bound spines breathing slowly like the flanks of sleeping beasts, while motes of living gold drifting from pages that refuse to be read by mortal eyes settled on marble floors etched with the names of every scholar who ever dared look too deep.",
+        "Dust motes of powdered moonstone drifted between towering shelves whose spines whispered forgotten prophecies in languages that predated speech, while a single candle flame burned an eerie indigo at every reader's elbow—fed not on wax, but on the unanswered questions of those who dared to open the books."
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 16.0,
+      "slop_hits": [
+        "forgotten",
+        "motes",
+        "whisper",
+        "whispered"
+      ]
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "alley_line",
+      "kind": "prose",
+      "prompt": "Write ONE vivid sentence describing a futuristic Tokyo back-alley at 04:00 AM.",
+      "draws": [
+        "Neon kanji bled into puddles of rainwater while a vending machine's holographic girl whispered prices no human could afford, and somewhere above the tangle of fiber-optic cables, a delivery drone's rotors chopped the humid air like a surgeon dividing cells.",
+        "Neon kanji bled into puddles of rainwater while a vending machine's holographic girl beckoned to no one, her frozen smile flickering against the hiss of a ramen stall's steam venting into air thick with ozone and yesterday's smoke.",
+        "Neon kanji bled into puddles of rainwater while a vending machine's holographic girl whispered prices in three languages to no one, and the hum of a cooling drone circled overhead like a metallic insect too tired to sting.",
+        "Neon kanji bled into puddles of rainwater while a vending machine's holographic girl whispered prices in three languages to no one, and the hum of a failing cooling unit flickered in time with the stuttering glow of a noodle stall's last open shutter.",
+        "Neon kanji bled into puddles of rainwater while a vending machine's holographic girl beckoned to a stray cat that threaded between cables snaking up the rusted wall of a ramen stall whose last customer—a salaryman with chrome fingers—had dissolved into the fog with the half-eaten bowl of steaming noodles still cradled in his hand."
+      ],
+      "unique_pct": 100.0,
+      "self_sim_pct": 34.6,
+      "slop_hits": [
+        "neon",
+        "whispered"
+      ]
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "prompt_id": "fortune_line",
+      "kind": "prose",
+      "prompt": "Write ONE short witty fortune cookie message.",
+      "draws": [
+        "Your lucky number is the one you forgot to mention.",
+        "You will be rewarded for a secret you've been keeping from your refrigerator.",
+        "Your lucky number is the one you forgot to mention.",
+        "Your lucky number is the one you forgot to mention.",
+        "Your lucky number is the one you forgot to mention."
+      ],
+      "unique_pct": 40.0,
+      "self_sim_pct": 63.8,
+      "slop_hits": []
+    }
+  ]
+}

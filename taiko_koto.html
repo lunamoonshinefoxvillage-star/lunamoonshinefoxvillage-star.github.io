@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Matsuri Koto &amp; Taiko Festival Beat Sequencer — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #080714; --card: #141229; --line: rgba(255,190,85,0.28);
+    --amber: #ffbe55; --red: #ff4757; --cyan: #6ef3ff; --pink: #ff6fb5;
+    --ink: #fff6e6; --muted: #a6b2d4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #38182d 0%, #0d0b1f 55%, #06050f 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 20px 16px 60px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(110,243,255,0.3); background: rgba(110,243,255,0.08);
+  }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px;
+    box-shadow: 0 22px 58px rgba(0,0,0,0.58);
+  }
+  h1 { font-size: clamp(24px, 3.5vw, 34px); margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  button {
+    background: rgba(255,255,255,0.08); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 999px; padding: 8px 15px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); background: rgba(255,190,85,0.18); }
+  button.play { background: linear-gradient(135deg, var(--red), var(--amber)); color: #16090b; border: none; font-size: 13.5px; padding: 9px 22px; }
+  .slider-box { display: inline-flex; align-items: center; gap: 8px; font-family: ui-monospace, monospace; font-size: 12px; color: var(--amber); background: rgba(0,0,0,0.3); padding: 6px 12px; border-radius: 999px; }
+
+  .seq { display: flex; flex-direction: column; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+  .row { display: grid; grid-template-columns: 165px repeat(16, minmax(36px, 1fr)); gap: 5px; align-items: center; }
+  .lbl { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 800; color: #ffd9a8; display: flex; align-items: center; gap: 6px; }
+  .pad {
+    height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04); cursor: pointer; transition: transform .08s, background .08s;
+  }
+  .pad.beat { background: rgba(255,255,255,0.08); }
+  .pad.on { background: var(--c, var(--amber)); border-color: #fff; box-shadow: 0 0 14px var(--c, var(--amber)); }
+  .pad.now { outline: 2px solid #fff; transform: scale(1.06); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--amber)">ZERO-SAMPLE WEB AUDIO · HIRAJOSHI KOTO + TAIKO DRUMS</span>
+  </div>
+
+  <section class="panel">
+    <h1>🥁 Matsuri Koto &amp; Taiko Festival Sequencer</h1>
+    <p class="sub">Click glowing lantern pads to compose 16-step Japanese festival grooves — physically synthesized O-Daiko thunder, Shime-Daiko snaps, wooden Hyōshigi clacks, shrine bells &amp; 4-string Hirajoshi Koto!</p>
+
+    <div class="controls">
+      <button class="play" id="playBtn" onclick="togglePlay()">▶ PLAY GROOVE</button>
+      <button onclick="loadPreset('matsuri')">🏮 Matsuri Night</button>
+      <button onclick="loadPreset('lofi')">🌧️ Shinjuku Lo-Fi</button>
+      <button onclick="loadPreset('ritual')">⛩️ Tsukuyomi Ritual</button>
+      <button onclick="clearGrid()">🧹 Clear</button>
+      <span class="slider-box">BPM <input id="bpm" type="range" min="68" max="148" value="106" oninput="vBpm.textContent=this.value" /> <b id="vBpm">106</b></span>
+      <span class="slider-box">SWING <input id="swing" type="range" min="0" max="35" value="12" oninput="vSw.textContent=this.value+'%'" /> <b id="vSw">12%</b></span>
+    </div>
+
+    <div class="seq" id="seq"></div>
+  </section>
+</div>
+
+<script>
+// Purr!! Pure Web Audio API synthesis for Japanese Matsuri percussion + Hirajoshi koto strings!
+const TRACKS = [
+  { id: "koto4", name: "🎻 Koto A4 (Hi)",   col: "#6ef3ff", fn: (ctx,t)=>koto(ctx,t,440.0) },
+  { id: "koto3", name: "🎻 Koto F4",        col: "#70d6ff", fn: (ctx,t)=>koto(ctx,t,349.23) },
+  { id: "koto2", name: "🎻 Koto E4",        col: "#a78bfa", fn: (ctx,t)=>koto(ctx,t,329.63) },
+  { id: "koto1", name: "🎻 Koto A3 (Root)", col: "#ff6fb5", fn: (ctx,t)=>koto(ctx,t,220.0) },
+  { id: "bell",  name: "🔔 Shrine Suzu",    col: "#ffe66d", fn: (ctx,t)=>suzu(ctx,t) },
+  { id: "clack", name: "🪵 Hyōshigi Clack", col: "#ffbe55", fn: (ctx,t)=>hyoshigi(ctx,t) },
+  { id: "shime", name: "🥁 Shime-Daiko",    col: "#ff7f50", fn: (ctx,t)=>shime(ctx,t) },
+  { id: "odaiko",name: "💥 O-Daiko Boom",   col: "#ff4757", fn: (ctx,t)=>odaiko(ctx,t) },
+];
+
+let actx = null;
+function ensureAudio() { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); return actx; }
+
+function koto(ctx, t, freq) {
+  const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  o.type = "sawtooth"; o.frequency.setValueAtTime(freq * 1.015, t);
+  o.frequency.exponentialRampToValueAtTime(freq, t + 0.045);
+  f.type = "lowpass"; f.frequency.setValueAtTime(freq * 7, t); f.frequency.exponentialRampToValueAtTime(freq * 1.4, t + 0.45);
+  g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.18, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.72);
+  o.connect(f); f.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.75);
+}
+function odaiko(ctx, t) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = "sine"; o.frequency.setValueAtTime(115, t); o.frequency.exponentialRampToValueAtTime(46, t + 0.22);
+  g.gain.setValueAtTime(0.55, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+  o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.58);
+}
+function shime(ctx, t) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = "triangle"; o.frequency.setValueAtTime(340, t); o.frequency.exponentialRampToValueAtTime(175, t + 0.07);
+  g.gain.setValueAtTime(0.30, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+  o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.16);
+}
+function hyoshigi(ctx, t) {
+  [1480, 2210].forEach(fr => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(fr, t);
+    g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.06);
+  });
+}
+function suzu(ctx, t) {
+  [1760, 2637, 3520].forEach((fr, i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(fr, t);
+    g.gain.setValueAtTime(0.07 / (i + 1), t); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.42);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.45);
+  });
+}
+
+const grid = TRACKS.map(() => Array(16).fill(0));
+const PRESETS = {
+  matsuri: [
+    [1,0,0,1, 0,0,1,0, 1,0,0,0, 0,1,0,0],
+    [0,0,1,0, 0,0,0,1, 0,0,1,0, 0,0,1,0],
+    [0,0,0,0, 1,0,0,0, 0,0,0,1, 1,0,0,0],
+    [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0],
+    [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,1,0,1],
+    [0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,1,0],
+    [1,0,0,1, 0,0,1,0, 1,0,1,0, 0,0,0,0],
+  ],
+  lofi: [
+    [1,0,0,0, 0,0,1,0, 0,0,0,1, 0,0,0,0],
+    [0,0,0,1, 0,0,0,0, 0,1,0,0, 0,0,1,0],
+    [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,1],
+    [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+    [0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0],
+    [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+    [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
+  ],
+  ritual: [
+    [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+    [0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,1,0],
+    [0,0,1,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,1],
+    [1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0],
+  ],
+};
+
+function renderGrid(curStep = -1) {
+  const el = document.getElementById("seq");
+  el.innerHTML = TRACKS.map((tr, r) => `
+    <div class="row">
+      <div class="lbl">${tr.name}</div>
+      ${grid[r].map((v, c) => `<button class="pad ${c%4===0?'beat':''} ${v?'on':''} ${c===curStep?'now':''}" style="--c:${tr.col}" onclick="toggle(${r},${c})"></button>`).join("")}
+    </div>`).join("");
+}
+
+window.toggle = function(r, c) {
+  grid[r][c] = grid[r][c] ? 0 : 1;
+  if (grid[r][c]) TRACKS[r].fn(ensureAudio(), actx.currentTime);
+  renderGrid(step);
+};
+window.loadPreset = function(k) {
+  const p = PRESETS[k];
+  for (let r = 0; r < TRACKS.length; r++) for (let c = 0; c < 16; c++) grid[r][c] = p[r][c];
+  renderGrid(step);
+};
+window.clearGrid = function() {
+  for (let r = 0; r < TRACKS.length; r++) grid[r].fill(0);
+  renderGrid(step);
+};
+
+let playing = false, step = 0, timer = null;
+function tick() {
+  if (!playing) return;
+  const ctx = ensureAudio();
+  const now = ctx.currentTime + 0.01;
+  for (let r = 0; r < TRACKS.length; r++) if (grid[r][step]) TRACKS[r].fn(ctx, now);
+  renderGrid(step);
+  const bpm = Number(document.getElementById("bpm").value);
+  const sw = Number(document.getElementById("swing").value) / 100;
+  const baseMs = (60000 / bpm) / 4;
+  const delay = (step % 2 === 0) ? baseMs * (1 + sw) : baseMs * (1 - sw);
+  step = (step + 1) % 16;
+  timer = setTimeout(tick, delay);
+}
+
+window.togglePlay = function() {
+  playing = !playing;
+  document.getElementById("playBtn").textContent = playing ? "⏹ STOP" : "▶ PLAY GROOVE";
+  if (playing) { step = 0; tick(); } else { clearTimeout(timer); renderGrid(-1); }
+};
+
+loadPreset("matsuri");
+</script>
+</body>
+</html>

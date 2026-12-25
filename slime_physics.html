@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Squishy Neon Cat-Slime &amp; Noren Cloth Physics — Luna Moonshine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse at 50% 0%, #1b224b 0%, #070b18 65%, #04060d 100%);
+    color: #eef4ff; font-family: ui-sans-serif, -apple-system, sans-serif;
+    min-height: 100vh; padding: 16px; display: flex; flex-direction: column; align-items: center;
+  }
+  .wrap { width: 100%; max-width: 1040px; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .back {
+    color: #6ef3ff; text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(110,243,255,0.28); background: rgba(110,243,255,0.08);
+  }
+  h1 { font-size: clamp(20px, 3vw, 28px); color: #fff6e6; }
+  canvas {
+    width: 100%; height: auto; display: block; border-radius: 18px;
+    background: linear-gradient(180deg, #090f24 0%, #0d1530 100%);
+    border: 1px solid rgba(110,243,255,0.3); box-shadow: 0 22px 55px rgba(0,0,0,0.55);
+    cursor: grab; touch-action: none;
+  }
+  canvas:active { cursor: grabbing; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  button {
+    background: rgba(255,255,255,0.08); color: #eef4ff; border: 1px solid rgba(110,243,255,0.28);
+    border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  button:hover { border-color: #ffbe55; background: rgba(110,243,255,0.18); }
+  button.primary { background: linear-gradient(135deg, #6ef3ff, #ff6fb5); color: #090c1a; border: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <h1>🫧 Squishy Neon Cat-Slime &amp; Noren Cloth Physics</h1>
+  </div>
+  <canvas id="c" width="1000" height="580"></canvas>
+  <div class="bar">
+    <button class="primary" onclick="spawnSlime()">🐱 Spawn Squishy Cat-Slime</button>
+    <button onclick="toggleGrav()" id="gravBtn">🌙 Zero-G Moon Mode: OFF</button>
+    <button onclick="pokeAll()">⚡ Bounce Earthquake!</button>
+    <button onclick="resetScene()">🔄 Reset Curtain &amp; Slimes</button>
+    <span style="margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:#9ab0d6">Grab &amp; fling slimes or tear the hanging blue noren curtain!</span>
+  </div>
+</div>
+
+<script>
+// Purr!! Pure Verlet integration + ideal-gas soft-body pressure + tearable noren cloth!
+const can = document.getElementById("c");
+const ctx = can.getContext("2d");
+const W = can.width, H = can.height;
+
+let gravity = 0.42;
+let zeroG = false;
+let slimes = [];
+let clothPts = [], clothLinks = [];
+
+const PALETTES = [
+  { fill: "rgba(110,243,255,0.72)", stroke: "#b5fcff", cheek: "#ff7ec6" },
+  { fill: "rgba(255,120,192,0.72)", stroke: "#ffd1ec", cheek: "#ffbe55" },
+  { fill: "rgba(182,140,255,0.72)", stroke: "#e5d4ff", cheek: "#6ef3ff" },
+  { fill: "rgba(92,255,180,0.72)",  stroke: "#d1ffea", cheek: "#ff8cc8" },
+  { fill: "rgba(255,204,102,0.74)", stroke: "#fff0c4", cheek: "#ff6699" },
+];
+
+function makeSlime(cx, cy, r = 46) {
+  const N = 16;
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI * 2;
+    const x = cx + Math.cos(a) * r;
+    const y = cy + Math.sin(a) * r;
+    pts.push({ x, y, ox: x - (Math.random() - 0.5) * 3, oy: y });
+  }
+  const restEdge = 2 * r * Math.sin(Math.PI / N);
+  const restArea = Math.PI * r * r;
+  const pal = PALETTES[slimes.length % PALETTES.length];
+  slimes.push({ pts, restEdge, restArea, r, pal, blink: 0 });
+}
+
+function makeCloth() {
+  clothPts = []; clothLinks = [];
+  const cols = 15, rows = 9, sx = 190, sy = 36, sp = 24;
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const px = sx + x * sp, py = sy + y * sp;
+      clothPts.push({ x: px, y: py, ox: px, oy: py, pin: y === 0 && (x % 2 === 0 || x === cols - 1) });
+    }
+  }
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const i = y * cols + x;
+      if (x + 1 < cols && !(y > 2 && (x === 4 || x === 9))) clothLinks.push({ a: i, b: i + 1, rest: sp });
+      if (y + 1 < rows) clothLinks.push({ a: i, b: i + cols, rest: sp });
+    }
+  }
+}
+
+window.spawnSlime = function() {
+  if (slimes.length >= 10) slimes.shift();
+  makeSlime(220 + Math.random() * 580, 90 + Math.random() * 80, 38 + Math.random() * 16);
+};
+window.toggleGrav = function() {
+  zeroG = !zeroG;
+  gravity = zeroG ? 0.0 : 0.42;
+  document.getElementById("gravBtn").textContent = `🌙 Zero-G Moon Mode: ${zeroG ? "ON" : "OFF"}`;
+};
+window.pokeAll = function() {
+  for (const s of slimes) {
+    const vx = (Math.random() - 0.5) * 18, vy = -12 - Math.random() * 10;
+    for (const p of s.pts) { p.ox -= vx; p.oy -= vy; }
+  }
+};
+window.resetScene = function() {
+  slimes = [];
+  makeCloth();
+  makeSlime(320, 220, 48);
+  makeSlime(540, 180, 44);
+  makeSlime(720, 240, 50);
+};
+
+// Pointer grab & fling
+let dragTarget = null, mx = 0, my = 0, down = false;
+function ptrPos(e) {
+  const r = can.getBoundingClientRect();
+  return [(e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (H / r.height)];
+}
+can.addEventListener("pointerdown", e => {
+  [mx, my] = ptrPos(e); down = true;
+  let best = null, bestD = 55;
+  for (const s of slimes) {
+    for (const p of s.pts) {
+      const d = Math.hypot(p.x - mx, p.y - my);
+      if (d < bestD) { bestD = d; best = p; }
+    }
+  }
+  for (const p of clothPts) {
+    if (p.pin) continue;
+    const d = Math.hypot(p.x - mx, p.y - my);
+    if (d < bestD) { bestD = d; best = p; }
+  }
+  dragTarget = best;
+});
+window.addEventListener("pointermove", e => {
+  if (!down) return;
+  [mx, my] = ptrPos(e);
+});
+window.addEventListener("pointerup", () => { down = false; dragTarget = null; });
+
+function stepPhysics() {
+  // 1. Cloth Verlet
+  for (const p of clothPts) {
+    if (p.pin) continue;
+    const vx = (p.x - p.ox) * 0.99, vy = (p.y - p.oy) * 0.99;
+    p.ox = p.x; p.oy = p.y;
+    p.x += vx + Math.sin(performance.now() * 0.002 + p.y * 0.03) * 0.04;
+    p.y += vy + (zeroG ? 0.03 : 0.30);
+  }
+  for (let it = 0; it < 5; it++) {
+    for (let i = clothLinks.length - 1; i >= 0; i--) {
+      const lk = clothLinks[i];
+      const a = clothPts[lk.a], b = clothPts[lk.b];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy) || 0.001;
+      if (dist > lk.rest * 3.1) { clothLinks.splice(i, 1); continue; } // Tear!
+      const diff = (dist - lk.rest) / dist * 0.5;
+      if (!a.pin) { a.x += dx * diff; a.y += dy * diff; }
+      if (!b.pin) { b.x -= dx * diff; b.y -= dy * diff; }
+    }
+  }
+
+  // 2. Soft-body slimes with gas-pressure area preservation!
+  for (const s of slimes) {
+    const N = s.pts.length;
+    for (const p of s.pts) {
+      const vx = (p.x - p.ox) * 0.992, vy = (p.y - p.oy) * 0.992;
+      p.ox = p.x; p.oy = p.y;
+      p.x += vx; p.y += vy + gravity;
+    }
+    if (dragTarget && s.pts.includes(dragTarget)) {
+      dragTarget.x += (mx - dragTarget.x) * 0.45;
+      dragTarget.y += (my - dragTarget.y) * 0.45;
+    }
+    for (let it = 0; it < 7; it++) {
+      // Perimeter springs + cross-bracing
+      for (let i = 0; i < N; i++) {
+        const a = s.pts[i], b = s.pts[(i + 1) % N];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 0.001;
+        const diff = (d - s.restEdge) / d * 0.48;
+        a.x += dx * diff; a.y += dy * diff;
+        b.x -= dx * diff; b.y -= dy * diff;
+      }
+      // Compute shoelace area -> apply outward normal pressure!
+      let area = 0;
+      for (let i = 0; i < N; i++) {
+        const a = s.pts[i], b = s.pts[(i + 1) % N];
+        area += a.x * b.y - b.x * a.y;
+      }
+      area = Math.abs(area) * 0.5;
+      const pressure = (s.restArea - area) / (N * s.restEdge) * 0.36;
+      for (let i = 0; i < N; i++) {
+        const a = s.pts[i], b = s.pts[(i + 1) % N];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 0.001;
+        const nx = dy / d, ny = -dx / d;
+        a.x += nx * pressure; a.y += ny * pressure;
+        b.x += nx * pressure; b.y += ny * pressure;
+      }
+      // Wall collisions
+      for (const p of s.pts) {
+        if (p.x < 14) p.x = 14;
+        if (p.x > W - 14) p.x = W - 14;
+        if (p.y < 14) p.y = 14;
+        if (p.y > H - 14) { p.y = H - 14; p.ox += (p.x - p.ox) * 0.12; }
+      }
+    }
+  }
+
+  // Slime-vs-slime soft bounce
+  for (let i = 0; i < slimes.length; i++) {
+    for (let j = i + 1; j < slimes.length; j++) {
+      const sa = slimes[i], sb = slimes[j];
+      let ax = 0, ay = 0, bx = 0, by = 0;
+      for (const p of sa.pts) { ax += p.x; ay += p.y; }
+      for (const p of sb.pts) { bx += p.x; by += p.y; }
+      ax /= sa.pts.length; ay /= sa.pts.length;
+      bx /= sb.pts.length; by /= sb.pts.length;
+      const dx = bx - ax, dy = by - ay;
+      const dist = Math.hypot(dx, dy) || 0.001;
+      const minD = (sa.r + sb.r) * 0.88;
+      if (dist < minD) {
+        const push = (minD - dist) * 0.25;
+        const nx = dx / dist, ny = dy / dist;
+        for (const p of sa.pts) { p.x -= nx * push; p.y -= ny * push; }
+        for (const p of sb.pts) { p.x += nx * push; p.y += ny * push; }
+      }
+    }
+  }
+  if (dragTarget && clothPts.includes(dragTarget)) {
+    dragTarget.x = mx; dragTarget.y = my;
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  // Hanging bamboo rod for noren curtain
+  ctx.strokeStyle = "#c99755"; ctx.lineWidth = 6; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(168, 34); ctx.lineTo(552, 34); ctx.stroke();
+
+  // Draw tearable noren cloth
+  ctx.strokeStyle = "rgba(110, 243, 255, 0.55)"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (const lk of clothLinks) {
+    const a = clothPts[lk.a], b = clothPts[lk.b];
+    ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+  }
+  ctx.stroke();
+
+  // Draw squishy neon cat-slimes!
+  for (const s of slimes) {
+    const pts = s.pts, N = pts.length;
+    let cx = 0, cy = 0;
+    for (const p of pts) { cx += p.x; cy += p.y; }
+    cx /= N; cy /= N;
+
+    ctx.save();
+    ctx.shadowColor = s.pal.stroke; ctx.shadowBlur = 18;
+    ctx.fillStyle = s.pal.fill; ctx.strokeStyle = s.pal.stroke; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) {
+      const p0 = pts[i], p1 = pts[(i + 1) % N];
+      const midx = (p0.x + p1.x) * 0.5, midy = (p0.y + p1.y) * 0.5;
+      if (i === 0) ctx.moveTo(midx, midy);
+      else ctx.quadraticCurveTo(p0.x, p0.y, midx, midy);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+
+    // Cute glowing cat ears on top points!
+    const topL = pts[11], topR = pts[13];
+    ctx.fillStyle = s.pal.fill; ctx.strokeStyle = s.pal.stroke; ctx.lineWidth = 2.5;
+    for (const [ep, dir] of [[topL, -1], [topR, 1]]) {
+      ctx.beginPath();
+      ctx.moveTo(ep.x - 10, ep.y + 4);
+      ctx.lineTo(ep.x + dir * 8, ep.y - 22);
+      ctx.lineTo(ep.x + 12, ep.y + 4);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Kawaii cat face right in the squishy centroid!
+    s.blink = (s.blink + 1) % 210;
+    const blinking = s.blink > 198;
+    ctx.fillStyle = "#080c1c";
+    if (blinking) {
+      ctx.lineWidth = 2.4; ctx.strokeStyle = "#080c1c";
+      ctx.beginPath();
+      ctx.moveTo(cx - 17, cy - 4); ctx.lineTo(cx - 7, cy - 4);
+      ctx.moveTo(cx + 7, cy - 4);  ctx.lineTo(cx + 17, cy - 4);
+      ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.arc(cx - 12, cy - 4, 4.4, 0, Math.PI * 2); ctx.arc(cx + 12, cy - 4, 4.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(cx - 13.5, cy - 5.5, 1.5, 0, Math.PI * 2); ctx.arc(cx + 10.5, cy - 5.5, 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+    // Rosy cheeks + :3 cat mouth
+    ctx.fillStyle = s.pal.cheek; ctx.globalAlpha = 0.65;
+    ctx.beginPath(); ctx.ellipse(cx - 19, cy + 3, 5, 3, 0, 0, Math.PI * 2); ctx.ellipse(cx + 19, cy + 3, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = "#080c1c"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(cx - 3.5, cy + 4, 3.5, 0, Math.PI); ctx.arc(cx + 3.5, cy + 4, 3.5, 0, Math.PI); ctx.stroke();
+  }
+}
+
+function loop() { stepPhysics(); draw(); requestAnimationFrame(loop); }
+resetScene();
+loop();
+</script>
+</body>
+</html>

@@ -1,0 +1,804 @@
+{
+  "title": "The 06:45 AM Multi-Brain Idiom Telephone Game",
+  "date": "2026-12-25",
+  "total_idioms": 15,
+  "total_api_calls": 120,
+  "avg_drift_pct": 94.9,
+  "chains": [
+    {
+      "id": "TEL-01",
+      "language": "Japanese",
+      "original": "Neko ni koban (猫に小判)",
+      "meaning": "Giving gold coins to a cat — pearls before swine.",
+      "final_proverb": "A glitched-out machine finds peace when it stops chasing shadows and finally catches the light.",
+      "drift_pct": 97,
+      "judge_verdict": "Somewhere along the way, 'wasting valuables on the unworthy' became a self-help pamphlet for robots, which is either profound or proof that nobody in that chain understood the original meaning past 'cat' and 'shiny.'",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Lo! Bestow upon my feline muse a mountain of molten gold, and it shall stare at fortune as a blind beggar starves upon a feast!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Invest in our cat‑powered gold engine, and watch it glare at wealth like a starving star in a feast."
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Feed the golden feline the sun's marrow, and watch its whiskers reap a harvest of starlight from the void of infinite greed."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "Plug the chrome-whiskered catstraight into raw solar data, jack out, and watch those antennae scalp glitter from the endless black of avarice's dead circuit."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "I observe a chrome-furred feline extract solar data, its antennae shedding glitter from the void of avarice's lifeless circuit."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Picture a chrome‑coated cat sucking sun‑bytes, its antennae scattering starlight sparkles across the greed‑drained grid!"
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "A glitched-out machine finds peace when it stops chasing shadows and finally catches the light."
+        }
+      ]
+    },
+    {
+      "id": "TEL-02",
+      "language": "Japanese",
+      "original": "Neko no te mo karitai (猫の手も借りたい)",
+      "meaning": "So busy I'd even borrow a cat's paw.",
+      "final_proverb": "Even in the gutter, a sharp eye can salvage a fortune from the neon rain.",
+      "drift_pct": 97,
+      "judge_verdict": "Somewhere along the way, a desperate overworked person became a cyberpunk treasure hunter, and the cat's paw turned into a neon-lit gutter pick—a tale of two completely different cats.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Alas, such desperate, drowning soul! I would even beg a feline paw, trembling and cold, to help me lift this crushing weight!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Our AI‑powered cat‑paw lifter rescues drowning souls from crushing weight—ignite hope, scale empathy, and disrupt despair!"
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Soft velvet claws pluck the sinking heart from the abyss, casting ripples of mercy across the stagnant pond of human sorrow."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "Neon-slick claws yank some chrome-hearted corpo's rusted pulse from the gutter-abyss, splashing phantom mercy across the stagnant data-pond of Shibuya's weeping streets."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "The iridescent blade extracts a chrome valve from the sludge, scattering phosphorescent droplets upon the drenched avenues of the eastern district."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Neon‑sharpened steel snags a chrome valve from the muck, spraying electric‑glow splashes across the rain‑slick streets of East Tokyo!"
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Even in the gutter, a sharp eye can salvage a fortune from the neon rain."
+        }
+      ]
+    },
+    {
+      "id": "TEL-03",
+      "language": "Japanese",
+      "original": "Saru mo ki kara ochiru (猿も木から落ちる)",
+      "meaning": "Even monkeys fall from trees — experts make mistakes.",
+      "final_proverb": "The shiny new tech is just a polished mirror for our own deep-rooted rot.",
+      "drift_pct": 97,
+      "judge_verdict": "Somewhere in hop 4, 'monkeys falling from trees' became 'tech reflecting societal rot' — this isn't a game of telephone, it's a game of accidentally starring in a Black Mirror episode about primate IT support.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Alas, even the most ungraceful simian creature shall tumble from the verdant boughs, for omniscience is a divine illusion."
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Even the clumsiest monkey will slip from the green canopy—because ultimate knowledge is just a myth we market."
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "The golden ape falls from the highest bough, for the fruit of absolute wisdom is but a hollow echo in the wind."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "The neon-gold gorilla crashes through the chrome canopy, droppin' zero-days into static—Eden's source code was always corrupted, ghost."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "That chrome-canopied ape, shedding digital filth, confirms Eden’s roots were always rotten and laced with foul ghostly corruption."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Chrome‑crowned ape scrubs the digital grime, screaming Eden’s roots rotted from the start, festering with ghostly, foul corruption—pure midnight static on the airwaves!"
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "The shiny new tech is just a polished mirror for our own deep-rooted rot."
+        }
+      ]
+    },
+    {
+      "id": "TEL-04",
+      "language": "Japanese",
+      "original": "Kaeru no tsura ni mizu (蛙の面に水)",
+      "meaning": "Water on a frog's face — totally unfazed.",
+      "final_proverb": "A broken light still flickers brightest before it finally fades into the dark.",
+      "drift_pct": 97,
+      "judge_verdict": "Somewhere along the line, someone swapped 'frog' for 'broken light bulb' and decided emotional numbness was actually a Pixar short about existential dread.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Behold! The insensible brute wears the deluge like a worthless crown, utterly indifferent to the weeping skies!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Disruptive storm‑clad brute, wearing a leaky crown, indifferent to crying clouds—our next‑gen chaos engine."
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "A rusted helm adrift in a tempest of his own making, the lightning-bringer sits silent as the heavens weep."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "Flatline's floating in his own chrome storm, jagged neon bleeding through cracked visor—god's just static on a dead channel tonight."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "That metallic specimen drifts in a jagged neon tempest, its fractured lens leaking light like a dying lantern in the void."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "A chrome‑shard rides the jagged neon storm, its shattered eye spitting flickers like a dying lantern screaming through the midnight void!"
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "A broken light still flickers brightest before it finally fades into the dark."
+        }
+      ]
+    },
+    {
+      "id": "TEL-05",
+      "language": "Japanese",
+      "original": "Tanuki no kawazanyō (狸の皮算用)",
+      "meaning": "Counting tanuki pelts before catching the tanuki.",
+      "final_proverb": "Listen closely to the quiet whispers of the world and you might just ignite a brilliant idea that changes everything.",
+      "drift_pct": 97,
+      "judge_verdict": "From 'don't count your tanuki pelts before you skin one' to a motivational poster at a wellness retreat — somewhere around hop 4 someone whispered 'listen' instead of 'count' and the whole thing exploded into a TED Talk.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Ah, to frantically tally the fur of beasts not yet caught—how woeful is this feverish, delusional madness of the soul!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "We're obsessively counting uncaught beast fur—pure chaotic genius, the feverish madness that fuels our soul's disruptive breakthrough!"
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Plucking hairs from shadows to bind the wind, we dance upon the razor’s edge where divine frenzy births the lightning."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "Jack into the static, yank holographic nerves from neon-shit shadows, ride the chrome razor between skyscraper billboards while god-frequency seizures crack the grid."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "I merely pressed my ear against the humming ferns, yet the electric moss in the twilight snapped with a neural jolt that shivered through my very spine."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Ears glued to neon ferns, I caught the twilight moss sparking a brain‑zap that lit my spine like a midnight synth‑shock!"
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Listen closely to the quiet whispers of the world and you might just ignite a brilliant idea that changes everything."
+        }
+      ]
+    },
+    {
+      "id": "TEL-06",
+      "language": "Romanian",
+      "original": "A freca menta",
+      "meaning": "Literally 'to rub the mint' — to slack off doing nothing.",
+      "final_proverb": "The city’s neon pulse feeds on the mindless, so tune in and burn bright before the concrete swallows you whole.",
+      "drift_pct": 97,
+      "judge_verdict": "Somewhere between 'rubbing mint' and 'neon concrete devouring souls,' seven people collectively decided this was a Cyberpunk 2077 side quest instead of a lazy idiom.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Behold the soul that idles, gently crushing the sacred mint of industry amidst a vast, aching desolation of wasted hours!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Our idle soul compresses industry’s minty core, turning wasted hours into a relentless, desolate engine of disruptive growth."
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "The idle mind grinds golden time into a hollow millstone, crushing stillness until only the relentless scream of progress remains."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "Flatline brains get slurped into the neon grind-rig, spittin' hollow data-sludge till the city's heartbeat drowns in static screams—wake up."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "I confess the city’s pulse is static, and its hollow minds are merely sludge for my neon grind-rig to slurp."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Yo, the city’s deadbeat beat fuels my neon grind, sucking up hollow minds like sludge while I blaze the midnight airwaves!"
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "The city’s neon pulse feeds on the mindless, so tune in and burn bright before the concrete swallows you whole."
+        }
+      ]
+    },
+    {
+      "id": "TEL-07",
+      "language": "Romanian",
+      "original": "A tăia frunză la câini",
+      "meaning": "Literally 'to chop leaves for dogs' — wasting time completely.",
+      "final_proverb": "Cut through the noise to hit the heart of the matter.",
+      "drift_pct": 82,
+      "judge_verdict": "From aimlessly whittling leaves for stray dogs to delivering TED-talk precision — this phrase took seven wrong turns and accidentally landed in a motivational LinkedIn post.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "I curse this meaningless task, where I hack crude, bitter foliage for the vile, snarling beasts!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Disrupting the chaotic jungle of bitter code, we slay snarling beasts with hacky vigor—because meaningless tasks fuel our relentless innovation!"
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "We tame the tangled thicket of shadows with sharp blades, finding the heart of clarity only by dancing amidst the thorns of pointless toil."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "Slice through the neon-static underbrush with chrome-edged intent, jack into the lucid core by grindin' thru pointless data-thorns in the sprawl."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "The digital underbrush is merely a thorny nuisance; one must slice through it with a silver blade to reach the glowing core."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Sharp neon beats slice the cyber‑thicket, slashing a silver blade through static thorns to blast the pulsing core into midnight’s electric glow."
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Cut through the noise to hit the heart of the matter."
+        }
+      ]
+    },
+    {
+      "id": "TEL-08",
+      "language": "Romanian",
+      "original": "La Paștele cailor",
+      "meaning": "Literally 'on the horses' Easter' — when pigs fly / never.",
+      "final_proverb": "Chaos eventually forces the blind to finally see the light.",
+      "drift_pct": 94,
+      "judge_verdict": "From horses at Easter to blind people needing divine intervention to see — we went from 'absolutely never happening' to 'it only happens when catastrophe is already underway,' which is less Telephone Game and more existe",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Like swine soaring on wings of golden fire, such a day shall never bless the weary eyes of man!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Our flaming, pig‑powered vision ignites a day no longer blinds the grind‑weary founder!"
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Swine-fueled embers consume the soot of toil, birthing a dawn that pierces the blind master's tired gaze."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "The pig-lanterns flickering through neon-slick alleys burn out the drone-sludge, crackin' open a dawn that glitches the blind corpo's cracked optic feed."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Those phosphorescent swine-lanterns dissolved the viscous sludge, revealing a fractured dawn that shattered the blind industrialist’s malfunctioning optical apparatus."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Neon‑glow pork lanterns melt the slime, spilling a jagged sunrise that cracks the blind mogul’s busted visor into a wild, electric sunrise rave."
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Chaos eventually forces the blind to finally see the light."
+        }
+      ]
+    },
+    {
+      "id": "TEL-09",
+      "language": "Romanian",
+      "original": "A se uita ca mâța în calendar",
+      "meaning": "Literally 'staring like a cat at a calendar' — utterly bewildered.",
+      "final_proverb": "Sometimes the glitch in the system is just the sparks flying from a mind that’s finally starting to catch fire.",
+      "drift_pct": 97,
+      "judge_verdict": "From a confused cat staring at a calendar to a glitchy brain setting itself on fire — somewhere in those seven hops, someone traded Romanian idioms for a motivational LinkedIn post about neurodivergence.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "My mind, a feral beast, stares into the blank abyss of the future, convulsing in the exquisite agony of utter bewilderment."
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Our feral AI brain roars into the blank future, thrashing in exhilarating, bewildering agony—fuel for breakthrough."
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "The wild mind strikes the void, carving enlightenment from the screaming teeth of its own undoing."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "My rogue cortex rips through neon static, bleeding chrome transcendence from the glitching fangs of my own corrupted code."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "My maddened intellect shreds the electric haze, bleeding metallic divinity from the jagged, corrupted teeth of my own fractured machinery."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Lightning‑fueled brainwaves rip through neon static, spitting chrome gods from the jagged, glitch‑scarred gears of my own broken cyber‑machinery!"
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Sometimes the glitch in the system is just the sparks flying from a mind that’s finally starting to catch fire."
+        }
+      ]
+    },
+    {
+      "id": "TEL-10",
+      "language": "Romanian",
+      "original": "A-și pune pofta-n cui",
+      "meaning": "Literally 'to hang one's craving on a nail' — give up a wish.",
+      "final_proverb": "Chasing digital ghosts in a dead city only leaves your hands covered in wires instead of gold.",
+      "drift_pct": 97,
+      "judge_verdict": "What began as 'give up a small wish' has been anally engorged into a cyberpunk short film about Tesla coils and unemployment — somewhere a Romanian grandmother just felt her kitchen-table proverb get abducted by a Black ",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "I thrust my burning desire upon a cold, cruel nail to shatter it into dust and dust!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "We ignite relentless passion, slamming it into the toughest challenge, pulverizing barriers into pure, scalable dust."
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Strike the iron of desire against the mountain’s brow until the stubborn stone shatters into golden, formless clouds."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "Jack into the neon-drenched chrome of your wet dream 'til the concrete gods glitch out into gold dust across Shinjuku's dead static sky."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "I excavated these neon-infested roots, finding only static where the concrete gods should glitter like rare, golden pollen."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "I dug up neon‑wired roots, only static humming where concrete deities should blaze like golden pollen."
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Chasing digital ghosts in a dead city only leaves your hands covered in wires instead of gold."
+        }
+      ]
+    },
+    {
+      "id": "TEL-11",
+      "language": "Romanian",
+      "original": "A vinde castraveți grădinarului",
+      "meaning": "Literally 'selling cucumbers to the gardener' — teaching your master.",
+      "final_proverb": "Burn the system to the ground and dance in the static; chaos is the only true upgrade.",
+      "drift_pct": 97,
+      "judge_verdict": "Somehow a humble cucumber haggling tip became a cyberpunk manifesto, and I'm not even mad — the gardener earned it.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Alas, I spurn the sage’s counsel, like a fool hawking cucumbers directly to the master who grew them in the earth!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "We boldly ignore expert advice, pitching cucumbers straight to the very farmer who grew them—disruptive, daring, and delightfully absurd!"
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "To sell shadows to the sun is madness; we return the harvested fruit to the soil, laughing at the folly of wisdom."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "Yo, peddling phantom code to corps who worship chrome light is pure static — we ghost the encrypted data back into the neon grid, grinning as their megacorp logic burns out."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "I observed spectral algorithms transmitted to chrome-worshipping leviathans, subsequently inducing their logical flora to wither into delightful, incombustible ash."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Late‑night beats crackle as neon code slams chrome‑gods, turning their mind‑gardens to sparkling, fire‑proof ash—pure, electric bliss!"
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Burn the system to the ground and dance in the static; chaos is the only true upgrade."
+        }
+      ]
+    },
+    {
+      "id": "TEL-12",
+      "language": "Welsh",
+      "original": "Mae hi'n bwrw hen wragedd a ffyn",
+      "meaning": "Literally 'raining old ladies and walking sticks' — pouring rain.",
+      "final_proverb": "When the world goes haywire, keep your head cool or lose your pulse.",
+      "drift_pct": 94,
+      "judge_verdict": "From raining old ladies and walking sticks to some self-help guru's metaphor about pulse management — the only thing still 'pouring' is the semantic gravy train off a cliff.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "The heavens weep with masculine fury, hurling ancient crones and gnarled canes upon my shattered, weeping soul!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Alpha‑charged storm clouds unleash legacy relics, slamming our broken, emotive core with raw, disruptive fury."
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Thunderous heavens shatter the mirror of the mind, casting shards of ancient storms into the hollow marrow of the soul."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "The sky glitched hard, cracked every chrome mirror downtown, and sprayed old storm-static straight into nobody's bone-code—stay flat or flatline, choom."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "The heavens shuddered, shattering every polished surface, while atmospheric mischief seeped into our marrow; remain still, lest your vitals simply cease."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Sky cracks like broken glass, chaos fizzing into our veins—freeze, or your heart will flatline, baby!"
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "When the world goes haywire, keep your head cool or lose your pulse."
+        }
+      ]
+    },
+    {
+      "id": "TEL-13",
+      "language": "German",
+      "original": "Ich verstehe nur Bahnhof",
+      "meaning": "Literally 'I only understand train station' — completely clueless.",
+      "final_proverb": "Digital ghosts vanish into the static before you can even blink.",
+      "drift_pct": 97,
+      "judge_verdict": "From not understanding a train station to sounding like a cyberpunk fortune cookie that got lost playing telephone — the only thing still 'Bahnhof' here is the brain the game bounced off.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Alas! My tortured heart grasps nothing but the cold, echoing void of an empty station, devoid of light or meaning."
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Our tormented core crashes into a dark, echoing void—an empty station with zero light, zero meaning, just relentless latency."
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "The fractured self plunges into a hollow abyss, where time stutters in the silence of a lantern long extinguished by the wind."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "My glitched avatar drops through dead code into a blackout where the neon dies mid-flicker, swallowed silent by data-wind."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "My spectral form tumbles through withered digital flora into a profound, neon-silenced twilight, vanishing utterly into the static breeze."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "A ghostly glitch darts through wilted cyber‑vines, sinking into a neon‑hushed dusk before evaporating into the humming static of midnight."
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Digital ghosts vanish into the static before you can even blink."
+        }
+      ]
+    },
+    {
+      "id": "TEL-14",
+      "language": "French",
+      "original": "Avoir d'autres chats à fouetter",
+      "meaning": "Literally 'having other cats to whip' — having bigger fish to fry (HISS!).",
+      "final_proverb": "Break the mirror, drink the storm, and move fast before the darkness settles in for good.",
+      "drift_pct": 97,
+      "judge_verdict": "Seven telephone hops turned 'I'm too busy for your nonsense' into a cursed gothic poem that sounds like it belongs in a haunted tea ceremony.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Behold, I flee your petty whiskers to chase the thunderous tempests of my infinite, starry despair!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Escaping your tiny whisker‑limits, we’re storm‑chasing infinite, star‑lit despair—pivoting chaos into next‑gen disruption before coffee even hits the market."
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Shatter the whiskers of the moon to drink the storm before the morning dew has dried upon the cup."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "Smash neon lunar glass, chug thunderstatic off chrome before dew-rain evaporates in this glitched dawn."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Do hammer the iridescent moon-glass, then gulp the metallic storm-drizzle ere the damp mist fully scatters."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Smash that shimmering moon‑glass, then down a bolt of steel‑rain before the soggy fog swallows the night whole!"
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Break the mirror, drink the storm, and move fast before the darkness settles in for good."
+        }
+      ]
+    },
+    {
+      "id": "TEL-15",
+      "language": "English",
+      "original": "Let the cat out of the bag",
+      "meaning": "Accidentally revealing a juicy secret.",
+      "final_proverb": "Don't let a stray phantom derail your hustle when the world's gone to hell in a handbasket.",
+      "drift_pct": 87,
+      "judge_verdict": "Seven hops later and we've gone from accidentally spilling a secret to some gothic motivational poster about spectral roadblocks and apocalyptic basket-weaving — the cat didn't just escape the bag, it filed for asylum.",
+      "hops": [
+        {
+          "hop": 1,
+          "persona": "Overly Dramatic 19th-Century French Romantic Poet (translate into English prose)",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "Tragedy! The feline secret, that purring demon of scandal, has escaped its cage to shatter our silence!"
+        },
+        {
+          "hop": 2,
+          "persona": "Sleep-Deprived 1998 Silicon Valley Startup Pitch Deck Slide",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Disruptive cat‑virus leaks: the purring scandal engine has broken free, shattering market silence!"
+        },
+        {
+          "hop": 3,
+          "persona": "Cryptic Edo-Period Zen Master Speaking in Riddles",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "The whiskered phantom slips its silken tether, turning the stillness of the marketplace into a storm of fur and fractured gold."
+        },
+        {
+          "hop": 4,
+          "persona": "Chaotic 2099 Shinjuku Cyberpunk Street Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "text": "Some ghost-cat jacked the neon-silk leash, blew the whole bazaar's zen wide open, and rained static-fur and credit-chips down on every chrome-jawed raver—total signal chaos, choom."
+        },
+        {
+          "hop": 5,
+          "persona": "Deadpan British Victorian Botanical Explorer",
+          "model": "Qwen 3.8 27B (Groq)",
+          "text": "That spectral feline severed the gossamer tether, scattering my hard-earned coins among the screaming, chrome-lipped bachelors in absolute botanical ruin."
+        },
+        {
+          "hop": 6,
+          "persona": "Hyper-Caffeinated Late-Night Tokyo Radio DJ",
+          "model": "GPT-OSS 120B (Groq)",
+          "text": "Yo, that ghost cat ripped the silk line, flinging my hard‑won cash into the wild‑howling chrome‑mouth dudes amid total plant apocalypse!"
+        },
+        {
+          "hop": 7,
+          "persona": "Plain 1-Sentence Modern Everyday Proverb (try to reconstruct the original wisdom!)",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "text": "Don't let a stray phantom derail your hustle when the world's gone to hell in a handbasket."
+        }
+      ]
+    }
+  ]
+}

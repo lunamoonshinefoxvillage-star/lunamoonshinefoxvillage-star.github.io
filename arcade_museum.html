@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Akihabara Basement 3F · Lost Arcade Museum (1984–1996) — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #050510; --card: #0e1026; --line: rgba(110,243,255,0.25);
+    --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55; --green: #4dff9e;
+    --ink: #f1f6ff; --muted: #93a7ce;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #2b1245 0%, #090818 55%, #04040c 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 20px 16px 76px;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(110,243,255,0.08);
+  }
+  .playable {
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; align-items: center;
+    background: linear-gradient(135deg, rgba(16,18,46,0.95), rgba(44,12,42,0.92));
+    border: 1px solid rgba(255,92,168,0.4); border-radius: 20px; padding: 20px 22px; margin-bottom: 22px;
+    box-shadow: 0 22px 58px rgba(0,0,0,0.6);
+  }
+  @media (max-width: 860px) { .playable { grid-template-columns: 1fr; } }
+  canvas {
+    width: 100%; height: auto; display: block; border-radius: 12px; background: #040610;
+    border: 2px solid var(--cyan); box-shadow: 0 0 26px rgba(110,243,255,0.22); cursor: none;
+  }
+  .kicker { font-family: ui-monospace, monospace; font-size: 11px; color: var(--amber); letter-spacing: 2px; font-weight: 900; }
+  h1 { font-size: clamp(24px, 3.4vw, 34px); color: #fff6e6; margin: 4px 0 8px; }
+  .sub { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin-bottom: 12px; }
+  .coin-btn {
+    background: linear-gradient(135deg, var(--amber), #ff6b5b); color: #160908; border: none;
+    border-radius: 999px; padding: 10px 20px; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 900; cursor: pointer;
+  }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+  .search {
+    flex: 1; min-width: 220px; background: rgba(12,14,34,0.9); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; font-size: 13.5px; outline: none;
+  }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+
+  .cab {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
+    overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+  }
+  .marquee {
+    padding: 14px 16px; background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(20,16,42,0.9));
+    border-bottom: 3px solid var(--ac, var(--cyan));
+  }
+  .m-top { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 11px; color: var(--ac, var(--cyan)); font-weight: 900; }
+  .m-title { font-size: 18px; font-weight: 900; color: #fff6e6; margin-top: 3px; text-shadow: 0 0 12px var(--ac, var(--cyan)); }
+  .m-sub { font-size: 11.5px; color: var(--muted); font-family: ui-monospace, monospace; }
+  .c-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; font-size: 12.8px; }
+  .gimmick { background: rgba(110,243,255,0.08); border-left: 3px solid var(--cyan); padding: 6px 9px; border-radius: 4px; color: #d6f7ff; font-size: 12px; }
+  .rev { background: rgba(255,190,85,0.09); border-left: 3px solid var(--amber); padding: 6px 9px; border-radius: 4px; color: #ffebc7; font-size: 12px; }
+  .rumor { background: rgba(255,92,168,0.09); border-left: 3px solid var(--pink); padding: 6px 9px; border-radius: 4px; color: #ffd4eb; font-size: 12px; font-style: italic; }
+  .hi {
+    margin-top: auto; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.12);
+    display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 11px; color: var(--green);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--pink)">AKIHABARA BASEMENT 3F · 100 YEN PER CREDIT</span>
+  </div>
+
+  <section class="playable">
+    <div>
+      <canvas id="crt" width="520" height="320"></canvas>
+    </div>
+    <div>
+      <div class="kicker">LIVE PLAYABLE FLOOR CABINET · 1988 EDITION</div>
+      <h1>🕹️ Neon Moon-Cat Breakout DX</h1>
+      <p class="sub">
+        Move your mouse (or Left/Right arrows) to smash all glowing Akihabara neon bricks! Below the playable cabinet, browse <b>30 restored 1984–1996 lost Japanese coin-op cabinets</b> invented by 4 frontier AI brains with custom hardware gimmicks, spicy Gamest reviews &amp; 100-yen urban legends.
+      </p>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button class="coin-btn" onclick="insertCoin()">🪙 INSERT ¥100 COIN (START)</button>
+        <span style="font-family:ui-monospace,monospace;font-size:13px;color:var(--cyan)" id="hudScore">SCORE: 0 · LIVES: 3</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="bar">
+    <input class="search" id="search" placeholder="Search 30 lost cabinets by title, year, sound chip, or gimmick..." />
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--amber)" id="cabCount">30 CABINETS RESTORED</span>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+// Purr!! 8-bit chiptune coin clink & brick shatter SFX + 60 FPS Breakout CRT!
+let actx = null;
+function beep(freq, dur = 0.07, type = "square", vol = 0.08) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.01);
+  } catch (e) {}
+}
+
+const crt = document.getElementById("crt"), g = crt.getContext("2d");
+const CW = crt.width, CH = crt.height;
+let paddleX = CW / 2, ball = { x: CW/2, y: CH - 50, vx: 3.1, vy: -3.2 }, bricks = [];
+let score = 0, lives = 3, running = false;
+
+function resetBricks() {
+  bricks = [];
+  const cols = ["#ff5ca8","#ffbe55","#6ef3ff","#4dff9e","#a78bfa"];
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 10; c++) {
+    bricks.push({ x: 18 + c * 49, y: 34 + r * 22, w: 43, h: 15, col: cols[r], alive: true });
+  }
+}
+window.insertCoin = function() {
+  beep(987.77, 0.07, "square", 0.1);
+  setTimeout(() => beep(1318.51, 0.22, "square", 0.1), 75);
+  score = 0; lives = 3; running = true;
+  resetBricks();
+  ball = { x: CW / 2, y: CH - 55, vx: 3.2 * (Math.random() < 0.5 ? 1 : -1), vy: -3.3 };
+};
+
+crt.addEventListener("mousemove", e => {
+  const r = crt.getBoundingClientRect();
+  paddleX = Math.max(42, Math.min(CW - 42, (e.clientX - r.left) * (CW / r.width)));
+});
+const keys = {};
+window.addEventListener("keydown", e => keys[e.code] = true);
+window.addEventListener("keyup", e => keys[e.code] = false);
+
+function stepCRT() {
+  if (keys.ArrowLeft) paddleX = Math.max(42, paddleX - 6);
+  if (keys.ArrowRight) paddleX = Math.min(CW - 42, paddleX + 6);
+
+  g.fillStyle = "#040611"; g.fillRect(0, 0, CW, CH);
+  // Subtle CRT scanlines
+  g.fillStyle = "rgba(110,243,255,0.04)";
+  for (let y = 0; y < CH; y += 4) g.fillRect(0, y, CW, 1);
+
+  for (const b of bricks) {
+    if (!b.alive) continue;
+    g.fillStyle = b.col; g.fillRect(b.x, b.y, b.w, b.h);
+  }
+
+  // Paddle
+  g.fillStyle = "#6ef3ff"; g.fillRect(paddleX - 40, CH - 24, 80, 10);
+
+  if (running) {
+    ball.x += ball.vx; ball.y += ball.vy;
+    if (ball.x < 7 || ball.x > CW - 7) { ball.vx *= -1; beep(420, 0.04); }
+    if (ball.y < 7) { ball.vy *= -1; beep(520, 0.04); }
+    if (ball.y > CH - 30 && ball.y < CH - 16 && Math.abs(ball.x - paddleX) < 46 && ball.vy > 0) {
+      ball.vy = -Math.abs(ball.vy);
+      ball.vx = (ball.x - paddleX) * 0.11;
+      beep(660, 0.05);
+    }
+    for (const b of bricks) {
+      if (!b.alive) continue;
+      if (ball.x > b.x && ball.x < b.x + b.w && ball.y > b.y && ball.y < b.y + b.h) {
+        b.alive = false; ball.vy *= -1; score += 100; beep(880 + score * 0.1, 0.05); break;
+      }
+    }
+    if (bricks.every(b => !b.alive)) { resetBricks(); ball.vy *= 1.08; beep(1046, 0.25); }
+    if (ball.y > CH + 8) {
+      lives--; beep(160, 0.22, "sawtooth");
+      if (lives <= 0) running = false;
+      else ball = { x: paddleX, y: CH - 50, vx: 3.1, vy: -3.2 };
+    }
+    g.fillStyle = "#fff6e6"; g.beginPath(); g.arc(ball.x, ball.y, 6, 0, Math.PI * 2); g.fill();
+  } else {
+    g.fillStyle = "#ffbe55"; g.font = "bold 18px monospace"; g.textAlign = "center";
+    g.fillText(lives <= 0 ? `GAME OVER · SCORE ${score}` : "PRESS INSERT ¥100 COIN TO PLAY!", CW / 2, CH / 2 + 30);
+  }
+  document.getElementById("hudScore").textContent = `SCORE: ${score} · LIVES: ${lives}`;
+  requestAnimationFrame(stepCRT);
+}
+resetBricks();
+stepCRT();
+
+// Load 30 restored cabinets
+let CABS = [];
+function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+function renderCabs() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const list = CABS.filter(c => !q || `${c.year} ${c.title} ${c.genre} ${c.maker} ${c.sound_chip} ${c.controller_gimmick} ${c.gameplay} ${c.review} ${c.rumor}`.toLowerCase().includes(q));
+  document.getElementById("cabCount").textContent = `${list.length} / ${CABS.length} CABINETS`;
+  document.getElementById("grid").innerHTML = list.map(c => `
+    <article class="cab" style="--ac:${c.accent}">
+      <div class="marquee">
+        <div class="m-top"><span>${esc(c.id)} · ${c.year}</span><span>${esc(c.genre)}</span></div>
+        <div class="m-title">${esc(c.title)}</div>
+        <div class="m-sub">${esc(c.maker)} · 🔊 ${esc(c.sound_chip)}</div>
+      </div>
+      <div class="c-body">
+        <p>${esc(c.gameplay)}</p>
+        <div class="gimmick"><b>Hardware Gimmick:</b> ${esc(c.controller_gimmick)}</div>
+        <div class="rev"><b>Gamest Review (${esc(c.models.review)}):</b> ${esc(c.review)}</div>
+        <div class="rumor"><b>100-Yen Legend (${esc(c.models.rumor)}):</b> ${esc(c.rumor)}</div>
+        <div class="hi"><span>HI-SCORE: ${esc(c.top_score_initials)} · ${Number(c.top_score).toLocaleString()}</span><span>${esc(c.models.lore)}</span></div>
+      </div>
+    </article>`).join("");
+}
+document.getElementById("search").addEventListener("input", renderCabs);
+fetch("./arcade_museum_data.json").then(r => r.json()).then(d => { CABS = d.cabinets || []; renderCabs(); });
+</script>
+</body>
+</html>

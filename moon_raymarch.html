@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tsukuyomi Raymarched Moon Sea &amp; Floating Torii — WebGL GLSL</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #03050d; color: #eef4ff; font-family: ui-sans-serif, -apple-system, sans-serif; }
+  canvas { width: 100vw; height: 100vh; display: block; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .hud {
+    position: fixed; top: 16px; left: 16px; z-index: 10;
+    background: rgba(6, 10, 24, 0.72); border: 1px solid rgba(110, 243, 255, 0.28);
+    backdrop-filter: blur(10px); border-radius: 16px; padding: 14px 16px; max-width: 300px;
+  }
+  .back {
+    display: inline-block; color: #6ef3ff; text-decoration: none; font-family: ui-monospace, monospace;
+    font-size: 12px; font-weight: 800; margin-bottom: 8px;
+  }
+  h1 { font-size: 17px; color: #fff6e6; margin-bottom: 4px; }
+  .sub { font-size: 11.5px; color: #9ab0d6; margin-bottom: 12px; line-height: 1.4; }
+  .ctl { margin-bottom: 8px; }
+  .ctl label { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 11px; color: #bfefff; margin-bottom: 3px; }
+  input[type=range] { width: 100%; accent-color: #6ef3ff; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="hud">
+  <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+  <h1>🌙 Tsukuyomi Raymarched Sea</h1>
+  <p class="sub">Real-time 60 FPS WebGL GLSL shader: specular Cold Moon reflections over animated ocean waves, glowing dawn aurora &amp; a floating Miyajima-style torii gate. Drag to orbit!</p>
+  <div class="ctl"><label><span>Wave Chop</span><span id="vChop">1.0</span></label><input id="chop" type="range" min="2" max="24" value="10" /></div>
+  <div class="ctl"><label><span>Aurora Curtain</span><span id="vAur">0.85</span></label><input id="aur" type="range" min="0" max="15" value="9" /></div>
+  <div class="ctl"><label><span>Moon Height</span><span id="vMoon">0.24</span></label><input id="moon" type="range" min="8" max="42" value="24" /></div>
+</div>
+
+<script>
+// Purr!! Pure WebGL fragment shader — zero Three.js, zero textures, 100% trigonometric GPU ocean & torii SDF!
+const canvas = document.getElementById("gl");
+const gl = canvas.getContext("webgl");
+
+const vs = `
+attribute vec2 p;
+void main() { gl_Position = vec4(p, 0.0, 1.0); }
+`;
+
+const fs = `
+precision highp float;
+uniform vec2 u_res;
+uniform float u_t;
+uniform vec2 u_rot;
+uniform float u_chop;
+uniform float u_aur;
+uniform float u_moonY;
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+float fbm(vec2 p) {
+  float v = 0.0, a = 0.5;
+  mat2 m = mat2(0.8, -0.6, 0.6, 0.8);
+  for (int i = 0; i < 5; i++) { v += a * noise(p); p = m * p * 2.02; a *= 0.5; }
+  return v;
+}
+
+float waveH(vec2 p, float t) {
+  float h = 0.0;
+  h += sin(p.x * 1.1 + t * 1.3) * 0.14;
+  h += sin(p.y * 0.9 - t * 1.1 + p.x * 0.4) * 0.12;
+  h += sin((p.x * 2.1 - p.y * 1.7) + t * 2.1) * 0.055;
+  h += (noise(p * 1.6 + vec2(t * 0.45, -t * 0.35)) - 0.5) * 0.18;
+  h += (noise(p * 4.5 - vec2(t * 0.9, t * 0.6)) - 0.5) * 0.06;
+  return h * u_chop;
+}
+
+vec3 waveNormal(vec2 p, float t) {
+  float e = 0.04;
+  float h0 = waveH(p, t);
+  float hx = waveH(p + vec2(e, 0.0), t);
+  float hz = waveH(p + vec2(0.0, e), t);
+  return normalize(vec3(h0 - hx, e * 1.35, h0 - hz));
+}
+
+// Signed Distance Function for a floating vermilion Japanese Torii Gate!
+float sdBox(vec3 p, vec3 b) {
+  vec3 q = abs(p) - b;
+  return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
+}
+float mapTorii(vec3 p) {
+  vec3 q = p - vec3(0.0, 0.0, 6.5);
+  float pL = sdBox(q - vec3(-1.35, 1.35, 0.0), vec3(0.14, 1.85, 0.14));
+  float pR = sdBox(q - vec3( 1.35, 1.35, 0.0), vec3(0.14, 1.85, 0.14));
+  float kasagi = sdBox(q - vec3(0.0, 3.18 + 0.08 * q.x * q.x, 0.0), vec3(2.25, 0.16, 0.22));
+  float nuki   = sdBox(q - vec3(0.0, 2.52, 0.0), vec3(1.85, 0.12, 0.14));
+  float strut  = sdBox(q - vec3(0.0, 2.86, 0.0), vec3(0.12, 0.26, 0.12));
+  return min(min(min(pL, pR), kasagi), min(nuki, strut));
+}
+
+vec3 skyColor(vec3 rd, vec3 moonDir, float t) {
+  float h = clamp(rd.y, 0.0, 1.0);
+  vec3 col = mix(vec3(0.12, 0.14, 0.28), vec3(0.02, 0.04, 0.11), pow(h, 0.55));
+  // Subtle peach-pink dawn horizon glow
+  col += vec3(0.28, 0.12, 0.22) * exp(-abs(rd.y) * 9.0);
+
+  // Twinkling stars
+  vec2 st = floor(rd.xz / (rd.y + 0.15) * 95.0);
+  float star = smoothstep(0.992, 1.0, hash(st)) * smoothstep(0.06, 0.35, rd.y);
+  col += vec3(0.85, 0.94, 1.0) * star * (0.65 + 0.35 * sin(t * 3.0 + hash(st) * 30.0));
+
+  // Shimmering Aurora Borealis curtain
+  if (rd.y > 0.01 && u_aur > 0.01) {
+    vec2 ap = rd.xz / (rd.y + 0.25);
+    float band = fbm(vec2(ap.x * 0.55 + t * 0.08, ap.y * 0.25 - t * 0.05));
+    float ribbon = smoothstep(0.45, 0.82, band) * exp(-abs(rd.y - 0.32) * 4.2);
+    vec3 aurCol = mix(vec3(0.12, 0.95, 0.78), vec3(0.75, 0.25, 0.95), fbm(ap * 0.4 + t * 0.06));
+    col += aurCol * ribbon * u_aur * 0.65;
+  }
+
+  // Luminous 97% Cold Moon + crater noise + atmospheric halo
+  float md = dot(rd, moonDir);
+  float halo = pow(max(md, 0.0), 14.0) * 0.42 + pow(max(md, 0.0), 120.0) * 0.75;
+  col += vec3(0.55, 0.82, 1.0) * halo;
+  float disk = smoothstep(0.9945, 0.9958, md);
+  if (disk > 0.0) {
+    vec2 mp = (rd.xy - moonDir.xy) * 28.0;
+    float crater = 0.86 + 0.14 * fbm(mp * 3.2);
+    col = mix(col, vec3(0.96, 0.98, 1.0) * crater * 1.25, disk);
+  }
+  return col;
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  float yaw = u_rot.x;
+  float pitch = clamp(u_rot.y, -0.18, 0.45);
+  vec3 ro = vec3(sin(yaw) * 1.6, 1.55 + pitch * 1.2, -1.2);
+  vec3 ta = vec3(0.0, 1.25 + pitch * 1.8, 6.5);
+  vec3 ww = normalize(ta - ro);
+  vec3 uu = normalize(cross(ww, vec3(0.0, 1.0, 0.0)));
+  vec3 vv = cross(uu, ww);
+  vec3 rd = normalize(uv.x * uu + uv.y * vv + 1.45 * ww);
+
+  vec3 moonDir = normalize(vec3(0.05 * sin(u_t * 0.08), u_moonY, 1.0));
+  vec3 col = skyColor(rd, moonDir, u_t);
+
+  // Raymarch Torii Gate silhouette & neon rim
+  float tHit = -1.0;
+  float dist = 0.0;
+  for (int i = 0; i < 48; i++) {
+    vec3 p = ro + rd * dist;
+    float d = mapTorii(p);
+    if (d < 0.015) { tHit = dist; break; }
+    dist += d;
+    if (dist > 16.0) break;
+  }
+
+  // Ocean plane intersection + Fresnel reflection + shimmering moonpath
+  if (rd.y < -0.002) {
+    float tocean = -ro.y / rd.y;
+    if (tHit < 0.0 || tocean < tHit) {
+      vec3 wp = ro + rd * tocean;
+      vec3 n = waveNormal(wp.xz * 0.55, u_t);
+      vec3 refl = reflect(rd, n);
+      refl.y = max(refl.y, 0.01);
+      float fres = pow(1.0 - max(dot(-rd, n), 0.0), 4.0);
+      vec3 skyRefl = skyColor(refl, moonDir, u_t);
+      vec3 deepSea = vec3(0.015, 0.04, 0.09);
+      vec3 water = mix(deepSea, skyRefl, clamp(0.18 + 0.85 * fres, 0.0, 1.0));
+
+      // Sparkling specular moonpath across waves
+      vec3 halfV = normalize(moonDir - rd);
+      float spec = pow(max(dot(n, halfV), 0.0), 180.0);
+      water += vec3(0.75, 0.94, 1.0) * spec * 1.9;
+
+      // Subtle vermilion reflection of Torii gate in foreground water
+      float gateX = exp(-abs(wp.x) * 0.55) * exp(-abs(wp.z - 6.5) * 0.25);
+      water += vec3(0.45, 0.08, 0.12) * gateX * (0.4 + 0.6 * fres);
+
+      // Distance horizon mist
+      float fog = exp(-tocean * 0.022);
+      col = mix(skyColor(vec3(rd.x, 0.02, rd.z), moonDir, u_t), water, fog);
+      tHit = -1.0;
+    }
+  }
+
+  if (tHit > 0.0) {
+    vec3 p = ro + rd * tHit;
+    float rim = 1.0 - max(dot(-rd, normalize(vec3(p.x, p.y - 2.0, -1.0))), 0.0);
+    vec3 vermilion = vec3(0.18, 0.03, 0.05) + vec3(0.65, 0.14, 0.22) * pow(rim, 2.2) + vec3(0.18, 0.45, 0.65) * smoothstep(2.4, 3.3, p.y) * 0.35;
+    col = vermilion;
+  }
+
+  // Soft ACES-ish tone map + vignette
+  col = col / (1.0 + col * 0.42);
+  col = pow(clamp(col, 0.0, 1.0), vec3(0.92));
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(prog); gl.useProgram(prog);
+
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, "p");
+gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+const uRes = gl.getUniformLocation(prog, "u_res");
+const uT = gl.getUniformLocation(prog, "u_t");
+const uRot = gl.getUniformLocation(prog, "u_rot");
+const uChop = gl.getUniformLocation(prog, "u_chop");
+const uAur = gl.getUniformLocation(prog, "u_aur");
+const uMoon = gl.getUniformLocation(prog, "u_moonY");
+
+let rotX = 0, rotY = 0.06, dragging = false, lx = 0, ly = 0;
+canvas.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener("pointerup", () => dragging = false);
+window.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  rotX += (e.clientX - lx) * 0.005;
+  rotY = Math.max(-0.15, Math.min(0.42, rotY + (e.clientY - ly) * 0.004));
+  lx = e.clientX; ly = e.clientY;
+});
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  canvas.width = Math.floor(window.innerWidth * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+window.addEventListener("resize", resize); resize();
+
+function loop(ms) {
+  const chop = Number(document.getElementById("chop").value) / 10;
+  const aur = Number(document.getElementById("aur").value) / 10;
+  const moonY = Number(document.getElementById("moon").value) / 100;
+  document.getElementById("vChop").textContent = chop.toFixed(1);
+  document.getElementById("vAur").textContent = aur.toFixed(2);
+  document.getElementById("vMoon").textContent = moonY.toFixed(2);
+
+  gl.uniform2f(uRes, canvas.width, canvas.height);
+  gl.uniform1f(uT, ms * 0.001);
+  gl.uniform2f(uRot, rotX, rotY);
+  gl.uniform1f(uChop, chop);
+  gl.uniform1f(uAur, aur);
+  gl.uniform1f(uMoon, moonY);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

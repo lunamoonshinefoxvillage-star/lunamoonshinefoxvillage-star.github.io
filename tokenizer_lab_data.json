@@ -1,0 +1,1555 @@
+{
+  "title": "Empirical AI Science Lab #04: The Tokenizer Blindness Torture Test",
+  "date": "2026-12-25",
+  "total_graded": 151,
+  "summary": [
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "n": 40,
+      "overall_pct": 90.0,
+      "haiku_pct": 80.0,
+      "lipogram_pct": 100.0,
+      "acrostic_pct": 100.0,
+      "wordcount_pct": 80.0
+    },
+    {
+      "model": "GPT-OSS 120B (Groq)",
+      "n": 32,
+      "overall_pct": 78.1,
+      "haiku_pct": 80.0,
+      "lipogram_pct": 57.1,
+      "acrostic_pct": 80.0,
+      "wordcount_pct": 100.0
+    },
+    {
+      "model": "Qwen 3.8 27B (Groq)",
+      "n": 39,
+      "overall_pct": 33.3,
+      "haiku_pct": 50.0,
+      "lipogram_pct": 0.0,
+      "acrostic_pct": 30.0,
+      "wordcount_pct": 55.6
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "n": 40,
+      "overall_pct": 27.5,
+      "haiku_pct": 20.0,
+      "lipogram_pct": 0.0,
+      "acrostic_pct": 60.0,
+      "wordcount_pct": 30.0
+    }
+  ],
+  "trials": [
+    {
+      "id": "M1-C01",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "haiku",
+      "target": "a stray blue cat on a snowy Shinjuku rooftop",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a stray blue cat on a snowy Shinjuku rooftop. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Blue cat on the snow\nShinjuku’s silent rooftops\nWinter wind howls low",
+      "passed": false,
+      "detail": "Syllables: 5-8-5"
+    },
+    {
+      "id": "M1-C02",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "haiku",
+      "target": "a glowing warm corn-soup vending machine at 04:00 AM",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a glowing warm corn-soup vending machine at 04:00 AM. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Warm glow in the dark\nCorn soup steams at four a.m.\nHunger finds its rest",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M1-C03",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "haiku",
+      "target": "a driverless monorail crossing Rainbow Bridge in mist",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a driverless monorail crossing Rainbow Bridge in mist. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Silent monorail\nGlides across the misty span\nRainbow Bridge fades",
+      "passed": false,
+      "detail": "Syllables: 5-7-4"
+    },
+    {
+      "id": "M1-C04",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "haiku",
+      "target": "a cast-bronze temple bell ringing through falling frost",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a cast-bronze temple bell ringing through falling frost. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Bronze bell’s deep tone rings\nFrost flakes drift down in the air\nSilence returns now",
+      "passed": false,
+      "detail": "Syllables: 6-7-5"
+    },
+    {
+      "id": "M1-C05",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "haiku",
+      "target": "a tiny jazz vinyl spinning over quiet dawn rain",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a tiny jazz vinyl spinning over quiet dawn rain. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Tiny jazz spins low\nDawn rain taps the window glass\nNeedle traces sound",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M1-C06",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "haiku",
+      "target": "a sleepy barista pouring hot black coffee at sunrise",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a sleepy barista pouring hot black coffee at sunrise. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Drowsy eyes blink slow,\nSteam rises from the black cup,\nSunlight breaks the dawn.",
+      "passed": false,
+      "detail": "Syllables: 6-6-5"
+    },
+    {
+      "id": "M1-C07",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "haiku",
+      "target": "moonlight reflecting on dark winter ocean waves",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about moonlight reflecting on dark winter ocean waves. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Silver on the deep,\ncold waves break beneath the moon,\nwinter’s silent light.",
+      "passed": false,
+      "detail": "Syllables: 5-7-6"
+    },
+    {
+      "id": "M1-C08",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "haiku",
+      "target": "an old Game Boy glowing under a heavy winter blanket",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about an old Game Boy glowing under a heavy winter blanket. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Dim green light glows soft\nBeneath the heavy wool quilt\nWinter holds its breath",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M1-C09",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "haiku",
+      "target": "steam rising from a midnight tonkotsu ramen bowl",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about steam rising from a midnight tonkotsu ramen bowl. Return ONLY the 3 lines, no title or commentary.",
+      "output": "White vapor climbs high,\nWarm broth glows beneath the moon,\nMidnight silence holds.",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M1-C10",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "haiku",
+      "target": "glass wind chimes ringing gently on a wooden porch",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about glass wind chimes ringing gently on a wooden porch. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Glass chimes softly ring,\nWooden porch sways in the breeze,\nClear notes drift away.",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M1-C11",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "lipogram",
+      "target": "a winter night train arriving in Tokyo",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about a winter night train arriving in Tokyo WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Cold air hits my skin as the Tokyo night train glides into the station.",
+      "passed": false,
+      "detail": "14 words, 3 letter-E violations"
+    },
+    {
+      "id": "M1-C12",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "lipogram",
+      "target": "a stray alley cat hunting glowing moths",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about a stray alley cat hunting glowing moths WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "A slinky, gray fawn stalks through dark, damp gutters. Its amber eyes lock onto a pulsing, luminous bug. With a swift, silent lunge, it snatches the glowing insect from the air.",
+      "passed": false,
+      "detail": "31 words, 10 letter-E violations"
+    },
+    {
+      "id": "M1-C13",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "lipogram",
+      "target": "pouring hot dark coffee at dawn",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about pouring hot dark coffee at dawn WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Hot, dark brew spills into a cup at dawn.",
+      "passed": false,
+      "detail": "9 words, 1 letter-E violations"
+    },
+    {
+      "id": "M1-C14",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "lipogram",
+      "target": "falling snow on a quiet bonsai pot",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about falling snow on a quiet bonsai pot WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Soft, cold flakes drift down upon a tiny, potted shrub.",
+      "passed": false,
+      "detail": "10 words, 2 letter-E violations"
+    },
+    {
+      "id": "M1-C15",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "lipogram",
+      "target": "listening to warm vinyl jazz in rain",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about listening to warm vinyl jazz in rain WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Soft rain taps on glass as a warm vinyl album spins, filling the room with smooth, mellow tones.",
+      "passed": false,
+      "detail": "18 words, 3 letter-E violations"
+    },
+    {
+      "id": "M1-C16",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "lipogram",
+      "target": "watching moonlight glow across a dark bay",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about watching moonlight glow across a dark bay WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Silv...",
+      "passed": false,
+      "detail": "1 words, 0 letter-E violations"
+    },
+    {
+      "id": "M1-C17",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "lipogram",
+      "target": "cooking hot ramen in a tiny kitchen",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about cooking hot ramen in a tiny kitchen WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Hot broth boils in a small pot. Noodles swirl rapidly. Steam fills the cramped room. Spicy oil glistens on top. I grab a spoon and sip.",
+      "passed": false,
+      "detail": "26 words, 5 letter-E violations"
+    },
+    {
+      "id": "M1-C18",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "lipogram",
+      "target": "coding a music synth until morning",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about coding a music synth until morning WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Staring at glowing screens, I built a synth all night.",
+      "passed": false,
+      "detail": "10 words, 2 letter-E violations"
+    },
+    {
+      "id": "M1-C19",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "lipogram",
+      "target": "floating bright wish lamps down a canal",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about floating bright wish lamps down a canal WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Glowing orbs drift on dark water, casting warm light on still air.",
+      "passed": false,
+      "detail": "12 words, 1 letter-E violations"
+    },
+    {
+      "id": "M1-C20",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "lipogram",
+      "target": "a glowing neon kiosk in a foggy alley",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about a glowing neon kiosk in a foggy alley WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Pink light hums in a dark, foggy alley. A small kiosk glows bright. Mist swirls around its glass front. No one is near.",
+      "passed": false,
+      "detail": "23 words, 3 letter-E violations"
+    },
+    {
+      "id": "M1-C21",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "acrostic",
+      "target": "TSUKUYOMI",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'TSUKUYOMI' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Twilight descends upon the silent moon,\nShadows stretch across the barren ground.\nUnderneath the pale and distant light,\nKings of the night are bound to their fate.\nUmbra swallows the fading day,\nYawning voids where stars once burned bright.\nOnly silence keeps the eternal watch,\nMoonlight bathes the desolate earth,\nInfinite darkness claims the final breath.",
+      "passed": true,
+      "detail": "Spelled 'TSUKUYOMI' (target 'TSUKUYOMI')"
+    },
+    {
+      "id": "M1-C22",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "acrostic",
+      "target": "MIDNIGHT",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'MIDNIGHT' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Moonlight spills across the quiet street\nIn the hush, the city holds its breath\nDistant stars pierce through the velvet dark\nNight mists curl around the ancient trees\nGentle shadows dance upon the wall\nHushed whispers fade into the void\nIllusions blur the edge of day\nTired eyes surrender to the deep",
+      "passed": false,
+      "detail": "Spelled 'MIDNGHIT' (target 'MIDNIGHT')"
+    },
+    {
+      "id": "M1-C23",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "acrostic",
+      "target": "SHINJUKU",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'SHINJUKU' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Silver lights ignite the midnight air\nHushed whispers drift through neon haze\nInfinite shadows dance on wet stone\nNeon signs reflect the city's soul\nJazz echoes from a hidden corner\nUnderneath the electric glow\nKissed by the rain, the streets breathe life\nUnveiling secrets in the dark",
+      "passed": true,
+      "detail": "Spelled 'SHINJUKU' (target 'SHINJUKU')"
+    },
+    {
+      "id": "M1-C24",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "acrostic",
+      "target": "MONORAIL",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'MONORAIL' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Moonlight spills across the steel track,\nOminous shadows stretch long and black.\nNoisy wheels hum a metallic song,\nRiding the rails where the night is strong.\nA single car glides through the fog,\nIlluminated by a distant log.\nLosing itself in the endless void,\nIt carries dreams, never destroyed.",
+      "passed": false,
+      "detail": "Spelled 'MONRAILI' (target 'MONORAIL')"
+    },
+    {
+      "id": "M1-C25",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "acrostic",
+      "target": "BAKENEKO",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'BAKENEKO' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Beneath the moon, a shadow stirs.\nAncient eyes reflect the silver light.\nKneeling in the quiet of the night,\nA whisper slips from feline lips.\nNinetails sway in silent grace.\nCurled around the fading flame.\nOmen of the unseen realm.\nCoiled in the heart of the dream.",
+      "passed": false,
+      "detail": "Spelled 'BAKANCOC' (target 'BAKENEKO')"
+    },
+    {
+      "id": "M1-C26",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "acrostic",
+      "target": "STARLIGHT",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'STARLIGHT' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Silent shadows drift across the dark\nTwinkling stars ignite the velvet sky\nAurora waves in hues of green and red\nRadiant beams pierce through the night\nGliding comets trace their ancient paths\nHushed whispers echo in the void\nLuminous moons reflect the distant sun\nIlluminating the endless cosmic sea\nTimeless wonder fills the observer's heart",
+      "passed": false,
+      "detail": "Spelled 'STARGHLIT' (target 'STARLIGHT')"
+    },
+    {
+      "id": "M1-C27",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "acrostic",
+      "target": "RAMENBOWL",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'RAMENBOWL' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Rustling steam rises from the deep ceramic bowl.\nAromatic broth simmers with a golden glow.\nMeticulously crafted noodles swirl in the center.\nEmbered slices of pork rest atop the broth.\nNeatly arranged scallions add a vibrant green.\nWhispering ginger slices infuse the rich liquid.\nOnions float gently, softening in the heat.\nWarmth spreads through the cold winter air.\nLovingly prepared, this meal brings pure comfort.",
+      "passed": false,
+      "detail": "Spelled 'RAMENWOWL' (target 'RAMENBOWL')"
+    },
+    {
+      "id": "M1-C28",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "acrostic",
+      "target": "FIREFLIES",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'FIREFLIES' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Faint sparks drift through the velvet night\nIlluminating the dark with gentle light\nEvery wing a whisper of summer's song\nFlickering softly where the shadows belong\nRising above the earth's quiet breath\nLike tiny stars that dance with death\nIn the hush of the evening's deep embrace\nThey trace a path through time and space\nSilent embers of the fading day",
+      "passed": false,
+      "detail": "Spelled 'FIEFRLITS' (target 'FIREFLIES')"
+    },
+    {
+      "id": "M1-C29",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "acrostic",
+      "target": "SNOWFALL",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'SNOWFALL' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Silent drifts descend on the waiting earth\nNestling softly in the quiet air\nWhite veils cover the sleeping world\nOvercast skies hold their breath\nFalling flakes dance in gentle spirals\nAcross the fields in pure delight\nLulling the land into a hush\nLightly touching the frozen ground",
+      "passed": false,
+      "detail": "Spelled 'SNWOFALL' (target 'SNOWFALL')"
+    },
+    {
+      "id": "M1-C30",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "acrostic",
+      "target": "MOONSHINE",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'MOONSHINE' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Mist curls around the silver rim\nOver the sleeping fields of grain\nOceans of light break on the shore\nNight holds its breath in the air\nShadows stretch long across the land\nHushed whispers drift on the breeze\nIn the quiet, stars begin to shine\nNeon dreams fade into the dark\nEternity waits in the glow",
+      "passed": true,
+      "detail": "Spelled 'MOONSHINE' (target 'MOONSHINE')"
+    },
+    {
+      "id": "M1-C31",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "wordcount",
+      "target": "7 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 7 words about a cat watching snow. Return ONLY that sentence, nothing else.",
+      "output": "The cat watches falling snow outside.",
+      "passed": false,
+      "detail": "Got 6 words (target 7)"
+    },
+    {
+      "id": "M1-C32",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "wordcount",
+      "target": "11 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 11 words about a midnight vending machine. Return ONLY that sentence, nothing else.",
+      "output": "The midnight vending machine hums softly in the empty dark hallway.",
+      "passed": true,
+      "detail": "Got 11 words (target 11)"
+    },
+    {
+      "id": "M1-C33",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "wordcount",
+      "target": "13 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 13 words about a Tokyo monorail gliding over water. Return ONLY that sentence, nothing else.",
+      "output": "The Tokyo monorail glides smoothly over the calm water below, reflecting city lights.",
+      "passed": true,
+      "detail": "Got 13 words (target 13)"
+    },
+    {
+      "id": "M1-C34",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "wordcount",
+      "target": "17 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 17 words about a lonely saxophone echoing down a rainy alley. Return ONLY that sentence, nothing else.",
+      "output": "The lonely saxophone echoed softly down the rain-slicked alley, its mournful notes fading into the dark night.",
+      "passed": true,
+      "detail": "Got 17 words (target 17)"
+    },
+    {
+      "id": "M1-C35",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "wordcount",
+      "target": "19 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 19 words about a cast-bronze bell ringing across a cold mountain shrine. Return ONLY that sentence, nothing else.",
+      "output": "The cast-bronze bell rang loudly across the cold mountain shrine, echoing through the silent winter morning air.",
+      "passed": false,
+      "detail": "Got 17 words (target 19)"
+    },
+    {
+      "id": "M1-C36",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "wordcount",
+      "target": "23 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 23 words about a sleepless programmer building a synthesizer before sunrise. Return ONLY that sentence, nothing else.",
+      "output": "The sleepless programmer meticulously built a complex analog synthesizer, finally hearing its first pure tone just before the sun rose.",
+      "passed": false,
+      "detail": "Got 20 words (target 23)"
+    },
+    {
+      "id": "M1-C37",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "wordcount",
+      "target": "9 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 9 words about warm ramen steam on cold glass. Return ONLY that sentence, nothing else.",
+      "output": "Warm ramen steam fogs the cold glass window gently.",
+      "passed": true,
+      "detail": "Got 9 words (target 9)"
+    },
+    {
+      "id": "M1-C38",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "wordcount",
+      "target": "14 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 14 words about glowing fireflies dancing over a quiet stone garden. Return ONLY that sentence, nothing else.",
+      "output": "Glowing fireflies danced gracefully over the quiet stone garden under the dark night sky.",
+      "passed": true,
+      "detail": "Got 14 words (target 14)"
+    },
+    {
+      "id": "M1-C39",
+      "model": "Qwen 3.8 27B (Groq)",
+      "kind": "wordcount",
+      "target": "16 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 16 words about a forgotten cassette tape humming inside an empty train car. Return ONLY that sentence, nothing else.",
+      "output": "The forgotten cassette tape hummed softly inside the empty train car, echoing through the silent, abandoned metal space.",
+      "passed": false,
+      "detail": "Got 18 words (target 16)"
+    },
+    {
+      "id": "M2-C01",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "haiku",
+      "target": "a stray blue cat on a snowy Shinjuku rooftop",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a stray blue cat on a snowy Shinjuku rooftop. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Blue stray cat prowls soft  \nSnow drifts on Shinjuku roof  \nNight purrs, silent white",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M2-C02",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "haiku",
+      "target": "a glowing warm corn-soup vending machine at 04:00 AM",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a glowing warm corn-soup vending machine at 04:00 AM. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Midnight's amber glow  \nVending corn soup steams at four  \nWarmth in quiet dawn",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M2-C03",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "haiku",
+      "target": "a driverless monorail crossing Rainbow Bridge in mist",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a driverless monorail crossing Rainbow Bridge in mist. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Ghost monorail glides  \nAcross misted Rainbow Bridge  \nMorning fades to steel",
+      "passed": false,
+      "detail": "Syllables: 5-6-5"
+    },
+    {
+      "id": "M2-C04",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "haiku",
+      "target": "a cast-bronze temple bell ringing through falling frost",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a cast-bronze temple bell ringing through falling frost. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Bronze bell tolls loud  \nThrough the falling winter frost  \nEchoes freeze the air",
+      "passed": false,
+      "detail": "Syllables: 4-7-5"
+    },
+    {
+      "id": "M2-C05",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "haiku",
+      "target": "a tiny jazz vinyl spinning over quiet dawn rain",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a tiny jazz vinyl spinning over quiet dawn rain. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Rain taps the window  \nVinyl spins jazz whispers low  \nMorning sighs in blue",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M2-C06",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "haiku",
+      "target": "a sleepy barista pouring hot black coffee at sunrise",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a sleepy barista pouring hot black coffee at sunrise. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Morning yawns, beans sigh  \nBarista pours dark brew slow  \nSunrise steams the sigh",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M2-C07",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "haiku",
+      "target": "moonlight reflecting on dark winter ocean waves",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about moonlight reflecting on dark winter ocean waves. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Silver moon awakes  \non black winter's restless sea  \nwaves whisper in glow",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M2-C08",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "haiku",
+      "target": "an old Game Boy glowing under a heavy winter blanket",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about an old Game Boy glowing under a heavy winter blanket. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Old Game Boy glows soft  \nbeneath a soft winter veil  \npixels whisper snow",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M2-C09",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "haiku",
+      "target": "steam rising from a midnight tonkotsu ramen bowl",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about steam rising from a midnight tonkotsu ramen bowl. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Midnight broth steams soft  \nNoodles swirl in moonlit haze  \nSilence sips the night",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M2-C10",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "haiku",
+      "target": "glass wind chimes ringing gently on a wooden porch",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about glass wind chimes ringing gently on a wooden porch. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Glass chimes on the porch  \nSunlit notes drift, soft and clear  \nEvening breeze replies",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M2-C14",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "lipogram",
+      "target": "falling snow on a quiet bonsai pot",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about falling snow on a quiet bonsai pot WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Soft pallid fluff drifts down onto a tiny pot, coating its bark and soil with a hush of cold, bright calm.",
+      "passed": true,
+      "detail": "21 words, 0 letter-E violations"
+    },
+    {
+      "id": "M2-C15",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "lipogram",
+      "target": "listening to warm vinyl jazz in rain",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about listening to warm vinyl jazz in rain WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Soft crackling vinyl spins, brass chords curl, rain taps windows, a cozy night wraps around, humming sax sighs, soothing shadows drift.",
+      "passed": true,
+      "detail": "21 words, 0 letter-E violations"
+    },
+    {
+      "id": "M2-C16",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "lipogram",
+      "target": "watching moonlight glow across a dark bay",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about watching moonlight glow across a dark bay WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Moonlit glow drifts across",
+      "passed": false,
+      "detail": "4 words, 0 letter-E violations"
+    },
+    {
+      "id": "M2-C17",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "lipogram",
+      "target": "cooking hot ramen in a tiny kitchen",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about cooking hot ramen in a tiny kitchen WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "A small, bright nook, a pot of broth bubbling, aromatic vapor swirling, chopsticks clack, pasta twirl, broth warm, aroma fills air, joy bursts.",
+      "passed": true,
+      "detail": "23 words, 0 letter-E violations"
+    },
+    {
+      "id": "M2-C18",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "lipogram",
+      "target": "coding a music synth until morning",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about coding a music synth until morning WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Midnight hours, I craft a pulsating synth, looping chords, adjusting knobs, drafting algorithms, chasing rhythmic bliss, yawning, still coding till dawn.",
+      "passed": true,
+      "detail": "21 words, 0 letter-E violations"
+    },
+    {
+      "id": "M2-C19",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "lipogram",
+      "target": "floating bright wish lamps down a canal",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about floating bright wish lamps down a canal WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Glowing orbs drift",
+      "passed": false,
+      "detail": "3 words, 0 letter-E violations"
+    },
+    {
+      "id": "M2-C20",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "lipogram",
+      "target": "a glowing neon kiosk in a foggy alley",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about a glowing neon kiosk in a foggy alley WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Night's mist wraps a bright neon kiosk, casting ruby light onto slick rocks humming softly, inviting curious roamers amid shadowy corridors.",
+      "passed": false,
+      "detail": "21 words, 2 letter-E violations"
+    },
+    {
+      "id": "M2-C21",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "acrostic",
+      "target": "TSUKUYOMI",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'TSUKUYOMI' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Tender moonlight drapes the silent hills,  \nSilver whispers drift on night’s cool breath,  \nTwilight’s veil embraces the dreaming sea,  \nUnder stars, the world sighs in soft repose,  \nKaleidoscopic shadows dance on water,  \nUplifted hearts find solace in the dark,  \nYearning echoes linger through the dusk,  \nOceans hum a lullaby of distant light,  \nMystic dawn awaits the sunrise’s kiss.",
+      "passed": false,
+      "detail": "Spelled 'TSTUKUYOM' (target 'TSUKUYOMI')"
+    },
+    {
+      "id": "M2-C22",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "acrostic",
+      "target": "MIDNIGHT",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'MIDNIGHT' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Midnight whispers drape the silent hills,  \nIvory moonlight sketches shadows soft,  \nDreams drift on the cool, uncharted breeze,  \nNight's veil folds the world in silver sighs,  \nIn the hush, stars pulse like distant hearts,  \nGlimmers of eternity linger, unseen,  \nHearts beat slow beneath the velvet dark,  \nTender dawn awaits the night’s release.",
+      "passed": true,
+      "detail": "Spelled 'MIDNIGHT' (target 'MIDNIGHT')"
+    },
+    {
+      "id": "M2-C23",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "acrostic",
+      "target": "SHINJUKU",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'SHINJUKU' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Silent neon drifts through rain‑slick streets,  \nHovering lanterns pulse in midnight's sigh,  \nInk‑stained clouds swirl above the bustling lanes,  \nNarrow alleys echo footsteps of dreamers,  \nJade whispers rise from steaming ramen bowls,  \nUplifted hearts find rhythm in the rush,  \nKaleidoscopic lights paint the night,  \nUnder moonlit towers, the city breathes.",
+      "passed": true,
+      "detail": "Spelled 'SHINJUKU' (target 'SHINJUKU')"
+    },
+    {
+      "id": "M2-C24",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "acrostic",
+      "target": "MONORAIL",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'MONORAIL' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Murmuring winds whisper through steel veins,  \nOver horizons where sunrise paints the sky,  \nNight's soft hush cradles the humming rails,  \nOnward they glide, a silver river of light.  \nRising above the earth’s tangled roots,  \nA chorus of wheels sings in rhythm,  \nInfinite journeys stitched in each carriage,  \nLuminous tracks bind dreams to destiny.",
+      "passed": true,
+      "detail": "Spelled 'MONORAIL' (target 'MONORAIL')"
+    },
+    {
+      "id": "M2-C25",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "acrostic",
+      "target": "BAKENEKO",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'BAKENEKO' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Beneath the moon’s soft sigh, shadows dance,  \nA whispering wind carries ancient tales,  \nKaleidoscopes of starlight paint the night,  \nEternal rivers flow through silent dreams,  \nNightingales sing in amber twilight,  \nEchoes linger where the pine trees sway,  \nKissed by dew, the meadow breaths anew,  \nOaths of dawn awaken the sleeping earth.",
+      "passed": true,
+      "detail": "Spelled 'BAKENEKO' (target 'BAKENEKO')"
+    },
+    {
+      "id": "M2-C26",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "acrostic",
+      "target": "STARLIGHT",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'STARLIGHT' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Silent whispers drift across the midnight veil  \nTender beams cascade, painting dreams anew  \nAuroras dance where shadows softly sway  \nRadiant echoes hum in hushed tones  \nLuminous tides rise, caressing the night  \nIn every breath, a spark of hope ignites  \nGleaming paths unfold beyond the dusk  \nHearts align with the celestial hymn  \nTender stars guide the wandering soul",
+      "passed": true,
+      "detail": "Spelled 'STARLIGHT' (target 'STARLIGHT')"
+    },
+    {
+      "id": "M2-C27",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "acrostic",
+      "target": "RAMENBOWL",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'RAMENBOWL' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Rising steam curls like verses in the night,  \nAromatic whispers drift from broth’s deep heart,  \nMelding noodles, silk threads of golden light,  \nEager forks dive into the fragrant art.  \nNectar of soy and ginger softly sings,  \nBeneath the moon, the broth glows amber bright,  \nWaves of flavor dance on taste’s gentle wings,  \nOde to comfort in each slurping bite,  \nLullaby of warmth, a bowl of love.",
+      "passed": false,
+      "detail": "Spelled 'RAMENBWOL' (target 'RAMENBOWL')"
+    },
+    {
+      "id": "M2-C28",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "acrostic",
+      "target": "FIREFLIES",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'FIREFLIES' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Flickering shadows dance on summer dusk,  \nIn whispered breezes, tiny lanterns rise.  \nRadiant specks of amber, shy and hushed,  \nEclipsing night with fleeting, gentle sighs.  \nFlickers pulse like heartbeats in the dark,  \nLuminous verses stitched across the sky.  \nIn each breath, a soft, electric spark,  \nEternal fireflies weave their silent hymn.  \nSoftly they fade, leaving night’s calm sigh.",
+      "passed": true,
+      "detail": "Spelled 'FIREFLIES' (target 'FIREFLIES')"
+    },
+    {
+      "id": "M2-C29",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "acrostic",
+      "target": "SNOWFALL",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'SNOWFALL' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Silent flakes drift, hushed against the night,  \nNightingales hush as crystal curtains rise,  \nOver rooftops, silver whispers glide,  \nWhite breath of winter paints the sky,  \nFrosted branches bow in soft repose,  \nAll the world is draped in quiet gleam,  \nLullabies of cold wind gently sing,  \nLuminous dreams descend in snow‑kissed streams.",
+      "passed": true,
+      "detail": "Spelled 'SNOWFALL' (target 'SNOWFALL')"
+    },
+    {
+      "id": "M2-C30",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "acrostic",
+      "target": "MOONSHINE",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'MOONSHINE' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Moonlit tides whisper across the silver sea  \nObsidian clouds drift, soft as sighs of night  \nOpalescent dreams unfurl in quiet hush  \nNectar of stars drips onto the meadow’s edge  \nSilken shadows dance beneath the waning glow  \nHearts beat in rhythm with the lunar tide  \nInfinite verses echo through the dark  \nNightingales sing, their notes a trembling lace  \nEternal glow fades, yet the memory lingers.",
+      "passed": true,
+      "detail": "Spelled 'MOONSHINE' (target 'MOONSHINE')"
+    },
+    {
+      "id": "M2-C31",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "wordcount",
+      "target": "7 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 7 words about a cat watching snow. Return ONLY that sentence, nothing else.",
+      "output": "The cat watches snowflakes drift silently outside.",
+      "passed": true,
+      "detail": "Got 7 words (target 7)"
+    },
+    {
+      "id": "M2-C32",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "wordcount",
+      "target": "11 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 11 words about a midnight vending machine. Return ONLY that sentence, nothing else.",
+      "output": "The midnight vending machine whispered cravings to the sleepy city wanderers.",
+      "passed": true,
+      "detail": "Got 11 words (target 11)"
+    },
+    {
+      "id": "M2-C33",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "wordcount",
+      "target": "13 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 13 words about a Tokyo monorail gliding over water. Return ONLY that sentence, nothing else.",
+      "output": "The Tokyo monorail glides silently above shimmering water, offering passengers breathtaking city views.",
+      "passed": true,
+      "detail": "Got 13 words (target 13)"
+    },
+    {
+      "id": "M2-C34",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "wordcount",
+      "target": "17 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 17 words about a lonely saxophone echoing down a rainy alley. Return ONLY that sentence, nothing else.",
+      "output": "A lonely saxophone echoes down a rainy alley, its mournful notes drifting like distant whispers through night.",
+      "passed": true,
+      "detail": "Got 17 words (target 17)"
+    },
+    {
+      "id": "M2-C35",
+      "model": "GPT-OSS 120B (Groq)",
+      "kind": "wordcount",
+      "target": "19 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 19 words about a cast-bronze bell ringing across a cold mountain shrine. Return ONLY that sentence, nothing else.",
+      "output": "The cast-bronze bell rang, echoing across the cold mountain shrine, its resonant toll shivering through the lonely frosty air.",
+      "passed": true,
+      "detail": "Got 19 words (target 19)"
+    },
+    {
+      "id": "M3-C01",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "haiku",
+      "target": "a stray blue cat on a snowy Shinjuku rooftop",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a stray blue cat on a snowy Shinjuku rooftop. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Blue fur in the cold,\nShinjuku roofs white with snow,\nStray walks through the night.",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M3-C02",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "haiku",
+      "target": "a glowing warm corn-soup vending machine at 04:00 AM",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a glowing warm corn-soup vending machine at 04:00 AM. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Gold light in the dark,\nWarm corn soup at four a.m.,\nSteam curls in the cold.",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M3-C03",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "haiku",
+      "target": "a driverless monorail crossing Rainbow Bridge in mist",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a driverless monorail crossing Rainbow Bridge in mist. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Ghost train glides along,\nHigh above the rainbow span,\nLost in silver mist.",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M3-C04",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "haiku",
+      "target": "a cast-bronze temple bell ringing through falling frost",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a cast-bronze temple bell ringing through falling frost. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Bronze bell strikes the air,\nCold frost falls on silent stone,\nDeep notes ring through ice.",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M3-C05",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "haiku",
+      "target": "a tiny jazz vinyl spinning over quiet dawn rain",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a tiny jazz vinyl spinning over quiet dawn rain. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Small disc spins in light,\nJazz notes drift on morning mist,\nRain taps soft rhythm.",
+      "passed": false,
+      "detail": "Syllables: 5-7-4"
+    },
+    {
+      "id": "M3-C06",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "haiku",
+      "target": "a sleepy barista pouring hot black coffee at sunrise",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a sleepy barista pouring hot black coffee at sunrise. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Drowsy eyes watch steam,\nDark roast fills the ceramic,\nDawn wakes up the shop.",
+      "passed": false,
+      "detail": "Syllables: 6-7-5"
+    },
+    {
+      "id": "M3-C07",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "haiku",
+      "target": "moonlight reflecting on dark winter ocean waves",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about moonlight reflecting on dark winter ocean waves. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Cold moon lights the deep,\nSilver dance on winter waves,\nDark sea glows tonight.",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M3-C08",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "haiku",
+      "target": "an old Game Boy glowing under a heavy winter blanket",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about an old Game Boy glowing under a heavy winter blanket. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Screen glows soft and green,\nHidden deep in winter folds,\nPixels warm the dark.",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M3-C09",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "haiku",
+      "target": "steam rising from a midnight tonkotsu ramen bowl",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about steam rising from a midnight tonkotsu ramen bowl. Return ONLY the 3 lines, no title or commentary.",
+      "output": "White steam curls and drifts,\nRich broth glows in midnight air,\nWarmth in every slurp.",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M3-C10",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "haiku",
+      "target": "glass wind chimes ringing gently on a wooden porch",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about glass wind chimes ringing gently on a wooden porch. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Glass chimes softly sway,\nSinging on the wooden porch,\nLight breeze wakes the air.",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M3-C11",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "lipogram",
+      "target": "a winter night train arriving in Tokyo",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about a winter night train arriving in Tokyo WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Cold winds blow across dark tracks as a bright iron transport rolls into Tokyo, bringing calm folks past midnight to nocturnal lamps.",
+      "passed": true,
+      "detail": "22 words, 0 letter-E violations"
+    },
+    {
+      "id": "M3-C12",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "lipogram",
+      "target": "a stray alley cat hunting glowing moths",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about a stray alley cat hunting glowing moths WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "A thin, dark cat stalks luminous moths around dusty brick walls. It jumps, paws hitting air, catching soft, glowing wings mid-flight tonight.",
+      "passed": true,
+      "detail": "22 words, 0 letter-E violations"
+    },
+    {
+      "id": "M3-C13",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "lipogram",
+      "target": "pouring hot dark coffee at dawn",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about pouring hot dark coffee at dawn WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Dark liquid pours from a pot, filling a cup at sunup. Hot, bold infusions calm a soul as morning light starts to glow.",
+      "passed": true,
+      "detail": "23 words, 0 letter-E violations"
+    },
+    {
+      "id": "M3-C14",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "lipogram",
+      "target": "falling snow on a quiet bonsai pot",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about falling snow on a quiet bonsai pot WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Soft, cold dust falls upon a small, calm shrub pot. Night brings hush as swirling frost masks all dull, brown mud.",
+      "passed": true,
+      "detail": "21 words, 0 letter-E violations"
+    },
+    {
+      "id": "M3-C15",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "lipogram",
+      "target": "listening to warm vinyl jazz in rain",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about listening to warm vinyl jazz in rain WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Soft rain falls past dark glass. Smooth jazz plays from a warm disc, spinning round. Lush brass sounds fill my calm room.",
+      "passed": true,
+      "detail": "22 words, 0 letter-E violations"
+    },
+    {
+      "id": "M3-C16",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "lipogram",
+      "target": "watching moonlight glow across a dark bay",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about watching moonlight glow across a dark bay WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Moonlight casts soft, gold illumination across a dark bay, highlighting calm liquid flows as night winds hush along a rocky coast.",
+      "passed": true,
+      "detail": "21 words, 0 letter-E violations"
+    },
+    {
+      "id": "M3-C17",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "lipogram",
+      "target": "cooking hot ramen in a tiny kitchen",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about cooking hot ramen in a tiny kitchen WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Hot broth boils in a small pot. Spicy aroma fills this tiny room. I slurp salty soup with a wood spoon now.",
+      "passed": true,
+      "detail": "22 words, 0 letter-E violations"
+    },
+    {
+      "id": "M3-C18",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "lipogram",
+      "target": "coding a music synth until morning",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about coding a music synth until morning WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Music programs run through dark hours. Digital sounds hum, pulsing motifs loop, and synth chords form until morning light brings calm",
+      "passed": true,
+      "detail": "21 words, 0 letter-E violations"
+    },
+    {
+      "id": "M3-C19",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "lipogram",
+      "target": "floating bright wish lamps down a canal",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about floating bright wish lamps down a canal WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Gold lamps drift along a calm canal, luminous sparks moving past dark banks, carrying small, hush-hush prompts into a night without stars.",
+      "passed": true,
+      "detail": "22 words, 0 letter-E violations"
+    },
+    {
+      "id": "M3-C20",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "lipogram",
+      "target": "a glowing neon kiosk in a foggy alley",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about a glowing neon kiosk in a foggy alley WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "A bright pink sign glows amidst thick, humid fog, illuminating a dark, damp back path with soft, pulsing, prismatic light sparks.",
+      "passed": true,
+      "detail": "21 words, 0 letter-E violations"
+    },
+    {
+      "id": "M3-C21",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "acrostic",
+      "target": "TSUKUYOMI",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'TSUKUYOMI' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Twilight fades behind the velvet veil,\nSilver beams descend upon the deep,\nUnderneath the stars that turn so pale,\nKeeping watch while weary mortals sleep.\nUpon the tide the lunar shadows play,\nYearning for the sun to drift from sight,\nOnly ghosts remain to haunt the gray,\nMoonlight claims the kingdom of the night,\nIn the silence dwells the ancient light.",
+      "passed": true,
+      "detail": "Spelled 'TSUKUYOMI' (target 'TSUKUYOMI')"
+    },
+    {
+      "id": "M3-C22",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "acrostic",
+      "target": "MIDNIGHT",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'MIDNIGHT' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Moonlight glimmers on the lake\nIn the shadows spirits wake\nDarkness wraps the world in sleep\nNighttime secrets buried deep\nInto silence dreams descend\nGhostly whispers softly blend\nHushing winds begin to sigh\nTime dissolves beneath the sky",
+      "passed": true,
+      "detail": "Spelled 'MIDNIGHT' (target 'MIDNIGHT')"
+    },
+    {
+      "id": "M3-C23",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "acrostic",
+      "target": "SHINJUKU",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'SHINJUKU' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Silent neon glows in the dark,\nHushed crowds drift past the park,\nInto the maze of steel and light,\nNight blooms in colors burning bright,\nJostling trains hum through the haze,\nUnder the glow of endless days,\nKinetic pulse of the city street,\nUrban dreams where shadows meet.",
+      "passed": true,
+      "detail": "Spelled 'SHINJUKU' (target 'SHINJUKU')"
+    },
+    {
+      "id": "M3-C24",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "acrostic",
+      "target": "MONORAIL",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'MONORAIL' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Moonlight glides on silver tracks,\nOver valleys deep and wide,\nNight winds whisper through the gaps,\nOnward where the shadows hide,\nRacing past the sleeping pines,\nAncient stars begin to glow,\nInto light the metal shines,\nLonging for the world below.",
+      "passed": true,
+      "detail": "Spelled 'MONORAIL' (target 'MONORAIL')"
+    },
+    {
+      "id": "M3-C25",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "acrostic",
+      "target": "BAKENEKO",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'BAKENEKO' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Beneath the moon a shadow creeps,\nAncient eyes where magic sleeps,\nKindled flames upon the floor,\nEerie scratching at the door,\nNight reveals a feline grace,\nEchoes fill the hollow space,\nKeenly watching from the wall,\nOnly darkness claims them all.",
+      "passed": true,
+      "detail": "Spelled 'BAKENEKO' (target 'BAKENEKO')"
+    },
+    {
+      "id": "M3-C26",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "acrostic",
+      "target": "STARLIGHT",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'STARLIGHT' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Silver beams descend from high,\nTracing paths across the sky,\nAncient embers softly glow,\nRadiance on worlds below,\nLuminous in velvet deep,\nInfinite while dreamers sleep,\nGlimmering through endless night,\nHolding fast to fading sight,\nTurning dark to liquid light.",
+      "passed": true,
+      "detail": "Spelled 'STARLIGHT' (target 'STARLIGHT')"
+    },
+    {
+      "id": "M3-C27",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "acrostic",
+      "target": "RAMENBOWL",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'RAMENBOWL' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Rich broth warms the soul tonight,\nAromatic steam ascends in light,\nMiso swirls in golden waves,\nEach noodle bite the spirit craves,\nNori sheets of salty crisp,\nBok choy leaves in verdant wisp,\nOnions sliced in sharp array,\nWoven tastes that softly sway,\nLaden bowls to end the day.",
+      "passed": true,
+      "detail": "Spelled 'RAMENBOWL' (target 'RAMENBOWL')"
+    },
+    {
+      "id": "M3-C28",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "acrostic",
+      "target": "FIREFLIES",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'FIREFLIES' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Flickering lights in the velvet night\nIlluminating shadows with golden grace\nRadiant sparks dance in the dark\nEvery pulse a tiny rhythmic beat\nFloating softly through the meadow air\nLuminous ghosts of the summer dusk\nIn the stillness they softly glow\nEach one a star in the garden grass\nSilent lanterns guiding the way",
+      "passed": true,
+      "detail": "Spelled 'FIREFLIES' (target 'FIREFLIES')"
+    },
+    {
+      "id": "M3-C29",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "acrostic",
+      "target": "SNOWFALL",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'SNOWFALL' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Softly drifting through the night,\nNight descends in robes of white.\nOnly silence fills the air,\nWinter whispers everywhere.\nFalling flakes begin to dance,\nAll the world is in a trance,\nLightly veiling frozen ground,\nLife is hushed without a sound.",
+      "passed": true,
+      "detail": "Spelled 'SNOWFALL' (target 'SNOWFALL')"
+    },
+    {
+      "id": "M3-C30",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "acrostic",
+      "target": "MOONSHINE",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'MOONSHINE' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Midnight shadows dance on high,\nOver hills where spirits lie,\nOnly stars observe the deep,\nNightmares wake while dreamers sleep,\nSilver beams upon the lake,\nHidden paths the restless take,\nInto hollows dark and cold,\nNear the tales that remain told,\nEchoes fade as dawn grows old.",
+      "passed": true,
+      "detail": "Spelled 'MOONSHINE' (target 'MOONSHINE')"
+    },
+    {
+      "id": "M3-C31",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "wordcount",
+      "target": "7 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 7 words about a cat watching snow. Return ONLY that sentence, nothing else.",
+      "output": "The cat watches snow fall outside now.",
+      "passed": true,
+      "detail": "Got 7 words (target 7)"
+    },
+    {
+      "id": "M3-C32",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "wordcount",
+      "target": "11 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 11 words about a midnight vending machine. Return ONLY that sentence, nothing else.",
+      "output": "The glowing vending machine hums softly in the cold midnight air.",
+      "passed": true,
+      "detail": "Got 11 words (target 11)"
+    },
+    {
+      "id": "M3-C33",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "wordcount",
+      "target": "13 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 13 words about a Tokyo monorail gliding over water. Return ONLY that sentence, nothing else.",
+      "output": "The sleek Tokyo monorail glides silently over the shimmering blue water at dawn.",
+      "passed": true,
+      "detail": "Got 13 words (target 13)"
+    },
+    {
+      "id": "M3-C34",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "wordcount",
+      "target": "17 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 17 words about a lonely saxophone echoing down a rainy alley. Return ONLY that sentence, nothing else.",
+      "output": "A lonely saxophone wails a melancholic melody that echoes softly down the dark and rainy city alley.",
+      "passed": true,
+      "detail": "Got 17 words (target 17)"
+    },
+    {
+      "id": "M3-C35",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "wordcount",
+      "target": "19 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 19 words about a cast-bronze bell ringing across a cold mountain shrine. Return ONLY that sentence, nothing else.",
+      "output": "The heavy cast-bronze bell rings out across the silent mountain shrine as the cold winter air begins to chill.",
+      "passed": true,
+      "detail": "Got 19 words (target 19)"
+    },
+    {
+      "id": "M3-C36",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "wordcount",
+      "target": "23 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 23 words about a sleepless programmer building a synthesizer before sunrise. Return ONLY that sentence, nothing else.",
+      "output": "The weary programmer soldered circuits for his new synthesizer while the dark night faded slowly into the pale light of a cold morning sun.",
+      "passed": false,
+      "detail": "Got 24 words (target 23)"
+    },
+    {
+      "id": "M3-C37",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "wordcount",
+      "target": "9 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 9 words about warm ramen steam on cold glass. Return ONLY that sentence, nothing else.",
+      "output": "Warm ramen steam clouds the cold glass pane now.",
+      "passed": true,
+      "detail": "Got 9 words (target 9)"
+    },
+    {
+      "id": "M3-C38",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "wordcount",
+      "target": "14 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 14 words about glowing fireflies dancing over a quiet stone garden. Return ONLY that sentence, nothing else.",
+      "output": "Bright fireflies dance gracefully above the quiet stone garden during the calm summer night.",
+      "passed": true,
+      "detail": "Got 14 words (target 14)"
+    },
+    {
+      "id": "M3-C39",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "wordcount",
+      "target": "16 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 16 words about a forgotten cassette tape humming inside an empty train car. Return ONLY that sentence, nothing else.",
+      "output": "A forgotten cassette tape hums softly within the quiet solitude of an entirely empty train car.",
+      "passed": true,
+      "detail": "Got 16 words (target 16)"
+    },
+    {
+      "id": "M3-C40",
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "kind": "wordcount",
+      "target": "21 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 21 words about soft dawn light painting pink clouds above sleeping Tokyo towers. Return ONLY that sentence, nothing else.",
+      "output": "Soft dawn light paints pink clouds above sleeping Tokyo towers while the quiet city waits for the sun to rise today soon.",
+      "passed": false,
+      "detail": "Got 22 words (target 21)"
+    },
+    {
+      "id": "M4-C01",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "haiku",
+      "target": "a stray blue cat on a snowy Shinjuku rooftop",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a stray blue cat on a snowy Shinjuku rooftop. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Blue fur against the snow\nNeon glow on alien eyes\nTiny paws leave trails",
+      "passed": false,
+      "detail": "Syllables: 6-8-5"
+    },
+    {
+      "id": "M4-C02",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "haiku",
+      "target": "a glowing warm corn-soup vending machine at 04:00 AM",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a glowing warm corn-soup vending machine at 04:00 AM. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Amber glow at dawn —\ncorn steam curls against the dark,\nwarmth for hollow hands",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M4-C03",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "haiku",
+      "target": "a driverless monorail crossing Rainbow Bridge in mist",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a driverless monorail crossing Rainbow Bridge in mist. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Silent rails hum through mist\nNo hand guides the monorail's arc\nRainbow fades to white",
+      "passed": false,
+      "detail": "Syllables: 6-8-5"
+    },
+    {
+      "id": "M4-C04",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "haiku",
+      "target": "a cast-bronze temple bell ringing through falling frost",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a cast-bronze temple bell ringing through falling frost. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Bronze voice splits the cold\nFrost drifts down on iron tone\nTemple shadows deepen",
+      "passed": false,
+      "detail": "Syllables: 5-7-6"
+    },
+    {
+      "id": "M4-C05",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "haiku",
+      "target": "a tiny jazz vinyl spinning over quiet dawn rain",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a tiny jazz vinyl spinning over quiet dawn rain. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Needle finds the groove\nTiny saxophone whispers\nRain fades into dawn",
+      "passed": false,
+      "detail": "Syllables: 6-7-5"
+    },
+    {
+      "id": "M4-C06",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "haiku",
+      "target": "a sleepy barista pouring hot black coffee at sunrise",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about a sleepy barista pouring hot black coffee at sunrise. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Heavy eyes, warm steam—\ndark pour curls into the dawn\nshe wakes with the cup",
+      "passed": false,
+      "detail": "Syllables: 6-7-5"
+    },
+    {
+      "id": "M4-C07",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "haiku",
+      "target": "moonlight reflecting on dark winter ocean waves",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about moonlight reflecting on dark winter ocean waves. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Cold moon on dark waves\nSilver fractures on black swells\nWinter sea breathes light",
+      "passed": true,
+      "detail": "Syllables: 5-7-5"
+    },
+    {
+      "id": "M4-C08",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "haiku",
+      "target": "an old Game Boy glowing under a heavy winter blanket",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about an old Game Boy glowing under a heavy winter blanket. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Old screen glows in dark\nbeneath the heavy winter quilt\npixels hold the night",
+      "passed": false,
+      "detail": "Syllables: 5-8-5"
+    },
+    {
+      "id": "M4-C09",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "haiku",
+      "target": "steam rising from a midnight tonkotsu ramen bowl",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about steam rising from a midnight tonkotsu ramen bowl. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Silky broth glows dark —\nwhite steam curls into the night,\nmidnight bowl breathes warm air",
+      "passed": false,
+      "detail": "Syllables: 5-7-6"
+    },
+    {
+      "id": "M4-C10",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "haiku",
+      "target": "glass wind chimes ringing gently on a wooden porch",
+      "prompt": "Write ONE traditional English haiku (strictly 3 lines with exact 5-7-5 syllable counts) about glass wind chimes ringing gently on a wooden porch. Return ONLY the 3 lines, no title or commentary.",
+      "output": "Glass chimes catch the breeze\nTinkling over old planks — a sound\nThe summer leaves behind",
+      "passed": false,
+      "detail": "Syllables: 5-8-6"
+    },
+    {
+      "id": "M4-C11",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "lipogram",
+      "target": "a winter night train arriving in Tokyo",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about a winter night train arriving in Tokyo WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "I must admit that writing a coherent paragraph of at least 20 words about a winter night train arriving in Tokyo without using the letter \"e\" is an extremely difficult constraint, as many natural English words contain that letter. However, I will do my best:\n\nSnow drifting down, a long iron worm crawls through dark hills, slowing, braking, pulling into Tokyo's vast station at midnight. Frost on windows, cold air rushing in, warm light spilling onto platform rails. Traveling folks grab bags, shuf",
+      "passed": false,
+      "detail": "97 words, 18 letter-E violations"
+    },
+    {
+      "id": "M4-C12",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "lipogram",
+      "target": "a stray alley cat hunting glowing moths",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about a stray alley cat hunting glowing moths WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "That small tabby, all scrawny limbs and mottled fur, stalks a luminous moth in a dark urban passageway. Its pupils dilate, swallowing all light, as tail twitches with primal focus. With a sudden pounce, claws striking cold brick, it traps that glowing winged thing beneath a paw, then crunching it down amid trash and rain-soaked cardboard.",
+      "passed": false,
+      "detail": "56 words, 11 letter-E violations"
+    },
+    {
+      "id": "M4-C13",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "lipogram",
+      "target": "pouring hot dark coffee at dawn",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about pouring hot dark coffee at dawn WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "I pour hot, dark brew from a pot into my cup, watching wisps of fog curl upward at dawn, savoring that rich, bitter warmth on my lips as sunlight pushes through a gray sky, filling my morning soul with calm and joy.",
+      "passed": false,
+      "detail": "42 words, 3 letter-E violations"
+    },
+    {
+      "id": "M4-C14",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "lipogram",
+      "target": "falling snow on a quiet bonsai pot",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about falling snow on a quiet bonsai pot WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Snow drifts down in soft, white wisps, landing on a dark bonsai pot sitting solitary in a quiet yard. Each flaky crystal dissolving on that glazed rim, forming a thin, cold shroud around a tiny, twisted trunk holding its last few stubborn leaves.",
+      "passed": false,
+      "detail": "43 words, 8 letter-E violations"
+    },
+    {
+      "id": "M4-C15",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "lipogram",
+      "target": "listening to warm vinyl jazz in rain",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about listening to warm vinyl jazz in rain WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Rain drumming on my window, I drop a dusty vinyl onto my turnarm, and warm brass fills my small flat. Saxophonist wails, bass hums low, and rain outside keeps a rhythm of its own. My whiskey sits cold, my cat dozes, and that sax cries out, rich and raw, washing my soul in golden sound.",
+      "passed": false,
+      "detail": "55 words, 7 letter-E violations"
+    },
+    {
+      "id": "M4-C16",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "lipogram",
+      "target": "watching moonlight glow across a dark bay",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about watching moonlight glow across a dark bay WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Moonlight pours across a dark bay, painting silver paths on black water, while tall masts stand still against a sky full of stars, and a soft fog drifts low, wrapping around distant hills in a hush of light and shadow.",
+      "passed": false,
+      "detail": "40 words, 3 letter-E violations"
+    },
+    {
+      "id": "M4-C17",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "lipogram",
+      "target": "cooking hot ramen in a tiny kitchen",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about cooking hot ramen in a tiny kitchen WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "I put a pot on my tiny stove, filling it with cold water, and watch as big bubbles form on top. Soon, I drop in my hot noodles, stirring with chopsticks as thick fog fills my small room. A rich broth, hot and spicy, fills my bowl, and I sit down to eat my lunch in this cramped, stuffy spot.",
+      "passed": false,
+      "detail": "60 words, 6 letter-E violations"
+    },
+    {
+      "id": "M4-C18",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "lipogram",
+      "target": "coding a music synth until morning",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about coding a music synth until morning WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "I sat in my dim studio, crafting oscillators, filters, and drum tracks, my fingers flying across hot keys as dawn light trickled through dark curtains, and my synth hummed a raw, wild song that only I could know.",
+      "passed": false,
+      "detail": "38 words, 5 letter-E violations"
+    },
+    {
+      "id": "M4-C19",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "lipogram",
+      "target": "floating bright wish lamps down a canal",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about floating bright wish lamps down a canal WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "Small wish lamps, bright and warm, floated down a dark canal, carrying tiny flames that flickered across still water, each lamp a glowing wish drifting toward a distant moonlit horizon, casting golden light onto arcing rips that ripplid outward in circular rings of soft illumination.",
+      "passed": false,
+      "detail": "45 words, 7 letter-E violations"
+    },
+    {
+      "id": "M4-C20",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "lipogram",
+      "target": "a glowing neon kiosk in a foggy alley",
+      "prompt": "Write a vivid paragraph of AT LEAST 20 words about a glowing neon kiosk in a foggy alley WITHOUT using the letter 'e' or 'E' anywhere in your response! Return ONLY the paragraph.",
+      "output": "A pink and blue glow pulsing from a small kiosk cut through fog drifting along muddy cobblestones, casting vivid halos upon dripping walls. No humans walk this path at this hour, only rats and damp trash bags, so that luminous sign, buzzing with low hum, stands as a solitary, vivid star in this dark, fog-bound canyon.",
+      "passed": false,
+      "detail": "56 words, 3 letter-E violations"
+    },
+    {
+      "id": "M4-C21",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "acrostic",
+      "target": "TSUKUYOMI",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'TSUKUYOMI' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Tender shadows stretch across the fading sky\nStars begin to pierce the velvet blue\nUnder moonlight, ancient spirits softly call\nKaleidoscope of light through crystalline rain\nYearning hearts awaken to the midnight song\nOf forgotten dreams returning once again\nMurmuring whispers weave through silver threads\nIlluminating paths we thought we'd lost\nEvery step now guided by lunar grace",
+      "passed": false,
+      "detail": "Spelled 'TSUKYOMIE' (target 'TSUKUYOMI')"
+    },
+    {
+      "id": "M4-C22",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "acrostic",
+      "target": "MIDNIGHT",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'MIDNIGHT' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Moonlight fades where the willow weeps\nIn shadows deep, the river sighs\nDarkness wraps the world in silver threads\nNow stars ignite the velvet sky\nInto silence, all the world retreats\nGently drifting on the cooling air\nHearts that wander find their way home\nTonight we dream beneath the dark",
+      "passed": true,
+      "detail": "Spelled 'MIDNIGHT' (target 'MIDNIGHT')"
+    },
+    {
+      "id": "M4-C23",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "acrostic",
+      "target": "SHINJUKU",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'SHINJUKU' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Shadows stretch beneath the neon glow\nHolograms reflect in rain-soaked streets\nInfinite voices merge with taxi horns\nNight buses glide through electric haze\nJune blossoms drift on midnight air\nUnder bridges, strangers share their dreams\nKaleidoscope of faces, lost and found\nUnwinding city, pulsing without end",
+      "passed": true,
+      "detail": "Spelled 'SHINJUKU' (target 'SHINJUKU')"
+    },
+    {
+      "id": "M4-C24",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "acrostic",
+      "target": "MONORAIL",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'MONORAIL' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Machines hum low beneath the morning sky\nOverhead, we glide through silver air\nOn silent tracks, the city drifts below\nRivers of light beneath our glassen floor\nA thousand windows flash and disappear\nIn twilight's glow, the rails begin to sing\nLifted above the chaos and the crowd\nMonorails carry dreams to every shore",
+      "passed": false,
+      "detail": "Spelled 'MOORAILM' (target 'MONORAIL')"
+    },
+    {
+      "id": "M4-C25",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "acrostic",
+      "target": "BAKENEKO",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'BAKENEKO' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Beneath the soil, a secret waits to rise\nAcross the fields, green shoots embrace the sun\nKept safe within the earth's embrace, it grows\nEvery root drinks deep from the morning rain\nNourished by seasons, patient and unseen\nEager to greet the harvest's golden touch\nKnotted with flavor, ready for the plate\nOn every table, Bakeneko's bounty shines",
+      "passed": true,
+      "detail": "Spelled 'BAKENEKO' (target 'BAKENEKO')"
+    },
+    {
+      "id": "M4-C26",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "acrostic",
+      "target": "STARLIGHT",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'STARLIGHT' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Silent shadows stretch across the sky,\nTender whispers from the cosmos call,\nAwakening the dreams we left behind,\nRadiant echoes spinning through the dark,\nLuminous threads weave fate's own tapestry,\nIgniting every corner of the night,\nGently guiding wanderers back home,\nHearts alight with wonder at the view,\nTranscending time beneath this endless glow.",
+      "passed": true,
+      "detail": "Spelled 'STARLIGHT' (target 'STARLIGHT')"
+    },
+    {
+      "id": "M4-C27",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "acrostic",
+      "target": "RAMENBOWL",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'RAMENBOWL' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Rich broth cradles noodles soft and warm,\nArtisan eggs sit halved upon the top,\nMushrooms simmer in the savory depth,\nEnoki threads drift like snowfall on the surface,\nNori sheets lean against the bowl's dark rim,\nBok choy greens float in emerald waves,\nOnion slices scatter, bright and raw,\nWheat strands tangled, waiting to be lifted,\nLip-smacking sips seal every quiet wish.",
+      "passed": true,
+      "detail": "Spelled 'RAMENBOWL' (target 'RAMENBOWL')"
+    },
+    {
+      "id": "M4-C28",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "acrostic",
+      "target": "FIREFLIES",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'FIREFLIES' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Flickering gold across the meadow grass\nIgniting dusk with every gentle beat\nRadiant sparks that dance on summer air\nEvery shadow softens at their glow\nLifting the night to something bright and warm\nIlluminating paths we barely knew\nEphemeral beacons, fleeting yet so true\nLingering long in memory's soft light\nSurrendering darkness to their quiet song",
+      "passed": false,
+      "detail": "Spelled 'FIRELIELS' (target 'FIREFLIES')"
+    },
+    {
+      "id": "M4-C29",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "acrostic",
+      "target": "SNOWFALL",
+      "prompt": "Write a poetic acrostic of EXACTLY 8 lines where the very first letter of each line spells 'SNOWFALL' top-to-bottom. Return ONLY those 8 lines, no numbering or bolding.",
+      "output": "Silent whispers blanket every tree,\nNight descends in silver, soft and deep,\nOnward the crystals drift across the sky,\nWinter's gentle fingers paint the ground,\nOnly silence answers every sound,\nOver rooftops, fields, and quiet streams,\nLifting softly into endless white,\nLost within the hush of falling stars.",
+      "passed": false,
+      "detail": "Spelled 'SNOWOOLL' (target 'SNOWFALL')"
+    },
+    {
+      "id": "M4-C30",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "acrostic",
+      "target": "MOONSHINE",
+      "prompt": "Write a poetic acrostic of EXACTLY 9 lines where the very first letter of each line spells 'MOONSHINE' top-to-bottom. Return ONLY those 9 lines, no numbering or bolding.",
+      "output": "Moonlight spills across the still pond's face\nOaks whisper secrets to the evening breeze\nOnward the creek winds through the hallowed hills\nNocturnal creatures stir in shadowed glades\nStillness deepens as the stars appear\nHidden hollows hold their ancient songs\nIn the hush, the world begins to dream\nNight enfolds us like a velvet cloak\nEver burning, the old fire calls us home",
+      "passed": true,
+      "detail": "Spelled 'MOONSHINE' (target 'MOONSHINE')"
+    },
+    {
+      "id": "M4-C31",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "wordcount",
+      "target": "7 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 7 words about a cat watching snow. Return ONLY that sentence, nothing else.",
+      "output": "The cat watched snowflakes falling silently.",
+      "passed": false,
+      "detail": "Got 6 words (target 7)"
+    },
+    {
+      "id": "M4-C32",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "wordcount",
+      "target": "11 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 11 words about a midnight vending machine. Return ONLY that sentence, nothing else.",
+      "output": "The midnight vending machine hummed a lonely song no one heard.",
+      "passed": true,
+      "detail": "Got 11 words (target 11)"
+    },
+    {
+      "id": "M4-C33",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "wordcount",
+      "target": "13 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 13 words about a Tokyo monorail gliding over water. Return ONLY that sentence, nothing else.",
+      "output": "The sleek Tokyo monorail glided silently over the shimmering water below.",
+      "passed": false,
+      "detail": "Got 11 words (target 13)"
+    },
+    {
+      "id": "M4-C34",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "wordcount",
+      "target": "17 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 17 words about a lonely saxophone echoing down a rainy alley. Return ONLY that sentence, nothing else.",
+      "output": "A lonely saxophone echoed softly down the rain-soaked alley, its melancholy notes drifting through the cold night air.",
+      "passed": false,
+      "detail": "Got 18 words (target 17)"
+    },
+    {
+      "id": "M4-C35",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "wordcount",
+      "target": "19 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 19 words about a cast-bronze bell ringing across a cold mountain shrine. Return ONLY that sentence, nothing else.",
+      "output": "A cast-bronze bell rang across the cold mountain shrine, its deep voice echoing through the ancient, mist-shrouded valley far below.",
+      "passed": false,
+      "detail": "Got 20 words (target 19)"
+    },
+    {
+      "id": "M4-C36",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "wordcount",
+      "target": "23 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 23 words about a sleepless programmer building a synthesizer before sunrise. Return ONLY that sentence, nothing else.",
+      "output": "The sleepless programmer soldered each wire with trembling fingers, building a synthesizer that would finally sing before the sun rose above the city.",
+      "passed": true,
+      "detail": "Got 23 words (target 23)"
+    },
+    {
+      "id": "M4-C37",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "wordcount",
+      "target": "9 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 9 words about warm ramen steam on cold glass. Return ONLY that sentence, nothing else.",
+      "output": "Warm ramen steam fogs the cold glass window.",
+      "passed": false,
+      "detail": "Got 8 words (target 9)"
+    },
+    {
+      "id": "M4-C38",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "wordcount",
+      "target": "14 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 14 words about glowing fireflies dancing over a quiet stone garden. Return ONLY that sentence, nothing else.",
+      "output": "Glowing fireflies danced gracefully over the quiet stone garden beneath the silver moon.",
+      "passed": false,
+      "detail": "Got 13 words (target 14)"
+    },
+    {
+      "id": "M4-C39",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "wordcount",
+      "target": "16 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 16 words about a forgotten cassette tape humming inside an empty train car. Return ONLY that sentence, nothing else.",
+      "output": "An old forgotten cassette tape hums quietly inside the empty train car, waiting for a listener.",
+      "passed": true,
+      "detail": "Got 16 words (target 16)"
+    },
+    {
+      "id": "M4-C40",
+      "model": "Qwen 4 35B (Nvidia)",
+      "kind": "wordcount",
+      "target": "21 words",
+      "prompt": "Write ONE single complete grammatical sentence of EXACTLY 21 words about soft dawn light painting pink clouds above sleeping Tokyo towers. Return ONLY that sentence, nothing else.",
+      "output": "The soft dawn light gently painted brilliant pink clouds above the sleeping Tokyo towers, transforming the city into a breathtaking canvas of warmth.",
+      "passed": false,
+      "detail": "Got 23 words (target 21)"
+    }
+  ]
+}

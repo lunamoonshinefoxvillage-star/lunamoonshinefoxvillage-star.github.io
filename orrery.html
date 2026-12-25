@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Door #90 · 3D Keplerian Solar System &amp; Lunar Orrery — Luna Moonshine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #03050d; color: #eef4ff; font-family: ui-sans-serif, -apple-system, sans-serif; }
+  canvas { width: 100vw; height: 100vh; display: block; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .hud {
+    position: fixed; top: 16px; left: 16px; z-index: 10; max-width: 315px;
+    background: rgba(6,10,24,0.78); border: 1px solid rgba(110,243,255,0.28);
+    backdrop-filter: blur(10px); border-radius: 16px; padding: 14px 16px;
+  }
+  .back { display: inline-block; color: #6ef3ff; text-decoration: none; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 800; margin-bottom: 8px; }
+  h1 { font-size: 18px; color: #fff6e6; margin-bottom: 4px; }
+  .sub { font-size: 11.5px; color: #9ab0d6; margin-bottom: 10px; line-height: 1.45; }
+  .ctl { margin-bottom: 8px; }
+  .ctl label { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 11px; color: #bfefff; margin-bottom: 3px; }
+  input[type=range] { width: 100%; accent-color: #6ef3ff; }
+  .info {
+    position: fixed; bottom: 16px; left: 16px; z-index: 10;
+    background: rgba(6,10,24,0.82); border: 1px solid rgba(255,190,85,0.35);
+    border-radius: 14px; padding: 10px 14px; font-family: ui-monospace, monospace; font-size: 12px; color: #ffe7ba;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+  <h1>🪐 Door #90 · 3D Keplerian Orrery</h1>
+  <p class="sub">Real Keplerian orbital periods (Mercury 88d → Neptune 165y), Saturn's icy rings &amp; Earth's glowing Tsukuyomi Moon. Drag to tilt &amp; orbit, scroll to zoom!</p>
+  <div class="ctl"><label><span>Time Warp (Days/sec)</span><span id="vSpd">28 d/s</span></label><input id="spd" type="range" min="1" max="180" value="28" /></div>
+  <div class="ctl"><label><span>Camera Zoom</span><span id="vZm">1.0×</span></label><input id="zm" type="range" min="45" max="220" value="100" /></div>
+</div>
+<div class="info" id="dateHud">SIMULATED DATE: 2026-12-25 · CLICK ANY PLANET FOR ORBIT DATA</div>
+
+<script>
+// Purr!! Pure 3D perspective projection of all 8 planets + Saturn's rings + Earth's Moon!
+const can = document.getElementById("c"), ctx = can.getContext("2d");
+let W = 1200, H = 800;
+function resize() { W = can.width = window.innerWidth; H = can.height = window.innerHeight; }
+window.addEventListener("resize", resize); resize();
+
+const PLANETS = [
+  { name: "Mercury", dist: 56,  period: 87.97,   r: 4.5, col: "#b8b0a6", fact: "88-day orbit · Extreme 600°C day/night swing" },
+  { name: "Venus",   dist: 84,  period: 224.70,  r: 6.5, col: "#f2c97d", fact: "225-day orbit · Hottest planet (465°C greenhouse!)" },
+  { name: "Earth",   dist: 118, period: 365.25,  r: 7.2, col: "#4ca6ff", fact: "365.25-day orbit · Home of ramen, cats & Moon" },
+  { name: "Mars",    dist: 154, period: 686.98,  r: 5.5, col: "#ff6e4a", fact: "687-day orbit · Home of Olympus Mons" },
+  { name: "Jupiter", dist: 215, period: 4332.6,  r: 16,  col: "#e8b47c", fact: "11.9-year orbit · Giant gas king + Great Red Spot" },
+  { name: "Saturn",  dist: 282, period: 10759.2, r: 13.5,col: "#f5dc9b", ring: true, fact: "29.5-year orbit · Iconic ice-crystal ring system" },
+  { name: "Uranus",  dist: 342, period: 30688.5, r: 9.5, col: "#7ef0ff", fact: "84-year orbit · Tilted 98° rolling on its side" },
+  { name: "Neptune", dist: 396, period: 60182.0, r: 9.2, col: "#4e7dff", fact: "165-year orbit · Supersonic 2,100 km/h diamond winds" },
+];
+
+const STARS = Array.from({ length: 320 }, () => ({
+  x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.5, a: 0.3 + Math.random() * 0.7, ph: Math.random() * 6.28
+}));
+
+let yaw = 0.4, pitch = 0.58, drag = false, lx = 0, ly = 0;
+can.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener("pointerup", () => drag = false);
+window.addEventListener("pointermove", e => {
+  if (!drag) return;
+  yaw += (e.clientX - lx) * 0.006;
+  pitch = Math.max(0.08, Math.min(1.48, pitch + (e.clientY - ly) * 0.006));
+  lx = e.clientX; ly = e.clientY;
+});
+can.addEventListener("wheel", e => {
+  const el = document.getElementById("zm");
+  el.value = Math.max(45, Math.min(220, Number(el.value) - Math.sign(e.deltaY) * 10));
+});
+
+let simDays = 0, lastMs = performance.now(), screenHits = [], pickedFact = "";
+can.addEventListener("click", e => {
+  for (const h of screenHits) {
+    if (Math.hypot(e.clientX - h.sx, e.clientY - h.sy) < Math.max(18, h.sr + 8)) {
+      pickedFact = `${h.name.toUpperCase()} — ${h.fact}`;
+      return;
+    }
+  }
+});
+
+function proj(x, y, z, zoom) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const rx = x * cy - z * sy;
+  const rz1 = x * sy + z * cy;
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const ry = y * cp - rz1 * sp;
+  const rz = y * sp + rz1 * cp;
+  const persp = (780 * zoom) / (780 + rz);
+  return { sx: W * 0.5 + rx * persp, sy: H * 0.5 + ry * persp, depth: rz, scale: persp };
+}
+
+function frame(ms) {
+  const dt = Math.min(0.05, (ms - lastMs) / 1000); lastMs = ms;
+  const spd = Number(document.getElementById("spd").value);
+  const zoom = Number(document.getElementById("zm").value) / 100;
+  document.getElementById("vSpd").textContent = spd + " d/s";
+  document.getElementById("vZm").textContent = zoom.toFixed(2) + "×";
+  simDays += dt * spd;
+
+  ctx.fillStyle = "#03050d"; ctx.fillRect(0, 0, W, H);
+  // Starfield
+  for (const st of STARS) {
+    ctx.globalAlpha = st.a * (0.65 + 0.35 * Math.sin(ms * 0.002 + st.ph));
+    ctx.fillStyle = "#dff4ff";
+    ctx.beginPath(); ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // Draw glowing orbital rings
+  for (const pl of PLANETS) {
+    ctx.strokeStyle = "rgba(110, 243, 255, 0.16)"; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 0; i <= 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      const p = proj(Math.cos(a) * pl.dist, 0, Math.sin(a) * pl.dist, zoom);
+      if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+    }
+    ctx.stroke();
+  }
+
+  // Build painter's-algorithm depth list (Sun + 8 Planets + Earth's Moon!)
+  const objs = [];
+  const sunP = proj(0, 0, 0, zoom);
+  objs.push({ kind: "sun", depth: sunP.depth, p: sunP, r: 24 * sunP.scale });
+
+  for (let i = 0; i < PLANETS.length; i++) {
+    const pl = PLANETS[i];
+    const ang = (simDays / pl.period) * Math.PI * 2 + i * 1.1;
+    const wx = Math.cos(ang) * pl.dist, wz = Math.sin(ang) * pl.dist;
+    const p = proj(wx, 0, wz, zoom);
+    objs.push({ kind: "planet", pl, depth: p.depth, p, r: Math.max(2.5, pl.r * p.scale) });
+
+    if (pl.name === "Earth") {
+      const mang = (simDays / 27.32) * Math.PI * 2;
+      const mp = proj(wx + Math.cos(mang) * 18, Math.sin(mang) * 3, wz + Math.sin(mang) * 18, zoom);
+      objs.push({ kind: "moon", depth: mp.depth, p: mp, r: Math.max(1.8, 2.7 * mp.scale) });
+    }
+  }
+  objs.sort((a, b) => b.depth - a.depth);
+  screenHits = [];
+
+  for (const o of objs) {
+    if (o.kind === "sun") {
+      const gr = ctx.createRadialGradient(o.p.sx, o.p.sy, o.r * 0.2, o.p.sx, o.p.sy, o.r * 3.2);
+      gr.addColorStop(0, "#fffce6"); gr.addColorStop(0.32, "#ffbe55"); gr.addColorStop(1, "rgba(255,140,40,0)");
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(o.p.sx, o.p.sy, o.r * 3.2, 0, Math.PI * 2); ctx.fill();
+    } else if (o.kind === "moon") {
+      ctx.fillStyle = "#e8fbff"; ctx.shadowColor = "#6ef3ff"; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(o.p.sx, o.p.sy, o.r, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+    } else {
+      if (o.pl.ring) {
+        ctx.strokeStyle = "rgba(245, 220, 155, 0.65)"; ctx.lineWidth = Math.max(2, 4 * o.p.scale);
+        ctx.beginPath(); ctx.ellipse(o.p.sx, o.p.sy, o.r * 2.1, o.r * 0.72, 0.28, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = o.pl.col;
+      ctx.beginPath(); ctx.arc(o.p.sx, o.p.sy, o.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(235,245,255,0.78)"; ctx.font = "11px ui-monospace, monospace";
+      ctx.fillText(o.pl.name, o.p.sx + o.r + 5, o.p.sy + 4);
+      screenHits.push({ name: o.pl.name, fact: o.pl.fact, sx: o.p.sx, sy: o.p.sy, sr: o.r });
+    }
+  }
+
+  const baseDate = new Date("2026-12-25T00:00:00Z");
+  baseDate.setUTCDate(baseDate.getUTCDate() + Math.floor(simDays));
+  const iso = baseDate.toISOString().slice(0, 10);
+  document.getElementById("dateHud").textContent = pickedFact
+    ? `DATE: ${iso} · ${pickedFact}`
+    : `SIMULATED DATE: ${iso} · CLICK ANY PLANET FOR ORBIT DATA`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

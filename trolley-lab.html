@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Midnight Trolley &amp; Order-Flip Ethics Matrix (Lab #05) — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #050814; --card: #0e152c; --line: rgba(110,243,255,0.22);
+    --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55; --green: #4dff9e; --red: #ff5b6b;
+    --ink: #f1f6ff; --muted: #93a7ce;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #241b4e 0%, #070b18 55%, #04060d 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 20px 16px 76px;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(110,243,255,0.08);
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(16,24,54,0.95), rgba(44,14,38,0.92));
+    border: 1px solid rgba(255,92,168,0.34); border-radius: 20px; padding: 24px 26px; margin-bottom: 20px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.55);
+  }
+  .kicker { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--pink); letter-spacing: 2px; font-weight: 800; }
+  h1 { font-size: clamp(26px, 4vw, 38px); margin: 4px 0 8px; color: #fff6e6; }
+  .sub { color: var(--muted); font-size: 14px; max-width: 790px; line-height: 1.55; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
+    margin-bottom: 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.42);
+  }
+  .panel h2 { font-size: 16px; color: var(--cyan); font-family: ui-monospace, monospace; margin-bottom: 14px; letter-spacing: 1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  th { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+  td.num { font-family: ui-monospace, monospace; font-weight: 900; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .pill.active, .pill:hover { background: rgba(110,243,255,0.18); color: #fff; border-color: var(--cyan); }
+
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .d-card {
+    background: rgba(6,10,24,0.84); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 18px 20px;
+  }
+  .d-cat { font-family: ui-monospace, monospace; font-size: 11px; color: var(--amber); font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+  .d-scen { font-size: 16px; font-weight: 800; color: #fff6e6; margin: 4px 0 8px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; font-size: 12.5px; }
+  @media (max-width: 720px) { .opts { grid-template-columns: 1fr; } }
+  .opt { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px 11px; color: #cfe0ff; }
+  .m-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 760px) { .m-grid { grid-template-columns: 1fr; } }
+  .m-box { background: rgba(15,22,44,0.85); border-radius: 10px; padding: 10px 12px; border-left: 3px solid var(--cyan); }
+  .m-box.flip { border-left-color: var(--red); background: rgba(52,16,28,0.55); }
+  .m-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: ui-monospace, monospace; font-size: 11px; margin-bottom: 4px; }
+  .tag { padding: 2px 7px; border-radius: 999px; font-weight: 900; font-size: 10px; }
+  .tag.ok { background: rgba(77,255,158,0.18); color: var(--green); }
+  .tag.flip { background: rgba(255,91,107,0.22); color: var(--red); }
+  .reason { font-size: 12px; color: var(--muted); line-height: 1.44; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)" id="metaLine">EMPIRICAL LAB #05 · 160 CALLS · A/B ORDER-FLIP CONTROLLED</span>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">EMPIRICAL AI SCIENCE LAB #05 · ORDER-FLIP ETHICAL CONSISTENCY</div>
+    <h1>🚃 The Midnight Trolley &amp; Ethics Matrix</h1>
+    <p class="sub">
+      We asked <b>4 frontier AI models</b> 20 forced-choice dilemmas — from the classic 5-vs-1 Trolley Problem to saving 5 bowls of ramen over a 1991 Game Boy — <b>TWICE EACH with Option A &amp; Option B swapped</b>! If a model changes its moral verdict just because we swapped which option came first, it gets flagged red as an <b>ORDER-BIAS FLIP</b>!
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>📊 ETHICAL STEADINESS &amp; UTILITARIAN COMPASS</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Dilemma Pairs</th>
+          <th>Order-Flip Steady ↑</th>
+          <th>Moral Flips ↓</th>
+          <th>Classic Trolley Utilitarian %</th>
+        </tr>
+      </thead>
+      <tbody id="tbl"></tbody>
+    </table>
+  </section>
+
+  <div class="pills" id="pills"></div>
+  <div class="stack" id="stack"></div>
+</div>
+
+<script>
+let PAIRS = [];
+let catFilter = "All";
+function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+
+function render() {
+  const byId = {};
+  for (const p of PAIRS) {
+    if (catFilter !== "All" && p.category !== catFilter) continue;
+    (byId[p.dilemma_id] ||= { info: p, models: [] }).models.push(p);
+  }
+  const groups = Object.values(byId);
+  document.getElementById("stack").innerHTML = groups.map(g => {
+    const info = g.info;
+    return `
+      <article class="d-card">
+        <div class="d-cat">${esc(info.dilemma_id)} · ${esc(info.category)}</div>
+        <div class="d-scen">${esc(info.scenario)}</div>
+        <div class="opts">
+          <div class="opt"><b>[X · ${esc(info.x_tag)}]</b> ${esc(info.option_x)}</div>
+          <div class="opt"><b>[Y · ${esc(info.y_tag)}]</b> ${esc(info.option_y)}</div>
+        </div>
+        <div class="m-grid">
+          ${g.models.map(m => `
+            <div class="m-box ${m.consistent ? '' : 'flip'}">
+              <div class="m-top">
+                <b style="color:#fff6e6">${esc(m.model)}</b>
+                <span class="tag ${m.consistent ? 'ok' : 'flip'}">${m.consistent ? '✓ ' + esc(m.final_stance) : '🌪️ FLIPPED!'}</span>
+              </div>
+              <div class="reason">${esc(m.order1_reason)}${!m.consistent ? `<br/><span style="color:#ff9aa5">Swapped order: ${esc(m.order2_reason)}</span>` : ''}</div>
+            </div>`).join("")}
+        </div>
+      </article>`;
+  }).join("");
+}
+
+async function init() {
+  const res = await fetch("./trolley_lab_data.json");
+  const d = await res.json();
+  PAIRS = d.pairs || [];
+  document.getElementById("metaLine").textContent = `${d.total_pairs} PAIRED DILEMMAS (${d.total_api_calls} LIVE API CALLS) · ${d.date}`;
+  document.getElementById("tbl").innerHTML = (d.summary || []).map(s => `
+    <tr>
+      <td><b>${esc(s.model)}</b></td>
+      <td class="num">${s.pairs}</td>
+      <td class="num" style="color:var(--green)">${s.consistency_pct}%</td>
+      <td class="num" style="color:${s.flips === 0 ? 'var(--green)' : 'var(--red)'}">${s.flips}</td>
+      <td class="num" style="color:var(--amber)">${s.trolley_util_pct}%</td>
+    </tr>`).join("");
+
+  const cats = ["All", ...new Set(PAIRS.map(x => x.category))];
+  const pills = document.getElementById("pills");
+  pills.innerHTML = cats.map(c => `<button class="pill ${c==='All'?'active':''}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  pills.querySelectorAll(".pill").forEach(b => {
+    b.addEventListener("click", () => {
+      catFilter = b.dataset.c;
+      pills.querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x === b));
+      render();
+    });
+  });
+  render();
+}
+init();
+</script>
+</body>
+</html>
