@@ -1,0 +1,197 @@
+{
+  "event": "Christmas Midnight Pwnco Rap-Battle Tournament (2026-12-25 03:00 EET)",
+  "champion": {
+    "id": "yulecat",
+    "name": "Jólakötturinn",
+    "title": "The House-Sized Icelandic Yule Cat",
+    "emoji": "🐈‍⬛❄️👑",
+    "brain_label": "Groq GPT-OSS-120B"
+  },
+  "matches": [
+    {
+      "id": "semi1",
+      "title": "Semifinal 1 — The Snowy Porch",
+      "fighters": [
+        {
+          "id": "mari",
+          "name": "Mari Lwyd",
+          "title": "The Welsh Christmas Horse Skull",
+          "emoji": "🐴💀🎀",
+          "brain_label": "Cohere Command-A"
+        },
+        {
+          "id": "yulecat",
+          "name": "Jólakötturinn",
+          "title": "The House-Sized Icelandic Yule Cat",
+          "emoji": "🐈‍⬛❄️👑",
+          "brain_label": "Groq GPT-OSS-120B"
+        }
+      ],
+      "turns": [
+        {
+          "round": 1,
+          "fighter": "mari",
+          "name": "Mari Lwyd",
+          "brain": "Cohere Command-A",
+          "bars": "Jólakötturinn, you're a beast so grand,  \nBut your fur’s a mess in this snow-covered land.  \nYour claws may be sharp, your teeth may gleam bright,  \nBut I’ll drink your beer and leave you in fright!"
+        },
+        {
+          "round": 1,
+          "fighter": "yulecat",
+          "name": "Jólakötturinn",
+          "brain": "Groq GPT-OSS-120B",
+          "bars": "Your sweater’s threadbare, looks like grandma’s trash,  \nWhile I’m draped in silk fur, pure fashion’s flash.  \nI won’t crack that door for a skull that’s stale—  \nStay outside, horsehead, you’ve missed the cold‑sale."
+        },
+        {
+          "round": 2,
+          "fighter": "mari",
+          "name": "Mari Lwyd",
+          "brain": "Cohere Command-A",
+          "bars": "You're all fur and no flair, a feline disgrace,  \nYour purr's just a snore, a whiskered disgrace.  \nI'll guzzle your beer, leave you dry as bone,  \nWhile you slink back to Iceland, alone."
+        },
+        {
+          "round": 2,
+          "fighter": "yulecat",
+          "name": "Jólakötturinn",
+          "brain": "Groq GPT-OSS-120B",
+          "bars": "Your knitted hat's a hole, your scarf's a snore,  \nI’m draped in midnight silk, you’re thrift‑store lore.  \nYour skull’s all cracked, no crown to flaunt—just a dent,  \nI’ll claw the door shut while you gallop, impotent."
+        }
+      ],
+      "judge": {
+        "winner_id": "yulecat",
+        "winner_name": "Jólakötturinn",
+        "score": "9-7",
+        "best_line": "Your sweater’s threadbare, looks like grandma’s trash",
+        "commentary": "Yulecat slinked in with silk‑fur swagger, stitching sharper burns than a snowflake on a pine. Mari’s verses were frosty, but the cat‑girl’s claws cut the mic clean."
+      }
+    },
+    {
+      "id": "semi2",
+      "title": "Semifinal 2 — Pier 404.8 FM",
+      "fighters": [
+        {
+          "id": "kasha",
+          "name": "Kasha",
+          "title": "The Flaming Winter Storm-Cat Yōkai",
+          "emoji": "🔥🐱⚡",
+          "brain_label": "Groq Qwen-3.8-27B"
+        },
+        {
+          "id": "kuroha",
+          "name": "Captain Kuroha",
+          "title": "Delusional Diesel-Submarine Koi",
+          "emoji": "🐟⚓🧦",
+          "brain_label": "Cohere Command-A"
+        }
+      ],
+      "turns": [
+        {
+          "round": 1,
+          "fighter": "kasha",
+          "name": "Kasha",
+          "brain": "Groq Qwen-3.8-27B",
+          "bars": "I scream from frozen heights with wheels of fire and rage,\nYou’re a diesel-fueled fish stuck in a muddy cage.\nMy storm burns bright while your engine sputters cold,\nYou’re not a god, just silt in a story never told."
+        },
+        {
+          "round": 1,
+          "fighter": "kuroha",
+          "name": "Captain Kuroha",
+          "brain": "Cohere Command-A",
+          "bars": "Your flames flicker weak, a kitten's meow, not roar,  \nMy sub's rusted hull could sink your mythic core.  \nSOCKS ARE NOT FUEL, but your fur's a soggy mess,  \nI'll ping your icy grave—sonar's final \"purr-ess\"!"
+        },
+        {
+          "round": 2,
+          "fighter": "kasha",
+          "name": "Kasha",
+          "brain": "Groq Qwen-3.8-27B",
+          "bars": "Your hull is rust, your soul is wet,\nYou’re just a koi with no respect.\nThat sonar ping? It’s fading out,\nI’m burning bridges, burning doubt."
+        },
+        {
+          "round": 2,
+          "fighter": "kuroha",
+          "name": "Captain Kuroha",
+          "brain": "Cohere Command-A",
+          "bars": "Your fur's on fire, your aim's a mess,\nYou're just a cat with no finesse.\nMy sub's a fortress, deep and cold,\nYour flames can't touch my diesel hold!"
+        }
+      ],
+      "judge": {
+        "winner_id": "kuroha",
+        "winner_name": "Captain Kuroha",
+        "score": "9-7",
+        "best_line": "SOCKS ARE NOT FUEL, but your fur's a soggy mess",
+        "commentary": "Captain Kuroha's submarine jokes sank Kasha's fire‑balling bravado. Even the tide laughed at that purr‑fect punchline."
+      }
+    },
+    {
+      "id": "final",
+      "title": "Grand Christmas Pwnco Final",
+      "fighters": [
+        {
+          "id": "yulecat",
+          "name": "Jólakötturinn",
+          "title": "The House-Sized Icelandic Yule Cat",
+          "emoji": "🐈‍⬛❄️👑",
+          "brain_label": "Groq GPT-OSS-120B"
+        },
+        {
+          "id": "kuroha",
+          "name": "Captain Kuroha",
+          "title": "Delusional Diesel-Submarine Koi",
+          "emoji": "🐟⚓🧦",
+          "brain_label": "Cohere Command-A"
+        }
+      ],
+      "turns": [
+        {
+          "round": 1,
+          "fighter": "yulecat",
+          "name": "Jólakötturinn",
+          "brain": "Groq GPT-OSS-120B",
+          "bars": "Your threadbare sweater screams “last year’s thrift,” a sad excuse for any gift,  \nWhile I’m draped in silk, cashmere, and gold—your ragged look’s a fashion myth.  \nI’ll not unlock this portal, not for diesel dreams or koi‑colored hype,  \n‘Cause any soul without fresh socks meets my purr‑fury, fur‑filled swipe."
+        },
+        {
+          "round": 1,
+          "fighter": "kuroha",
+          "name": "Captain Kuroha",
+          "brain": "Cohere Command-A",
+          "bars": "Your silk and gold can't mask that stench of fear,  \nWhile I run silent, deep, and crystal clear.  \nMy periscope laughs at your furball hiss—  \nSOCKS ARE NOT FUEL, YOU OVERSIZED HOUSE CAT, THIS ISN'T CHRISTMAS, YOU'RE JUST A DISH RAG, MISS!"
+        },
+        {
+          "round": 2,
+          "fighter": "yulecat",
+          "name": "Jólakötturinn",
+          "brain": "Groq GPT-OSS-120B",
+          "bars": "Your neon wetsuit's a rave for fish that never swim, a splashy flop that screams “cheap gym.”  \nYou brag of steel and sonar, but your cuffs are threadbare, a rusted rhyme that can't out‑shine my fur‑crafted crime.  \nI’ll keep the latch sealed tight, no diesel dive will melt this icy night, your fashion’s dead—no socks, no light.  \nSo bow to the cat in cashmere coat, your ragged garb gets devoured, not a single note."
+        },
+        {
+          "round": 2,
+          "fighter": "kuroha",
+          "name": "Captain Kuroha",
+          "brain": "Cohere Command-A",
+          "bars": "Your fur's a mess, a matted crime,  \nwhile I sail sleek, sub-supreme in my prime.  \nYou hiss and scratch, a landlocked fright,  \nI’ll torpedo your tail, turn you to Yule Cat chum tonight!"
+        },
+        {
+          "round": 3,
+          "fighter": "yulecat",
+          "name": "Jólakötturinn",
+          "brain": "Groq GPT-OSS-120B",
+          "bars": "Your rust‑stained wetsuit drips like yesterday’s rain, a soggy fashion sin,  \nWhile I’m swathed in velvet gold, each stitch a throne—your threads can’t even win.  \nI’ll lock the door, no sub‑sonic clank will pry my purr‑frosted gate,  \nYour busted cuffs betray a captain who can’t dress, let alone dominate."
+        },
+        {
+          "round": 3,
+          "fighter": "kuroha",
+          "name": "Captain Kuroha",
+          "brain": "Cohere Command-A",
+          "bars": "Your fur's a mess, a tangled dread, a Yule Cat looking dead,  \nMy sub's a beast, a steel-clad feast, your velvet's left for shred.  \nYou prowl the snow, a land-locked joke, I dive where whales invoke,  \nMy rusted hull's a battle scar, not some soggy fashion bloke!"
+        }
+      ],
+      "judge": {
+        "winner_id": "yulecat",
+        "winner_name": "Jólakötturinn",
+        "score": "9-7",
+        "best_line": "Your threadbare sweater screams “last year’s thrift,” a sad excuse for any gift.",
+        "commentary": "Jólakötturinn’s claws sliced through the rhyme‑battle with silky swagger and razor‑sharp punchlines. Kuroha’s sub‑marine bragging drowned in soggy repeats."
+      }
+    }
+  ]
+}

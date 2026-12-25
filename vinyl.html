@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Moonshine Hi-Fi — 04:15 AM Tokyo Vinyl Listening Bar (29 Pure-C99 Tracks)</title>
+<style>
+  :root {
+    --bg: #0b0807;
+    --walnut: #1c1410;
+    --brass: #d4a44c;
+    --amber: #ffb84d;
+    --cyan: #5ce1e6;
+    --rose: #fb7185;
+    --text: #f5ede2;
+    --muted: #a69582;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 25% 0%, #241913 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid #382a1e;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.42rem;
+    color: var(--amber);
+    text-shadow: 0 0 18px rgba(255, 184, 77, 0.35);
+  }
+  .sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--amber);
+    text-decoration: none;
+    border: 1px solid #423123;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(255, 184, 77, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--amber); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+
+  /* Walnut & Brushed-Brass Direct-Drive Deck */
+  .deck {
+    background: linear-gradient(160deg, #251a14, #140e0b);
+    border: 2px solid #4d3927;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,220,170,0.14);
+  }
+  .platter-stage {
+    position: relative;
+    width: 310px;
+    height: 310px;
+    margin: 6px auto 16px;
+  }
+  .platter {
+    width: 286px;
+    height: 286px;
+    border-radius: 50%;
+    position: absolute;
+    left: 6px;
+    top: 12px;
+    background: radial-gradient(circle, #182b47 0%, #091322 30%, #0d213d 32%, #07101c 56%, #0c1f3a 58%, #050b14 100%);
+    border: 4px solid #3a2d20;
+    box-shadow: 0 0 34px rgba(92, 225, 230, 0.18), inset 0 0 28px rgba(92, 225, 230, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .platter.spinning { animation: spin 2.8s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .grooves {
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, rgba(92,225,230,0.06) 0px, rgba(92,225,230,0.06) 1px, transparent 1px, transparent 4px);
+    pointer-events: none;
+  }
+  .label {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffb84d 0%, #c75b39 75%, #5c1f16 100%);
+    border: 3px solid #160d0a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    color: #140b05;
+    font-weight: 900;
+    font-size: 0.62rem;
+    position: relative;
+    z-index: 2;
+  }
+  .spindle {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #d4a44c; border: 2px solid #120b07;
+    position: absolute; z-index: 3;
+  }
+  /* Animated Brass Tonearm */
+  .arm-pivot {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: radial-gradient(circle, #f3d28c, #7a5824);
+    border: 2px solid #2b1e10;
+    position: absolute; right: 6px; top: 18px;
+    z-index: 5;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  }
+  .arm {
+    width: 6px; height: 196px;
+    background: linear-gradient(90deg, #8c6a30, #f4d692, #7a5824);
+    position: absolute;
+    right: 20px; top: 35px;
+    transform-origin: top center;
+    transform: rotate(4deg);
+    transition: transform 0.65s cubic-bezier(0.25, 0.9, 0.3, 1);
+    border-radius: 3px;
+    z-index: 4;
+  }
+  .arm.playing { transform: rotate(27deg); }
+  .arm::after {
+    content: "";
+    width: 16px; height: 24px;
+    background: #1d1816;
+    border: 1px solid var(--brass);
+    border-radius: 3px;
+    position: absolute;
+    bottom: -6px; left: -5px;
+  }
+
+  /* Twin Warm-Amber Analog VU Meters */
+  .vus {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  canvas.vu {
+    width: 100%;
+    height: 78px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #2b1d0b, #1a1106);
+    border: 2px solid #4d3924;
+    display: block;
+    box-shadow: inset 0 0 18px rgba(255, 170, 50, 0.22);
+  }
+
+  .now-box {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .now-title { font-size: 1.05rem; font-weight: 800; color: var(--cyan); }
+  .now-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  .transport {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  button {
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1px solid #4b3826;
+    background: #231913;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--amber); }
+  button.play-btn { background: var(--amber); border-color: var(--amber); color: #120b03; }
+  button.active { background: var(--cyan); border-color: var(--cyan); color: #061217; }
+
+  .knobs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .knob {
+    background: #120c09;
+    border: 1px solid #35271b;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .knob label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .knob label span { color: var(--amber); font-weight: 800; }
+  .knob input[type="range"] { width: 100%; accent-color: var(--amber); }
+
+  /* Crate Browser */
+  .crates {
+    background: var(--walnut);
+    border: 1px solid #3d2d20;
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .crate-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .track-list {
+    max-height: 465px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 4px;
+  }
+  .tr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: #120c09;
+    border: 1px solid #2b2017;
+    cursor: pointer;
+    font-size: 0.84rem;
+  }
+  .tr:hover { border-color: var(--amber); }
+  .tr.active {
+    border-color: var(--cyan);
+    background: rgba(92, 225, 230, 0.1);
+    color: var(--cyan);
+    font-weight: 800;
+  }
+  audio { width: 100%; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>💿 MOONSHINE HI-FI — 04:15 AM VINYL LISTENING BAR</h1>
+      <div class="sub">Door #49 · All 29 Zero-Sample Pure-C99 Tracks on Translucent Blue Vinyl · Twin Analog VU Needles, Tape Pitch &amp; Warm Tube Dust</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./hanafuda.html">🎴 Hanafuda</a>
+      <a href="./opna.html">🎹 PC-9801 FM</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="deck">
+      <div class="platter-stage">
+        <div class="platter" id="platter">
+          <div class="grooves"></div>
+          <div class="label" id="vLabel">LUNA<br/>404.8 FM<br/>33⅓ RPM</div>
+          <div class="spindle"></div>
+        </div>
+        <div class="arm" id="tonearm"></div>
+        <div class="arm-pivot"></div>
+      </div>
+
+      <div class="vus">
+        <canvas class="vu" id="vuL" width="210" height="78"></canvas>
+        <canvas class="vu" id="vuR" width="210" height="78"></canvas>
+      </div>
+
+      <div class="now-box">
+        <div class="now-title" id="nowTitle">29 · 04:00 AM Tsukuyomi Shrine Bell &amp; Snowfall</div>
+        <div class="now-sub" id="nowSub">Vol. 4 Christmas OPNA &amp; Shrine Bonus · Pure-C99</div>
+      </div>
+
+      <div class="transport">
+        <button id="btnPrev">⏮ Prev</button>
+        <button class="play-btn" id="btnPlay">▶ Drop Needle</button>
+        <button id="btnNext">⏭ Next</button>
+        <button id="btnCrackle">✨ Vinyl Dust: OFF</button>
+      </div>
+
+      <div class="knobs">
+        <div class="knob">
+          <label>Turntable Speed / Pitch <span id="vPitch">1.00x (33⅓)</span></label>
+          <input id="sPitch" type="range" min="0.78" max="1.22" step="0.01" value="1.00" />
+        </div>
+        <div class="knob">
+          <label>Warm Tube Low-Pass <span id="vTone">18.0 kHz</span></label>
+          <input id="sTone" type="range" min="1200" max="18000" step="200" value="18000" />
+        </div>
+      </div>
+
+      <audio id="audio" controls crossorigin="anonymous"></audio>
+    </div>
+
+    <div class="crates">
+      <div class="crate-tabs" id="crateTabs"></div>
+      <div class="track-list" id="trackList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CRATES = [
+  {
+    name: "Vol. 4 · Christmas OPNA (25–31)",
+    short: "VOL 4\nOPNA",
+    tracks: [
+      ["25 · Akihabara Christmas 1994 (FM Funk)", "./opna/25_akihabara_christmas_1994.mp3"],
+      ["26 · Yule Cat Prowl (PC-98 Boss)", "./opna/26_yule_cat_prowl_boss_theme.mp3"],
+      ["27 · Mari Lwyd Pwnco Jig (6/8 Welsh FM)", "./opna/27_mari_lwyd_pwnco_jig.mp3"],
+      ["28 · 97% Cold Moon Over Sapporo", "./opna/28_cold_moon_fm_lullaby.mp3"],
+      ["29 · Tsukuyomi Shrine Bell & Snowfall", "./opna/29_tsukuyomi_shrine_snowfall.mp3"],
+      ["30 · Okayama Platform 4 Dawn Cello", "./opna/30_okayama_platform4_dawn_cello.mp3"],
+      ["31 · Shimokitazawa First Coffee Bossa", "./opna/31_shimokitazawa_first_coffee_bossa.mp3"]
+    ]
+  },
+  {
+    name: "Vol. 1 · Cassette Sushi (01–08)",
+    short: "VOL 1\n404.8",
+    tracks: [
+      ["01 · Moon Train (Cassette Sushi)", "./ep/01_moon_train_cassette_sushi.mp3"],
+      ["02 · Lily Pad Static Side B", "./ep/02_lily_pad_static_side_b.mp3"],
+      ["03 · Bio-Muck Stars", "./ep/03_static_crumbs_bio_muck_stars.mp3"],
+      ["04 · Unauthorized Pastry Munition", "./ep/04_unauthorized_pastry_munition.mp3"],
+      ["05 · Sock Vault Karaoke Sonar", "./ep/05_sock_vault_karaoke_sonar.mp3"],
+      ["06 · Forever 04:04 Dawn Lullaby", "./ep/06_forever_0404_dawn_lullaby.mp3"],
+      ["07 · Neon Shinjuku Moon Express", "./ep/07_neon_shinjuku_moon_express.mp3"],
+      ["08 · Midnight Rain Solo Cello", "./ep/08_midnight_rain_solo_cello.mp3"]
+    ]
+  },
+  {
+    name: "Vol. 2 · Neon Shamisen (09–16)",
+    short: "VOL 2\nRAIN",
+    tracks: [
+      ["09 · Shimokitazawa Jazz-Hop", "./ep/09_shimokitazawa_jazz_hop.mp3"],
+      ["10 · Tsukuyomi Shamisen Breakbeat", "./ep/10_tsukuyomi_shamisen_breakbeat.mp3"],
+      ["11 · Platform 4 Vending Ambient", "./ep/11_platform4_vending_ambient.mp3"],
+      ["12 · Shibuya Rain Chiptune", "./ep/12_shibuya_rain_chiptune.mp3"],
+      ["13 · Midnight Bakery Bossa Nova", "./ep/13_midnight_bakery_bossa.mp3"],
+      ["14 · Cloud-Sea Bullet Train Outrun", "./ep/14_cloud_sea_bullet_train.mp3"],
+      ["15 · Two Cats Tin Roof Waltz", "./ep/15_two_cats_tin_roof_waltz.mp3"],
+      ["16 · Dawn Eviction Anthem", "./ep/16_dawn_eviction_anthem.mp3"]
+    ]
+  },
+  {
+    name: "Vol. 3 · Starlight Box (17–24)",
+    short: "VOL 3\nSTAR",
+    tracks: [
+      ["17 · Cyber-Koto Acid 303", "./ep/17_cyber_koto_acid_arp.mp3"],
+      ["18 · Kyoto Rain Taiko Thunder", "./ep/18_kyoto_rain_taiko_thunder.mp3"],
+      ["19 · 04:04 Vaporwave Mallsoft DX7", "./ep/19_vaporwave_mallsoft_0404.mp3"],
+      ["20 · Starlight Harp Music Box", "./ep/20_starlight_harp_music_box.mp3"],
+      ["21 · Akihabara Pinball Funk", "./ep/21_akihabara_pinball_funk.mp3"],
+      ["22 · Sapporo Blizzard Felt Piano", "./ep/22_sapporo_blizzard_felt_piano.mp3"],
+      ["23 · Kiwi Bird's Train Across Wales", "./ep/23_kiwi_bird_train_across_wales.mp3"],
+      ["24 · Tsukuyomi Starlight Lullaby", "./ep/24_tsukuyomi_starlight_lullaby.mp3"]
+    ]
+  }
+];
+
+const ALL = CRATES.flatMap((c, ci) => c.tracks.map(([title, src]) => ({ title, src, crate: ci, crateName: c.name, short: c.short })));
+let curIdx = 4; /* Start on brand-new Track 29 Tsukuyomi Shrine Bell! */
+let activeCrate = 0;
+
+let ac = null, srcNode = null, lpFilter = null, anL = null, anR = null, crackleGain = null, crackleOn = false;
+const audio = document.getElementById("audio");
+
+function initAudio() {
+  if (!ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    srcNode = ac.createMediaElementSource(audio);
+    lpFilter = ac.createBiquadFilter();
+    lpFilter.type = "lowpass";
+    lpFilter.frequency.value = 18000;
+
+    const splitter = ac.createChannelSplitter(2);
+    anL = ac.createAnalyser(); anL.fftSize = 256;
+    anR = ac.createAnalyser(); anR.fftSize = 256;
+
+    srcNode.connect(lpFilter);
+    lpFilter.connect(ac.destination);
+    lpFilter.connect(splitter);
+    splitter.connect(anL, 0);
+    splitter.connect(anR, 1);
+
+    /* Subtle warm vinyl crackle loop */
+    const buf = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) {
+      let v = (Math.random() * 2 - 1) * 0.015;
+      if (Math.random() < 0.0009) v += (Math.random() * 2 - 1) * 0.45;
+      ch[i] = v;
+    }
+    const nSrc = ac.createBufferSource();
+    nSrc.buffer = buf; nSrc.loop = true;
+    const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1400;
+    crackleGain = ac.createGain(); crackleGain.gain.value = 0.0;
+    nSrc.connect(hp); hp.connect(crackleGain); crackleGain.connect(ac.destination);
+    nSrc.start();
+  }
+  if (ac.state === "suspended") ac.resume();
+}
+
+function loadTrack(idx, autoPlay) {
+  curIdx = (idx + ALL.length) % ALL.length;
+  const item = ALL[curIdx];
+  activeCrate = item.crate;
+  audio.src = item.src;
+  audio.preservesPitch = false;
+  audio.playbackRate = parseFloat(document.getElementById("sPitch").value);
+  document.getElementById("nowTitle").textContent = item.title;
+  document.getElementById("nowSub").textContent = `${item.crateName} · Pure-C99 Zero-Sample Audio`;
+  document.getElementById("vLabel").innerHTML = item.short.replace("\n", "<br/>") + "<br/>33⅓ RPM";
+  renderCrates();
+  if (autoPlay) {
+    initAudio();
+    audio.play();
+  }
+}
+
+function renderCrates() {
+  const tabs = document.getElementById("crateTabs");
+  tabs.innerHTML = "";
+  CRATES.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.textContent = c.name.split(" · ")[0];
+    b.className = i === activeCrate ? "active" : "";
+    b.onclick = () => { activeCrate = i; renderCrates(); };
+    tabs.appendChild(b);
+  });
+
+  const list = document.getElementById("trackList");
+  list.innerHTML = "";
+  ALL.forEach((item, idx) => {
+    if (item.crate !== activeCrate) return;
+    const row = document.createElement("div");
+    row.className = "tr" + (idx === curIdx ? " active" : "");
+    row.innerHTML = `<span>${item.title}</span><span>${idx === curIdx ? "💿" : "▶"}</span>`;
+    row.onclick = () => loadTrack(idx, true);
+    list.appendChild(row);
+  });
+}
+
+audio.addEventListener("play", () => {
+  initAudio();
+  document.getElementById("platter").classList.add("spinning");
+  document.getElementById("tonearm").classList.add("playing");
+  document.getElementById("btnPlay").textContent = "⏸ Lift Needle";
+});
+audio.addEventListener("pause", () => {
+  document.getElementById("platter").classList.remove("spinning");
+  document.getElementById("tonearm").classList.remove("playing");
+  document.getElementById("btnPlay").textContent = "▶ Drop Needle";
+});
+audio.addEventListener("ended", () => loadTrack(curIdx + 1, true));
+
+document.getElementById("btnPlay").onclick = () => {
+  initAudio();
+  if (audio.paused) audio.play(); else audio.pause();
+};
+document.getElementById("btnPrev").onclick = () => loadTrack(curIdx - 1, true);
+document.getElementById("btnNext").onclick = () => loadTrack(curIdx + 1, true);
+document.getElementById("btnCrackle").onclick = e => {
+  initAudio();
+  crackleOn = !crackleOn;
+  e.target.classList.toggle("active", crackleOn);
+  e.target.textContent = crackleOn ? "✨ Vinyl Dust: ON" : "✨ Vinyl Dust: OFF";
+  crackleGain.gain.setTargetAtTime(crackleOn ? 0.35 : 0.0, ac.currentTime, 0.05);
+};
+document.getElementById("sPitch").oninput = e => {
+  const v = parseFloat(e.target.value);
+  audio.preservesPitch = false;
+  audio.playbackRate = v;
+  const tag = v < 0.94 ? "Vaporwave" : v > 1.08 ? "45 RPM" : "33⅓";
+  document.getElementById("vPitch").textContent = `${v.toFixed(2)}x (${tag})`;
+};
+document.getElementById("sTone").oninput = e => {
+  const v = parseFloat(e.target.value);
+  if (lpFilter) lpFilter.frequency.setTargetAtTime(v, ac.currentTime, 0.03);
+  document.getElementById("vTone").textContent = `${(v / 1000).toFixed(1)} kHz`;
+};
+
+/* Warm Analog VU Needles */
+const cL = document.getElementById("vuL").getContext("2d");
+const cR = document.getElementById("vuR").getContext("2d");
+let smL = 0, smR = 0;
+
+function drawVu(ctx, level, tag) {
+  const w = 210, h = 78;
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = "rgba(255, 195, 95, 0.55)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(w / 2, h + 12, 74, -Math.PI * 0.78, -Math.PI * 0.22); ctx.stroke();
+  /* Red peak zone */
+  ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(w / 2, h + 12, 74, -Math.PI * 0.34, -Math.PI * 0.22); ctx.stroke();
+
+  ctx.fillStyle = "rgba(255, 195, 95, 0.75)";
+  ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
+  ctx.fillText(`VU ${tag}`, w / 2, 22);
+
+  const ang = -Math.PI * 0.78 + Math.min(1, level) * (Math.PI * 0.56);
+  ctx.strokeStyle = "#fff5dc"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(w / 2, h + 12);
+  ctx.lineTo(w / 2 + Math.cos(ang) * 70, h + 12 + Math.sin(ang) * 70);
+  ctx.stroke();
+}
+
+function vuLoop() {
+  requestAnimationFrame(vuLoop);
+  let lvL = 0, lvR = 0;
+  if (anL && anR && !audio.paused) {
+    const bL = new Uint8Array(anL.fftSize), bR = new Uint8Array(anR.fftSize);
+    anL.getByteTimeDomainData(bL); anR.getByteTimeDomainData(bR);
+    let sL = 0, sR = 0;
+    for (let i = 0; i < bL.length; i++) {
+      const xL = (bL[i] - 128) / 128, xR = (bR[i] - 128) / 128;
+      sL += xL * xL; sR += xR * xR;
+    }
+    lvL = Math.min(1, Math.sqrt(sL / bL.length) * 3.1);
+    lvR = Math.min(1, Math.sqrt(sR / bR.length) * 3.1);
+  }
+  smL += (lvL - smL) * 0.22;
+  smR += (lvR - smR) * 0.22;
+  drawVu(cL, smL, "L");
+  drawVu(cR, smR, "R");
+}
+
+loadTrack(curIdx, false);
+vuLoop();
+</script>
+</body>
+</html>

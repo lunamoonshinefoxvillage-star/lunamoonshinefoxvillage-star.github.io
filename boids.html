@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>05:22 AM Bioluminescent Moon-Firefly Murmuration — Luna's Room</title>
+<style>
+  :root {
+    --bg: #03060d;
+    --panel: #0a1020;
+    --line: #1c2a46;
+    --cyan: #5ce1e6;
+    --gold: #fde68a;
+    --rose: #fb7185;
+    --text: #eef4ff;
+    --muted: #8aa0c2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% 0%, #10203d 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.38rem;
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(92, 225, 230, 0.4);
+  }
+  .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    background: rgba(92, 225, 230, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  .stage {
+    background: #02050a;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.7);
+    margin-bottom: 14px;
+  }
+  canvas#sky {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    border-radius: 10px;
+    cursor: none;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  @media (max-width: 800px) { .panel { grid-template-columns: 1fr; } }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #13203b;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); }
+  button.active { background: var(--cyan); border-color: var(--cyan); color: #050a14; }
+  button.pred { background: var(--rose); border-color: var(--rose); color: #160409; }
+
+  .sliders {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .ctrl {
+    background: #060b16;
+    border: 1px solid #182744;
+    border-radius: 8px;
+    padding: 7px 9px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .ctrl label span { color: var(--gold); font-weight: 800; }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--cyan); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>✨ 05:22 AM BIOLUMINESCENT MOON-FIREFLY MURMURATION</h1>
+      <div class="sub">Door #62 · 320 Autonomous Craig Reynolds Boids · Move Cursor to Guide with a Moon Lantern or Scatter with a Yule Cat Pounce</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./pachinko.html">🎰 Pachinko</a>
+      <a href="./lenia.html">🪼 Lenia</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <canvas id="sky" width="960" height="540"></canvas>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="btns" id="modeBar">
+        <button class="active" data-m="lantern">🏮 Cursor: Moon Lantern (Attract)</button>
+        <button data-m="predator">🐈‍⬛ Cursor: Yule Cat (Scatter)</button>
+        <button data-m="vortex">🌀 Cursor: Midnight Vortex</button>
+        <button data-m="free">🌙 Free Flight</button>
+      </div>
+      <div class="btns" id="palBar"></div>
+    </div>
+    <div class="sliders">
+      <div class="ctrl">
+        <label>Alignment <span id="vAli">1.2</span></label>
+        <input id="sAli" type="range" min="0" max="2.5" step="0.1" value="1.2" />
+      </div>
+      <div class="ctrl">
+        <label>Cohesion <span id="vCoh">0.9</span></label>
+        <input id="sCoh" type="range" min="0" max="2.5" step="0.1" value="0.9" />
+      </div>
+      <div class="ctrl">
+        <label>Separation <span id="vSep">1.5</span></label>
+        <input id="sSep" type="range" min="0.2" max="3.0" step="0.1" value="1.5" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const W = 960, H = 540, COUNT = 320;
+const cv = document.getElementById("sky"), ctx = cv.getContext("2d");
+
+const PALETTES = [
+  { name: "Tsukuyomi Fireflies", h0: 175, h1: 220, glow: "#5ce1e6" },
+  { name: "Kitsune Embers",      h0: 15,  h1: 52,  glow: "#fbbf24" },
+  { name: "Sakura Wind",         h0: 325, h1: 358, glow: "#f9a8d4" },
+  { name: "Aurora Koi",          h0: 135, h1: 285, glow: "#6ee7b7" }
+];
+
+let curPal = 0, mode = "lantern";
+let wAli = 1.2, wCoh = 0.9, wSep = 1.5;
+let mx = W / 2, my = H / 2, mouseIn = false;
+
+const boids = Array.from({ length: COUNT }, (_, i) => {
+  const a = Math.random() * Math.PI * 2;
+  const sp = 2.2 + Math.random() * 1.4;
+  return {
+    x: Math.random() * W, y: Math.random() * H,
+    vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+    hueF: Math.random(), phase: Math.random() * 6.28
+  };
+});
+
+cv.addEventListener("pointermove", e => {
+  const r = cv.getBoundingClientRect();
+  mx = ((e.clientX - r.left) / r.width) * W;
+  my = ((e.clientY - r.top) / r.height) * H;
+  mouseIn = true;
+});
+cv.addEventListener("pointerleave", () => mouseIn = false);
+
+/* Wire UI */
+document.querySelectorAll("#modeBar button").forEach(b => {
+  b.onclick = () => {
+    mode = b.dataset.m;
+    document.querySelectorAll("#modeBar button").forEach(x => { x.classList.remove("active"); x.classList.remove("pred"); });
+    b.classList.add(mode === "predator" ? "pred" : "active");
+  };
+});
+
+const pBar = document.getElementById("palBar");
+PALETTES.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.textContent = p.name;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    curPal = i;
+    [...pBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+  };
+  pBar.appendChild(b);
+});
+
+document.getElementById("sAli").oninput = e => { wAli = parseFloat(e.target.value); document.getElementById("vAli").textContent = wAli.toFixed(1); };
+document.getElementById("sCoh").oninput = e => { wCoh = parseFloat(e.target.value); document.getElementById("vCoh").textContent = wCoh.toFixed(1); };
+document.getElementById("sSep").oninput = e => { wSep = parseFloat(e.target.value); document.getElementById("vSep").textContent = wSep.toFixed(1); };
+
+function step(now) {
+  const perception = 56, sepDist = 22;
+  const maxSpd = 4.4, minSpd = 1.9;
+
+  for (let i = 0; i < COUNT; i++) {
+    const b = boids[i];
+    let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, total = 0, sepCnt = 0;
+
+    for (let j = 0; j < COUNT; j++) {
+      if (i === j) continue;
+      const o = boids[j];
+      const dx = o.x - b.x, dy = o.y - b.y;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < perception * perception && d2 > 0.01) {
+        ax += o.vx; ay += o.vy;
+        cx += o.x; cy += o.y;
+        total++;
+        if (d2 < sepDist * sepDist) {
+          const inv = 1 / Math.sqrt(d2);
+          sx -= dx * inv; sy -= dy * inv;
+          sepCnt++;
+        }
+      }
+    }
+
+    if (total > 0) {
+      b.vx += ((ax / total) - b.vx) * 0.045 * wAli;
+      b.vy += ((ay / total) - b.vy) * 0.045 * wAli;
+      b.vx += ((cx / total) - b.x) * 0.0018 * wCoh;
+      b.vy += ((cy / total) - b.y) * 0.0018 * wCoh;
+    }
+    if (sepCnt > 0) {
+      b.vx += sx * 0.08 * wSep;
+      b.vy += sy * 0.08 * wSep;
+    }
+
+    /* Interactive Cursor Force (or gentle drifting auto-lantern when idle!) */
+    const tx = mouseIn ? mx : W / 2 + Math.cos(now * 0.0005) * 260;
+    const ty = mouseIn ? my : H / 2 + Math.sin(now * 0.0007) * 140;
+    const dx = tx - b.x, dy = ty - b.y;
+    const d = Math.hypot(dx, dy) + 1;
+
+    if (mode === "lantern" && d < 260) {
+      b.vx += (dx / d) * 0.14;
+      b.vy += (dy / d) * 0.14;
+    } else if (mode === "predator" && d < 165) {
+      b.vx -= (dx / d) * 0.65;
+      b.vy -= (dy / d) * 0.65;
+    } else if (mode === "vortex" && d < 320) {
+      b.vx += (-dy / d) * 0.22 + (dx / d) * 0.05;
+      b.vy += (dx / d) * 0.22 + (dy / d) * 0.05;
+    }
+
+    /* Soft boundary turn-in */
+    const m = 48;
+    if (b.x < m) b.vx += 0.28; else if (b.x > W - m) b.vx -= 0.28;
+    if (b.y < m) b.vy += 0.28; else if (b.y > H - m) b.vy -= 0.28;
+
+    const sp = Math.hypot(b.vx, b.vy) || 1;
+    if (sp > maxSpd) { b.vx = (b.vx / sp) * maxSpd; b.vy = (b.vy / sp) * maxSpd; }
+    else if (sp < minSpd) { b.vx = (b.vx / sp) * minSpd; b.vy = (b.vy / sp) * minSpd; }
+
+    b.x += b.vx;
+    b.y += b.vy;
+  }
+}
+
+function draw(now) {
+  /* Translucent midnight trail fade */
+  ctx.fillStyle = "rgba(3, 6, 13, 0.19)";
+  ctx.fillRect(0, 0, W, H);
+
+  const pal = PALETTES[curPal];
+
+  /* Glowing Lantern or Predator Cursor Halo */
+  if (mode !== "free") {
+    const tx = mouseIn ? mx : W / 2 + Math.cos(now * 0.0005) * 260;
+    const ty = mouseIn ? my : H / 2 + Math.sin(now * 0.0007) * 140;
+    const grd = ctx.createRadialGradient(tx, ty, 2, tx, ty, mode === "predator" ? 70 : 52);
+    grd.addColorStop(0, mode === "predator" ? "rgba(251,113,133,0.45)" : "rgba(253,230,138,0.45)");
+    grd.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(tx, ty, mode === "predator" ? 70 : 52, 0, Math.PI * 2); ctx.fill();
+  }
+
+  for (let i = 0; i < COUNT; i++) {
+    const b = boids[i];
+    const ang = Math.atan2(b.vy, b.vx);
+    const pulse = 0.65 + 0.35 * Math.sin(now * 0.005 + b.phase);
+    const hue = pal.h0 + (pal.h1 - pal.h0) * b.hueF;
+
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(ang);
+    ctx.fillStyle = `hsla(${hue}, 92%, ${58 + pulse * 22}%, ${0.72 + pulse * 0.28})`;
+    ctx.beginPath();
+    ctx.moveTo(7.5, 0);
+    ctx.lineTo(-4.5, 3.2);
+    ctx.lineTo(-2.2, 0);
+    ctx.lineTo(-4.5, -3.2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+(function loop(now) {
+  requestAnimationFrame(loop);
+  step(now);
+  draw(now);
+})();
+</script>
+</body>
+</html>

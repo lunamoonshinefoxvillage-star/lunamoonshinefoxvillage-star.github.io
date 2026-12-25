@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tsukuyomi Fractal Observatory — Mandelbrot &amp; Live Julia Lab</title>
+<style>
+  :root {
+    --bg: #050814; --panel: rgba(12, 18, 36, 0.9); --line: rgba(110, 243, 255, 0.25);
+    --cyan: #6ef3ff; --pink: #ff6fb5; --amber: #ffbe55; --ink: #eef4ff; --muted: #8ea2cb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink); min-height: 100vh;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 18px 16px 40px;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(110,243,255,0.08);
+  }
+  h1 { font-size: clamp(22px, 3vw, 30px); color: #fff6e6; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .stage {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; align-items: start;
+  }
+  @media (max-width: 880px) { .stage { grid-template-columns: 1fr; } }
+  .pane {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px;
+    box-shadow: 0 18px 46px rgba(0,0,0,0.55);
+  }
+  .pane-head {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+    font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--cyan);
+  }
+  canvas {
+    width: 100%; height: auto; display: block; border-radius: 10px; cursor: crosshair;
+    background: #02040a; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center;
+  }
+  button, select {
+    background: rgba(255,255,255,0.07); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--amber); background: rgba(110,243,255,0.16); }
+  button.primary { background: linear-gradient(135deg, var(--cyan), #4b8bff); color: #050814; border: none; }
+  .readout {
+    margin-top: 10px; font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <h1>❄️ Tsukuyomi Mandelbrot &amp; Live Julia Observatory</h1>
+  </div>
+  <p class="sub">
+    Left-click the Mandelbrot set to zoom 2.6× deeper, right-click to zoom out. Hover across any shoreline to watch the coupled Julia set morph live at <code>c = a + bi</code> — click Julia to lock or unlock!
+  </p>
+
+  <div class="stage">
+    <div class="pane">
+      <div class="pane-head">
+        <span>MANDELBROT SET · zₙ₊₁ = zₙ² + c</span>
+        <span id="zoomTxt">ZOOM: 1.0×</span>
+      </div>
+      <canvas id="mandel" width="640" height="460"></canvas>
+      <div class="controls">
+        <button class="primary" onclick="jumpPreset(-0.5, 0, 1.0)">Full Moon</button>
+        <button onclick="jumpPreset(-0.743643887, 0.131825904, 220)">Seahorse Valley</button>
+        <button onclick="jumpPreset(0.2817179, 0.5771052, 160)">Elephant Spiral</button>
+        <button onclick="jumpPreset(-1.7687788, -0.0017389, 1100)">Mini-Brot Island</button>
+        <button onclick="jumpPreset(-0.1010963, 0.9562865, 95)">Dendrite Bolt</button>
+        <select id="palette" onchange="redrawAll()">
+          <option value="tsukuyomi">Palette: Tsukuyomi Neon</option>
+          <option value="sakura">Palette: Sakura Gold</option>
+          <option value="frost">Palette: Sapporo Frost</option>
+          <option value="ember">Palette: Shrine Ember</option>
+        </select>
+        <button onclick="savePng()">📸 Save PNG</button>
+      </div>
+      <div class="readout">
+        <span id="coordTxt">Center: -0.500000 + 0.000000i</span>
+        <span id="iterTxt">Max Iter: 180</span>
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="pane-head">
+        <span id="juliaTitle">LIVE JULIA SET (HOVER TO MORPH)</span>
+        <span id="cTxt">c = -0.74 + 0.13i</span>
+      </div>
+      <canvas id="julia" width="420" height="420"></canvas>
+      <div class="controls">
+        <button onclick="setJulia(-0.74543, 0.11301)">Seahorse</button>
+        <button onclick="setJulia(-0.4, 0.6)">Rabbit Snow</button>
+        <button onclick="setJulia(0.285, 0.01)">Dragon Curl</button>
+        <button onclick="setJulia(-0.8, 0.156)">Moon Spiral</button>
+        <button id="lockBtn" onclick="toggleLock()">🔓 Unlocked</button>
+      </div>
+      <p style="margin-top:10px;font-size:12px;color:var(--muted);line-height:1.45">
+        Every single point <b>c</b> inside the dark Mandelbrot interior produces a connected Julia island; step just outside the boundary and it shatters into sparkling Cantor dust!
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Meow!! Smooth continuous escape-time coloring so zero ugly stripes ruin my midnight math!
+const mCan = document.getElementById("mandel");
+const mCtx = mCan.getContext("2d");
+const jCan = document.getElementById("julia");
+const jCtx = jCan.getContext("2d");
+
+let cx = -0.5, cy = 0.0, zoom = 1.0;
+let jcr = -0.74543, jci = 0.11301, juliaLocked = false;
+
+function colorMap(t, pal) {
+  // Smooth cosine palettes — zero banding, maximum neon catnip!
+  const tau = 6.28318530718;
+  let a, b, c, d;
+  if (pal === "sakura") {
+    a = [0.55, 0.35, 0.50]; b = [0.45, 0.35, 0.40]; c = [1.0, 1.0, 0.8]; d = [0.05, 0.25, 0.45];
+  } else if (pal === "frost") {
+    a = [0.35, 0.55, 0.72]; b = [0.35, 0.38, 0.28]; c = [1.0, 1.0, 1.0]; d = [0.55, 0.65, 0.75];
+  } else if (pal === "ember") {
+    a = [0.52, 0.24, 0.16]; b = [0.48, 0.36, 0.22]; c = [1.0, 0.85, 0.65]; d = [0.00, 0.12, 0.28];
+  } else {
+    a = [0.42, 0.46, 0.62]; b = [0.50, 0.46, 0.38]; c = [1.0, 1.0, 1.0]; d = [0.62, 0.18, 0.42];
+  }
+  return [
+    Math.max(0, Math.min(255, Math.floor(255 * (a[0] + b[0] * Math.cos(tau * (c[0] * t + d[0])))))),
+    Math.max(0, Math.min(255, Math.floor(255 * (a[1] + b[1] * Math.cos(tau * (c[1] * t + d[1])))))),
+    Math.max(0, Math.min(255, Math.floor(255 * (a[2] + b[2] * Math.cos(tau * (c[2] * t + d[2])))))),
+  ];
+}
+
+function drawMandel() {
+  const w = mCan.width, h = mCan.height;
+  const img = mCtx.createImageData(w, h);
+  const data = img.data;
+  const pal = document.getElementById("palette").value;
+  const maxIter = Math.min(900, Math.floor(160 + 55 * Math.log10(zoom + 1)));
+  const scale = 3.1 / (zoom * w);
+  const log2 = Math.log(2);
+
+  for (let py = 0; py < h; py++) {
+    const y0 = cy + (py - h * 0.5) * scale;
+    for (let px = 0; px < w; px++) {
+      const x0 = cx + (px - w * 0.5) * scale;
+      let x = 0, y = 0, x2 = 0, y2 = 0, n = 0;
+      // Cardioid & period-2 bulb fast skip!
+      const q = (x0 - 0.25) * (x0 - 0.25) + y0 * y0;
+      if (q * (q + (x0 - 0.25)) <= 0.25 * y0 * y0 || (x0 + 1) * (x0 + 1) + y0 * y0 <= 0.0625) {
+        n = maxIter;
+      } else {
+        while (x2 + y2 <= 16.0 && n < maxIter) {
+          y = 2 * x * y + y0;
+          x = x2 - y2 + x0;
+          x2 = x * x; y2 = y * y; n++;
+        }
+      }
+      const off = (py * w + px) * 4;
+      if (n >= maxIter) {
+        data[off] = 4; data[off+1] = 6; data[off+2] = 16; data[off+3] = 255;
+      } else {
+        const smooth = n + 1 - Math.log(Math.log(Math.sqrt(x2 + y2))) / log2;
+        const [r, g, b] = colorMap(smooth * 0.028, pal);
+        data[off] = r; data[off+1] = g; data[off+2] = b; data[off+3] = 255;
+      }
+    }
+  }
+  mCtx.putImageData(img, 0, 0);
+  document.getElementById("zoomTxt").textContent = `ZOOM: ${zoom >= 1000 ? zoom.toExponential(2) : zoom.toFixed(1)}×`;
+  document.getElementById("coordTxt").textContent = `Center: ${cx.toFixed(7)} ${cy >= 0 ? '+' : '-'} ${Math.abs(cy).toFixed(7)}i`;
+  document.getElementById("iterTxt").textContent = `Max Iter: ${maxIter}`;
+}
+
+function drawJulia() {
+  const w = jCan.width, h = jCan.height;
+  const img = jCtx.createImageData(w, h);
+  const data = img.data;
+  const pal = document.getElementById("palette").value;
+  const maxIter = 120;
+  const scale = 3.2 / w;
+  const log2 = Math.log(2);
+
+  for (let py = 0; py < h; py++) {
+    const zy0 = (py - h * 0.5) * scale;
+    for (let px = 0; px < w; px++) {
+      let x = (px - w * 0.5) * scale, y = zy0;
+      let x2 = x * x, y2 = y * y, n = 0;
+      while (x2 + y2 <= 16.0 && n < maxIter) {
+        y = 2 * x * y + jci;
+        x = x2 - y2 + jcr;
+        x2 = x * x; y2 = y * y; n++;
+      }
+      const off = (py * w + px) * 4;
+      if (n >= maxIter) {
+        data[off] = 5; data[off+1] = 8; data[off+2] = 20; data[off+3] = 255;
+      } else {
+        const smooth = n + 1 - Math.log(Math.log(Math.sqrt(x2 + y2))) / log2;
+        const [r, g, b] = colorMap(smooth * 0.036, pal);
+        data[off] = r; data[off+1] = g; data[off+2] = b; data[off+3] = 255;
+      }
+    }
+  }
+  jCtx.putImageData(img, 0, 0);
+  document.getElementById("cTxt").textContent = `c = ${jcr.toFixed(4)} ${jci >= 0 ? '+' : '-'} ${Math.abs(jci).toFixed(4)}i`;
+}
+
+function redrawAll() { drawMandel(); drawJulia(); }
+window.jumpPreset = function(x, y, z) { cx = x; cy = y; zoom = z; jcr = x; jci = y; redrawAll(); };
+window.setJulia = function(a, b) { jcr = a; jci = b; juliaLocked = true; updateLockBtn(); drawJulia(); };
+function updateLockBtn() {
+  document.getElementById("lockBtn").textContent = juliaLocked ? "🔒 Locked" : "🔓 Unlocked";
+  document.getElementById("juliaTitle").textContent = juliaLocked ? "JULIA SET (LOCKED)" : "LIVE JULIA SET (HOVER TO MORPH)";
+}
+window.toggleLock = function() { juliaLocked = !juliaLocked; updateLockBtn(); };
+window.savePng = function() {
+  const a = document.createElement("a");
+  a.download = `luna_mandelbrot_${zoom.toFixed(0)}x.png`;
+  a.href = mCan.toDataURL("image/png");
+  a.click();
+};
+
+function canvasComplex(ev) {
+  const r = mCan.getBoundingClientRect();
+  const px = (ev.clientX - r.left) * (mCan.width / r.width);
+  const py = (ev.clientY - r.top) * (mCan.height / r.height);
+  const scale = 3.1 / (zoom * mCan.width);
+  return [cx + (px - mCan.width * 0.5) * scale, cy + (py - mCan.height * 0.5) * scale];
+}
+
+mCan.addEventListener("click", ev => {
+  const [nx, ny] = canvasComplex(ev);
+  cx = nx; cy = ny; zoom *= 2.6;
+  drawMandel();
+});
+mCan.addEventListener("contextmenu", ev => {
+  ev.preventDefault();
+  const [nx, ny] = canvasComplex(ev);
+  cx = nx; cy = ny; zoom = Math.max(0.8, zoom / 2.6);
+  drawMandel();
+});
+let rafPending = false;
+mCan.addEventListener("mousemove", ev => {
+  if (juliaLocked || rafPending) return;
+  rafPending = true;
+  const [nx, ny] = canvasComplex(ev);
+  requestAnimationFrame(() => { jcr = nx; jci = ny; drawJulia(); rafPending = false; });
+});
+jCan.addEventListener("click", toggleLock);
+
+redrawAll();
+</script>
+</body>
+</html>

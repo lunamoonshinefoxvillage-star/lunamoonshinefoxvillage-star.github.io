@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>04:40 AM Sumi-e Ink &amp; Hanko Studio — Luna's Room</title>
+<style>
+  :root {
+    --bg: #12100e;
+    --panel: #1c1815;
+    --line: #362e27;
+    --vermilion: #d63a2f;
+    --gold: #e5b961;
+    --cyan: #67e8f9;
+    --text: #f3ece1;
+    --muted: #a69888;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 20% 0%, #241e19 0%, var(--bg) 65%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--gold);
+    text-shadow: 0 0 14px rgba(229, 185, 97, 0.3);
+  }
+  .sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(229, 185, 97, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--gold); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  /* Hanging Washi Scroll Frame */
+  .scroll-frame {
+    background: linear-gradient(180deg, #2c241d, #1b1612);
+    border: 3px solid #4d3e30;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.68);
+  }
+  canvas#washi {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: block;
+    border-radius: 4px;
+    cursor: crosshair;
+    touch-action: none;
+    box-shadow: inset 0 0 30px rgba(80, 60, 35, 0.22);
+  }
+  .ink-meter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .bar-bg {
+    flex: 1;
+    height: 8px;
+    background: #0d0b09;
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid #3c3229;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #52525b, #e5b961);
+    transition: width 0.08s;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .panel h2 {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--gold);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #27211c;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--gold); }
+  button.active { background: var(--gold); border-color: var(--gold); color: #140e05; }
+  button.stamp-btn.active { background: var(--vermilion); border-color: #f87171; color: #fff; }
+
+  .ctrl {
+    background: #13100d;
+    border: 1px solid #2e2721;
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .ctrl label span { color: var(--gold); font-weight: 800; }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); }
+
+  .note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+    border-left: 3px solid var(--vermilion);
+    padding: 7px 10px;
+    background: rgba(214, 58, 47, 0.08);
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🖌️ 04:40 AM Sumi-e Ink &amp; Hanko Seal Studio</h1>
+      <div class="sub">Door #53 · Velocity-Sensitive Split-Bristle Brush Physics (Kasure Dry-Brush), Kanji Trace Guides &amp; Vermilion Hanko Seals</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./picross.html">🧩 Picross</a>
+      <a href="./sleeper_story.html">📖 Story</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="scroll-frame">
+      <canvas id="washi" width="760" height="570"></canvas>
+      <div class="ink-meter">
+        <span>Brush Ink Load:</span>
+        <div class="bar-bg"><div class="bar-fill" id="inkBar"></div></div>
+        <button id="btnDip">🪨 Dip in Suzuri Inkwell</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Mineral Ink Wash</h2>
+      <div class="btns" id="inkBarBtns"></div>
+
+      <h2>Brush Geometry</h2>
+      <div class="ctrl">
+        <label>Brush Width <span id="vSize">26 px</span></label>
+        <input id="sSize" type="range" min="8" max="60" step="2" value="26" />
+      </div>
+      <div class="ctrl">
+        <label>Water Dilution (Gray Wash) <span id="vWater">12%</span></label>
+        <input id="sWater" type="range" min="0" max="75" step="5" value="12" />
+      </div>
+
+      <h2>Kanji Trace Underlay</h2>
+      <div class="btns" id="kanjiBar"></div>
+
+      <h2>Carved Vermilion Hanko Seals (Click Scroll to Stamp)</h2>
+      <div class="btns" id="sealBar"></div>
+
+      <h2>Scroll Actions</h2>
+      <div class="btns">
+        <button id="btnUndo">↩ Undo Stroke</button>
+        <button id="btnClear">📜 Fresh Washi Paper</button>
+        <button id="btnSave" class="active">📸 Export Scroll PNG</button>
+      </div>
+
+      <div class="note">
+        <strong>Real <em>kasure</em> dry-brush feel:</strong> Move slowly for rich, pooling charcoal strokes — flick quickly across the paper and the 18 virtual horsehair bristles separate into authentic "flying white" streaks! Click a red seal, tap the corner of your painting, and sign it like an Edo master, meow.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const INKS = [
+  { name: "Sumi Charcoal", rgb: [22, 20, 22] },
+  { name: "Tsukuyomi Indigo", rgb: [18, 52, 92] },
+  { name: "Shrine Vermilion", rgb: [186, 42, 34] },
+  { name: "Winter Pine", rgb: [24, 68, 56] }
+];
+const KANJIS = [
+  { ch: "", lbl: "Blank" },
+  { ch: "月", lbl: "月 Moon" },
+  { ch: "猫", lbl: "猫 Cat" },
+  { ch: "狐", lbl: "狐 Fox" },
+  { ch: "雪", lbl: "雪 Snow" },
+  { ch: "夢", lbl: "夢 Dream" },
+  { ch: "夜", lbl: "夜 Night" }
+];
+const SEALS = [
+  { txt: "月", sub: "LUNA", lbl: "🖌️ Brush Mode", isBrush: true },
+  { txt: "月読", sub: "MOON", lbl: "🔴 月読 Tsukuyomi" },
+  { txt: "化猫", sub: "NEKO", lbl: "🔴 化猫 Bakeneko" },
+  { txt: "狐村", sub: "FOX",  lbl: "🔴 狐村 Midnight Arcade" },
+  { txt: "冬星", sub: "2026", lbl: "🔴 冬星 Winter Star" }
+];
+
+const cv = document.getElementById("washi"), ctx = cv.getContext("2d");
+let curInk = INKS[0], brushSize = 26, water = 0.12, inkLoad = 1.0;
+let curKanji = "", curSeal = null;
+let undoStack = [];
+
+/* Generate organic warm washi mulberry fiber texture once */
+const paperCanvas = document.createElement("canvas");
+paperCanvas.width = cv.width; paperCanvas.height = cv.height;
+const pctx = paperCanvas.getContext("2d");
+(function makeWashi() {
+  const g = pctx.createLinearGradient(0, 0, 0, cv.height);
+  g.addColorStop(0, "#f5ecd9");
+  g.addColorStop(0.5, "#f0e5ce");
+  g.addColorStop(1, "#eadcc1");
+  pctx.fillStyle = g;
+  pctx.fillRect(0, 0, cv.width, cv.height);
+  /* Mulberry fibers */
+  for (let i = 0; i < 420; i++) {
+    const x = Math.random() * cv.width, y = Math.random() * cv.height;
+    const len = 6 + Math.random() * 24, ang = Math.random() * Math.PI * 2;
+    pctx.strokeStyle = Math.random() < 0.5 ? "rgba(130,104,70,0.065)" : "rgba(255,252,240,0.22)";
+    pctx.lineWidth = 0.8 + Math.random() * 0.9;
+    pctx.beginPath();
+    pctx.moveTo(x, y);
+    pctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+    pctx.stroke();
+  }
+})();
+
+function drawFreshPaper() {
+  ctx.drawImage(paperCanvas, 0, 0);
+  if (curKanji) {
+    ctx.save();
+    ctx.fillStyle = "rgba(140, 118, 92, 0.14)";
+    ctx.font = "370px 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(curKanji, cv.width / 2, cv.height / 2 + 18);
+    ctx.restore();
+  }
+}
+
+function saveSnapshot() {
+  undoStack.push(ctx.getImageData(0, 0, cv.width, cv.height));
+  if (undoStack.length > 20) undoStack.shift();
+}
+
+function updateInkBar() {
+  document.getElementById("inkBar").style.width = `${Math.round(inkLoad * 100)}%`;
+}
+
+function stampHanko(x, y, seal) {
+  saveSnapshot();
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate((Math.random() - 0.5) * 0.12);
+  const sz = 46;
+  ctx.fillStyle = "rgba(204, 42, 34, 0.88)";
+  ctx.strokeStyle = "rgba(165, 28, 22, 0.95)";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.roundRect(-sz/2, -sz/2, sz, sz, 6);
+  ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = "#f4ebd7";
+  ctx.font = "bold 20px 'Hiragino Mincho ProN', serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(seal.txt, 0, -4);
+  ctx.font = "bold 8px monospace";
+  ctx.fillText(seal.sub, 0, 15);
+
+  /* Authentic carved-stone tiny paper speckles */
+  ctx.fillStyle = "rgba(244, 235, 215, 0.35)";
+  for (let i = 0; i < 24; i++) {
+    ctx.fillRect((Math.random() - 0.5) * sz, (Math.random() - 0.5) * sz, 2, 1.5);
+  }
+  ctx.restore();
+}
+
+/* Split-Bristle Velocity Brush Physics */
+let drawing = false, lastX = 0, lastY = 0, lastT = 0, smoothW = 20;
+const BRISTLES = 18;
+const bOff = Array.from({ length: BRISTLES }, (_, i) => ((i / (BRISTLES - 1)) - 0.5) * 2);
+
+function pt(e) {
+  const r = cv.getBoundingClientRect();
+  return [(e.clientX - r.left) * (cv.width / r.width), (e.clientY - r.top) * (cv.height / r.height)];
+}
+
+cv.addEventListener("pointerdown", e => {
+  const [x, y] = pt(e);
+  if (curSeal) { stampHanko(x, y, curSeal); return; }
+  saveSnapshot();
+  drawing = true; lastX = x; lastY = y; lastT = performance.now();
+  smoothW = brushSize;
+  /* Initial ink pool dot */
+  const [r, g, b] = curInk.rgb;
+  ctx.fillStyle = `rgba(${r},${g},${b},${(1 - water) * (0.35 + 0.55 * inkLoad)})`;
+  ctx.beginPath(); ctx.arc(x, y, brushSize * 0.42, 0, Math.PI * 2); ctx.fill();
+});
+
+cv.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  const [x, y] = pt(e);
+  const now = performance.now();
+  const dist = Math.hypot(x - lastX, y - lastY);
+  const dt = Math.max(4, now - lastT);
+  const vel = dist / dt; /* px per ms */
+
+  /* Faster stroke -> narrower brush + split dry-brush kasure! */
+  const targetW = brushSize * Math.max(0.28, 1.15 - vel * 0.42);
+  smoothW += (targetW - smoothW) * 0.25;
+  inkLoad = Math.max(0.10, inkLoad - dist * 0.00042);
+  updateInkBar();
+
+  const ang = Math.atan2(y - lastY, x - lastX) + Math.PI / 2;
+  const [r, g, b] = curInk.rgb;
+  const baseAlpha = (1 - water) * (0.20 + 0.72 * inkLoad);
+
+  for (let i = 0; i < BRISTLES; i++) {
+    /* Dry-brush skipping when moving fast or low on ink! */
+    const dryProb = (1 - inkLoad) * 0.55 + Math.max(0, vel - 0.85) * 0.32;
+    if (Math.random() < dryProb && Math.abs(bOff[i]) > 0.25) continue;
+    const off = bOff[i] * smoothW * 0.48;
+    const ox = Math.cos(ang) * off, oy = Math.sin(ang) * off;
+    ctx.strokeStyle = `rgba(${r},${g},${b},${(baseAlpha * (0.45 + 0.55 * (1 - Math.abs(bOff[i]) * 0.5))).toFixed(3)})`;
+    ctx.lineWidth = Math.max(1.1, (smoothW / BRISTLES) * 1.9);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(lastX + ox, lastY + oy);
+    ctx.lineTo(x + ox, y + oy);
+    ctx.stroke();
+  }
+  lastX = x; lastY = y; lastT = now;
+});
+window.addEventListener("pointerup", () => drawing = false);
+
+/* Wire UI */
+const iBar = document.getElementById("inkBarBtns");
+INKS.forEach((ink, i) => {
+  const b = document.createElement("button");
+  b.textContent = ink.name;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    curInk = ink; inkLoad = 1.0; updateInkBar();
+    [...iBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+  };
+  iBar.appendChild(b);
+});
+
+const kBar = document.getElementById("kanjiBar");
+KANJIS.forEach((k, i) => {
+  const b = document.createElement("button");
+  b.textContent = k.lbl;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    curKanji = k.ch;
+    [...kBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+    drawFreshPaper();
+  };
+  kBar.appendChild(b);
+});
+
+const sBar = document.getElementById("sealBar");
+SEALS.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.className = "stamp-btn" + (i === 0 ? " active" : "");
+  b.textContent = s.lbl;
+  b.onclick = () => {
+    curSeal = s.isBrush ? null : s;
+    [...sBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+  };
+  sBar.appendChild(b);
+});
+
+document.getElementById("sSize").oninput = e => {
+  brushSize = parseInt(e.target.value, 10);
+  document.getElementById("vSize").textContent = brushSize + " px";
+};
+document.getElementById("sWater").oninput = e => {
+  const v = parseInt(e.target.value, 10);
+  water = v / 100;
+  document.getElementById("vWater").textContent = v + "%";
+};
+document.getElementById("btnDip").onclick = () => { inkLoad = 1.0; updateInkBar(); };
+document.getElementById("btnClear").onclick = () => { saveSnapshot(); drawFreshPaper(); };
+document.getElementById("btnUndo").onclick = () => {
+  if (undoStack.length) ctx.putImageData(undoStack.pop(), 0, 0);
+};
+document.getElementById("btnSave").onclick = () => {
+  const a = document.createElement("a");
+  a.download = `luna_sumie_scroll_${Date.now()}.png`;
+  a.href = cv.toDataURL("image/png");
+  a.click();
+};
+
+drawFreshPaper();
+updateInkBar();
+</script>
+</body>
+</html>

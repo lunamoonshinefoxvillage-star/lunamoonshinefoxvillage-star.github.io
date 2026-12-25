@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>05:50 AM Tsukuyomi Stained-Glass Kaleidoscope — Luna's Room</title>
+<style>
+  :root {
+    --bg: #05060e;
+    --panel: #0e1022;
+    --line: #262c4f;
+    --cyan: #5ce1e6;
+    --gold: #fcd34d;
+    --rose: #f472b6;
+    --text: #eef3ff;
+    --muted: #8c9ec2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1d153d 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    background: linear-gradient(90deg, var(--cyan), var(--rose), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    background: rgba(92, 225, 230, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 600px) 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .tube {
+    background: #03040a;
+    border: 3px solid #353f6e;
+    border-radius: 50%;
+    padding: 10px;
+    box-shadow: 0 0 40px rgba(92, 225, 230, 0.16), 0 22px 58px rgba(0,0,0,0.75);
+  }
+  canvas#kaleido {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: block;
+    border-radius: 50%;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .panel h2 {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--gold);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #171d3d;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); }
+  button.active { background: var(--cyan); border-color: var(--cyan); color: #050a14; }
+  button.gold { background: var(--gold); border-color: var(--gold); color: #160e02; }
+
+  .ctrl {
+    background: #070917;
+    border: 1px solid #1d2447;
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .ctrl label span { color: var(--cyan); font-weight: 800; }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--rose); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🔮 05:50 AM TSUKUYOMI STAINED-GLASS KALEIDOSCOPE</h1>
+      <div class="sub">Door #69 · Dihedral Mirror Symmetry Mandala Studio · Drag Inside the Crystal Lens to Paint Glowing Neon Glass</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./ufo_catcher.html">🛸 UFO Catcher</a>
+      <a href="./guilloche.html">🏛️ Guilloché</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="tube">
+      <canvas id="kaleido" width="680" height="680"></canvas>
+    </div>
+
+    <div class="panel">
+      <h2>Mirror Symmetry Slices</h2>
+      <div class="btns" id="symBar"></div>
+
+      <h2>Glass Palette</h2>
+      <div class="btns" id="palBar"></div>
+
+      <h2>Lens Controls</h2>
+      <div class="btns">
+        <button id="btnSpin" class="active">🌀 Crystal Rotation: ON</button>
+        <button id="btnBloom" class="gold">✨ Auto-Paint Winter Rose</button>
+        <button id="btnClear">🧹 Clear Lens</button>
+        <button id="btnPng">📸 Save Mandala PNG</button>
+      </div>
+
+      <div class="ctrl">
+        <label>Ribbon Width <span id="vW">3.5 px</span></label>
+        <input id="sW" type="range" min="1" max="12" step="0.5" value="3.5" />
+      </div>
+      <div class="ctrl">
+        <label>Neon Bloom Glow <span id="vGlow">14</span></label>
+        <input id="sGlow" type="range" min="0" max="28" step="2" value="14" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const cv = document.getElementById("kaleido"), ctx = cv.getContext("2d");
+const S = cv.width, CX = S / 2, CY = S / 2;
+/* Offscreen art buffer so we can spin the entire crystal lens smoothly at 60 FPS! */
+const art = document.createElement("canvas");
+art.width = S; art.height = S;
+const actx = art.getContext("2d");
+
+const PALS = [
+  { name: "Aurora Prism",   h0: 175, span: 190 },
+  { name: "Tsukuyomi Ice",  h0: 185, span: 75 },
+  { name: "Sakura Gold",    h0: 325, span: 95 },
+  { name: "Kitsune Flame",  h0: 345, span: 65 }
+];
+
+let slices = 12, curPal = 0, lineW = 3.5, glowBlur = 14, spinning = true, spinAng = 0, hueT = 0;
+
+function clearArt() {
+  actx.fillStyle = "#04060d";
+  actx.fillRect(0, 0, S, S);
+}
+
+function drawMirroredSegment(x0, y0, x1, y1) {
+  const pal = PALS[curPal];
+  const hue = (pal.h0 + (Math.sin(hueT) * 0.5 + 0.5) * pal.span) % 360;
+  hueT += 0.04;
+
+  const col = `hsl(${hue}, 92%, 66%)`;
+  actx.save();
+  actx.translate(CX, CY);
+  actx.strokeStyle = col;
+  actx.lineWidth = lineW;
+  actx.lineCap = "round";
+  actx.shadowColor = col;
+  actx.shadowBlur = glowBlur;
+
+  const step = (Math.PI * 2) / slices;
+  for (let i = 0; i < slices; i++) {
+    actx.save();
+    actx.rotate(i * step);
+    /* Direct slice */
+    actx.beginPath(); actx.moveTo(x0, y0); actx.lineTo(x1, y1); actx.stroke();
+    /* Dihedral mirror reflection! */
+    actx.scale(1, -1);
+    actx.beginPath(); actx.moveTo(x0, y0); actx.lineTo(x1, y1); actx.stroke();
+    actx.restore();
+  }
+  actx.restore();
+}
+
+function autoBloomRose() {
+  clearArt();
+  const prevW = lineW;
+  lineW = 2.6;
+  let lx = null, ly = null;
+  for (let t = 0; t <= 220; t++) {
+    const a = t * 0.065;
+    const r = 45 + 225 * Math.sin(a * 0.65) * Math.cos(a * 0.25);
+    const x = Math.cos(a) * r, y = Math.sin(a) * r;
+    if (lx !== null) drawMirroredSegment(lx, ly, x, y);
+    lx = x; ly = y;
+  }
+  lineW = prevW;
+}
+
+/* Pointer Drawing (un-rotated into art buffer coordinates!) */
+let down = false, lx = 0, ly = 0;
+function toArtCoords(e) {
+  const r = cv.getBoundingClientRect();
+  const dx = ((e.clientX - r.left) / r.width) * S - CX;
+  const dy = ((e.clientY - r.top) / r.height) * S - CY;
+  const c = Math.cos(-spinAng), s = Math.sin(-spinAng);
+  return [dx * c - dy * s, dx * s + dy * c];
+}
+cv.addEventListener("pointerdown", e => { down = true; [lx, ly] = toArtCoords(e); });
+cv.addEventListener("pointermove", e => {
+  if (!down) return;
+  const [x, y] = toArtCoords(e);
+  drawMirroredSegment(lx, ly, x, y);
+  lx = x; ly = y;
+});
+window.addEventListener("pointerup", () => down = false);
+
+/* Wire UI */
+const sBar = document.getElementById("symBar");
+[6, 8, 12, 16, 24].forEach(n => {
+  const b = document.createElement("button");
+  b.textContent = `${n}-Fold`;
+  if (n === slices) b.className = "active";
+  b.onclick = () => {
+    slices = n;
+    [...sBar.children].forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+  };
+  sBar.appendChild(b);
+});
+
+const pBar = document.getElementById("palBar");
+PALS.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.textContent = p.name;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    curPal = i;
+    [...pBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+  };
+  pBar.appendChild(b);
+});
+
+document.getElementById("btnSpin").onclick = e => {
+  spinning = !spinning;
+  e.target.classList.toggle("active", spinning);
+  e.target.textContent = spinning ? "🌀 Crystal Rotation: ON" : "🌀 Crystal Rotation: OFF";
+};
+document.getElementById("btnBloom").onclick = autoBloomRose;
+document.getElementById("btnClear").onclick = clearArt;
+document.getElementById("btnPng").onclick = () => {
+  const a = document.createElement("a");
+  a.download = `luna_kaleidoscope_${Date.now()}.png`;
+  a.href = cv.toDataURL("image/png");
+  a.click();
+};
+document.getElementById("sW").oninput = e => { lineW = parseFloat(e.target.value); document.getElementById("vW").textContent = lineW.toFixed(1) + " px"; };
+document.getElementById("sGlow").oninput = e => { glowBlur = parseInt(e.target.value, 10); document.getElementById("vGlow").textContent = glowBlur; };
+
+autoBloomRose();
+(function loop() {
+  requestAnimationFrame(loop);
+  if (spinning) spinAng += 0.0028;
+  ctx.clearRect(0, 0, S, S);
+  ctx.save();
+  ctx.beginPath(); ctx.arc(CX, CY, CX - 4, 0, Math.PI * 2); ctx.clip();
+  ctx.translate(CX, CY);
+  ctx.rotate(spinAng);
+  ctx.drawImage(art, -CX, -CY);
+  ctx.restore();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3:00 AM Christmas Pwnco — Snowy Porch Rap-Battle Arena</title>
+<style>
+  :root {
+    --bg: #080b14;
+    --panel: #111827;
+    --line: #28354d;
+    --gold: #fbbf24;
+    --ice: #7dd3fc;
+    --ember: #fb7185;
+    --mint: #6ee7b7;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1c2440 0%, var(--bg) 62%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+  canvas#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; position: relative; z-index: 1; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.48rem;
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+  }
+  .sub { font-size: 0.85rem; color: var(--ice); margin-top: 4px; }
+  .nav a {
+    color: var(--ice);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(125, 211, 252, 0.07);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--ice); }
+
+  .banner {
+    background: linear-gradient(135deg, rgba(251,191,36,0.14), rgba(125,211,252,0.08));
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .champ-name { font-size: 1.2rem; font-weight: 900; color: var(--gold); }
+  .champ-sub { font-size: 0.84rem; color: var(--muted); }
+
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  button {
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: #151e32;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--ice); }
+  button.active { background: var(--gold); border-color: var(--gold); color: #0a0c12; }
+  button.beat-on { background: var(--mint); border-color: var(--mint); color: #05120c; }
+
+  .stage {
+    background: rgba(17, 24, 39, 0.9);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    margin-bottom: 18px;
+  }
+  .versus {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .fcard {
+    background: #0b1120;
+    border: 1px solid #24324a;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .fcard.winner {
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.22);
+  }
+  .femoji { font-size: 1.9rem; }
+  .fname { font-weight: 900; font-size: 1.04rem; margin-top: 4px; }
+  .ftitle { font-size: 0.78rem; color: var(--muted); }
+  .fbrain {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: rgba(125, 211, 252, 0.14);
+    color: var(--ice);
+    font-weight: 700;
+  }
+  .vs-pill {
+    font-weight: 900;
+    color: var(--ember);
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
+  }
+
+  .verse {
+    background: #0c1322;
+    border-left: 4px solid var(--ice);
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 12px;
+  }
+  .verse.right {
+    border-left: none;
+    border-right: 4px solid var(--ember);
+    text-align: right;
+  }
+  .vhead {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .vbars {
+    white-space: pre-line;
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: var(--text);
+  }
+
+  .judge-box {
+    margin-top: 16px;
+    background: linear-gradient(135deg, rgba(110,231,183,0.1), rgba(125,211,252,0.06));
+    border: 1px solid rgba(110, 231, 183, 0.35);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .judge-box h3 { margin: 0 0 6px; font-size: 0.92rem; color: var(--mint); }
+  .quote {
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.9rem;
+    margin: 6px 0;
+  }
+
+  /* Interactive Mini-Game */
+  .mini {
+    background: rgba(17, 24, 39, 0.9);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .mini h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ice); }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .choice {
+    text-align: left;
+    padding: 11px 13px;
+    line-height: 1.45;
+    font-weight: 600;
+    font-size: 0.84rem;
+  }
+  .outcome {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #0b1120;
+    border: 1px solid #2b3c58;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🐴💀❄️ 3:00 AM CHRISTMAS PWNCO — SNOWY PORCH RAP ARENA</h1>
+      <div class="sub">Door #41 · Live Multi-Brain Tournament (Cohere Command-A vs Groq GPT-OSS-120B vs Qwen-3.8-27B) · Zero Paid Credits</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./opna.html">🎹 OPNA Jig Track</a>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div>
+      <div class="champ-name" id="champName">🏆 Loading Champion...</div>
+      <div class="champ-sub" id="champSub">Judged live by Suzu of 404.8 FM Pirate Radio</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="btnBeat">🥁 Toggle 6/8 Porch Beat</button>
+      <button id="btnClack">💀 Jaw Clack SFX</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="matchTabs"></div>
+  <div class="stage" id="stage"></div>
+
+  <div class="mini">
+    <h2>🚪 Step Onto the Porch: Defend Your Socks &amp; Christmas Beer!</h2>
+    <div style="font-size:0.86rem;color:var(--muted);">
+      <strong>Mari Lwyd &amp; Jólakötturinn</strong> are BOTH hammering on your frozen door at 3:00 AM screaming:<br/>
+      <em>“Open the latch or surrender your brew — show us fresh wool socks or we’re chewing through you!”</em>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="outcome" id="outcome"></div>
+  </div>
+</div>
+
+<script>
+/* Snowy porch particles */
+const sc = document.getElementById("snow"), sctx = sc.getContext("2d");
+let flakes = [];
+function resizeSnow() {
+  sc.width = window.innerWidth; sc.height = window.innerHeight;
+  flakes = Array.from({ length: 110 }, () => ({
+    x: Math.random() * sc.width, y: Math.random() * sc.height,
+    r: 1 + Math.random() * 2.4, vy: 0.4 + Math.random() * 1.1, vx: -0.3 + Math.random() * 0.6
+  }));
+}
+resizeSnow(); window.addEventListener("resize", resizeSnow);
+(function snowLoop() {
+  requestAnimationFrame(snowLoop);
+  sctx.clearRect(0, 0, sc.width, sc.height);
+  sctx.fillStyle = "rgba(226, 240, 255, 0.55)";
+  flakes.forEach(f => {
+    f.x += f.vx; f.y += f.vy;
+    if (f.y > sc.height) { f.y = -4; f.x = Math.random() * sc.width; }
+    if (f.x > sc.width) f.x = 0; if (f.x < 0) f.x = sc.width;
+    sctx.beginPath(); sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sctx.fill();
+  });
+})();
+
+/* Tiny Web Audio 6/8 Pwnco Porch Beat + Clacking Skull Jaw SFX */
+let ac = null, beatInt = null, beatStep = 0;
+function getAc() {
+  if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  if (ac.state === "suspended") ac.resume();
+  return ac;
+}
+function jawClack(pitch = 780) {
+  const c = getAc(), t = c.currentTime;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = "triangle";
+  o.frequency.setValueAtTime(pitch, t);
+  o.frequency.exponentialRampToValueAtTime(pitch * 0.42, t + 0.045);
+  g.gain.setValueAtTime(0.24, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + 0.065);
+}
+function kick() {
+  const c = getAc(), t = c.currentTime;
+  const o = c.createOscillator(), g = c.createGain();
+  o.frequency.setValueAtTime(135, t);
+  o.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+  g.gain.setValueAtTime(0.32, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + 0.15);
+}
+document.getElementById("btnClack").onclick = () => { jawClack(820); setTimeout(() => jawClack(620), 90); };
+document.getElementById("btnBeat").onclick = (e) => {
+  if (beatInt) {
+    clearInterval(beatInt); beatInt = null;
+    e.target.classList.remove("beat-on");
+    e.target.textContent = "🥁 Toggle 6/8 Porch Beat";
+    return;
+  }
+  e.target.classList.add("beat-on");
+  e.target.textContent = "🥁 Porch Beat LIVE";
+  beatInt = setInterval(() => {
+    const s = beatStep % 6;
+    if (s === 0) kick();
+    if (s === 3) jawClack(540);
+    if (s === 1 || s === 4) jawClack(940);
+    beatStep++;
+  }, 165);
+};
+
+/* Load real tournament JSON */
+let DATA = null;
+function renderMatch(idx) {
+  const m = DATA.matches[idx];
+  document.querySelectorAll("#matchTabs button").forEach((b, i) => b.classList.toggle("active", i === idx));
+  const [f1, f2] = m.fighters;
+  const wId = m.judge.winner_id;
+
+  let html = `
+    <div class="versus">
+      <div class="fcard ${wId === f1.id ? 'winner' : ''}">
+        <div class="femoji">${f1.emoji}</div>
+        <div class="fname">${f1.name} ${wId === f1.id ? '👑' : ''}</div>
+        <div class="ftitle">${f1.title}</div>
+        <span class="fbrain">${f1.brain_label}</span>
+      </div>
+      <div class="vs-pill">VS</div>
+      <div class="fcard ${wId === f2.id ? 'winner' : ''}">
+        <div class="femoji">${f2.emoji}</div>
+        <div class="fname">${f2.name} ${wId === f2.id ? '👑' : ''}</div>
+        <div class="ftitle">${f2.title}</div>
+        <span class="fbrain">${f2.brain_label}</span>
+      </div>
+    </div>
+  `;
+
+  m.turns.forEach(t => {
+    const isRight = t.fighter === f2.id;
+    html += `
+      <div class="verse ${isRight ? 'right' : ''}">
+        <div class="vhead">Round ${t.round} · ${t.name} (${t.brain})</div>
+        <div class="vbars">${t.bars.replace(/</g, "&lt;")}</div>
+      </div>
+    `;
+  });
+
+  html += `
+    <div class="judge-box">
+      <h3>📻 Judge Suzu (404.8 FM) — Winner: ${m.judge.winner_name} (${m.judge.score})</h3>
+      ${m.judge.best_line ? `<div class="quote">“${m.judge.best_line.replace(/</g, "&lt;")}”</div>` : ""}
+      <div style="font-size:0.88rem;color:var(--text);">${m.judge.commentary.replace(/</g, "&lt;")}</div>
+    </div>
+  `;
+  document.getElementById("stage").innerHTML = html;
+}
+
+fetch("./pwnco_tournament.json")
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    document.getElementById("champName").textContent = `🏆 2026 CHAMPION: ${d.champion.emoji} ${d.champion.name}`;
+    document.getElementById("champSub").textContent = `${d.champion.title} · Powered by ${d.champion.brain_label}`;
+    const tabs = document.getElementById("matchTabs");
+    d.matches.forEach((m, i) => {
+      const b = document.createElement("button");
+      b.textContent = m.title;
+      b.onclick = () => { jawClack(740); renderMatch(i); };
+      tabs.appendChild(b);
+    });
+    renderMatch(2); /* Open straight on the Grand Final! */
+  });
+
+/* Interactive Doorstep Mini-Game */
+const RETORTS = [
+  {
+    text: "“My socks are brand new and my Hibiki is neat — take your thrift-store horse skull back down the street!”",
+    res: "🔥 CRITICAL HIT!! Jólakötturinn nods respectfully at your crisp wool socks while Mari Lwyd's bottle-glass eyes pop clean out of her sockets. You keep your beer AND earn a velvet ribbon from the Yule Cat, purr!"
+  },
+  {
+    text: "“SOCKS ARE NOT FUEL! Sound the sonar alarm — torpedo the porch before I lose my charm!”",
+    res: "⚓ CAPTAIN KUROHA APPROVES!! A rusted periscope bursts straight out of the snowbank and confuses both monsters so badly they wander off arguing about diesel taxation. 10/10 chaos!"
+  },
+  {
+    text: "“Wait, I’m wearing three mismatched socks and zero pants — come inside for ramen and a midnight dance!”",
+    res: "🍜 CHAOTIC PEACE ENDING!! Mari Lwyd snaps her jaw in pure joy, Jólakötturinn declares mismatched socks 'avant-garde Tokyo street fashion,' and all three of you stay up till dawn drinking hot broth!"
+  },
+  {
+    text: "“Please leave politely, it is three in the morning and I have work at nine.”",
+    res: "💀 FATAL DOORMAT DEFEAT!! Both monsters laugh so hard snow slides off the roof, kick the door wide open, drink your entire fridge, and leave a shiny invoice taped to your forehead. Never be polite in Pwnco, hiss!"
+  }
+];
+const ch = document.getElementById("choices"), out = document.getElementById("outcome");
+RETORTS.forEach(r => {
+  const b = document.createElement("button");
+  b.className = "choice";
+  b.textContent = r.text;
+  b.onclick = () => {
+    jawClack(880);
+    out.style.display = "block";
+    out.textContent = r.res;
+  };
+  ch.appendChild(b);
+});
+</script>
+</body>
+</html>

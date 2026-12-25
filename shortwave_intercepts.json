@@ -1,0 +1,86 @@
+[
+  {
+    "freq_khz": 4625,
+    "callsign": "DXB-01",
+    "code_groups": "84102 00419 77310",
+    "decoded_text": "A midnight train hissed through the snow, its wheels whispering secrets to the frozen pine. The conductor smiled, knowing the tickets were paid in lost vending coins.",
+    "author": "Groq GPT-OSS-120B"
+  },
+  {
+    "freq_khz": 4910,
+    "callsign": "KZL-7",
+    "code_groups": "52891 31704 66012",
+    "decoded_text": "Submarines surfaced beneath a winter moon, their periscopes glinting like icicles. The crew sang carols to the stars, hoping the frost would not freeze their radios.",
+    "author": "Groq GPT-OSS-120B"
+  },
+  {
+    "freq_khz": 5280,
+    "callsign": "QRT-9",
+    "code_groups": "10457 89230 27184",
+    "decoded_text": "A lone spy slipped a silver coin into a snowdrift, trading it for a whisper of the North Wind. The wind replied with a chuckle, promising a delivery of forgotten wishes.",
+    "author": "Groq GPT-OSS-120B"
+  },
+  {
+    "freq_khz": 5640,
+    "callsign": "VNX-3",
+    "code_groups": "76031 44528 99057",
+    "decoded_text": "The old shortwave tower creaked like a fireplace, breathing out static snowflakes. Inside, a phantom Santa loaded his sleight with encrypted candy canes.",
+    "author": "Groq GPT-OSS-120B"
+  },
+  {
+    "freq_khz": 6120,
+    "callsign": "ZRM-2",
+    "code_groups": "33211 70844 15973",
+    "decoded_text": "A choir of frozen drones sang hymns to a crystal cathedral made of frost. Their melody cracked the ice, letting a stray comet spill cocoa across the sky.",
+    "author": "Groq GPT-OSS-120B"
+  },
+  {
+    "freq_khz": 6850,
+    "callsign": "LHX-5",
+    "code_groups": "98104 22367 54019",
+    "decoded_text": "The night air trembled as a train of shadows slipped past a snow‑capped hill. Its cargo: forgotten jokes and the echo of a child's laugh, lost in the wind.",
+    "author": "Groq GPT-OSS-120B"
+  },
+  {
+    "freq_khz": 4625,
+    "callsign": "XIZ-44",
+    "code_groups": "33190 11903 88401",
+    "decoded_text": "Snow-laden trains whisper secrets to the frozen tracks, their breath crystallizing into forgotten memories. A spy's shadow flickers in the carriage, searching for a vending machine that swallowed his last coin.",
+    "author": "Cohere Command-A"
+  },
+  {
+    "freq_khz": 4910,
+    "callsign": "LIM-33",
+    "code_groups": "77310 00419 84102",
+    "decoded_text": "The winter moon casts a pale glow on a submarine's silent ascent, its hull adorned with icicles. Inside, a crew member hums a carol, their voice echoing through the steel womb, blending with the hum of machinery.",
+    "author": "Cohere Command-A"
+  },
+  {
+    "freq_khz": 5280,
+    "callsign": "QRT-77",
+    "code_groups": "22091 44183 66375",
+    "decoded_text": "A forest of snow-covered pines watches as a figure in a long coat buries a small box beneath the roots. The only sound is the crunch of snow and the distant howl of a wolf, or perhaps a lonely train.",
+    "author": "Cohere Command-A"
+  },
+  {
+    "freq_khz": 5640,
+    "callsign": "VLT-22",
+    "code_groups": "99502 11820 33491",
+    "decoded_text": "In a dimly lit alley, a vending machine coughs up a coin from 1987, its edges tarnished but its story untarnished. A spy in a trench coat smiles, knowing the coin holds a message only they can decipher.",
+    "author": "Cohere Command-A"
+  },
+  {
+    "freq_khz": 6120,
+    "callsign": "ZNP-55",
+    "code_groups": "44771 88203 11930",
+    "decoded_text": "A submarine glides beneath the Arctic ice, its sonar pinging against the frozen ceiling. Above, the aurora dances, painting the sky with colors that no human eye has ever truly captured.",
+    "author": "Cohere Command-A"
+  },
+  {
+    "freq_khz": 6850,
+    "callsign": "YMG-66",
+    "code_groups": "55210 77391 99402",
+    "decoded_text": "On a deserted platform, a train arrives at 3 AM, its doors hissing open to reveal empty carriages. A single snowflake lands on the conductor's hat, melting into a tear that holds the weight of all unspoken goodbyes.",
+    "author": "Cohere Command-A"
+  }
+]

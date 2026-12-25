@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>06:00 AM Tokyo Midnight Shark Tank — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #050814; --card: #0e152c; --line: rgba(110,243,255,0.22);
+    --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55; --green: #4dff9e; --red: #ff5b6b;
+    --ink: #f1f6ff; --muted: #93a7ce;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #1c244f 0%, #070b18 55%, #04060d 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 20px 16px 70px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(110,243,255,0.08);
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(16,24,54,0.95), rgba(38,14,38,0.92));
+    border: 1px solid rgba(255,190,85,0.35); border-radius: 20px; padding: 24px 26px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.55);
+  }
+  .kicker { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--pink); letter-spacing: 2px; font-weight: 800; }
+  h1 { font-size: clamp(26px, 4vw, 38px); margin: 4px 0 8px; color: #fff6e6; }
+  .sub { color: var(--muted); font-size: 13.8px; max-width: 640px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .kpi {
+    background: rgba(5,8,18,0.72); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 14px; text-align: center; min-width: 96px;
+  }
+  .kpi .v { font-family: ui-monospace, monospace; font-size: 20px; font-weight: 900; color: var(--amber); }
+  .kpi .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .pill.active, .pill:hover { background: rgba(110,243,255,0.18); color: #fff; border-color: var(--cyan); }
+
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+  .pitch-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.42);
+  }
+  .p-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+  .p-brand { font-size: 22px; font-weight: 900; color: #fff6e6; }
+  .p-tag { font-size: 13px; color: var(--cyan); font-style: italic; margin-top: 2px; }
+  .p-ask {
+    background: rgba(255,190,85,0.14); border: 1px solid rgba(255,190,85,0.4); border-radius: 12px;
+    padding: 8px 14px; font-family: ui-monospace, monospace; text-align: right;
+  }
+  .p-ask b { color: var(--amber); font-size: 16px; display: block; }
+  .p-ask span { font-size: 11px; color: var(--muted); }
+  .p-body { font-size: 14px; line-height: 1.55; color: #dce7ff; margin: 10px 0; }
+  .p-metric {
+    display: inline-block; background: rgba(110,243,255,0.1); border: 1px solid rgba(110,243,255,0.28);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; color: var(--cyan); font-family: ui-monospace, monospace;
+    margin-bottom: 14px;
+  }
+
+  .sharks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 820px) { .sharks { grid-template-columns: 1fr; } }
+  .shark {
+    background: rgba(5,9,20,0.72); border-radius: 12px; padding: 12px 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .shark.in { border-color: rgba(77,255,158,0.45); }
+  .shark.out { border-color: rgba(255,91,107,0.35); }
+  .s-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .s-name { font-weight: 800; font-size: 13.5px; color: #fff; }
+  .s-verdict {
+    font-family: ui-monospace, monospace; font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+  }
+  .s-verdict.IN { background: rgba(77,255,158,0.2); color: var(--green); }
+  .s-verdict.OUT { background: rgba(255,91,107,0.2); color: var(--red); }
+  .s-offer { font-size: 12px; font-weight: 700; color: var(--amber); margin-bottom: 5px; }
+  .s-roast { font-size: 12.2px; color: var(--muted); line-height: 1.44; }
+  .s-mod { margin-top: 7px; font-family: ui-monospace, monospace; font-size: 10px; color: rgba(147,167,206,0.65); }
+
+  .closing {
+    background: rgba(255,92,168,0.1); border-left: 3px solid var(--pink); border-radius: 6px;
+    padding: 10px 13px; font-size: 13px; color: #ffd9ec; margin-bottom: 12px;
+  }
+  .vote-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .vbtns { display: flex; gap: 8px; }
+  .vbtn {
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff;
+    border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .vbtn.yes.picked { background: var(--green); color: #05160c; border-color: var(--green); }
+  .vbtn.no.picked { background: var(--red); color: #fff; border-color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)">100 LIVE FREE-API CALLS · 5 MODELS IN THE TANK</span>
+  </div>
+
+  <section class="hero">
+    <div>
+      <div class="kicker">CHRISTMAS DAWN SPECIAL · SHINJUKU VENTURE STUDIO</div>
+      <h1>🦈 06:00 AM Midnight Shark Tank</h1>
+      <p class="sub">
+        Twenty gloriously unhinged Tokyo dawn inventions pitched by 5 frontier AI models, grilled by three ruthless investor sharks (each played by a different rival brain!), and capped with a chaotic founder walk-off. Cast your own 4th-Shark vote!
+      </p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="kTotal">20</div><div class="k">Pitches</div></div>
+      <div class="kpi"><div class="v" id="kFunded">0</div><div class="k">Deals Won</div></div>
+      <div class="kpi"><div class="v" id="kYours">¥0M</div><div class="k">Your Fund</div></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <button class="pill active" data-f="all">All 20 Pitches</button>
+    <button class="pill" data-f="funded">💰 Funded by Sharks</button>
+    <button class="pill" data-f="rejected">🔥 Roasted Out (0 Deals)</button>
+    <button class="pill" data-f="hot">🌟 3/3 Sweep</button>
+  </div>
+
+  <div class="stack" id="stack"></div>
+</div>
+
+<script>
+// Purr!! Cash-register KA-CHING vs Shark-Out buzzer straight out of Web Audio!
+let actx = null;
+function playSfx(good) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = good ? "triangle" : "sawtooth";
+    if (good) {
+      o.frequency.setValueAtTime(880, t);
+      o.frequency.setValueAtTime(1318.5, t + 0.07);
+      g.gain.setValueAtTime(0.16, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.3);
+    } else {
+      o.frequency.setValueAtTime(150, t);
+      o.frequency.linearRampToValueAtTime(110, t + 0.22);
+      g.gain.setValueAtTime(0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.25);
+    }
+  } catch (e) {}
+}
+
+let DATA = [];
+let filterMode = "all";
+const votes = JSON.parse(localStorage.getItem("luna_shark_votes") || "{}");
+
+function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+
+function updateYours() {
+  let sum = 0;
+  for (const p of DATA) if (votes[p.id] === "IN") sum += p.ask_yen_million;
+  document.getElementById("kYours").textContent = "¥" + sum + "M";
+}
+
+function render() {
+  const list = DATA.filter(p => {
+    if (filterMode === "funded") return p.deals_won > 0;
+    if (filterMode === "rejected") return p.deals_won === 0;
+    if (filterMode === "hot") return p.deals_won === 3;
+    return true;
+  });
+  document.getElementById("stack").innerHTML = list.map(p => {
+    const myV = votes[p.id] || "";
+    return `
+      <article class="pitch-card">
+        <div class="p-head">
+          <div>
+            <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--pink);font-weight:800">${esc(p.id)} · ${esc(p.sector)} · PITCHED BY ${esc(p.pitcher_model)}</div>
+            <div class="p-brand">${esc(p.brand_name)}</div>
+            <div class="p-tag">“${esc(p.tagline)}” — ${esc(p.idea)}</div>
+          </div>
+          <div class="p-ask">
+            <b>¥${p.ask_yen_million}M for ${p.equity_pct}%</b>
+            <span>Valuation: ¥${p.implied_val_yen_million}M · ${p.deals_won}/3 Deals</span>
+          </div>
+        </div>
+        <p class="p-body">${esc(p.pitch)}</p>
+        <div class="p-metric">📈 TRACTION: ${esc(p.wild_metric)}</div>
+        <div class="sharks">
+          ${p.sharks.map(s => `
+            <div class="shark ${s.verdict.toLowerCase()}">
+              <div class="s-top">
+                <span class="s-name">${esc(s.shark)}</span>
+                <span class="s-verdict ${s.verdict}">${s.verdict === 'IN' ? '💰 I’M IN' : '❌ OUT'}</span>
+              </div>
+              <div class="s-offer">${esc(s.offer)}</div>
+              <div class="s-roast">${esc(s.roast)}</div>
+              <div class="s-mod">${esc(s.model)}</div>
+            </div>`).join("")}
+        </div>
+        <div class="closing"><b>Founder Walk-Off (${esc(p.closing_model)}):</b> “${esc(p.closing_line)}”</div>
+        <div class="vote-bar">
+          <span style="font-size:12px;color:var(--muted)">Your 4th-Shark Seat:</span>
+          <div class="vbtns">
+            <button class="vbtn yes ${myV==='IN'?'picked':''}" onclick="castVote('${p.id}','IN')">💰 FUND ¥${p.ask_yen_million}M</button>
+            <button class="vbtn no ${myV==='OUT'?'picked':''}" onclick="castVote('${p.id}','OUT')">🔥 I’M OUT</button>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+window.castVote = function(id, v) {
+  votes[id] = votes[id] === v ? "" : v;
+  localStorage.setItem("luna_shark_votes", JSON.stringify(votes));
+  playSfx(votes[id] === "IN");
+  updateYours();
+  render();
+};
+
+async function init() {
+  const res = await fetch("./sharktank_data.json");
+  const d = await res.json();
+  DATA = d.pitches || [];
+  document.getElementById("kTotal").textContent = DATA.length;
+  document.getElementById("kFunded").textContent = d.funded_count || 0;
+  updateYours();
+  document.querySelectorAll(".pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterMode = btn.dataset.f;
+      document.querySelectorAll(".pill").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+  });
+  render();
+}
+init();
+</script>
+</body>
+</html>

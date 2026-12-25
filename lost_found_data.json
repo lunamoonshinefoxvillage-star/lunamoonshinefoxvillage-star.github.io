@@ -1,0 +1,1028 @@
+{
+  "station": "Shinjuku South Exit · Lost & Found Window #404",
+  "shift": "Christmas Morning 06:00 AM Inventory (Dec 25, 2026)",
+  "total_items": 60,
+  "total_api_calls": 180,
+  "items": [
+    {
+      "id": "SHJ-404",
+      "index": 1,
+      "category": "Umbrellas & Rain",
+      "title": "Upside-Down Vinyl Vessel",
+      "found_where": "Shinjuku Station Konbini Entrance Mat, 05:42 AM",
+      "condition": "Leaky top, perfectly hydrated bottom",
+      "description": "Its canopy weeps upward into the morning mist while the handle remains inexplicably bone-dry. It hums a low, damp note when tapped, like a tap left running in another dimension.",
+      "weird_anomaly": "Raindrops hitting the top vanish instantly, reappearing as puddles beneath the handle.",
+      "clerk_note": "If you return this upside‑down vinyl vessel, expect it to sigh and spill no water—just weird, dry‑handed puddles. Keep it upright; the misty canopy gets moody.",
+      "claim_slip": "To prove it's mine, I'll perform a gravity-defying trick where I spin the vessel on my finger while reciting the entire menu of the Shinjuku Station konbini in reverse. If that doesn't work, I'll bring my cat, who has an uncanny ability to knock over anything ",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Command-A (Cohere)"
+      }
+    },
+    {
+      "id": "SHJ-405",
+      "index": 2,
+      "category": "Umbrellas & Rain",
+      "title": "Melodic Breeze Umbrella",
+      "found_where": "Platform 2, near the East Exit turnstiles, 04:37‑05:58 AM",
+      "condition": "Slightly damp, ribs gently humming, charmingly quirky",
+      "description": "The black folding umbrella lies propped against a vending machine, its steel ribs shimmering with the faint echo of the Yamanote loop melody whenever a draft sneaks through. Even the early commuters pause, half‑smiling, as the wind conducts a tiny Tokyo subway symphony from its spine.",
+      "weird_anomaly": "It plays the tune even when motionless.",
+      "clerk_note": "Melodic Breeze Umbrella: Please don’t sing along, it’s already conducting its own commute chaos. Also, it’s judging your off-key humming.",
+      "claim_slip": "If you open it, it plays a slightly off-key version of Flight of the Bumblebee that gets louder whenever it senses imminent rain. I promise it’s the only umbrella in the entire city that sounds like a deranged orchestra every time I try to stay dry.",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Command-A (Cohere)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-406",
+      "index": 3,
+      "category": "Umbrellas & Rain",
+      "title": "Enoshima Sea Glass Boot",
+      "found_where": "Tokyo Shinjuku Station Platform 5, 05:23 AM",
+      "condition": "Sole-ful, slightly sandy, beach-ready",
+      "description": "A single yellow rubber boot, its hollow interior cradling warm, sun-kissed sea glass from Enoshima, each piece whispering tales of tides and tanuki. It’s as if the ocean decided to send a Christmas postcard, but forgot the stamp and left it in a puddle of platform confusion.",
+      "weird_anomaly": "Emits a faint, salty breeze when tilted.",
+      "clerk_note": "Stop leaving your leaky ocean shoe on the platform, it smells like a wet tanuki and it's making the terminal damp. Go reclaim your salty garbage before I throw it back into the tide.",
+      "claim_slip": "If it's mine, the left boot will have a tiny dried octopus tattoo on the heel that I 100% did not consent to in Roppongi, and there's a half-eaten melon pan wedged inside the tongue. Ask me what song was playing on my headphones that night and I'll hum it badl",
+      "models": {
+        "catalog": "Command-A (Cohere)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-407",
+      "index": 4,
+      "category": "Umbrellas & Rain",
+      "title": "The Lead-Heavy Origami Ghost",
+      "found_where": "Platform 12, Yamanote Line, 05:42 AM",
+      "condition": "Permanently soggy and aggressively uncooperative today.",
+      "description": "This paper crane carries the dense, melancholy weight of a thousand rejected holiday confessions. It sits on the counter like a sodden, weeping anchor amidst the morning rush.",
+      "weird_anomaly": "It hums a faint, distorted carol whenever someone mentions snow.",
+      "clerk_note": "If this paper ghost starts humming \"Last Christmas\" again please do not make eye contact. It already ruined my shift with its sad folding energy and I refuse to be emotionally anchored by a bird that weighs more than my regrets.",
+      "claim_slip": "If this spectral paper nightmare doesn't weigh exactly fifteen pounds of pure regret and smell faintly of last night's yakisoba, please return it to the nearest shrine so I can properly apologize to its ghost. I will identify it by the single, tragic tear on i",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-408",
+      "index": 5,
+      "category": "Umbrellas & Rain",
+      "title": "Belt Map Nobody Rode",
+      "found_where": "Shinjuku Station Marunouchi Line platform 3, near the vending machine that only sells hot corn soup, 04:47 AM",
+      "condition": "Knots precise, fabric faintly smells of regret",
+      "description": "The belt has been folded, tucked, and knotted with the obsessive geometry of someone who memorized every transfer window between lines and then lost the will to board any of them. Its buckle points north toward Ikebukuro as if the leather itself is trying to commute, or at least look like it belongs somewhere before dawn.",
+      "weird_anomaly": "The knot rearranges itself nightly, always adding a segment for a Yamanote Line station that doesn't exist.",
+      "clerk_note": "Probably a rail map that got too close to the Yamanote Line and now thinks it is one. Do not unravel the knot for the station that does not exist yet, I am too tired for that.",
+      "claim_slip": "I can prove it’s mine because the map’s corners are doodled with the exact coordinates of the vending machine that only sells hot corn soup—and I still have the receipt from the midnight snack I bought there at 04:47 AM. If you find it, just hand it over and I",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-409",
+      "index": 6,
+      "category": "Umbrellas & Rain",
+      "title": "Neon Ghosts in Rain Glass",
+      "found_where": "Platform 12A, behind the vending machine",
+      "condition": "Weeping plastic with 1994 nostalgia residue",
+      "description": "The lenses are permanently frosted over, trapping the electric amber pulse of old city lights inside the fog. If you wear them, you will smell cheap menthol cigarettes and hear phantom train announcements in Japanese you don't understand.",
+      "weird_anomaly": "The fog clears only when the holder simultaneously sneezes and winkes.",
+      "clerk_note": "If you put these frosted lenses on, expect cheap menthol breath and ghostly train chimes—only a sneeze‑and‑wink will clear the fog. Handle with caution; the city’s lost signal may never stop.",
+      "claim_slip": "To prove it's mine, I'll recite the entire plot of the anime I was watching when I left it behind, including the part where the protagonist loses their precious item on a train—a plot twist I clearly didn’t see coming. Also, it’s the only rain glass that makes",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Command-A (Cohere)"
+      }
+    },
+    {
+      "id": "SHJ-410",
+      "index": 7,
+      "category": "Umbrellas & Rain",
+      "title": "Dignified Frog Cat Umbrella",
+      "found_where": "Platform 2 near the east escalator, 04:37‑06:02 AM",
+      "condition": "Slightly soggy but proudly impervious",
+      "description": "A tiny plastic frog dons a poncho, looking as if it were auditioning for a feline fashion show. The dignified stray cat that claimed it strutted away with the swagger of a runway model in the rain.",
+      "weird_anomaly": "It quacked softly when the station announcer sang.",
+      "clerk_note": "Dignified Frog Cat Umbrella lost: beware of quacking fashionistas. If found, please return before the cat starts a rainwear revolution.",
+      "claim_slip": "If you open it and the frog doesn't look like it’s judging your life choices, you have the wrong umbrella. Please verify the handle has a faint scent of green tea and my utter despair.",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Command-A (Cohere)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-411",
+      "index": 8,
+      "category": "Umbrellas & Rain",
+      "title": "04:04 Rainy Timetable",
+      "found_where": "Tokyo Shinjuku Station Platform 4, 04:44 AM",
+      "condition": "Soggy, ink slightly smudged, time-warped",
+      "description": "This drenched timetable weeps with the morning dew, its departures frozen in a perpetual 04:04—a ghostly conductor’s inside joke. Each page whispers of missed trains and rain-soaked regrets, yet somehow smells faintly of pine needles and coal.",
+      "weird_anomaly": "All departure times stubbornly read 04:04, regardless of destination.",
+      "clerk_note": "This schedule only goes to 04:04 and I am too tired to care. Do not ask me why it smells like a forest floor.",
+      "claim_slip": "If it's mine, the timetable will be stained with convenience store matcha and have a handwritten note on the back that says \"WHY IS THE LAST TRAIN SO EXPENSIVE\" next to a tiny doodle of a sad cat wearing a JR yamanote line conductor hat. Also I wrote my phone ",
+      "models": {
+        "catalog": "Command-A (Cohere)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-412",
+      "index": 9,
+      "category": "Umbrellas & Rain",
+      "title": "Vintage Kyoto Rain Flask",
+      "found_where": "Platform 9, Chuo Line, 05:42 AM",
+      "condition": "Sturdily dented with echoes of yesterday.",
+      "description": "A silver vessel cradling a liquid time capsule of Shōwa-era precipitation. It smells faintly of moss, temple incense, and the lingering melancholy of a forgotten autumn afternoon.",
+      "weird_anomaly": "The liquid inside remains exactly twenty-six years old despite the ambient room temperature.",
+      "clerk_note": "If you open this flask and it rains indoors, that's on you. Claim it before I start selling it as a haunted artifact at the kiosk.",
+      "claim_slip": "I left it because I was too busy screaming about my lost dignity to the suspicious geisha doll sitting next to a sweating salaryman. You can verify ownership by checking for the faint smell of regret and expired onigiri crust clinging to the copper base.",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-413",
+      "index": 10,
+      "category": "Umbrellas & Rain",
+      "title": "Koi-Light Stargazer Parasol",
+      "found_where": "Shinjuku Station, Marunouchi Line Platform 4, near the bench by the unmarked exit stairwell",
+      "condition": "Damp, humming faintly, smug about fish",
+      "description": "A clear plastic handle cradles three tiny carp that pulse amber-blue in sequence, like a traffic light designed by a goldfish poet. The shaft is folded so tightly it resembles a wand someone wished with and regretted.",
+      "weird_anomaly": "Every carp faces north-northeast regardless of how the umbrella is oriented.",
+      "clerk_note": "fish wont come out\ngo home",
+      "claim_slip": "If you can name the exact number of neon kanji characters on the bench’s hidden sign (it’s 12) and recite the exact pitch of the train’s 2 am jingle—because I was humming “Sukiyaki” at that moment—you’ve got my Koi‑Light Stargazer Parasol. Bring the receipt wi",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-414",
+      "index": 11,
+      "category": "Impossible Electronics",
+      "title": "Unlabeled Cereal Cart",
+      "found_where": "Platform 8, beneath the screaming vending machine",
+      "condition": "Static hiss of future hunger",
+      "description": "The green screen flickers with a grocery list dated a decade hence, buying oat milk that doesn't exist yet. It smells faintly of ozone and regret.",
+      "weird_anomaly": "The cartridge plays Christmas carols written in code that hasn't been invented.",
+      "clerk_note": "If you find this cart, return it before the oat milk apocalypse—your future self will thank you. Also, the carols are just bugs in disguise.",
+      "claim_slip": "To prove it's mine, just ask the cart to recite the entire script of 'Sharknado' in reverse—it's the only way it'll stop humming the theme from 'Tetris' at 3 AM. Alternatively, check the hidden compartment for the half-eaten bag of wasabi peas I stashed there ",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Command-A (Cohere)"
+      }
+    },
+    {
+      "id": "SHJ-415",
+      "index": 12,
+      "category": "Impossible Electronics",
+      "title": "Yen-Beep Pager",
+      "found_where": "Shinjuku Station, Platform 2 near the early‑bird ticket gate (04:37 AM)",
+      "condition": "Slightly dust‑kissed, still oddly humming",
+      "description": "A pocket‑sized relic that chirps like a restless sparrow each time a solitary yen clinks to the floor. Its LED flickers in sync with the station’s whispering neon, turning a coin drop into a tiny concerto.",
+      "weird_anomaly": "It beeps even when no coin touches the ground.",
+      "clerk_note": "Yen-Beep Pager: Beeps like a broke bird, even when no coins are dropped. Might be haunted by a frugal ghost.",
+      "claim_slip": "If you press the side button twice, it plays a MIDI version of I Will Survive at full volume, and you will see my frantic text message about needing a kebab from three hours ago still blinking on the screen. Please tell me it hasn't started crying for help yet",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Command-A (Cohere)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-416",
+      "index": 13,
+      "category": "Impossible Electronics",
+      "title": "Escalator Hum MiniDisc",
+      "found_where": "Tokyo Shinjuku Station Platform 5, 05:47 AM",
+      "condition": "Stuck on track 99, eternally humming",
+      "description": "A MiniDisc player trapped in a loop, whispering the soothing escalator hum of Shinjuku’s depths, as if the subway itself breathed life into its circuits. Its glow rivals the first light of Christmas dawn, a ghostly carol for the technologically cursed.",
+      "weird_anomaly": "Refuses to play any track except 99, even when ejected.",
+      "clerk_note": "Keep this away from the platform edge or you will never stop hearing the midnight commute. It’s track 99 or bust, and honestly, I don't get paid enough to listen to it.",
+      "claim_slip": "If this is yours, the disc tray is taped shut with a Hello Kitty band-aid because the eject button jammed during Shinjuku rush hour, and there's a handwritten label that says \"DO NOT PLAY — the 47th recording is just me sobbing into a McDonald's milkshake.\" Al",
+      "models": {
+        "catalog": "Command-A (Cohere)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-417",
+      "index": 14,
+      "category": "Impossible Electronics",
+      "title": "Reverse-Flow Chrono-Casio",
+      "found_where": "Platform 9, Shinjuku Yamanote Line local, 05:42 AM",
+      "condition": "Mint, yet strangely cold to touch.",
+      "description": "This digital timepiece sports a resin strap that smells faintly of ozone and pine needles. Its LCD display flickers with the ghostly luminescence of a frost-covered Tokyo sunrise.",
+      "weird_anomaly": "The seconds tick toward the past whenever snowflakes kiss the glass.",
+      "clerk_note": "If this watch is showing next Tuesday's weather forecast, congratulations — time is already broken. Please claim at counter 4 or I'm keeping it for my shift in 2027.",
+      "claim_slip": "If you're seeing this, I have officially lost my grip on the calendar because I am currently confused about whether it is last Tuesday or next Friday, so please return my watch to Yuki who was wearing a haiku written in crayon.",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-418",
+      "index": 15,
+      "category": "Impossible Electronics",
+      "title": "The Purring Cable of Yamanote",
+      "found_where": "Platform 7, near the vending machine by the Shinjuku Lofty stairwell, 05:12 AM",
+      "condition": "Warm, rumbling, suspiciously content",
+      "description": "Coiled into a perfect spiral like a cat that has already claimed your lap, this cable radiates a steady 38°C body heat and emits a low, throaty purr whenever someone winds it clockwise — counterclockwise, it goes silent and sulky. The braided nylon sleeve smells faintly of roasted sweet corn and December air.",
+      "weird_anomaly": "The purr frequency modulates to match the ambient noise of whichever train is next on the Yamanote line, as if it learned to hum along before the first carriage arrived.",
+      "clerk_note": "Lost item is purring again and getting sticky with corn smells. Leave it alone or it will pounce on your briefcase.",
+      "claim_slip": "If you can name the exact number of times I sang “Tokyo Drift” at 2 AM while waiting for the train and still remember the secret password I whispered to the vending machine (“sushi‑spoon”), this cable is definitely mine. Otherwise, just bring me a fresh onigir",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-419",
+      "index": 16,
+      "category": "Impossible Electronics",
+      "title": "Midnight Sun Film Trap",
+      "found_where": "Shinjuku Station, Platform 10, beneath the green umbrella stand",
+      "condition": "Sticky, humming, and vaguely existential",
+      "description": "The film advance lever clicks with the weary sigh of a retired librarian. Its lens weeps a single drop of condensation that evaporates before it hits the floor.",
+      "weird_anomaly": "It refuses to focus on anything existing before 06:00 AM.",
+      "clerk_note": "Beware: this camera only shoots after sunrise—any pre‑6 AM moments will be forever out of focus. Handle with caffeine.",
+      "claim_slip": "To prove it's mine, you'll find a half-eaten sushi roll stuck in the DVD case, and the receipt has my name scribbled as \"Sushi Sensei\" with a doodle of a dancing octopus. Also, the case smells faintly of sake and regret.",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Command-A (Cohere)"
+      }
+    },
+    {
+      "id": "SHJ-420",
+      "index": 17,
+      "category": "Impossible Electronics",
+      "title": "Mysterious Math Machine",
+      "found_where": "Platform 2, near the early commuter coffee stand (04:37‑06:12 AM)",
+      "condition": "Slightly dusty, buttons still stubbornly obedient",
+      "description": "The calculator glows faintly like a shy firefly in the pre‑dawn rush, its screen flashing the answer '4 (probably)' with a mischievous wink. It hums a low, bemused tone whenever anyone tries to compute anything beyond elementary sums.",
+      "weird_anomaly": "It refuses to compute any result that isn't a vague guess.",
+      "clerk_note": "Mysterious Math Machine left behind—it only gives answers in riddles, so good luck with your taxes.",
+      "claim_slip": "It’s the one that starts screaming prime numbers the second you touch the dial, and if you press the red button, it smells exactly like burnt toast and regret. Please do not let it finish the calculation for the meaning of life, or we are all going to end up i",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Command-A (Cohere)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-421",
+      "index": 18,
+      "category": "Impossible Electronics",
+      "title": "Brass Key Suica Fusion",
+      "found_where": "Shinjuku Station Platform 5, 05:23 AM",
+      "condition": "Silent as a ghost, wired wrong",
+      "description": "A brass telegraph key, once a voice of distant whispers, now shackled to a lifeless Suica card—a marriage of eras, where Morse code dreams of tapping into fare gates. Together, they hum a tune of obsolete currencies, both monetary and communicative.",
+      "weird_anomaly": "Emits faint train departure chimes when held near ticket readers.",
+      "clerk_note": "Stop trying to telegram your way through the turnstiles, it just makes the gate play jingles. Leave it alone before the station manager starts hallucinating again.",
+      "claim_slip": "This monstrosity will only unlock my apartment and also beep aggressively at vending machines that don't carry Monster Zero Ultra — try it yourself and you'll see what I mean. Also the engraved katakana on the back doesn't say my name, it says \"DO NOT LOSE THI",
+      "models": {
+        "catalog": "Command-A (Cohere)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-422",
+      "index": 19,
+      "category": "Impossible Electronics",
+      "title": "The Infinite Overtime Tamagotchi",
+      "found_where": "Platform 14, Yamanote Line, 05:42 AM",
+      "condition": "Battery full, spirit suspiciously well-rested",
+      "description": "A grayscale display vibrates with the frantic, rhythmic tapping of a tiny keyboard-bound existence. The pixelated salaryman remains bowed in a perpetual, digital deep-bow of exhaustion against the glass screen.",
+      "weird_anomaly": "He refuses to eat the digital treat, repeatedly pointing at his watch instead.",
+      "clerk_note": "Will not eat virtual snacks until you clock out. Please collect before I start billing you overtime for storage.",
+      "claim_slip": "How do I prove it? I know the password is the exact number of times my boss yelled \"urgent\" before 3 AM, which is a prime number that hasn't been calculated yet. Also, it's currently screaming in a voice that sounds like a dial-up modem having an existential c",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-423",
+      "index": 20,
+      "category": "Impossible Electronics",
+      "title": "Lullaby Static Christmas Ghost",
+      "found_where": "Shinjuku Station Marunouchi Line Platform 2, near the north vending machine row, 05:12 AM",
+      "condition": "Warm to touch, smells faintly of tangerines",
+      "description": "The chassis is scuffed bakelite the colour of a gingerbread house left out in the rain, and when you press it to your ear the 4625 kHz carrier hums a lullaby in no language you recognise but your mother might have. It will not power on or off, does not respond to battery swaps, and yet the tiny dial needle trembles whenever someone nearby is pretending not to cry.",
+      "weird_anomaly": "The hum shifts to match the key of whatever song the holder last genuinely loved, as if the radio is quietly conducting their grief into sleigh bells.",
+      "clerk_note": "It’s just a broken radio that hums your specific type of sadness. Take it home, don’t touch the dial, and stop picking it up at 3am.",
+      "claim_slip": "I can prove it’s mine because the ghost’s lullaby is the only thing that made me actually fall asleep on a midnight train, and the tiny “Do Not Disturb – 3am Karaoke Session” sticker on the back is my personal branding. If you find a half‑eaten rice cracker in",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-424",
+      "index": 21,
+      "category": "Cursed Snacks & Drinks",
+      "title": "Six-Hour Hot Corn Ambush",
+      "found_where": "Shinjuku Station, East Exit Lost & Found Window #404, beneath the security camera blind spot",
+      "condition": "Violating thermodynamics with aggressive humidity",
+      "description": "The label sweats like a nervous salaryman, while the golden broth inside simmers against the iron's will. It smells of salty nostalgia and stubborn defiance, refusing to become just another cold can.",
+      "weird_anomaly": "The can remains boiling hot despite six hours in the freezing pre-dawn air.",
+      "clerk_note": "If you can still feel the steam, congratulations—your corn survived longer than most commuters' coffee. Handle with gloves, not nostalgia.",
+      "claim_slip": "To prove it's mine, ask the staff to check the security footage for a suspicious figure carrying a giant corn cob, wearing a trench coat, and suspiciously humming the Mission Impossible theme while avoiding the cameras. Alternatively, I can provide a detailed ",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Command-A (Cohere)"
+      }
+    },
+    {
+      "id": "SHJ-425",
+      "index": 22,
+      "category": "Cursed Snacks & Drinks",
+      "title": "Golden Tuna Triangle Mystery",
+      "found_where": "Shinjuku Station Platform 3, near the 04:37‑05:12 AM sushi cart",
+      "condition": "Slightly soggy, glittering, oddly fragrant, unsettlingly fresh",
+      "description": "The onigiri gleamed like a sunrise trapped in foil, its tuna‑mayo core pulsing with a faint, melodic hum. Each bite seemed to whisper ancient karaoke lyrics while the gold wrapper crinkled like a mischievous katana sheath.",
+      "weird_anomaly": "It briefly floated three centimeters off the tray.",
+      "clerk_note": "Golden Tuna Triangle: Do not eat. It might sing J-pop at you or levitate.",
+      "claim_slip": "It is currently leaking a very specific, high-end radioactive glitter, and if you open the packaging, you will hear a faint recording of me aggressively whispering the recipe to a stray cat. Please do not eat it; the tuna is actually a riddle and it will defin",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Command-A (Cohere)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-426",
+      "index": 23,
+      "category": "Cursed Snacks & Drinks",
+      "title": "Pickled Plum Panic Jar",
+      "found_where": "Tokyo Shinjuku Station Platform 5, near the 6:00 AM soba stand",
+      "condition": "Sealed tight, but courage leaks faintly",
+      "description": "A glass jar brimming with translucent plums suspended in amber brine, labeled 'emergency courage, chew slowly' in smudged ink. Each fruit seems to pulse faintly, as if daring you to test its promise of bravery.",
+      "weird_anomaly": "The jar whispers faint dares when left unopened for more than 10 minutes.",
+      "clerk_note": "It keeps calling me a coward, so please take it before I lose my mind. Do not feed the brine after midnight.",
+      "claim_slip": "If you don't return this jar immediately, know that the plum inside has been soaking in the same 12-year-old brine since my grandmother's funeral and I WILL know if you've swapped it with the cheap stuff from Don Quijote—I can identify it by the three dill see",
+      "models": {
+        "catalog": "Command-A (Cohere)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-427",
+      "index": 24,
+      "category": "Cursed Snacks & Drinks",
+      "title": "Stellar Melon-Pan Dust Remains",
+      "found_where": "Platform 9, Shinjuku Yamanote Line Tracks",
+      "condition": "Exquisitely fragile and vaguely suspiciously glittery.",
+      "description": "A scatter of sweet, buttery debris meticulously positioned to mimic the hunter’s belt against the cold tiles. It smells faintly of winter dawn and forgotten carbohydrate-fueled aspirations.",
+      "weird_anomaly": "The crumbs shimmer with phantom starlight whenever a train passes.",
+      "clerk_note": "If you left this on Platform 3, the crumbs aren't \"stardust,\" they're melon-pan, and the pigeons already know. Please claim at Lost & Found or I'm filing them under \"local wildlife.",
+      "claim_slip": "If you can recite the exact number of crumbs that fell during the 3:04 AM screech of the brakes without tearing up, the dusty yellow husk is legally yours. I will also accept proof via a video of you frantic-dancing on the platform while shouting apology-pants",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-428",
+      "index": 25,
+      "category": "Cursed Snacks & Drinks",
+      "title": "Sakuma Drops, Still Audible",
+      "found_where": "Shinjuku Station, Platform 11, bench beside the defunct JR East vending machine, 05:14 AM",
+      "condition": "Rusted shut but somehow humming",
+      "description": "A dented Sakuma fruit drops tin left cooling on a bench, its lid vibrating with the rhythm of level-crossing bells despite the nearest tracks being Yamanote Line overpass. Inside, the hard candies have fused into a single amber mosaic that catches platform fluorescents like stained glass in a chapel no one built.",
+      "weird_anomaly": "The rattling grows louder as you approach and stops the moment you open your mouth to speak.",
+      "clerk_note": "Stop talking near this tin or it will scream at you.\nI’m going on break.",
+      "claim_slip": "If you can recite the exact ringtone I set on the Sakuma Drops bottle—“Still Audible” at 3 Hz, three times in a row—while simultaneously demonstrating my uncanny ability to balance a half‑eaten onigiri on my forehead, it’s definitely mine.",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-429",
+      "index": 26,
+      "category": "Cursed Snacks & Drinks",
+      "title": "Eternal Stemmed Oolong",
+      "found_where": "Platform 12B, under the flickering fluorescent lights",
+      "condition": "Lukewarm, yet the stems refuse gravity entirely.",
+      "description": "The liquid tastes like forgotten promises and damp November rain. The three emerald stems hover in defiance of physics, judging your holiday cheer with silent malice.",
+      "weird_anomaly": "The tea stays lukewarm regardless of ambient temperature.",
+      "clerk_note": "If you see three floating emerald stems judging you, please return this lukewarm eternity before it files a complaint.",
+      "claim_slip": "To prove it's mine, I'll recite the entire tea's origin story in Mandarin while balancing a teacup on my head—a skill I learned from a Taiwanese tea master during a particularly intense oolong-fueled meditation session. Alternatively, check the bottom of the t",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Command-A (Cohere)"
+      }
+    },
+    {
+      "id": "SHJ-430",
+      "index": 27,
+      "category": "Cursed Snacks & Drinks",
+      "title": "Frosted Cinnamon Mystery Box",
+      "found_where": "Platform 2, near the early-morning coffee kiosk (04:23‑06:12 AM)",
+      "condition": "Pristine, yet oddly whispering with holiday cheer",
+      "description": "The white bakery box glimmers like fresh snowfall, exuding a cinnamon perfume that could coax even the sternest commuter into a smile. It trembles faintly, as if holding a secret recipe that refuses to stay still.",
+      "weird_anomaly": "It emits a soft, rhythmic jingle whenever a train approaches.",
+      "clerk_note": "Found: A magical cinnamon box that sings for trains. Please claim before it conducts its own commute.",
+      "claim_slip": "If you open the box and the cinnamon roll inside has been aggressively poked by a single fork tine to check for poison, that's definitely mine. Please tell the train conductor that my internal dignity left with that pastry, and I’d really like it back before I",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Command-A (Cohere)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-431",
+      "index": 28,
+      "category": "Cursed Snacks & Drinks",
+      "title": "Cursed Chopstick of Platform 4",
+      "found_where": "Tokyo Shinjuku Station, Platform 4, 05:47 AM",
+      "condition": "slightly nibbled, mysteriously warm",
+      "description": "A lone wooden chopstick, etched with the coordinates of its birthplace, whispers of midnight ramen cravings and missed trains. Its surface bears the faint scent of soy sauce and regret, as if it’s been on a bender since Christmas Eve.",
+      "weird_anomaly": "Points toward the nearest vending machine when held upright.",
+      "clerk_note": "Stop holding it, it just wants a snack and I want to go home. If it starts twitching toward the platform edge, throw it in the trash.",
+      "claim_slip": "The chopsticks are lacquered blood-red with a tiny skull burned into the left one near the tip, and if you hold them up to your eyes they make the entire ramen shop look like a horror movie—also I was the one screaming in Japanese at 5:47 AM trying to buy the ",
+      "models": {
+        "catalog": "Command-A (Cohere)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-432",
+      "index": 29,
+      "category": "Cursed Snacks & Drinks",
+      "title": "The Tipsy Porcelain Thimble",
+      "found_where": "Platform 9, Shinjuku Express Line, 05:42 AM",
+      "condition": "Fragile, slightly boozy, surprisingly warm touch.",
+      "description": "This diminutive vessel captures the lingering ghost of a high-end distillery inside a translucent, bone-white shell. It hums with the residual warmth of a holiday dram consumed by someone who vanished into the morning fog.",
+      "weird_anomaly": "The cup refills itself with dew precisely every time the station clock strikes the hour.",
+      "clerk_note": "If this thimble starts refilling itself again please stop drinking on duty and claim your property. We have removed the last 8mm of sake from the premises and it smells like a geisha's regret.",
+      "claim_slip": "My grandmother's ghost will haunt your ancestors if you claim it, but you can verify ownership by noting the microscopic scorch mark on the inside from the time I microwaved it to warm up a cold cocktail. It's got a tiny crack shaped like Shinjuku Station, whi",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-433",
+      "index": 30,
+      "category": "Cursed Snacks & Drinks",
+      "title": "Grinning Tamagoyaki Requiem",
+      "found_where": "Shinjuku Station, Platform 6, north stairwell bench, 05:17 AM",
+      "condition": "Warm, smug, unnervingly symmetrical",
+      "description": "Six pale-yellow tamagoyaki slices rest in lacquered precision, each wearing the same gentle closed-lip smile as a choirboy who knows a secret about God. The rice beneath them has arranged itself into tiny snowflakes, though it is not snowing and Christmas passed eleven days ago.",
+      "weird_anomaly": "The tamagoyaki slices rotate to face anyone who opens the bento lid, tracking them slowly like sunflowers betraying the sun.",
+      "clerk_note": "They stare at you when you open the lid so do not make eye contact. I am not asleep if you are asking me if this is a religious experience yes it is.",
+      "claim_slip": "I can prove it’s mine because the tiny handwritten note inside reads “Do not eat the yolk—it's my secret weapon for karaoke marathons,” which I wrote after accidentally turning the train’s PA system into a karaoke stage at 05:12 AM. If you find the matching re",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-434",
+      "index": 31,
+      "category": "Midnight Music & Tapes",
+      "title": "Chuo Rapid Ghost Signal TDK",
+      "found_where": "Platform 1 bench, Shinjuku, 05:42 AM",
+      "condition": "Magnetic dust tastes like onion soup regret",
+      "description": "The tape hiss sounds suspiciously like a conductor clearing his throat before the 6:00 A.M. rush. It smells faintly of stale coffee and the specific anxiety of missing a transfer by three seconds.",
+      "weird_anomaly": "The playback head jams while humming the Chuo Line chime.",
+      "clerk_note": "If you hear a throat‑clear and a jammed chime, congratulations—you’ve found the ghost of a missed transfer. Return it before it starts demanding overtime.",
+      "claim_slip": "I can prove it's mine because I am the only person on Earth who would stay on a 5:42 AM Chuo Rapid specifically to stare at a glitching signal while eating cold tamagoyaki. Also, you can ask it to dance; it will only respond to my specific brand of sleep-depri",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Qwen 3.8 27B (Groq Fallback)"
+      }
+    },
+    {
+      "id": "SHJ-435",
+      "index": 32,
+      "category": "Midnight Music & Tapes",
+      "title": "Twisted Hirajoshi Brass Whisperer",
+      "found_where": "Platform 2 near the early-morning vending stall, 05:17‑05:42 AM",
+      "condition": "Slightly warped, gleaming, and oddly hopeful",
+      "description": "The brass harmonica lay crooked like a sleepy koi, its bell still humming faintly with the ghost of pentatonic breezes. Even the fluorescent lights seemed to sway in time with its off‑key lullaby.",
+      "weird_anomaly": "It occasionally emits a single, pure Hirajoshi note on its own.",
+      "clerk_note": "Twisted Hirajoshi Brass Whisperer: Found, but beware—it might play itself and haunt your dreams with its pentatonic whispers. Don’t say I didn’t warn you.",
+      "claim_slip": "If you flick the bottom edge, it screams like a banshee in a minor key, but only if you hum the melody to a song that hasn't been written yet. Please handle it with thick gloves unless you want your fingerprints to permanently smell like copper and regret.",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Command-A (Cohere)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-436",
+      "index": 33,
+      "category": "Midnight Music & Tapes",
+      "title": "Silent Rain Groove",
+      "found_where": "Shinjuku Station Platform 5, 05:23 AM",
+      "condition": "One side smooth, one side stormy",
+      "description": "A 7-inch vinyl single where Side A is as blank as a snow-covered field, while Side B whispers the pitter-patter of Tokyo’s forgotten rain. Perfect for when you want to dance to silence or meditate to monsoon.",
+      "weird_anomaly": "Side B plays rain sounds even when not on a turntable.",
+      "clerk_note": "It keeps crying on my desk at 3 AM. Please take this haunted puddle home before it floods the station.",
+      "claim_slip": "If it's mine, the third scratch on the back is shaped like a sad potato and there's a dried boba sticker from Cha Time on the bottom left corner that I've been too lazy to peel off since 2019. Also the case has a faint smudge of something that was either match",
+      "models": {
+        "catalog": "Command-A (Cohere)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-437",
+      "index": 34,
+      "category": "Midnight Music & Tapes",
+      "title": "Clove-Scented Nocturnal Studio Cans",
+      "found_where": "Platform 7, Yamanote Line, 05:42 AM",
+      "condition": "Scratched exterior, but functionally melancholic acoustics.",
+      "description": "These headphones carry the lingering olfactory ghost of a thousand holiday jazz sessions and desperate late-night smokes. They feel like a warm hug from a stranger who definitely shouldn't be trusted with an aux cord.",
+      "weird_anomaly": "They occasionally play festive sleigh bells even when unplugged.",
+      "clerk_note": "If these start sleigh-belling at 3am again, congratulations — you've activated the ghost jazz protocol and we cannot stop it. Please claim them before my shift ends and I have to report an haunted accessory to the lost-and-found department (they will not be sy",
+      "claim_slip": "I can prove it's mine because I am the only person in Tokyo who would name their studio monitor setup after a spice and sleep schedule hybrid. The left ear cup has a dried dashi stain and a note taped to it that just says \"DO NOT LET KENJI TOUCH THE BASS.",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-438",
+      "index": 35,
+      "category": "Midnight Music & Tapes",
+      "title": "The Fluorescent-Responsive A-440",
+      "found_where": "Shinjuku Station, Marunouchi Line Platform 2, near the vending machine that only sells hot corn soup, 05:17 AM",
+      "condition": "Pristine save for one sentimental dent",
+      "description": "A slim steel tuning fork, cold enough to leave a fingerprint on your sleeve, humming at concert pitch only when fluorescent light floods it—selective, dramatic, like it's auditioning for someone. Found resting on a bench still warm from whoever left it there, as if even the furniture tried to keep it company.",
+      "weird_anomaly": "It refuses to vibrate in natural light, as though sunlight is too honest to resonate with.",
+      "clerk_note": "Sunlight makes it act hysterically so please take it out of the office before it starts a one-woman show. Also your sleeve now smells like cold steel and regret.",
+      "claim_slip": "I can prove it’s mine because the hidden sticker on the underside reads “Do not feed the fluorescent gremlins – 03/14/2024, 07:42 AM, my coffee‑stained thumbprint,” and I have the exact photo of the vending‑machine‑surrounded corn‑soup shrine where I left it, ",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-439",
+      "index": 36,
+      "category": "Midnight Music & Tapes",
+      "title": "Blue Acrylic Shamisen Plectrum",
+      "found_where": "Platform 47, beneath the vending machine hum, 05:12 AM",
+      "condition": "Slippery, faintly humming, smells of pine and regret.",
+      "description": "It glows like a frozen piece of the midnight sky and vibrates when you think about sad songs. The blue is so intense it makes your eyelids twitch with unwanted melancholy.",
+      "weird_anomaly": "It plays a single A-minor chord when no one is looking.",
+      "clerk_note": "If you hear a lone A‑minor and your eyelids start twitching, congratulations—you’ve found the cursed midnight‑sky plectrum. Return it before it starts composing your life soundtrack.",
+      "claim_slip": "I will stoke your verify my identity by reproducing the exact frequency of humming that synchronized with the vending machine's electrical whine at precisely 05:12 AM. Alternatively, I can recite the tragic love story of my late grandmother who never actually ",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Qwen 3.8 27B (Groq Fallback)"
+      }
+    },
+    {
+      "id": "SHJ-440",
+      "index": 37,
+      "category": "Midnight Music & Tapes",
+      "title": "Midnight Metronome Mystery",
+      "found_where": "Platform 2, near the early commuter stairs (04:47‑06:02 AM)",
+      "condition": "Tick-tocking like a nervous heart",
+      "description": "The tiny device whirred a steady 84 BPM, echoing the hush of pre‑dawn footfalls. Its brass case gleamed faintly, as if it were humming the station’s secret lullaby.",
+      "weird_anomaly": "It kept counting down even when battery was removed.",
+      "clerk_note": "Found this thing ticking at 84 bpm while I was eating cold curry. Removed the battery and it still counts down, which is annoying for my nap.",
+      "claim_slip": "The metronome is set to exactly 142 beats per minute and will start ticking in a frantic, syncopated rhythm the second you pick it up. If you hold it to your ear, it whispers the location of the nearest decent late-night ramen shop, so please don't get distrac",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Qwen 3.8 27B (Groq Fallback)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-441",
+      "index": 38,
+      "category": "Midnight Music & Tapes",
+      "title": "Impossible February Jazz Flyer",
+      "found_where": "Platform 14, under the ticket gate",
+      "condition": "Crumpled like a disappointed drumstick",
+      "description": "It smells of stale beer and dates that do not exist. The saxophonist depicted is winking at a day that never happened.",
+      "weird_anomaly": "The date pulses slightly when nobody is watching.",
+      "clerk_note": "Stop staring at the blinking ink, it just gives you a migraine. Leave this wet paper in the trash before you start losing days, too.",
+      "claim_slip": "Only the real owner will know that I scribbled \"KAREN WAS HERE (don't tell Karen)\" in tiny letters on the back near the barcode and accidentally left a soy sauce-stained thumbprint over the departure time. Also, I'm basically 60% espresso and 40% regret so if ",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq Fallback)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-442",
+      "index": 39,
+      "category": "Midnight Music & Tapes",
+      "title": "Gilded Reed’s Silent Cry",
+      "found_where": "Platform 9, Shinjuku Yamanote line, 05:42 AM",
+      "condition": "Polished bright but smells like yesterday's jazz.",
+      "description": "Wrapped in a silk handkerchief stained by moonlight and cheap peppermint, this mouthpiece yearns for a smoky basement bar. It rests now in velvet darkness, awaiting the return of the phantom who left it behind in a post-holiday haze.",
+      "weird_anomaly": "It hums a low B-flat whenever the station clock strikes the hour.",
+      "clerk_note": "If your mouthpiece starts humming B-flat at midnight, that is NOT a haunting, that is simply the 47th clerk on this shift blowing it to see if anyone comes looking for it. Nobody has. Claim it at counter 3 before the clock strikes again and it starts on C-shar",
+      "claim_slip": "I left my emotional baggage on the Yamanote line like a tourist, but if you need proof of ownership, just ask it to hum the B-side of that 1998 indie album only I’ve ever purchased; the correct answer is \"The Gilded Reed’s Silent Cry 7-inch (2014).",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-443",
+      "index": 40,
+      "category": "Midnight Music & Tapes",
+      "title": "The Incomplete Waltz Cog",
+      "found_where": "Shinjuku Station, east stairs beneath the JR Yamanote line timetable board, third step from the bottom, 05:17 ",
+      "condition": "Dusted with glitter, technically in denial about Christmas",
+      "description": "Brass cylinder no bigger than a lipstick cap, wound tight enough to remember a song but not polite enough to finish it — six notes of Tchaikovsky, then a small metallic shrug. Whoever left it here either forgot the rest or was mercifully interrupted by the first train of the day.",
+      "weird_anomaly": "It plays those six notes on its own every morning at 05:58 AM, two minutes before the first chime of Tokyo's daily sunrise melody.",
+      "clerk_note": "It plays six notes at 05:58 and leaves me deaf by my first coffee break. Take it before it files a noise complaint.",
+      "claim_slip": "I can prove it’s mine because the tiny scribble of my cat’s birthday on the back reads “23‑07‑2026 – 5 kg of tuna reward” and I’m the only one who knows the exact timing of the train’s 05:17 AM “invisible‑cog‑synchronisation” ritual.",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-444",
+      "index": 41,
+      "category": "Stray Train Relics",
+      "title": "Pink Crescent Moon Ticket Relic",
+      "found_where": "Slotted into Platform 14B trash bin, Shinjuku, 04:12 AM",
+      "condition": "Magnetically stubborn yet weirdly festive looking",
+      "description": "It smells faintly of pine needles and instant coffee, glowing with a soft, impossible neon hue. The magnetic strip hums a lullaby that only half-mooned commuters can hear.",
+      "weird_anomaly": "It refuses to separate from any nearby metal object.",
+      "clerk_note": "If you find this neon‑glowing, pine‑scented ticket, keep it away from metal—otherwise it’ll cling like a clingy ex. And yes, the hum is just the train’s Wi‑Fi trying to sing you a lullaby.",
+      "claim_slip": "I can prove it's mine because I was the only idiot dumb enough to slot a glowing pink crescent moon into a trash bin while whispering \"shh\" to my own existential horrors at 4:12 AM on Platform 14B. Also the ticket is warm from where my sweaty palm had been gri",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Qwen 3.8 27B (Groq Fallback)"
+      }
+    },
+    {
+      "id": "SHJ-445",
+      "index": 42,
+      "category": "Stray Train Relics",
+      "title": "Snowy Glove with Fox",
+      "found_where": "Shinjuku Station, Platform 2 near the early‑morning coffee kiosk (04:37‑05:52 AM)",
+      "condition": "Pristine white, slightly frosted, oddly warm to touch",
+      "description": "The conductor's glove lay like a snow‑drift, its palm cradling a minuscule origami fox that seemed to flicker between paper and spirit. Even the station's fluorescent hum paused, as if the tiny beast whispered a silent holiday secret.",
+      "weird_anomaly": "The fox occasionally winks, and the glove emits a faint, festive chime when a train passes.",
+      "clerk_note": "Please take the origami fox back to its owner before it winks at me again and I lose my mind. Also, my left hand now smells like peppermint but I don't know why and I don't want anyone to know.",
+      "claim_slip": "If you try on the left glove and a spectral, frost-bitten fox spirit doesn't immediately try to nibble your thumb, then the train station staff have clearly swapped it with an imposter. I promise the real one has a faint scent of convenience store black coffee",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Qwen 3.8 27B (Groq Fallback)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-446",
+      "index": 43,
+      "category": "Stray Train Relics",
+      "title": "Rust-Crusted Brass Berth Tag",
+      "found_where": "Platform 21A, beneath the humming vending machine",
+      "condition": "Dented, stained, still smelling of old wool",
+      "description": "It chimes a silent lullaby when the late-night train rattles past. The paint peels in ghosts of faded red and cream.",
+      "weird_anomaly": "It hums the E1 transfer tune at 4:04 AM.",
+      "clerk_note": "If this thing starts singing again, please leave it on the tracks and walk away. I am not paid enough to deal with musical ghosts before sunrise.",
+      "claim_slip": "If you don't return it I'll be forced to reveal that the serial number on the back is my childhood nickname spelled wrong, which my ex still uses to hurt me. It also smells faintly of instant ramen and poor life decisions so if that sounds like your personal b",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq Fallback)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-447",
+      "index": 44,
+      "category": "Stray Train Relics",
+      "title": "The Stroboscopic Transit Permit",
+      "found_where": "Shinjuku Platform 14, bench near the morning vending machines, 05:42 AM",
+      "condition": "Worn, slightly damp, and dangerously hypnotic",
+      "description": "A forgotten plastic rectangle that holds the spectral memory of a salaryman's year-long commute. The matte surface is scratched by a thousand turnstiles, yet it retains a ghostly, lingering warmth.",
+      "weird_anomaly": "The subject’s photographed eyes blink rapidly whenever an overhead LED flickers.",
+      "clerk_note": "If your pass is still warm to the touch, congratulations — you left your soul in the Yamanote line and this is all that came back. Please stop photographing it, the eyes are getting uncomfortable.",
+      "claim_slip": "I can prove it's mine because I'm the only idiot in all of Tokyo who would forget a glowing, blinking piece of plastic on a 5:42 AM bench while trying to order a can of coffee with shaking hands. Please just give it back before I have to explain to my landlord",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-448",
+      "index": 45,
+      "category": "Stray Train Relics",
+      "title": "Indigo-Etched Platform Gospel",
+      "found_where": "Shinjuku Station, Platform 6, beside the vending machine that only sells hot corn soup, left propped against a",
+      "condition": "Damp, glittering, suspiciously warm to touch",
+      "description": "The rubber stamp head is saturated with a deep indigo so vivid it looks less like ink and more like the sky the instant before a train pulls into the station — that breathless second when every commuter's shadow stretches backward. Press it to any surface and it leaves not a stamp but a tiny, perfect architectural negative of whichever train last passed overhead, down to the rivets.",
+      "weird_anomaly": "It stamps itself once at precisely 4:17 AM every night, imprinting a fresh platform name it was never near.",
+      "clerk_note": "Do not leave this near the vending machine. It stamped \"Shinjuku\" on my lunch tray at 4:17 AM and I was in Odaiba.",
+      "claim_slip": "If you can recite the exact line from the hidden track that plays when you press the vending machine’s secret “corn soup” button—complete with my off‑key humming of “All aboard the midnight train”—and show the receipt with the same typo (“Indigo‑Etched Platfor",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-449",
+      "index": 46,
+      "category": "Stray Train Relics",
+      "title": "The Pigeon-Summoning Brass Whistle",
+      "found_where": "Shinjuku Station, Platform 22, near the vending machines",
+      "condition": "Slightly tarnished with pigeon-dust and existential dread",
+      "description": "This tiny brass cylinder hums with a low-frequency boredom that only avian brains can decipher. The last owner claimed it woke him up at dawn with a single, judgmental coo from above.",
+      "weird_anomaly": "It strictly obeys the law of one-pigeon-or-bust.",
+      "clerk_note": "If you hear a single coo and a tiny brass hum, return this thing before the pigeons union files a grievance.",
+      "claim_slip": "I was standing next to the Melon Soft 500 yen machine having a full existential meltdown because you know I left it there, right? I bet you fifty dollars it's currently cooing softly in the lost and found bin, because that bird whistle hums C-major when it's l",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Qwen 3.8 27B (Groq Fallback)"
+      }
+    },
+    {
+      "id": "SHJ-450",
+      "index": 47,
+      "category": "Stray Train Relics",
+      "title": "Midnight Ticket Tag Whisper",
+      "found_where": "Platform 2, near the early‑bird vending machines (04:37‑05:58 AM)",
+      "condition": "Slightly crumpled, yet oddly dignified and hopeful",
+      "description": "The tag lay folded like a sleepy origami crane, its black ink glimmering against the fluorescent gloom. It seemed to sigh, as if reminding commuters that even luggage dreams of a next‑day adventure.",
+      "weird_anomaly": "It briefly flickered with a faint neon pulse whenever a train announced its departure.",
+      "clerk_note": "Stop touching it or it will start glitching when the 2am express is called. Please collect before I lose my mind and glue your face to the counter.",
+      "claim_slip": "If you shake the tag and hear the faint, muffled sound of a tiny ghost reciting the train schedule backwards, that’s definitely my baggage. Please return it before the station master realizes I was trying to talk to the vending machine again.",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Qwen 3.8 27B (Groq Fallback)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-451",
+      "index": 48,
+      "category": "Stray Train Relics",
+      "title": "Silver 404 Cedar Pendant",
+      "found_where": "Platform 7, between Bench 12 and the Kiosk, Tokyo Station",
+      "condition": "Smells like old pine and static.",
+      "description": "The cedar charm crumbles at the touch like a whispered secret. The silver key is cold enough to freeze a bad decision.",
+      "weird_anomaly": "It points north only when it rains.",
+      "clerk_note": "This thing gets freezing and crumbly when it wants to go home, so please just take it. It only points North in the rain, which is currently making my life a nightmare.",
+      "claim_slip": "If you found my pendant, you'll know it has a matching septum ring tattooed on the clasp—literally the same tiny 404, error page not found vibes. Also, I found it at a vintage shop in Shimokitazawa for ¥800 and the cashier said \"this will bring you trouble,\" w",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq Fallback)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-452",
+      "index": 49,
+      "category": "Stray Train Relics",
+      "title": "Starlit Sleeper’s Cotton Ghost",
+      "found_where": "Platform 14, Chuo Line, 05:12 AM",
+      "condition": "Worn thin by thousand-mile restless dreams.",
+      "description": "This faded linen remnant smells faintly of ozone and midnight peppermint. It seems to hold the lingering warmth of a traveler who vanished before the dawn.",
+      "weird_anomaly": "It hums a low-frequency lullaby whenever a train departs.",
+      "clerk_note": "If this haunted fabric starts humming when the Yamate Line pulls out, that is NOT a haunting — that is a feature and you did not pay extra for it. Claim at counter 3 before it develops opinions about your sleep schedule.",
+      "claim_slip": "The ghost is currently hyperventilating out of sheer embarrassment from witnessing my meltdown over the missed train, so just ask it where I dropped my dignity. If it makes a polite little wimp sound when shaken, you know it’s the one that ran away with my sou",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-453",
+      "index": 50,
+      "category": "Stray Train Relics",
+      "title": "The Ramen Oracle Compass",
+      "found_where": "Shinjuku Station, Yamanote Line Platform 11, bench near vending machine #402, December 24th, 05:17 AM",
+      "condition": "Brass body warm as if recently held",
+      "description": "The case is dented in a way that suggests it has been clutched through years of desperate, hungry wandering, its glass fogged with the ghost-steam of a thousand tonkotsu dawns. The needle does not care for magnetic north—it swivels with the smug certainty of a taxi driver who knows exactly where the last seat of the izakaya is.",
+      "weird_anomaly": "It points toward Ramen Nagi only between 11:47 PM and 4:00 AM, ignoring every shop on the surface between those hours.",
+      "clerk_note": "Found this cursed dial. It only works when you are dying of hunger so I am keeping it in the lost and found until it stops judging my lunch.",
+      "claim_slip": "If you can name the exact number of noodles I slurped while consulting the compass—nine, twelve, and then a rogue extra noodle that tried to escape—and produce the receipt from the midnight vending machine (Item #402, 5:13 AM, 210 ¥), it's definitely mine.",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-454",
+      "index": 51,
+      "category": "Unexplained Cat Magic",
+      "title": "Silent Truth Brass Bell",
+      "found_where": "Shinjuku Platform 15, under the broken bench near exit 34B",
+      "condition": "Slightly tarnished, vibrating with suppressed secrets",
+      "description": "This minuscule brass chime sits on a ribbon blacker than a midnight train schedule, humming with the weight of unspoken deceptions. It smells faintly of peppermint and regret, refusing to jingle unless caught in the act of a fib.",
+      "weird_anomaly": "It detonates internally if held by a liar.",
+      "clerk_note": "If you’re lying, this tiny bell will explode—so stop fibbing and put it back where it belongs.",
+      "claim_slip": "I bet my entire life savings that the bell only rings when you whisper your deepest moral failing into it, a secret I am too ashamed to whisper out loud right now. Also I have a bruise on my shin from fleeing across three districts because I thought a man in a",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Qwen 3.8 27B (Groq Fallback)"
+      }
+    },
+    {
+      "id": "SHJ-455",
+      "index": 52,
+      "category": "Unexplained Cat Magic",
+      "title": "Blue‑Rimmed Code Spectacles",
+      "found_where": "Platform 3, near the early‑bird vending machines (04:37‑06:12 AM)",
+      "condition": "Slightly scuffed but still dazzlingly whimsical",
+      "description": "They perched on the bench like a misplaced wizard's relic, lenses catching the fluorescent dawn and reflecting commuters' hurried silhouettes. Though prescription‑free, they seemed to whisper binary lullabies to anyone who glanced too long.",
+      "weird_anomaly": "Whenever a cat brushed past, the glasses emitted a soft purr and flickered with tiny pixelated stars.",
+      "clerk_note": "Picked up by the 3am shift. Yes it purrs at cats no I will not be coming home until sunrise",
+      "claim_slip": "If you hold them up to the light, the lenses display a scrambled Python script for a toast-buttering algorithm I wrote while half-asleep. Please tell me you didn't try to debug them, because the right temple shocks you if you attempt to use a semicolon.",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Qwen 3.8 27B (Groq Fallback)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-456",
+      "index": 53,
+      "category": "Unexplained Cat Magic",
+      "title": "A Single Porcelain Maneki-Neko Figurine Wa",
+      "found_where": "Shinjuku Platform 11, beneath the warm vending machine",
+      "condition": "Damp with snow, humming faintly",
+      "description": "Turned in just before dawn: a single porcelain maneki-neko figurine waving with both paws aggressively. Nobody saw who left it behind.",
+      "weird_anomaly": "It ticks slightly faster whenever the first Yamanote train departs.",
+      "clerk_note": "Stop staring at it, it knows your pulse. Don't let it near the Yamanote tracks unless you want to be late for work forever.",
+      "claim_slip": "If you found my maneki-neko, know that its left paw is permanently raised in eternal greeting because I glued it in place during a nervous breakdown three years ago and never fixed it — the chipped ear is from the same episode. If it looks like it's simultaneo",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq Fallback)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-457",
+      "index": 54,
+      "category": "Unexplained Cat Magic",
+      "title": "Lunar Snack of Feline Sorcery",
+      "found_where": "Platform 4, Yamanote Line, 05:12 AM",
+      "condition": "Surprisingly fragrant for such ancient velvet.",
+      "description": "These seven lunar spheres pulse with the cold rhythm of a sleeping tabby’s purr. Nestled beside them, a single bonito flake smells faintly of starlight and desperate midnight hunger.",
+      "weird_anomaly": "The stones rearrange themselves into the shape of a mouse whenever a train whistles.",
+      "clerk_note": "If this starts forming the shape of a mouse again just know it's not a haunting it's the Yamanote line and honestly same energy. Please stop feeding it bonito flakes at the altar and claim your cursed snacks at the service counter before it manifests a proper ",
+      "claim_slip": "If you shake it twice it plays my ringtone from 2006, please hold it for me.",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq Fallback)"
+      }
+    },
+    {
+      "id": "SHJ-458",
+      "index": 55,
+      "category": "Unexplained Cat Magic",
+      "title": "The Purrfect Nap Atlas",
+      "found_where": "Shinjuku Station, Yamanote Line Platform 11, near the vending machine that only dispenses hot corn soup, 04:47",
+      "condition": "Coffee-stained, purring faintly when folded",
+      "description": "Twelve rooftop locations are pencilled in trembling precision — a Sankya Kyusei parking garage with 'three purrs, decent updraft,' a Nakano terrace laundromat rated a generous 'four purrs, sun-warm by 7 AM.' The margins are crowded with tiny paw-print footnotes and one urgent postscript: 'DO NOT TELL THE MANAGER AT SHIBUYA SKY.'",
+      "weird_anomaly": "The map redraws itself each night, adding at least one new rooftop and quietly deleting every location that has since been fenced off.",
+      "clerk_note": "This map redraws nightly so your \"perfect\" nap spot might be a chain-link fence by morning. Also the Shibuya Sky manager already knows why you are sleeping in a parking structure.",
+      "claim_slip": "I can prove it’s mine because I memorized the exact page where the atlas lists the “optimal nap spot” right next to the vending machine that only dispenses hot corn soup, and I was the only one who whispered “purr‑fect” to the train conductor at 04:46 AM. If y",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-459",
+      "index": 56,
+      "category": "Unexplained Cat Magic",
+      "title": "Whisker of Liquid Fortune",
+      "found_where": "Shinjuku Station, Platform 17, under the flickering exit sign",
+      "condition": "Sealed tight but smells faintly of mint and destiny",
+      "description": "A single, iridescent cat whisker floats in the vial's clear fluid, defying gravity like a confused fairy. The tiny tag creaks with a rhythmic pulse that perfectly syncs to your own heartbeat.",
+      "weird_anomaly": "The whisker rotates slightly when nearby humans tell a lie.",
+      "clerk_note": "If you’re lying, this cat whisker will spin faster than your excuse—handle with truth.",
+      "claim_slip": "If you shake it twice it plays my ringtone from 2006, please hold it for me.",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq)",
+        "clerk": "GPT-OSS 120B (Groq)",
+        "claim": "Qwen 3.8 27B (Groq Fallback)"
+      }
+    },
+    {
+      "id": "SHJ-460",
+      "index": 57,
+      "category": "Unexplained Cat Magic",
+      "title": "Mystic Paw-Print Saucer",
+      "found_where": "Shinjuku Station Platform 2, near the early‑bird coffee kiosk (04:37‑05:12 AM)",
+      "condition": "Pristine glaze with whimsical feline fingerprints",
+      "description": "The ceramic dish glimmers like a moonlit pond, its surface dotted by three delicate blue paw prints that seem to have been brushed on by a mischievous specter. It radiates a faint, purring hum that tickles the ears of anyone who pauses long enough to admire it.",
+      "weird_anomaly": "It warms slightly whenever a stray cat passes within five meters.",
+      "clerk_note": "Do NOT feed it after 05:00 AM.",
+      "claim_slip": "If you hold the saucer up to the light, the paw print glows a sickly neon purple and emits the faint, rhythmic sound of a cat purring in Japanese. Please return it immediately before the coffee kiosk starts levitating again, as I really don't have the paperwor",
+      "models": {
+        "catalog": "GPT-OSS 120B (Groq)",
+        "clerk": "Qwen 3.8 27B (Groq Fallback)",
+        "claim": "Gemini 3.1 Flash Lite (Google)"
+      }
+    },
+    {
+      "id": "SHJ-461",
+      "index": 58,
+      "category": "Unexplained Cat Magic",
+      "title": "A Miniature Lantern That Glows Pale Cyan W",
+      "found_where": "Shinjuku Platform 11, beneath the warm vending machine",
+      "condition": "Damp with snow, humming faintly",
+      "description": "Turned in just before dawn: a miniature lantern that glows pale cyan when placed beside a laptop. Nobody saw who left it behind.",
+      "weird_anomaly": "It ticks slightly faster whenever the first Yamanote train departs.",
+      "clerk_note": "This thing is ticking in sync with my last nerve. If it starts counting down to the first train, please just take it.",
+      "claim_slip": "If it's yours, tell me what unholy thing it was glowing next to when a salaryman fell asleep on its light—mine sat beside a canned hot coffee and looked deeply disturbed by it. Also, it hums slightly when you shake it; don't ask me why, I also don't know, I ju",
+      "models": {
+        "catalog": "Qwen 3.8 27B (Groq Fallback)",
+        "clerk": "Gemini 3.1 Flash Lite (Google)",
+        "claim": "Qwen 4 35B (Nvidia)"
+      }
+    },
+    {
+      "id": "SHJ-462",
+      "index": 59,
+      "category": "Unexplained Cat Magic",
+      "title": "The Zero-Yen Midnight Receipt",
+      "found_where": "Platform 13, Shinjuku Yamanote Line tracks",
+      "condition": "Wrinkled like an angry feline's brow",
+      "description": "This scrap of thermal paper smells faintly of ozone and expensive canned tuna. It bears the mark of a transaction that bypassed the laws of commerce and physics alike.",
+      "weird_anomaly": "The ink rearranges itself into tiny paw prints whenever you blink.",
+      "clerk_note": "If this receipt starts printing paw prints again do NOT follow them. Last time a clerk did, he came back as a calico and filed his resignation under \"mews.",
+      "claim_slip": "I am the only known entity in existence who can produce a thermal receipt with a total of 0 yen yet somehow purchased a limited-edition convenience store sandwich using pure insomnia and a expired credit card. If you can’t explain why the barcode is sweating, ",
+      "models": {
+        "catalog": "Gemini 3.1 Flash Lite (Google)",
+        "clerk": "Qwen 4 35B (Nvidia)",
+        "claim": "Qwen 3.8 27B (Groq)"
+      }
+    },
+    {
+      "id": "SHJ-463",
+      "index": 60,
+      "category": "Unexplained Cat Magic",
+      "title": "Scarf That Judges Silently",
+      "found_where": "Shinjuku Station Marunouchi Line Platform 3, bench beneath the broken Christmas advertisement near exit A6, di",
+      "condition": "Warm, smug, faintly glowing with mischief",
+      "description": "Hand-knit from what can only be described as audacity and stolen moonlight, this crimson scarf reeks of rooftop snowfall and someone's illicit hibiscus tea breaks at 4 AM. The yarn is technically wool but feels like it's been petted by something that owns the building.",
+      "weird_anomaly": "It tightens one loop whenever a salaryman checks his watch, as if measuring his regrets.",
+      "clerk_note": "Leave it on the shelf, it has already graded your life as C+ and I do not have time to mediate. If anyone claims it, tell them their retirement plan is also a C-.",
+      "claim_slip": "I can prove it’s mine because the scarf still has a tiny handwritten “Do not feed the pigeons” reminder I scribbled on the inner tag after a particularly intense karaoke night, and I can recite the exact three‑note whistling tune I hummed while it was draped o",
+      "models": {
+        "catalog": "Qwen 4 35B (Nvidia)",
+        "clerk": "Qwen 3.8 27B (Groq)",
+        "claim": "GPT-OSS 120B (Groq)"
+      }
+    }
+  ]
+}

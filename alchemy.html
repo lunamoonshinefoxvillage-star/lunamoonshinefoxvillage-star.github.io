@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Door #60 — Bakeneko Falling-Sand Elemental Alchemy Sandbox</title>
+<style>
+  :root {
+    --bg: #07080e;
+    --panel: #101321;
+    --line: #232b45;
+    --cyan: #5ce1e6;
+    --gold: #fbbf24;
+    --rose: #fb7185;
+    --text: #eef2ff;
+    --muted: #8b9bb8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% 0%, #191f38 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.38rem;
+    color: var(--cyan);
+    text-shadow: 0 0 16px rgba(92, 225, 230, 0.4);
+  }
+  .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    background: rgba(92, 225, 230, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  .stage-box {
+    background: #030409;
+    border: 2px solid #2a3454;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.7);
+    margin-bottom: 14px;
+  }
+  canvas#sim {
+    width: 100%;
+    aspect-ratio: 220 / 132;
+    display: block;
+    border-radius: 8px;
+    image-rendering: pixelated;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  button {
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #182038;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); }
+  button.active {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #050a14;
+    box-shadow: 0 0 12px rgba(92, 225, 230, 0.45);
+  }
+  .swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  .meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .meta strong { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>⚗️ DOOR #60 — BAKENEKO FALLING-SAND ELEMENTAL ALCHEMY</h1>
+      <div class="sub">Milestone 60th Door · 12 Reactive Cellular Elements (Snow, Lava, Blue Onibi Fire, Gunpowder, Moss, Ice, Steam &amp; Sakura)</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./guilloche.html">🏛️ Guilloché</a>
+      <a href="./karesansui.html">🪨 Zen Sand</a>
+    </div>
+  </div>
+
+  <div class="stage-box">
+    <canvas id="sim" width="220" height="132"></canvas>
+  </div>
+
+  <div class="panel">
+    <div class="row" id="elBar"></div>
+    <div class="row" style="justify-content:space-between;">
+      <div class="row">
+        <span style="font-size:0.78rem;color:var(--muted);">Brush:</span>
+        <input id="sBrush" type="range" min="1" max="10" value="4" style="accent-color:var(--cyan)" />
+        <strong id="vBrush" style="font-size:0.8rem;color:var(--cyan);min-width:24px;">4</strong>
+        <button id="btnScene1">⛩️ Shrine Snowfall</button>
+        <button id="btnScene2">🌋 Volcano vs Glacier</button>
+        <button id="btnScene3">💥 Gunpowder Fuse Lab</button>
+        <button id="btnClear">🧹 Empty Sky</button>
+      </div>
+      <div class="meta">
+        <span>Active Particles: <strong id="hudCnt">0</strong></span>
+        <span>Tip: <strong>Lava + Water = Stone + Steam · Fire + Gunpowder = BOOM!</strong></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const W = 220, H = 132, N = W * H;
+/* Element IDs */
+const EMPTY = 0, SAND = 1, WATER = 2, SNOW = 3, ICE = 4, WOOD = 5,
+      STONE = 6, LAVA = 7, FIRE = 8, POWDER = 9, STEAM = 10, MOSS = 11, SAKURA = 12;
+
+const ELEMENTS = [
+  { id: SAND,   name: "Sand",      col: "#e6c278" },
+  { id: WATER,  name: "Water",     col: "#3b9eff" },
+  { id: SNOW,   name: "Snow",      col: "#e6f4ff" },
+  { id: ICE,    name: "Ice",       col: "#8be4ff" },
+  { id: WOOD,   name: "Shrine Wood", col: "#8c5332" },
+  { id: STONE,  name: "Basalt",    col: "#6b7280" },
+  { id: LAVA,   name: "Lava",      col: "#ff5522" },
+  { id: FIRE,   name: "Blue Onibi",col: "#5ce1e6" },
+  { id: POWDER, name: "Gunpowder", col: "#44403c" },
+  { id: MOSS,   name: "Moss Vine", col: "#34d399" },
+  { id: SAKURA, name: "Sakura",    col: "#f9a8d4" },
+  { id: EMPTY,  name: "Eraser",    col: "#111827" }
+];
+
+const BASE_RGB = {
+  [EMPTY]:  [6, 9, 18],
+  [SAND]:   [230, 194, 120],
+  [WATER]:  [45, 148, 245],
+  [SNOW]:   [232, 244, 255],
+  [ICE]:    [140, 228, 255],
+  [WOOD]:   [138, 82, 50],
+  [STONE]:  [105, 114, 128],
+  [LAVA]:   [255, 88, 24],
+  [FIRE]:   [92, 225, 255],
+  [POWDER]: [68, 64, 60],
+  [STEAM]:  [180, 198, 218],
+  [MOSS]:   [48, 204, 134],
+  [SAKURA]: [249, 168, 212]
+};
+
+const grid = new Uint8Array(N);
+const life = new Uint8Array(N);
+const shade = new Int8Array(N);
+const updated = new Uint8Array(N);
+
+let curEl = FIRE, brush = 4, tickNum = 0;
+
+function setCell(x, y, el) {
+  if (x < 0 || x >= W || y < 0 || y >= H) return;
+  const i = y * W + x;
+  grid[i] = el;
+  life[i] = el === FIRE ? (22 + Math.random() * 24) | 0 : el === STEAM ? (40 + Math.random() * 45) | 0 : 0;
+  shade[i] = ((Math.random() - 0.5) * 28) | 0;
+}
+
+function swap(i, j) {
+  const tg = grid[i]; grid[i] = grid[j]; grid[j] = tg;
+  const tl = life[i]; life[i] = life[j]; life[j] = tl;
+  const ts = shade[i]; shade[i] = shade[j]; shade[j] = ts;
+  updated[i] = 1; updated[j] = 1;
+}
+
+function explode(cx, cy, rad) {
+  for (let dy = -rad; dy <= rad; dy++) {
+    for (let dx = -rad; dx <= rad; dx++) {
+      const d = dx * dx + dy * dy;
+      if (d > rad * rad) continue;
+      const x = cx + dx, y = cy + dy;
+      if (x < 0 || x >= W || y < 0 || y >= H) continue;
+      const i = y * W + x;
+      if (grid[i] === STONE) continue;
+      if (grid[i] === POWDER && Math.random() < 0.7) {
+        setCell(x, y, FIRE);
+      } else if (d < rad * rad * 0.55) {
+        setCell(x, y, Math.random() < 0.65 ? FIRE : EMPTY);
+      } else if (Math.random() < 0.4) {
+        setCell(x, y, FIRE);
+      }
+    }
+  }
+}
+
+function stepSim() {
+  updated.fill(0);
+  tickNum++;
+  /* Alternate scan direction every frame so fluids never lean biased! */
+  const leftToRight = (tickNum & 1) === 0;
+
+  for (let y = H - 1; y >= 0; y--) {
+    for (let xi = 0; xi < W; xi++) {
+      const x = leftToRight ? xi : (W - 1 - xi);
+      const i = y * W + x;
+      if (updated[i]) continue;
+      const el = grid[i];
+      if (el === EMPTY || el === STONE || el === WOOD) continue;
+
+      const below = (y + 1 < H) ? i + W : -1;
+      const above = (y - 1 >= 0) ? i - W : -1;
+      const dir = Math.random() < 0.5 ? -1 : 1;
+
+      if (el === SAND || el === POWDER) {
+        if (below >= 0 && (grid[below] === EMPTY || grid[below] === WATER || grid[below] === STEAM)) {
+          swap(i, below);
+        } else if (below >= 0) {
+          const d1 = x + dir >= 0 && x + dir < W ? below + dir : -1;
+          const d2 = x - dir >= 0 && x - dir < W ? below - dir : -1;
+          if (d1 >= 0 && (grid[d1] === EMPTY || grid[d1] === WATER)) swap(i, d1);
+          else if (d2 >= 0 && (grid[d2] === EMPTY || grid[d2] === WATER)) swap(i, d2);
+        }
+      } else if (el === SNOW || el === SAKURA) {
+        /* Gentle drifting snow & sakura petals! */
+        if (tickNum % 2 === 0 && below >= 0) {
+          const drift = Math.random() < 0.35 ? dir : 0;
+          const nx = x + drift;
+          if (nx >= 0 && nx < W) {
+            const dst = (y + 1) * W + nx;
+            if (grid[dst] === EMPTY) swap(i, dst);
+            else if (grid[below] === EMPTY) swap(i, below);
+          }
+        }
+      } else if (el === WATER) {
+        if (below >= 0 && (grid[below] === EMPTY || grid[below] === STEAM)) {
+          swap(i, below);
+        } else {
+          const d1 = (below >= 0 && x + dir >= 0 && x + dir < W) ? below + dir : -1;
+          const d2 = (below >= 0 && x - dir >= 0 && x - dir < W) ? below - dir : -1;
+          if (d1 >= 0 && grid[d1] === EMPTY) swap(i, d1);
+          else if (d2 >= 0 && grid[d2] === EMPTY) swap(i, d2);
+          else {
+            const s1 = (x + dir >= 0 && x + dir < W) ? i + dir : -1;
+            const s2 = (x - dir >= 0 && x - dir < W) ? i - dir : -1;
+            if (s1 >= 0 && grid[s1] === EMPTY) swap(i, s1);
+            else if (s2 >= 0 && grid[s2] === EMPTY) swap(i, s2);
+          }
+        }
+      } else if (el === LAVA) {
+        /* Lava reactions with neighbors! */
+        const ns = [below, above, x > 0 ? i - 1 : -1, x + 1 < W ? i + 1 : -1];
+        let cooled = false;
+        for (const nb of ns) {
+          if (nb < 0) continue;
+          const nel = grid[nb];
+          if (nel === WATER) {
+            grid[i] = STONE; grid[nb] = STEAM; life[nb] = 55; cooled = true; break;
+          } else if (nel === SNOW || nel === ICE) {
+            grid[nb] = WATER;
+          } else if (nel === WOOD || nel === MOSS || nel === SAKURA) {
+            if (Math.random() < 0.08) setCell(nb % W, (nb / W) | 0, FIRE);
+          } else if (nel === POWDER) {
+            explode(nb % W, (nb / W) | 0, 10);
+          }
+        }
+        if (!cooled && tickNum % 3 === 0) {
+          if (below >= 0 && grid[below] === EMPTY) swap(i, below);
+          else {
+            const s1 = (x + dir >= 0 && x + dir < W) ? i + dir : -1;
+            if (s1 >= 0 && grid[s1] === EMPTY) swap(i, s1);
+          }
+        }
+      } else if (el === FIRE) {
+        if (life[i] <= 1) { grid[i] = EMPTY; continue; }
+        life[i]--;
+        const ns = [above, below, x > 0 ? i - 1 : -1, x + 1 < W ? i + 1 : -1];
+        for (const nb of ns) {
+          if (nb < 0) continue;
+          const nel = grid[nb];
+          if (nel === WATER) { grid[i] = STEAM; life[i] = 35; break; }
+          if (nel === ICE || nel === SNOW) { grid[nb] = WATER; grid[i] = EMPTY; break; }
+          if (nel === POWDER) { explode(nb % W, (nb / W) | 0, 11); break; }
+          if ((nel === WOOD || nel === MOSS || nel === SAKURA) && Math.random() < 0.05) {
+            setCell(nb % W, (nb / W) | 0, FIRE);
+          }
+        }
+        if (grid[i] === FIRE && above >= 0) {
+          const nx = Math.max(0, Math.min(W - 1, x + (Math.random() < 0.4 ? dir : 0)));
+          const dst = (y - 1) * W + nx;
+          if (grid[dst] === EMPTY) swap(i, dst);
+        }
+      } else if (el === STEAM) {
+        if (life[i] <= 1) { grid[i] = EMPTY; continue; }
+        life[i]--;
+        if (above >= 0 && tickNum % 2 === 0) {
+          const nx = Math.max(0, Math.min(W - 1, x + (Math.random() < 0.5 ? dir : 0)));
+          const dst = (y - 1) * W + nx;
+          if (grid[dst] === EMPTY) swap(i, dst);
+        }
+      } else if (el === MOSS) {
+        /* Moss absorbs touching water & blooms! */
+        if (Math.random() < 0.04) {
+          const ns = [above, below, x > 0 ? i - 1 : -1, x + 1 < W ? i + 1 : -1];
+          for (const nb of ns) {
+            if (nb >= 0 && grid[nb] === WATER) {
+              grid[nb] = MOSS; shade[nb] = ((Math.random() - 0.5) * 35) | 0; break;
+            }
+          }
+        }
+      } else if (el === ICE) {
+        /* Slowly freezes touching water */
+        if (Math.random() < 0.008) {
+          const ns = [above, below, x > 0 ? i - 1 : -1, x + 1 < W ? i + 1 : -1];
+          for (const nb of ns) {
+            if (nb >= 0 && grid[nb] === WATER) { grid[nb] = ICE; break; }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Preset Dioramas */
+function rectFill(x0, y0, x1, y1, el) {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) setCell(x, y, el);
+}
+function loadShrine() {
+  grid.fill(EMPTY);
+  /* Snow ground + frozen pond + Wooden Shrine Torii + drifting Sakura & Snow! */
+  rectFill(0, 118, W - 1, H - 1, STONE);
+  rectFill(10, 108, 95, 117, WATER);
+  rectFill(10, 107, 95, 108, ICE);
+  rectFill(120, 110, 200, 117, MOSS);
+  /* Torii pillars & crossbeams */
+  rectFill(138, 60, 143, 117, WOOD);
+  rectFill(176, 60, 181, 117, WOOD);
+  rectFill(126, 54, 193, 59, WOOD);
+  rectFill(132, 68, 187, 72, WOOD);
+  for (let k = 0; k < 220; k++) setCell((Math.random()*W)|0, (Math.random()*52)|0, k % 5 === 0 ? SAKURA : SNOW);
+}
+function loadVolcano() {
+  grid.fill(EMPTY);
+  rectFill(0, 122, W - 1, H - 1, STONE);
+  /* Left Ice Glacier */
+  for (let y = 55; y < 122; y++) rectFill(8, y, 8 + (y - 40), y, ICE);
+  rectFill(80, 102, 138, 121, WATER);
+  /* Right Basalt Volcano Crater filled with glowing Lava */
+  for (let y = 50; y < 122; y++) {
+    const spread = Math.floor((y - 44) * 0.7);
+    rectFill(176 - spread, y, 176 + spread, y, STONE);
+  }
+  rectFill(166, 50, 186, 86, LAVA);
+}
+function loadFuseLab() {
+  grid.fill(EMPTY);
+  rectFill(0, 122, W - 1, H - 1, STONE);
+  /* Stone shelf + gunpowder fuse leading to a huge powder keg! */
+  rectFill(20, 88, 185, 92, STONE);
+  rectFill(25, 84, 145, 87, POWDER);
+  rectFill(146, 62, 180, 87, POWDER);
+  rectFill(142, 60, 145, 87, WOOD);
+  rectFill(181, 60, 184, 87, WOOD);
+  rectFill(20, 100, 195, 121, SAND);
+}
+
+/* Render */
+const cv = document.getElementById("sim"), ctx = cv.getContext("2d");
+const img = ctx.createImageData(W, H);
+
+function renderSim() {
+  const d = img.data;
+  let active = 0;
+  for (let i = 0; i < N; i++) {
+    const el = grid[i];
+    if (el !== EMPTY) active++;
+    const base = BASE_RGB[el];
+    let r = base[0], g = base[1], b = base[2];
+    if (el === FIRE) {
+      /* Shimmering blue-violet Bakeneko Kitsunebi flame! */
+      const f = life[i] / 46;
+      r = 90 + (1 - f) * 140;
+      g = 180 + f * 75;
+      b = 255;
+    } else if (el === LAVA) {
+      const flicker = Math.sin(tickNum * 0.15 + i * 0.3) * 28;
+      r = 255; g = Math.max(40, Math.min(200, 95 + flicker)); b = 20;
+    } else if (el !== EMPTY) {
+      const s = shade[i];
+      r = Math.max(0, Math.min(255, r + s));
+      g = Math.max(0, Math.min(255, g + s));
+      b = Math.max(0, Math.min(255, b + s));
+    }
+    const p = i << 2;
+    d[p] = r; d[p + 1] = g; d[p + 2] = b; d[p + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  if (tickNum % 10 === 0) document.getElementById("hudCnt").textContent = active.toLocaleString();
+}
+
+/* Pointer Painting */
+let drawing = false, px = 0, py = 0;
+function updatePtr(e) {
+  const r = cv.getBoundingClientRect();
+  px = Math.floor(((e.clientX - r.left) / r.width) * W);
+  py = Math.floor(((e.clientY - r.top) / r.height) * H);
+}
+function paintBrush() {
+  for (let dy = -brush; dy <= brush; dy++) {
+    for (let dx = -brush; dx <= brush; dx++) {
+      if (dx * dx + dy * dy <= brush * brush) {
+        if (curEl === EMPTY || curEl === STONE || curEl === WOOD || curEl === ICE || Math.random() < 0.72) {
+          setCell(px + dx, py + dy, curEl);
+        }
+      }
+    }
+  }
+}
+cv.addEventListener("pointerdown", e => { drawing = true; updatePtr(e); paintBrush(); });
+cv.addEventListener("pointermove", e => { updatePtr(e); if (drawing) paintBrush(); });
+window.addEventListener("pointerup", () => drawing = false);
+
+/* Wire UI */
+const elBar = document.getElementById("elBar");
+ELEMENTS.forEach(el => {
+  const b = document.createElement("button");
+  if (el.id === curEl) b.className = "active";
+  b.innerHTML = `<span class="swatch" style="background:${el.col}"></span>${el.name}`;
+  b.onclick = () => {
+    curEl = el.id;
+    [...elBar.children].forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+  };
+  elBar.appendChild(b);
+});
+
+document.getElementById("sBrush").oninput = e => {
+  brush = parseInt(e.target.value, 10);
+  document.getElementById("vBrush").textContent = brush;
+};
+document.getElementById("btnScene1").onclick = loadShrine;
+document.getElementById("btnScene2").onclick = loadVolcano;
+document.getElementById("btnScene3").onclick = loadFuseLab;
+document.getElementById("btnClear").onclick = () => grid.fill(EMPTY);
+
+loadShrine();
+(function loop() {
+  requestAnimationFrame(loop);
+  if (drawing) paintBrush();
+  /* Continuous gentle snow sprinkle at top on empty frames if Shrine loaded */
+  if (tickNum % 8 === 0 && Math.random() < 0.5) setCell((Math.random() * W) | 0, 0, Math.random() < 0.15 ? SAKURA : SNOW);
+  stepSim();
+  renderSim();
+})();
+</script>
+</body>
+</html>

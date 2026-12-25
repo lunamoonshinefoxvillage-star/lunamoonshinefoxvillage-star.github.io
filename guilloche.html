@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bank of Midnight Arcade — 05:05 AM Guilloché Rose-Engine Lathe</title>
+<style>
+  :root {
+    --bg: #07090d;
+    --panel: #10151e;
+    --line: #243145;
+    --gold: #e8c468;
+    --cyan: #5ce1e6;
+    --rose: #fb7185;
+    --mint: #6ee7b7;
+    --text: #eef3fa;
+    --muted: #8ca0bd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 30% 0%, #162133 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--gold);
+    text-shadow: 0 0 16px rgba(232, 196, 104, 0.35);
+  }
+  .sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(232, 196, 104, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--gold); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 610px) 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .plate {
+    background: #04060a;
+    border: 2px solid #354156;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 22px 58px rgba(0,0,0,0.7);
+  }
+  canvas#lathe {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: block;
+    border-radius: 12px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .panel h2 {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--gold);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #172030;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--gold); }
+  button.active { background: var(--gold); border-color: var(--gold); color: #161004; }
+
+  .ctrl {
+    background: #090d14;
+    border: 1px solid #1e2a3d;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .ctrl label span { color: var(--cyan); font-weight: 800; }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🏛️ BANK OF FOX VILLAGE — GUILLOCHÉ ROSE-ENGINE LATHE</h1>
+      <div class="sub">Door #59 · 19th-Century Banknote Security Engraving &amp; Swiss Watch Dial Moiré Rosettes · 1-Click High-Res PNG</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./crt_donut.html">🖥️ CRT 3D</a>
+      <a href="./antikythera.html">⚙️ Brass Star</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="plate">
+      <canvas id="lathe" width="760" height="760"></canvas>
+    </div>
+
+    <div class="panel">
+      <h2>Treasury Engraving Presets</h2>
+      <div class="btns" id="preBar"></div>
+
+      <h2>Foil &amp; Ink Finish</h2>
+      <div class="btns" id="inkBar"></div>
+      <div class="btns">
+        <button id="btnAnim" class="active">✨ Live Moiré Breath: ON</button>
+        <button id="btnRand">🎲 Random Mint</button>
+        <button id="btnPng" class="active">📸 Export Banknote PNG</button>
+      </div>
+
+      <h2>Rose-Engine Gears</h2>
+      <div class="ctrl">
+        <label>Major Petals (n) <span id="vN">12</span></label>
+        <input id="sN" type="range" min="3" max="24" step="1" value="12" />
+      </div>
+      <div class="ctrl">
+        <label>Harmonic Ripple (m) <span id="vM">36</span></label>
+        <input id="sM" type="range" min="6" max="72" step="2" value="36" />
+      </div>
+      <div class="ctrl">
+        <label>Inner Depth (d) <span id="vD">72</span></label>
+        <input id="sD" type="range" min="15" max="135" step="1" value="72" />
+      </div>
+      <div class="ctrl">
+        <label>Silk Ribbon Layers <span id="vL">22</span></label>
+        <input id="sL" type="range" min="6" max="38" step="1" value="22" />
+      </div>
+      <div class="ctrl">
+        <label>Phase Twist <span id="vTw">1.40</span></label>
+        <input id="sTw" type="range" min="0.1" max="3.5" step="0.05" value="1.40" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRESETS = [
+  { name: "¥10,000 Tsukuyomi", n: 12, m: 36, d: 72, L: 24, tw: 1.40 },
+  { name: "Kitsune Nine-Tail", n: 9,  m: 27, d: 98, L: 28, tw: 1.95 },
+  { name: "Sapporo Snowflake", n: 6,  m: 48, d: 84, L: 22, tw: 1.15 },
+  { name: "Swiss Moon Watch",  n: 16, m: 64, d: 52, L: 30, tw: 0.85 },
+  { name: "Akihabara Holo",    n: 15, m: 45, d: 112,L: 26, tw: 2.35 },
+  { name: "Cat-Bell Lotus",    n: 8,  m: 24, d: 90, L: 20, tw: 1.65 }
+];
+
+const INKS = [
+  { name: "Cyan → Gold Foil", bg: "#05070c", h0: 185, h1: 42, sat: 82, lit: 64 },
+  { name: "Shrine Crimson",   bg: "#0a0406", h0: 345, h1: 38, sat: 84, lit: 62 },
+  { name: "Swiss Mint Bank",  bg: "#040a08", h0: 152, h1: 205, sat: 72, lit: 60 },
+  { name: "Parchment Intaglio", bg: "#f4ecdc", h0: 210, h1: 350, sat: 62, lit: 32 }
+];
+
+let st = { ...PRESETS[0] };
+let curInk = 0, animOn = true, breath = 0;
+
+const cv = document.getElementById("lathe"), ctx = cv.getContext("2d");
+
+function drawGuilloche() {
+  const ink = INKS[curInk];
+  ctx.fillStyle = ink.bg;
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  const cx = cv.width / 2, cy = cv.height / 2;
+  const baseR = 235;
+  const steps = 720;
+
+  /* Fine circular security border rings */
+  ctx.strokeStyle = ink.bg === "#f4ecdc" ? "rgba(30,45,70,0.22)" : "rgba(232,196,104,0.22)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(cx, cy, 348, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, 340, 0, Math.PI * 2); ctx.stroke();
+
+  const phaseAnim = animOn ? Math.sin(breath) * 0.45 : 0;
+
+  for (let layer = 0; layer < st.L; layer++) {
+    const f = layer / Math.max(1, st.L - 1);
+    const hue = ink.h0 + (ink.h1 - ink.h0) * f;
+    ctx.strokeStyle = `hsla(${hue}, ${ink.sat}%, ${ink.lit}%, ${ink.bg === "#f4ecdc" ? 0.42 : 0.48})`;
+    ctx.lineWidth = 0.95;
+
+    const rOff = (f - 0.5) * 44;
+    const ph = f * st.tw + phaseAnim;
+    const rippleAmp = 14 + 14 * Math.sin(f * Math.PI);
+
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const t = (i / steps) * Math.PI * 2;
+      const r = baseR + rOff
+        + st.d * Math.cos(st.n * t + ph)
+        + rippleAmp * Math.sin(st.m * t - ph * 2.0);
+      const x = cx + r * Math.cos(t);
+      const y = cy + r * Math.sin(t);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  /* Subtle treasury micro-stamp at bottom */
+  ctx.fillStyle = ink.bg === "#f4ecdc" ? "rgba(25,35,55,0.65)" : "rgba(232,196,104,0.62)";
+  ctx.font = "bold 11px ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("BANK OF FOX VILLAGE · TSUKUYOMI MINT · SERIES 2026-12-25", cx, cv.height - 16);
+}
+
+/* Wire Controls */
+const pBar = document.getElementById("preBar");
+PRESETS.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.textContent = p.name;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    st = { ...p }; syncUI();
+    [...pBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+  };
+  pBar.appendChild(b);
+});
+
+const iBar = document.getElementById("inkBar");
+INKS.forEach((ink, i) => {
+  const b = document.createElement("button");
+  b.textContent = ink.name;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    curInk = i;
+    [...iBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+  };
+  iBar.appendChild(b);
+});
+
+function syncUI() {
+  document.getElementById("sN").value = st.n; document.getElementById("vN").textContent = st.n;
+  document.getElementById("sM").value = st.m; document.getElementById("vM").textContent = st.m;
+  document.getElementById("sD").value = st.d; document.getElementById("vD").textContent = st.d;
+  document.getElementById("sL").value = st.L; document.getElementById("vL").textContent = st.L;
+  document.getElementById("sTw").value = st.tw; document.getElementById("vTw").textContent = st.tw.toFixed(2);
+}
+
+["sN","sM","sD","sL","sTw"].forEach(id => {
+  document.getElementById(id).oninput = e => {
+    const v = parseFloat(e.target.value);
+    if (id === "sN") st.n = v;
+    if (id === "sM") st.m = v;
+    if (id === "sD") st.d = v;
+    if (id === "sL") st.L = v;
+    if (id === "sTw") st.tw = v;
+    syncUI();
+  };
+});
+
+document.getElementById("btnAnim").onclick = e => {
+  animOn = !animOn;
+  e.target.classList.toggle("active", animOn);
+  e.target.textContent = animOn ? "✨ Live Moiré Breath: ON" : "✨ Live Moiré Breath: OFF";
+};
+document.getElementById("btnRand").onclick = () => {
+  st.n = 5 + Math.floor(Math.random() * 16);
+  st.m = st.n * (2 + Math.floor(Math.random() * 4));
+  st.d = 40 + Math.floor(Math.random() * 85);
+  st.L = 16 + Math.floor(Math.random() * 18);
+  st.tw = +(0.5 + Math.random() * 2.4).toFixed(2);
+  syncUI();
+};
+document.getElementById("btnPng").onclick = () => {
+  const a = document.createElement("a");
+  a.download = `luna_guilloche_mint_${Date.now()}.png`;
+  a.href = cv.toDataURL("image/png");
+  a.click();
+};
+
+syncUI();
+(function loop() {
+  requestAnimationFrame(loop);
+  if (animOn) breath += 0.012;
+  drawGuilloche();
+})();
+</script>
+</body>
+</html>

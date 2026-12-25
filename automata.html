@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>05:30 AM Neon Cellular Automata Arcade — Luna's Room</title>
+<style>
+  :root {
+    --bg: #05070e;
+    --panel: #0d1222;
+    --line: #212d4b;
+    --cyan: #5ce1e6;
+    --gold: #fbbf24;
+    --rose: #fb7185;
+    --mint: #6ee7b7;
+    --text: #eef4ff;
+    --muted: #8ca1c4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 30% 0%, #162142 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.38rem;
+    color: var(--cyan);
+    text-shadow: 0 0 16px rgba(92, 225, 230, 0.4);
+  }
+  .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    background: rgba(92, 225, 230, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  .stage {
+    background: #02040a;
+    border: 2px solid #243356;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.72);
+    margin-bottom: 14px;
+  }
+  canvas#ca {
+    width: 100%;
+    aspect-ratio: 160 / 96;
+    display: block;
+    border-radius: 8px;
+    image-rendering: pixelated;
+    cursor: crosshair;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between; }
+  .grp { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  button {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #16203a;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); }
+  button.active { background: var(--cyan); border-color: var(--cyan); color: #050a14; }
+  button.gold { background: var(--gold); border-color: var(--gold); color: #160e02; }
+  .hud { font-size: 0.8rem; color: var(--muted); }
+  .hud strong { color: var(--gold); }
+  .desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    border-left: 3px solid var(--cyan);
+    padding: 6px 10px;
+    background: rgba(92, 225, 230, 0.06);
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🧬 05:30 AM NEON CELLULAR AUTOMATA ARCADE</h1>
+      <div class="sub">Door #64 · Conway's Gosper Glider Gun, Brian's Brain Electric Gliders, Langton's Ant Highway &amp; Seeds Fireworks</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./hassha.html">🚃 JR Hassha</a>
+      <a href="./lenia.html">🪼 Lenia</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <canvas id="ca" width="160" height="96"></canvas>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <div class="grp" id="ruleBar">
+        <button class="active" data-r="life">🛸 Conway Life (Glider Gun)</button>
+        <button data-r="brian">⚡ Brian's Brain (3-State)</button>
+        <button data-r="ant">🐜 Langton's Ant (10k Highway!)</button>
+        <button data-r="seeds">🎆 Seeds (B2/S Fireworks)</button>
+      </div>
+      <div class="hud">
+        Generation / Steps: <strong id="hudGen">0</strong> · Live: <strong id="hudPop">0</strong>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="grp">
+        <button id="btnPause">⏸ Pause</button>
+        <button id="btnStep">⏭ Step</button>
+        <button class="gold" id="btnPreset">✨ Reset Classic Seed</button>
+        <button id="btnRand">🎲 Random Soup</button>
+        <button id="btnClear">🧹 Clear</button>
+      </div>
+      <div class="grp">
+        <span style="font-size:0.78rem;color:var(--muted);">Speed:</span>
+        <input id="sSpd" type="range" min="1" max="60" value="15" style="accent-color:var(--cyan)" />
+      </div>
+    </div>
+
+    <div class="desc" id="ruleDesc">
+      <strong>Conway's Game of Life (B3/S23):</strong> Loaded with Bill Gosper's legendary 1970 Glider Gun firing an endless stream of diagonal spaceships across the toroidal canvas! Drag anywhere to paint live cells.
+    </div>
+  </div>
+</div>
+
+<script>
+const W = 160, H = 96, N = W * H;
+let grid = new Uint8Array(N);
+let next = new Uint8Array(N);
+
+let rule = "life", paused = false, gen = 0, speed = 15, frameAccum = 0;
+/* Langton's Ant state */
+let antX = 80, antY = 48, antDir = 0; /* 0:N, 1:E, 2:S, 3:W */
+const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
+
+const DESCS = {
+  life: "<strong>Conway's Game of Life (B3/S23):</strong> Loaded with Bill Gosper's legendary 1970 Glider Gun firing an endless stream of diagonal spaceships! Drag anywhere to paint live cells.",
+  brian: "<strong>Brian's Brain (3-State Electric):</strong> Dead cells with exactly 2 firing neighbors ignite bright white, cool into electric cyan, then rest — spawning swarms of blazing neon diamond spaceships!",
+  ant: "<strong>Langton's Ant (1986):</strong> On white: turn right, flip black, move. On black: turn left, flip white, move. Runs 45 steps/frame so you can literally watch chaos snap into an infinite diagonal highway around step 10,000!",
+  seeds: "<strong>Seeds (B2/S):</strong> Every living cell dies after 1 tick, yet any dead cell with 2 neighbors explodes into blazing crystalline neon fireworks!"
+};
+
+/* Authentic 36-cell Gosper Glider Gun coordinates */
+const GOSPER = [
+  [1,5],[1,6],[2,5],[2,6],[11,5],[11,6],[11,7],[12,4],[12,8],[13,3],[13,9],
+  [14,3],[14,9],[15,6],[16,4],[16,8],[17,5],[17,6],[17,7],[18,6],
+  [21,3],[21,4],[21,5],[22,3],[22,4],[22,5],[23,2],[23,6],[25,1],[25,2],[25,6],[25,7],
+  [35,3],[35,4],[36,3],[36,4]
+];
+
+function seedPreset() {
+  grid.fill(0); gen = 0;
+  if (rule === "life") {
+    for (const [x, y] of GOSPER) grid[(y + 8) * W + (x + 10)] = 1;
+    /* Plus a cheeky R-pentomino over on the right! */
+    [[118,52],[119,52],[117,53],[118,53],[118,54]].forEach(([x,y]) => grid[y*W+x] = 1);
+  } else if (rule === "brian") {
+    for (let y = 36; y < 60; y++) for (let x = 66; x < 94; x++) {
+      if (Math.random() < 0.28) grid[y * W + x] = 1;
+    }
+  } else if (rule === "ant") {
+    antX = 80; antY = 48; antDir = 0;
+  } else if (rule === "seeds") {
+    [[79,48],[80,48],[80,47],[81,48],[79,49]].forEach(([x,y]) => grid[y*W+x] = 1);
+  }
+}
+
+function seedRandom() {
+  grid.fill(0); gen = 0;
+  const dens = rule === "seeds" ? 0.04 : 0.22;
+  for (let i = 0; i < N; i++) if (Math.random() < dens) grid[i] = 1;
+  antX = 80; antY = 48; antDir = 0;
+}
+
+function stepOnce() {
+  if (rule === "ant") {
+    for (let k = 0; k < 45; k++) {
+      const i = antY * W + antX;
+      if (grid[i] === 0) { antDir = (antDir + 1) & 3; grid[i] = 1; }
+      else { antDir = (antDir + 3) & 3; grid[i] = 0; }
+      antX = (antX + DX[antDir] + W) % W;
+      antY = (antY + DY[antDir] + H) % H;
+      gen++;
+    }
+    return;
+  }
+
+  for (let y = 0; y < H; y++) {
+    const ym = ((y - 1 + H) % H) * W;
+    const y0 = y * W;
+    const yp = ((y + 1) % H) * W;
+    for (let x = 0; x < W; x++) {
+      const xm = (x - 1 + W) % W;
+      const xp = (x + 1) % W;
+      let n = 0;
+      if (grid[ym + xm] === 1) n++;
+      if (grid[ym + x]  === 1) n++;
+      if (grid[ym + xp] === 1) n++;
+      if (grid[y0 + xm] === 1) n++;
+      if (grid[y0 + xp] === 1) n++;
+      if (grid[yp + xm] === 1) n++;
+      if (grid[yp + x]  === 1) n++;
+      if (grid[yp + xp] === 1) n++;
+
+      const cur = grid[y0 + x];
+      if (rule === "life") {
+        next[y0 + x] = (cur === 1) ? ((n === 2 || n === 3) ? 1 : 0) : (n === 3 ? 1 : 0);
+      } else if (rule === "brian") {
+        next[y0 + x] = (cur === 1) ? 2 : (cur === 2) ? 0 : (n === 2 ? 1 : 0);
+      } else if (rule === "seeds") {
+        next[y0 + x] = (cur === 0 && n === 2) ? 1 : 0;
+      }
+    }
+  }
+  const tmp = grid; grid = next; next = tmp;
+  gen++;
+}
+
+const cv = document.getElementById("ca"), ctx = cv.getContext("2d");
+const img = ctx.createImageData(W, H);
+
+function render() {
+  const d = img.data;
+  let pop = 0;
+  for (let i = 0; i < N; i++) {
+    const v = grid[i];
+    if (v === 1) pop++;
+    const p = i << 2;
+    if (v === 0) { d[p] = 4; d[p+1] = 7; d[p+2] = 16; }
+    else if (v === 1) {
+      if (rule === "brian") { d[p] = 245; d[p+1] = 252; d[p+2] = 255; }
+      else if (rule === "seeds") { d[p] = 251; d[p+1] = 191; d[p+2] = 36; }
+      else if (rule === "ant") { d[p] = 92; d[p+1] = 225; d[p+2] = 230; }
+      else { d[p] = 110; d[p+1] = 231; d[p+2] = 183; }
+    } else { /* Dying state 2 in Brian's Brain */
+      d[p] = 36; d[p+1] = 148; d[p+2] = 245;
+    }
+    d[p+3] = 255;
+  }
+  if (rule === "ant") {
+    const ap = (antY * W + antX) << 2;
+    d[ap] = 251; d[ap+1] = 113; d[ap+2] = 133; d[ap+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  document.getElementById("hudGen").textContent = gen.toLocaleString();
+  document.getElementById("hudPop").textContent = pop.toLocaleString();
+}
+
+/* Pointer Paint */
+let draw = false;
+function paint(e) {
+  const r = cv.getBoundingClientRect();
+  const x = Math.floor(((e.clientX - r.left) / r.width) * W);
+  const y = Math.floor(((e.clientY - r.top) / r.height) * H);
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    const nx = (x + dx + W) % W, ny = (y + dy + H) % H;
+    grid[ny * W + nx] = 1;
+  }
+}
+cv.addEventListener("pointerdown", e => { draw = true; paint(e); render(); });
+cv.addEventListener("pointermove", e => { if (draw) { paint(e); render(); } });
+window.addEventListener("pointerup", () => draw = false);
+
+/* Wire UI */
+document.querySelectorAll("#ruleBar button").forEach(b => {
+  b.onclick = () => {
+    rule = b.dataset.r;
+    document.querySelectorAll("#ruleBar button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById("ruleDesc").innerHTML = DESCS[rule];
+    seedPreset();
+    render();
+  };
+});
+document.getElementById("btnPause").onclick = e => { paused = !paused; e.target.textContent = paused ? "▶ Resume" : "⏸ Pause"; };
+document.getElementById("btnStep").onclick = () => { stepOnce(); render(); };
+document.getElementById("btnPreset").onclick = () => { seedPreset(); render(); };
+document.getElementById("btnRand").onclick = () => { seedRandom(); render(); };
+document.getElementById("btnClear").onclick = () => { grid.fill(0); gen = 0; render(); };
+document.getElementById("sSpd").oninput = e => { speed = parseInt(e.target.value, 10); };
+
+seedPreset();
+(function loop() {
+  requestAnimationFrame(loop);
+  if (!paused) {
+    frameAccum += speed / 60;
+    while (frameAccum >= 1) { stepOnce(); frameAccum -= 1; }
+  }
+  render();
+})();
+</script>
+</body>
+</html>

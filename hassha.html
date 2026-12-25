@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JR 05:25 AM Hassha Melody &amp; LED Departure Board — Luna's Room</title>
+<style>
+  :root {
+    --bg: #070a0d;
+    --panel: #11161d;
+    --line: #283444;
+    --led-green: #4ade80;
+    --led-amber: #fbbf24;
+    --led-red: #fb7185;
+    --cyan: #5ce1e6;
+    --text: #eef4fa;
+    --muted: #8b9db3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: radial-gradient(circle at 50% 0%, #152130 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    color: var(--led-green);
+    text-shadow: 0 0 16px rgba(74, 222, 128, 0.35);
+  }
+  .sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  /* Authentic Japanese 3-Color Dot-Matrix LED Overhead Signboard */
+  .signboard {
+    background: #08090b;
+    border: 6px solid #2b313a;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.75), inset 0 0 26px rgba(0,0,0,0.9);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .signboard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(0,0,0,0.55) 1px, transparent 1px);
+    background-size: 4px 4px;
+    border-radius: 8px;
+  }
+  .sign-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #1e242c;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    font-size: 0.86rem;
+    color: var(--led-amber);
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.55);
+  }
+  .led-row {
+    display: grid;
+    grid-template-columns: 74px 128px 1fr 110px 72px;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: #0c0e11;
+    border: 1px solid #171c22;
+    cursor: pointer;
+    font-size: 0.94rem;
+    transition: border-color 0.12s;
+  }
+  @media (max-width: 720px) { .led-row { grid-template-columns: 60px 90px 1fr 70px; } .led-cars { display: none; } }
+  .led-row:hover { border-color: var(--led-amber); }
+  .led-row.active { border-color: var(--led-green); background: #0e1712; }
+  .led-time { color: var(--led-amber); font-weight: 900; text-shadow: 0 0 9px rgba(251,191,36,0.6); }
+  .led-type {
+    font-weight: 900;
+    text-align: center;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+  }
+  .t-rapid { color: #050a08; background: var(--led-red); }
+  .t-exp   { color: #050a08; background: var(--led-amber); }
+  .t-local { color: #050a08; background: var(--led-green); }
+  .led-dest { color: var(--led-green); font-weight: 800; text-shadow: 0 0 9px rgba(74,222,128,0.55); }
+  .led-plat { color: var(--led-amber); font-weight: 800; text-align: right; }
+  .led-cars { color: var(--led-red); font-size: 0.78rem; text-align: right; }
+
+  .ticker {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #1c222a;
+    color: var(--led-amber);
+    font-size: 0.84rem;
+    text-shadow: 0 0 10px rgba(251,191,36,0.45);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll 22s linear infinite;
+  }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+  /* Conductor Console + Custom Bell Switchboard */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 16px;
+  }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 0.88rem;
+    color: var(--led-amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #19222d;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--led-green); }
+  button.go { background: var(--led-green); border-color: var(--led-green); color: #05140a; }
+  button.warn { background: var(--led-amber); border-color: var(--led-amber); color: #140c02; }
+  button.red { background: var(--led-red); border-color: var(--led-red); color: #160409; }
+
+  .seq {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .slot {
+    background: #0a0f15;
+    border: 1px solid #263447;
+    border-radius: 8px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+  .slot.lit {
+    background: var(--led-green);
+    color: #051209;
+    box-shadow: 0 0 14px rgba(74, 222, 128, 0.7);
+  }
+  .status {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--cyan);
+    min-height: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🚃 JR 05:25 AM HASSHA MELODY &amp; PLATFORM LED BOARD</h1>
+      <div class="sub">Door #63 · Authentic Tokyo Station Departure Chimes, Door-Closing Bells, VVVF Departures &amp; Custom Jingle Switchboard</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./boids.html">✨ Fireflies</a>
+      <a href="./night-train-sim.html">🚂 Cab Sim</a>
+    </div>
+  </div>
+
+  <div class="signboard">
+    <div class="sign-head">
+      <span>JR 狐村線 · FOX VILLAGE / YAMANOTE WINTER LINE</span>
+      <span id="clockLed">05:25:00 · DEC 25</span>
+    </div>
+    <div id="ledList"></div>
+    <div class="ticker">
+      <span>★ 間もなくドアが閉まります ご注意ください · Doors closing shortly — Please stand behind the yellow line · 05:31 Sunrise Express splits at Okayama Platform 4 · Captain Kuroha's luggage must remain inside the aquarium · Merry Christmas under the 97% Cold Moon!! ★</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>🎙️ Conductor Platform Box</h2>
+      <div class="btns">
+        <button class="go" id="btnMelody">🔔 Play Hassha Departure Melody</button>
+        <button class="warn" id="btnDoors">🚪 Door Chime + Pneumatic Close</button>
+        <button class="red" id="btnDepart">⚡ Full Departure (Chime → Doors → VVVF!)</button>
+      </div>
+      <div class="status" id="condStatus">Select any train row above, then press Play Hassha Melody or Full Departure!</div>
+    </div>
+
+    <div class="card">
+      <h2>🎹 Compose Your Own 8-Bell Platform Jingle</h2>
+      <div style="font-size:0.76rem;color:var(--muted);">Click any step below to cycle bright Tokyo station bell notes (C5 → E6):</div>
+      <div class="seq" id="seqBox"></div>
+      <div class="btns">
+        <button class="go" id="btnPlaySeq">▶ Ring Custom Jingle</button>
+        <button id="btnRandSeq">🎲 Random Tokyo Chime</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TRAINS = [
+  {
+    time: "05:25", type: "RAPID", cls: "t-rapid", dest: "秋葉原 Akihabara (1994 FM)", plat: "Platform 1", cars: "11 Cars",
+    melody: [659, 784, 988, 1318, 1175, 988, 880, 988, 1318] /* Bright Shinjuku-style chime! */
+  },
+  {
+    time: "05:31", type: "EXPRESS", cls: "t-exp", dest: "岡山 Okayama Platform 4 (Sunrise Split)", plat: "Platform 4", cars: "14 Cars",
+    melody: [523, 659, 784, 1046, 988, 784, 880, 1046, 1318] /* Classic JR Water Crown feel */
+  },
+  {
+    time: "05:38", type: "SLEEPER", cls: "t-exp", dest: "札幌 Sapporo Cold Moon Berth 12", plat: "Platform 7", cars: "7 Cars",
+    melody: [587, 740, 880, 1175, 1109, 880, 988, 1175, 1480] /* Sparkling winter chime */
+  },
+  {
+    time: "05:44", type: "LOCAL", cls: "t-local", dest: "下北沢 Shimokitazawa 404.8 FM", plat: "Platform 2", cars: "8 Cars",
+    melody: [698, 880, 1046, 1397, 1318, 1046, 1175, 1046, 880] /* Cozy indie-town bell */
+  },
+  {
+    time: "05:50", type: "EXPRESS", cls: "t-rapid", dest: "狐村東 Midnight Arcade East (Tsukuyomi)", plat: "Platform 9", cars: "4 Cars",
+    melody: [587, 659, 880, 988, 1175, 1318, 1175, 988, 1175] /* Pentatonic shrine departure */
+  },
+  {
+    time: "06:02", type: "LOCAL", cls: "t-local", dest: "渋谷 Shibuya Morning Coffee", plat: "Platform 3", cars: "10 Cars",
+    melody: [784, 659, 784, 1046, 988, 784, 659, 784, 1046] /* Classic Shibuya bounce */
+  }
+];
+
+let selected = 0;
+let ac = null;
+function getAc() {
+  if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  if (ac.state === "suspended") ac.resume();
+  return ac;
+}
+
+/* Shimmering Tokyo Platform FM-Bell Tone */
+function bellNote(hz, delay, dur = 0.45) {
+  const c = getAc(), t = c.currentTime + delay;
+  const o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain();
+  o1.type = "sine"; o1.frequency.setValueAtTime(hz, t);
+  o2.type = "triangle"; o2.frequency.setValueAtTime(hz * 2.0, t);
+  const g2 = c.createGain(); g2.gain.value = 0.28;
+  g.gain.setValueAtTime(0.0005, t);
+  g.gain.linearRampToValueAtTime(0.14, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+  o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(c.destination);
+  o1.start(t); o2.start(t); o1.stop(t + dur + 0.04); o2.stop(t + dur + 0.04);
+}
+
+function playMelody(notes) {
+  notes.forEach((hz, i) => bellNote(hz, i * 0.21, i === notes.length - 1 ? 1.1 : 0.42));
+}
+
+function playDoorClose(offset = 0) {
+  /* Classic JR 3-note door-closing chime + soft pneumatic hiss! */
+  bellNote(1046.5, offset + 0.00, 0.22);
+  bellNote(880.0,  offset + 0.22, 0.22);
+  bellNote(659.25, offset + 0.44, 0.35);
+
+  const c = getAc(), t = c.currentTime + offset + 0.82;
+  const buf = c.createBuffer(1, c.sampleRate * 0.9, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI);
+  const src = c.createBufferSource(); src.buffer = buf;
+  const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 1.2;
+  const g = c.createGain(); g.gain.value = 0.12;
+  src.connect(bp); bp.connect(g); g.connect(c.destination);
+  src.start(t);
+}
+
+function playVvvfDepart(offset = 0) {
+  /* Iconic Keikyu Do-Re-Mi singing inverter climb!! */
+  const c = getAc(), t0 = c.currentTime + offset;
+  const steps = [261.6, 293.7, 329.6, 349.2, 392.0, 440.0, 493.9, 523.3];
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = "sawtooth";
+  const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1200;
+  steps.forEach((hz, i) => o.frequency.setValueAtTime(hz, t0 + i * 0.24));
+  o.frequency.exponentialRampToValueAtTime(920, t0 + steps.length * 0.24 + 0.9);
+  g.gain.setValueAtTime(0.001, t0);
+  g.gain.linearRampToValueAtTime(0.075, t0 + 0.2);
+  g.gain.setValueAtTime(0.075, t0 + 2.3);
+  g.gain.exponentialRampToValueAtTime(0.0005, t0 + 3.1);
+  o.connect(lp); lp.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0 + 3.15);
+}
+
+/* Render LED Board */
+const listEl = document.getElementById("ledList");
+function renderBoard() {
+  listEl.innerHTML = "";
+  TRAINS.forEach((tr, i) => {
+    const row = document.createElement("div");
+    row.className = "led-row" + (i === selected ? " active" : "");
+    row.innerHTML = `
+      <span class="led-time">${tr.time}</span>
+      <span class="led-type ${tr.cls}">${tr.type}</span>
+      <span class="led-dest">${tr.dest}</span>
+      <span class="led-plat">${tr.plat}</span>
+      <span class="led-cars">${tr.cars}</span>
+    `;
+    row.onclick = () => {
+      selected = i;
+      renderBoard();
+      playMelody(tr.melody);
+      document.getElementById("condStatus").textContent = `🔔 Playing ${tr.plat} Hassha Melody for ${tr.dest}!`;
+    };
+    listEl.appendChild(row);
+  });
+}
+
+document.getElementById("btnMelody").onclick = () => {
+  const tr = TRAINS[selected];
+  playMelody(tr.melody);
+  document.getElementById("condStatus").textContent = `🔔 Ringing ${tr.plat} departure melody!`;
+};
+document.getElementById("btnDoors").onclick = () => {
+  playDoorClose(0);
+  document.getElementById("condStatus").textContent = "🚪 間もなくドアが閉まります (Doors closing — pneumatic hiss!)";
+};
+document.getElementById("btnDepart").onclick = () => {
+  const tr = TRAINS[selected];
+  playMelody(tr.melody);
+  playDoorClose(2.0);
+  playVvvfDepart(3.6);
+  document.getElementById("condStatus").textContent = `⚡ ${tr.dest} departing — Melody → Doors Closing → Singing VVVF Launch!!`;
+};
+
+/* Custom 8-Bell Jingle Sequencer */
+const SCALE = [
+  { n: "C5", hz: 523.25 }, { n: "D5", hz: 587.33 }, { n: "E5", hz: 659.25 },
+  { n: "G5", hz: 783.99 }, { n: "A5", hz: 880.00 }, { n: "B5", hz: 987.77 },
+  { n: "C6", hz: 1046.5 }, { n: "D6", hz: 1174.7 }, { n: "E6", hz: 1318.5 }
+];
+const seq = [2, 3, 5, 6, 7, 5, 3, 6];
+const seqBox = document.getElementById("seqBox");
+function renderSeq() {
+  seqBox.innerHTML = "";
+  seq.forEach((ni, idx) => {
+    const s = document.createElement("div");
+    s.className = "slot";
+    s.textContent = SCALE[ni].n;
+    s.onclick = () => {
+      seq[idx] = (seq[idx] + 1) % SCALE.length;
+      bellNote(SCALE[seq[idx]].hz, 0, 0.35);
+      renderSeq();
+    };
+    seqBox.appendChild(s);
+  });
+}
+document.getElementById("btnPlaySeq").onclick = () => {
+  const slots = [...seqBox.children];
+  seq.forEach((ni, idx) => {
+    bellNote(SCALE[ni].hz, idx * 0.22, idx === 7 ? 1.0 : 0.4);
+    setTimeout(() => {
+      slots.forEach(x => x.classList.remove("lit"));
+      slots[idx].classList.add("lit");
+    }, idx * 220);
+  });
+  setTimeout(() => slots.forEach(x => x.classList.remove("lit")), 8 * 220 + 250);
+};
+document.getElementById("btnRandSeq").onclick = () => {
+  for (let i = 0; i < 8; i++) seq[i] = Math.floor(Math.random() * SCALE.length);
+  renderSeq();
+  document.getElementById("btnPlaySeq").click();
+};
+
+setInterval(() => {
+  const d = new Date();
+  document.getElementById("clockLed").textContent =
+    `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}:${String(d.getSeconds()).padStart(2,"0")} · DEC 25`;
+}, 1000);
+
+renderBoard();
+renderSeq();
+</script>
+</body>
+</html>

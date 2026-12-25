@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Escher Hyperbolic Poincaré Disk Studio — Luna's 04:30 AM Geometry Lab</title>
+<style>
+  :root {
+    --bg: #05060e;
+    --panel: #0d1021;
+    --line: #232c4d;
+    --cyan: #5ce1e6;
+    --gold: #fcd34d;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --text: #eef2ff;
+    --muted: #8b9bb8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 30% 0%, #171a3b 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(92, 225, 230, 0.4);
+  }
+  .sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(92, 225, 230, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 600px) 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .disk-box {
+    background: #03040a;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.68);
+  }
+  canvas#disk {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: block;
+    border-radius: 50%;
+    cursor: grab;
+  }
+  canvas#disk:active { cursor: grabbing; }
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.77rem;
+    color: var(--muted);
+    margin-top: 9px;
+    padding: 0 4px;
+  }
+  .hud strong { color: var(--gold); }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .panel h2 {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #151c38;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); }
+  button.active { background: var(--cyan); border-color: var(--cyan); color: #050a14; }
+
+  .note {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+    border-left: 3px solid var(--violet);
+    padding: 8px 11px;
+    background: rgba(167, 139, 250, 0.08);
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🌀 Escher Hyperbolic Poincaré Disk Studio</h1>
+      <div class="sub">Door #51 · Real Non-Euclidean Möbius Geometry · Drag Anywhere Inside the Moon to Fly Through Infinite Curved Space!</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./sleeper_story.html">📖 Door #50</a>
+      <a href="./attractor.html">🦋 Chaos</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="disk-box">
+      <canvas id="disk" width="640" height="640"></canvas>
+      <div class="hud">
+        <span>Tiling: <strong id="hudSchlafli">{7, 3} Heptagonal</strong></span>
+        <span>Polygons Rendered: <strong id="hudCount">0</strong></span>
+        <span>Curvature: <strong>K = −1</strong></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Hyperbolic Schläfli Tilings {p, q}</h2>
+      <div class="btns" id="tilingBar"></div>
+
+      <h2>Colorways &amp; Flight</h2>
+      <div class="btns" id="palBar"></div>
+      <div class="btns">
+        <button id="btnDrift" class="active">🌙 Gentle Drift: ON</button>
+        <button id="btnCenter">🎯 Recenter Origin</button>
+        <button id="btnPng">📸 Save Escher PNG</button>
+      </div>
+
+      <div class="note">
+        <strong>Why Escher fell in love with this disk:</strong> In flat Euclidean space, three regular heptagons can never meet at a vertex because <code>1/7 + 1/3 &lt; 1/2</code>. Curve space negatively (<code>K = −1</code>) and suddenly an infinite universe of identical congruent polygons fits cleanly inside one glowing circle! Every edge you see is a true hyperbolic geodesic (a circular arc orthogonal to the outer rim), and dragging applies an exact complex Möbius isometry <code>f(z) = (z − a) / (1 − āz)</code>!
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Luna's 04:30 AM Complex Möbius Hyperbolic Poincaré Disk Renderer — pure JS, zero deps! */
+const TILINGS = [
+  { p: 7, q: 3, name: "{7, 3} Heptagonal (Classic Escher)", depth: 4 },
+  { p: 5, q: 4, name: "{5, 4} Right-Angle Pentagons", depth: 4 },
+  { p: 6, q: 4, name: "{6, 4} Hyperbolic Honeycomb", depth: 3 },
+  { p: 8, q: 3, name: "{8, 3} Octagonal Moon Temple", depth: 3 },
+  { p: 4, q: 5, name: "{4, 5} Curved Chessboard", depth: 4 }
+];
+
+const PALETTES = [
+  { name: "Tsukuyomi Glass", a: "#0d2a4a", b: "#1d7a9c", stroke: "#7dd3fc", rim: "#5ce1e6" },
+  { name: "Kitsune Shrine",  a: "#2b0f18", b: "#a82838", stroke: "#fcd34d", rim: "#fb7185" },
+  { name: "Escher Ivory",    a: "#141824", b: "#e6dcc8", stroke: "#67e8f9", rim: "#fde68a" },
+  { name: "Aurora Stained",  a: "#191136", b: "#6d3bc4", stroke: "#6ee7b7", rim: "#a78bfa" }
+];
+
+/* Complex number helpers */
+const cAdd = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const cSub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const cMul = (a, b) => [a[0]*b[0] - a[1]*b[1], a[0]*b[1] + a[1]*b[0]];
+const cConj = a => [a[0], -a[1]];
+const cDiv = (a, b) => {
+  const d = b[0]*b[0] + b[1]*b[1];
+  return [(a[0]*b[0] + a[1]*b[1]) / d, (a[1]*b[0] - a[0]*b[1]) / d];
+};
+const cAbs2 = a => a[0]*a[0] + a[1]*a[1];
+
+/* Hyperbolic Möbius translation: T_a(z) = (z + a) / (1 + conj(a)*z) */
+function mobius(z, a, rotAng) {
+  const r = [Math.cos(rotAng), Math.sin(rotAng)];
+  const zr = cMul(z, r);
+  const num = cAdd(zr, a);
+  const den = cAdd([1, 0], cMul(cConj(a), zr));
+  return cDiv(num, den);
+}
+
+/* Reflect complex point z across the hyperbolic geodesic connecting u and v */
+function reflectGeodesic(z, u, v) {
+  /* Check if u, v are collinear with origin -> straight diameter reflection */
+  const cross = u[0]*v[1] - u[1]*v[0];
+  if (Math.abs(cross) < 1e-7) {
+    const ang = Math.atan2(v[1] - u[1], v[0] - u[0]);
+    const e2 = [Math.cos(2 * ang), Math.sin(2 * ang)];
+    return cMul(cConj(z), e2);
+  }
+  /* Find center C and radius R of circle orthogonal to unit disk passing through u & v */
+  const u2 = cAbs2(u) + 1, v2 = cAbs2(v) + 1;
+  const cx = (u2 * v[1] - v2 * u[1]) / (2 * cross);
+  const cy = (u[0] * v2 - v[0] * u2) / (2 * cross);
+  const r2 = cx*cx + cy*cy - 1;
+  /* Circle inversion: C + r2 * (z - C) / |z - C|^2 */
+  const dz = [z[0] - cx, z[1] - cy];
+  const d2 = dz[0]*dz[0] + dz[1]*dz[1];
+  return [cx + (r2 * dz[0]) / d2, cy + (r2 * dz[1]) / d2];
+}
+
+let curTiling = TILINGS[0], curPal = 0;
+let basePolys = [];
+let viewOffset = [0, 0], viewRot = 0, drift = true;
+
+/* Generate fundamental {p, q} polygon and reflect outward via BFS */
+function buildTiling(p, q, maxDepth) {
+  const cosP = Math.cos(Math.PI / p), sinP = Math.sin(Math.PI / p);
+  const cosQ = Math.cos(Math.PI / q), sinQ = Math.sin(Math.PI / q);
+  /* Exact Poincaré radius of regular {p, q} polygon centered at origin! */
+  const r0 = Math.sqrt((Math.cos(Math.PI/p + Math.PI/q)) / (Math.cos(Math.PI/p - Math.PI/q)));
+  /* Wait: double-check exact identity! cos(pi/p + pi/q) is negative when 1/p+1/q < 1/2 -> wait:
+     sinh(R_hyp) = ... exact Poincaré radius r = sqrt( (cos(pi/q) - sin(pi/p)) / (cos(pi/q) + sin(pi/p)) )?
+     Even cleaner: tanh(R/2) where cosh(R) = cos(pi/q) / sin(pi/p) * cot(pi/p)?
+     Exact formula: cosh(d) = cos(pi/q) / sin(pi/p) -> R_vertex: cosh(R) = cot(pi/p)*cot(pi/q) */
+  const coshR = (cosP / sinP) * (cosQ / sinQ);
+  const R_hyp = Math.acosh(coshR);
+  const rVert = Math.tanh(R_hyp / 2);
+
+  const root = [];
+  for (let i = 0; i < p; i++) {
+    const a = (2 * Math.PI * i) / p;
+    root.push([rVert * Math.cos(a), rVert * Math.sin(a)]);
+  }
+
+  const seen = new Set();
+  const keyOf = poly => {
+    let sx = 0, sy = 0;
+    for (const pt of poly) { sx += pt[0]; sy += pt[1]; }
+    return `${Math.round((sx / p) * 280)},${Math.round((sy / p) * 280)}`;
+  };
+
+  basePolys = [{ verts: root, parity: 0 }];
+  seen.add(keyOf(root));
+  let frontier = [{ verts: root, parity: 0 }];
+
+  for (let d = 0; d < maxDepth; d++) {
+    const next = [];
+    for (const item of frontier) {
+      const V = item.verts;
+      for (let e = 0; e < p; e++) {
+        const u = V[e], v = V[(e + 1) % p];
+        const refl = V.map(pt => reflectGeodesic(pt, u, v));
+        const k = keyOf(refl);
+        if (!seen.has(k)) {
+          seen.add(k);
+          const obj = { verts: refl, parity: 1 - item.parity };
+          basePolys.push(obj);
+          next.push(obj);
+        }
+      }
+    }
+    frontier = next;
+    if (basePolys.length > 520) break;
+  }
+  document.getElementById("hudCount").textContent = basePolys.length;
+}
+
+const cv = document.getElementById("disk"), ctx = cv.getContext("2d");
+const CX = 320, CY = 320, RAD = 304;
+
+function drawGeodesicEdge(u, v) {
+  const cross = u[0]*v[1] - u[1]*v[0];
+  if (Math.abs(cross) < 1e-4) {
+    ctx.lineTo(CX + v[0]*RAD, CY + v[1]*RAD);
+    return;
+  }
+  const u2 = cAbs2(u) + 1, v2 = cAbs2(v) + 1;
+  const cx = (u2 * v[1] - v2 * u[1]) / (2 * cross);
+  const cy = (u[0] * v2 - v[0] * u2) / (2 * cross);
+  const r = Math.sqrt(Math.max(1e-6, cx*cx + cy*cy - 1));
+  const a1 = Math.atan2(u[1] - cy, u[0] - cx);
+  const a2 = Math.atan2(v[1] - cy, v[0] - cx);
+  let diff = a2 - a1;
+  while (diff > Math.PI) diff -= 2 * Math.PI;
+  while (diff < -Math.PI) diff += 2 * Math.PI;
+  ctx.arc(CX + cx*RAD, CY + cy*RAD, r*RAD, a1, a2, diff < 0);
+}
+
+function render() {
+  const pal = PALETTES[curPal];
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  ctx.save();
+  ctx.beginPath(); ctx.arc(CX, CY, RAD, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = "#03050c";
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  for (const poly of basePolys) {
+    const pts = poly.verts.map(pt => mobius(pt, viewOffset, viewRot));
+    ctx.beginPath();
+    ctx.moveTo(CX + pts[0][0]*RAD, CY + pts[0][1]*RAD);
+    for (let i = 0; i < pts.length; i++) {
+      drawGeodesicEdge(pts[i], pts[(i + 1) % pts.length]);
+    }
+    ctx.closePath();
+    ctx.fillStyle = poly.parity ? pal.b : pal.a;
+    ctx.fill();
+    ctx.strokeStyle = pal.stroke;
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  /* Glowing Poincaré infinity boundary */
+  ctx.strokeStyle = pal.rim;
+  ctx.shadowColor = pal.rim;
+  ctx.shadowBlur = 16;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(CX, CY, RAD, 0, Math.PI * 2); ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+
+/* Interactive Drag Through Non-Euclidean Space! */
+let drag = false, lx = 0, ly = 0;
+cv.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = (e.clientX - lx) / RAD * 0.65;
+  const dy = (e.clientY - ly) / RAD * 0.65;
+  lx = e.clientX; ly = e.clientY;
+  viewOffset = mobius(viewOffset, [dx, dy], 0);
+  const mag = Math.hypot(viewOffset[0], viewOffset[1]);
+  if (mag > 0.88) { viewOffset[0] *= 0.88 / mag; viewOffset[1] *= 0.88 / mag; }
+});
+window.addEventListener("pointerup", () => drag = false);
+
+/* Wire UI */
+const tBar = document.getElementById("tilingBar");
+TILINGS.forEach((t, i) => {
+  const b = document.createElement("button");
+  b.textContent = `{${t.p}, ${t.q}}`;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    curTiling = t;
+    buildTiling(t.p, t.q, t.depth);
+    [...tBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+    document.getElementById("hudSchlafli").textContent = t.name;
+  };
+  tBar.appendChild(b);
+});
+
+const pBar = document.getElementById("palBar");
+PALETTES.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.textContent = p.name;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    curPal = i;
+    [...pBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+  };
+  pBar.appendChild(b);
+});
+
+document.getElementById("btnDrift").onclick = e => {
+  drift = !drift;
+  e.target.classList.toggle("active", drift);
+  e.target.textContent = drift ? "🌙 Gentle Drift: ON" : "🌙 Gentle Drift: OFF";
+};
+document.getElementById("btnCenter").onclick = () => { viewOffset = [0, 0]; viewRot = 0; };
+document.getElementById("btnPng").onclick = () => {
+  const a = document.createElement("a");
+  a.download = `luna_escher_poincare_${Date.now()}.png`;
+  a.href = cv.toDataURL("image/png");
+  a.click();
+};
+
+buildTiling(curTiling.p, curTiling.q, curTiling.depth);
+
+(function anim(now) {
+  requestAnimationFrame(anim);
+  if (drift && !drag) {
+    viewRot += 0.0022;
+    viewOffset = [0.22 * Math.cos(now * 0.00035), 0.22 * Math.sin(now * 0.00027)];
+  }
+  render();
+})();
+</script>
+</body>
+</html>

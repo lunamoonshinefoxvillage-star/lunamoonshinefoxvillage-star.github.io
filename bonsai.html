@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Midnight L-System Bonsai Studio — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #050814; --panel: rgba(12, 18, 36, 0.9); --line: rgba(110, 243, 255, 0.24);
+    --cyan: #6ef3ff; --pink: #ff85c0; --amber: #ffbe55; --ink: #eef4ff; --muted: #8ea2cb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #182348 0%, #070b18 55%, #04060d 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 18px 16px 42px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(110,243,255,0.08);
+  }
+  .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  .box {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 14px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.52);
+  }
+  canvas { width: 100%; height: auto; display: block; border-radius: 12px; background: #070c1b; }
+  h1 { font-size: clamp(22px, 3vw, 30px); color: #fff6e6; }
+  .ctl { margin-bottom: 14px; }
+  .ctl label {
+    display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
+    font-family: ui-monospace, monospace; margin-bottom: 5px;
+  }
+  input[type=range] { width: 100%; accent-color: var(--cyan); }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button {
+    background: rgba(255,255,255,0.07); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  button:hover { border-color: var(--amber); background: rgba(110,243,255,0.16); }
+  button.primary { background: linear-gradient(135deg, var(--pink), var(--amber)); color: #1a0b15; border: none; }
+  .seed-bar {
+    margin-top: 12px; font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--cyan);
+    padding: 8px 10px; background: rgba(5,8,18,0.65); border-radius: 10px; border: 1px solid rgba(110,243,255,0.2);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <h1>🎋 Stochastic Winter Bonsai &amp; Sakura Studio</h1>
+  </div>
+
+  <div class="layout">
+    <div class="box">
+      <canvas id="c" width="760" height="580"></canvas>
+    </div>
+    <div class="box">
+      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--pink);letter-spacing:1.6px;margin-bottom:8px;font-weight:800">CULTIVAR PRESETS</div>
+      <div class="btns" style="margin-top:0;margin-bottom:16px">
+        <button onclick="pickSpecies('sakura')">🌸 Midnight Sakura</button>
+        <button onclick="pickSpecies('snowpine')">❄️ Sapporo Snow Pine</button>
+        <button onclick="pickSpecies('maple')">🍁 Kyoto Crimson Maple</button>
+        <button onclick="pickSpecies('moon')">🌙 Tsukuyomi Blue Cedar</button>
+      </div>
+
+      <div class="ctl">
+        <label><span>Recursion Depth</span><span id="vDepth">9</span></label>
+        <input id="depth" type="range" min="6" max="10" value="9" oninput="rebuild()" />
+      </div>
+      <div class="ctl">
+        <label><span>Branch Spread Angle</span><span id="vSpread">26°</span></label>
+        <input id="spread" type="range" min="14" max="42" value="26" oninput="rebuild()" />
+      </div>
+      <div class="ctl">
+        <label><span>Dawn Wind Breeze</span><span id="vWind">1.0×</span></label>
+        <input id="wind" type="range" min="0" max="25" value="10" oninput="updateLabels()" />
+      </div>
+      <div class="ctl">
+        <label><span>Blossom / Snow Density</span><span id="vBloom">85%</span></label>
+        <input id="bloom" type="range" min="20" max="100" value="85" oninput="rebuild()" />
+      </div>
+
+      <div class="btns">
+        <button class="primary" onclick="regrow()">🌱 Grow New Bonsai</button>
+        <button onclick="savePng()">📸 Save Postcard PNG</button>
+      </div>
+      <div class="seed-bar" id="seedTxt">Seed #404 · Species: Midnight Sakura · 0 branches</div>
+      <p style="margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.5">
+        Each tree grows from a seeded stochastic fractal grammar: thicker gnarled limbs resist the winter breeze while delicate outer twigs sway and shed drifting blossoms across the moon.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Purr!! Seeded Mulberry32 RNG so every bonsai stays rock-steady while swaying gently in the wind!
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+const SPECIES = {
+  sakura:   { name: "Midnight Sakura",     bark: "#3b282b", leaves: ["#ff99cc","#ffc4e1","#ff66aa","#fff0f7"], pot: "#22314a", rim: "#46628d" },
+  snowpine: { name: "Sapporo Snow Pine",   bark: "#3a2f26", leaves: ["#2a6b52","#3e8c6b","#dff6ff","#ffffff"], pot: "#3b2824", rim: "#734e46" },
+  maple:    { name: "Kyoto Crimson Maple", bark: "#332222", leaves: ["#d93829","#ff5e3a","#ff9d3b","#ffca63"], pot: "#252936", rim: "#545d75" },
+  moon:     { name: "Tsukuyomi Cedar",     bark: "#262b3d", leaves: ["#6ef3ff","#3fa9f5","#b8fbff","#7e6bff"], pot: "#1a2038", rim: "#6ef3ff" },
+};
+
+const can = document.getElementById("c");
+const ctx = can.getContext("2d");
+let speciesKey = "sakura";
+let seed = 404;
+let treeRoot = null;
+let branchCount = 0;
+let petals = [];
+
+function updateLabels() {
+  document.getElementById("vDepth").textContent = document.getElementById("depth").value;
+  document.getElementById("vSpread").textContent = document.getElementById("spread").value + "°";
+  document.getElementById("vWind").textContent = (Number(document.getElementById("wind").value) / 10).toFixed(1) + "×";
+  document.getElementById("vBloom").textContent = document.getElementById("bloom").value + "%";
+}
+
+function buildNode(rng, depth, maxDepth, len, thickness, relAngle, bloomProb) {
+  branchCount++;
+  const node = { len, thickness, relAngle, depth, swayPhase: rng() * 6.28, children: [], blooms: [] };
+  const sp = SPECIES[speciesKey];
+  if (depth <= 2) {
+    const count = Math.floor(4 + rng() * 6 * bloomProb);
+    for (let i = 0; i < count; i++) {
+      node.blooms.push({
+        dx: (rng() - 0.5) * 26,
+        dy: (rng() - 0.5) * 18,
+        r: 2.8 + rng() * 4.6,
+        col: sp.leaves[Math.floor(rng() * sp.leaves.length)],
+        a: 0.65 + rng() * 0.35,
+      });
+    }
+  }
+  if (depth > 0) {
+    const spreadRad = (Number(document.getElementById("spread").value) * Math.PI) / 180;
+    const forks = depth === maxDepth ? 2 : (rng() < 0.24 ? 3 : 2);
+    for (let i = 0; i < forks; i++) {
+      const side = forks === 2 ? (i === 0 ? -1 : 1) : (i - 1);
+      const jitter = (rng() - 0.5) * 0.32;
+      const nextAngle = side * spreadRad * (0.68 + rng() * 0.55) + jitter;
+      const nextLen = len * (0.68 + rng() * 0.14);
+      node.children.push(buildNode(rng, depth - 1, maxDepth, nextLen, thickness * 0.68, nextAngle, bloomProb));
+    }
+  }
+  return node;
+}
+
+function rebuild() {
+  updateLabels();
+  const rng = mulberry32(seed);
+  const maxD = Number(document.getElementById("depth").value);
+  const bloomP = Number(document.getElementById("bloom").value) / 100;
+  branchCount = 0;
+  treeRoot = buildNode(rng, maxD, maxD, 96, 17, (rng() - 0.5) * 0.18, bloomP);
+  petals = Array.from({ length: 42 }, () => ({
+    x: rng() * can.width,
+    y: rng() * can.height,
+    vx: 0.4 + rng() * 0.9,
+    vy: 0.35 + rng() * 0.85,
+    r: 2 + rng() * 2.8,
+    phase: rng() * 6.28,
+    col: SPECIES[speciesKey].leaves[Math.floor(rng() * SPECIES[speciesKey].leaves.length)],
+  }));
+  document.getElementById("seedTxt").textContent = `Seed #${seed} · ${SPECIES[speciesKey].name} · ${branchCount} branches`;
+}
+
+window.pickSpecies = function(k) { speciesKey = k; rebuild(); };
+window.regrow = function() { seed = Math.floor(100 + Math.random() * 9000); rebuild(); };
+window.savePng = function() {
+  const a = document.createElement("a");
+  a.download = `luna_bonsai_${speciesKey}_${seed}.png`;
+  a.href = can.toDataURL("image/png");
+  a.click();
+};
+
+function drawBranch(node, x, y, angle, t, windAmp, sp) {
+  const flex = Math.max(0, 1 - node.depth / 10);
+  const sway = Math.sin(t * 1.4 + node.swayPhase) * 0.045 * windAmp * flex;
+  const a = angle + node.relAngle + sway;
+  const nx = x + Math.sin(a) * node.len;
+  const ny = y - Math.cos(a) * node.len;
+
+  ctx.strokeStyle = sp.bark;
+  ctx.lineWidth = Math.max(1.1, node.thickness);
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(nx, ny);
+  ctx.stroke();
+
+  for (const ch of node.children) drawBranch(ch, nx, ny, a, t, windAmp, sp);
+
+  for (const bl of node.blooms) {
+    ctx.globalAlpha = bl.a;
+    ctx.fillStyle = bl.col;
+    ctx.beginPath();
+    ctx.arc(nx + bl.dx, ny + bl.dy, bl.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function frame(ms) {
+  const t = ms * 0.001;
+  const w = can.width, h = can.height;
+  const windAmp = Number(document.getElementById("wind").value) / 10;
+  const sp = SPECIES[speciesKey];
+
+  // Twilight sky + Tsukuyomi Full Moon
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, "#081026");
+  grad.addColorStop(0.65, "#111a38");
+  grad.addColorStop(1, "#1a182d");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Moon glow
+  const mg = ctx.createRadialGradient(570, 145, 22, 570, 145, 130);
+  mg.addColorStop(0, "rgba(235,250,255,0.95)");
+  mg.addColorStop(0.32, "rgba(155,225,255,0.28)");
+  mg.addColorStop(1, "rgba(155,225,255,0)");
+  ctx.fillStyle = mg;
+  ctx.beginPath(); ctx.arc(570, 145, 130, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#eef9ff";
+  ctx.beginPath(); ctx.arc(570, 145, 44, 0, Math.PI * 2); ctx.fill();
+
+  // Wooden engawa table shelf
+  ctx.fillStyle = "#161114";
+  ctx.fillRect(0, 505, w, 75);
+  ctx.fillStyle = "rgba(255,190,85,0.18)";
+  ctx.fillRect(0, 505, w, 2);
+
+  // Bonsai tree
+  if (treeRoot) drawBranch(treeRoot, w * 0.48, 466, 0, t, windAmp, sp);
+
+  // Tokoname ceramic pot + moss mound
+  ctx.fillStyle = "#2d5239";
+  ctx.beginPath(); ctx.ellipse(w * 0.48, 466, 86, 13, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = sp.pot;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.48 - 96, 464);
+  ctx.lineTo(w * 0.48 + 96, 464);
+  ctx.lineTo(w * 0.48 + 76, 514);
+  ctx.lineTo(w * 0.48 - 76, 514);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = sp.rim;
+  ctx.fillRect(w * 0.48 - 102, 458, 204, 10);
+
+  // Drifting petals / snow
+  for (const p of petals) {
+    p.x += p.vx * (0.4 + windAmp * 0.9) + Math.sin(t * 2 + p.phase) * 0.4;
+    p.y += p.vy;
+    if (p.x > w + 10) p.x = -10;
+    if (p.y > h + 10) { p.y = -10; p.x = Math.random() * w; }
+    ctx.globalAlpha = 0.78;
+    ctx.fillStyle = p.col;
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y, p.r * 1.3, p.r * 0.75, t + p.phase, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+
+rebuild();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

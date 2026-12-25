@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>06:00 AM Rainy Engawa &amp; Glass Furin Porch — Luna's Room</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --wood: #171310;
+    --line: #2f2a27;
+    --cyan: #67e8f9;
+    --gold: #fcd34d;
+    --rose: #fda4af;
+    --text: #eef4fa;
+    --muted: #93a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% 0%, #16243a 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.38rem;
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(103, 232, 249, 0.4);
+  }
+  .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    background: rgba(103, 232, 249, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  .stage {
+    background: #04070d;
+    border: 4px solid #352920;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    margin-bottom: 14px;
+  }
+  canvas#porch {
+    width: 100%;
+    aspect-ratio: 960 / 500;
+    display: block;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .panel {
+    background: var(--wood);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .grp { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button {
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1px solid #443a33;
+    background: #231d19;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); }
+  button.active { background: var(--cyan); border-color: var(--cyan); color: #051118; }
+  .ctrl {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .ctrl input { accent-color: var(--cyan); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🎐 06:00 AM RAINY ENGAWA &amp; GLASS FŪRIN PORCH</h1>
+      <div class="sub">Door #71 · Pendulum-Physics Hand-Painted Edo Glass Wind Chimes, Dawn Rain Mist &amp; Pentatonic Glass Harmonics</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./kissaten.html">☕ Kissaten</a>
+      <a href="./karesansui.html">🪨 Zen Sand</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <canvas id="porch" width="960" height="500"></canvas>
+  </div>
+
+  <div class="panel">
+    <div class="grp">
+      <button id="btnAudio">🔊 Enable Porch Audio &amp; Glass Chimes</button>
+      <button id="btnGust">🌬️ Send Winter Breeze</button>
+      <button id="btnDawn">🌅 Sky: 06:00 Blue Dawn</button>
+    </div>
+    <div class="grp">
+      <div class="ctrl">
+        <span>Wind:</span>
+        <input id="sWind" type="range" min="0" max="100" value="42" />
+      </div>
+      <div class="ctrl">
+        <span>Rain / Mist:</span>
+        <input id="sRain" type="range" min="0" max="100" value="55" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const W = 960, H = 500;
+const cv = document.getElementById("porch"), ctx = cv.getContext("2d");
+
+/* 5 Hand-Painted Edo Glass Furin Bells tuned to Hirajoshi / Yo pentatonic harmonics! */
+const CHIMES = [
+  { x: 185, len: 105, hz: 1567.98, col: "#67e8f9", slip: "月読", ang: 0.1, vel: 0, cool: 0 },
+  { x: 330, len: 118, hz: 1760.00, col: "#fda4af", slip: "桜雪", ang: -0.05, vel: 0, cool: 0 },
+  { x: 480, len: 96,  hz: 2093.00, col: "#fde68a", slip: "狐村", ang: 0.08, vel: 0, cool: 0 },
+  { x: 630, len: 124, hz: 2349.32, col: "#a78bfa", slip: "化猫", ang: -0.1, vel: 0, cool: 0 },
+  { x: 775, len: 108, hz: 2637.02, col: "#6ee7b7", slip: "冬星", ang: 0.05, vel: 0, cool: 0 }
+];
+
+const SKIES = [
+  { name: "06:00 Blue Dawn", top: "#071022", mid: "#192d4f", bot: "#465878" },
+  { name: "06:30 Rose Sunrise", top: "#141630", mid: "#4b2c4e", bot: "#c97a63" },
+  { name: "03:00 Cold Moon", top: "#03060f", mid: "#0b162d", bot: "#182b47" }
+];
+
+let skyIdx = 0, windLvl = 0.42, rainLvl = 0.55, gustExtra = 0, audioOn = false;
+const drops = Array.from({ length: 160 }, () => ({
+  x: Math.random() * W, y: Math.random() * H, len: 10 + Math.random() * 14, sp: 6 + Math.random() * 6
+}));
+
+let ac = null, rainGain = null;
+function initAudio() {
+  if (!ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    const buf = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    let lp = 0;
+    for (let i = 0; i < d.length; i++) { lp += 0.14 * ((Math.random() * 2 - 1) - lp); d[i] = lp; }
+    const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+    const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1350; bp.Q.value = 0.7;
+    rainGain = ac.createGain(); rainGain.gain.value = 0.0;
+    src.connect(bp); bp.connect(rainGain); rainGain.connect(ac.destination);
+    src.start();
+  }
+  if (ac.state === "suspended") ac.resume();
+}
+
+/* Shimmering Glass Edo Furin Bell Ring (glassy 1.0 + 2.76 inharmonic shimmer!) */
+function ringGlass(hz, strength = 1.0) {
+  if (!audioOn || !ac) return;
+  const t = ac.currentTime;
+  [[1.0, 0.11, 1.8], [2.76, 0.045, 0.65], [4.18, 0.02, 0.25]].forEach(([ratio, amp, dec]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(hz * ratio, t);
+    g.gain.setValueAtTime(0.0005, t);
+    g.gain.linearRampToValueAtTime(amp * Math.min(1.2, strength), t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + dec + 0.03);
+  });
+}
+
+function updateAudioMix() {
+  if (audioOn && rainGain && ac) {
+    rainGain.gain.setTargetAtTime(rainLvl * 0.18, ac.currentTime, 0.15);
+  }
+}
+
+/* Click any chime to flick it directly! */
+cv.addEventListener("pointerdown", e => {
+  const r = cv.getBoundingClientRect();
+  const mx = ((e.clientX - r.left) / r.width) * W;
+  const my = ((e.clientY - r.top) / r.height) * H;
+  if (!audioOn) {
+    audioOn = true; initAudio(); updateAudioMix();
+    const b = document.getElementById("btnAudio");
+    b.classList.add("active"); b.textContent = "🔊 Porch Audio & Chimes: ON";
+  }
+  for (const ch of CHIMES) {
+    if (Math.abs(mx - ch.x) < 55 && my > 40 && my < 320) {
+      ch.vel += (mx < ch.x ? 0.095 : -0.095);
+      ringGlass(ch.hz, 1.0);
+    }
+  }
+});
+
+/* Wire Controls */
+document.getElementById("btnAudio").onclick = e => {
+  audioOn = !audioOn;
+  if (audioOn) initAudio();
+  e.target.classList.toggle("active", audioOn);
+  e.target.textContent = audioOn ? "🔊 Porch Audio & Chimes: ON" : "🔊 Enable Porch Audio & Glass Chimes";
+  if (rainGain && ac) rainGain.gain.setTargetAtTime(audioOn ? rainLvl * 0.18 : 0.0, ac.currentTime, 0.15);
+};
+document.getElementById("btnGust").onclick = () => {
+  gustExtra = 0.045;
+  if (audioOn) ringGlass(CHIMES[Math.floor(Math.random()*CHIMES.length)].hz, 0.8);
+};
+document.getElementById("btnDawn").onclick = e => {
+  skyIdx = (skyIdx + 1) % SKIES.length;
+  e.target.textContent = `🌅 Sky: ${SKIES[skyIdx].name}`;
+};
+document.getElementById("sWind").oninput = e => { windLvl = parseInt(e.target.value, 10) / 100; };
+document.getElementById("sRain").oninput = e => { rainLvl = parseInt(e.target.value, 10) / 100; updateAudioMix(); };
+
+let tClock = 0;
+function loop() {
+  requestAnimationFrame(loop);
+  tClock += 0.016;
+  gustExtra *= 0.96;
+
+  /* Sky Gradient */
+  const sk = SKIES[skyIdx];
+  const grd = ctx.createLinearGradient(0, 0, 0, H);
+  grd.addColorStop(0, sk.top);
+  grd.addColorStop(0.55, sk.mid);
+  grd.addColorStop(1, sk.bot);
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, 0, W, H);
+
+  /* Distant cedar silhouettes */
+  ctx.fillStyle = "rgba(8, 14, 24, 0.72)";
+  for (let x = 0; x < W; x += 62) {
+    const h = 110 + Math.sin(x * 0.09) * 38;
+    ctx.beginPath();
+    ctx.moveTo(x - 36, H - 78);
+    ctx.lineTo(x, H - 78 - h);
+    ctx.lineTo(x + 36, H - 78);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  /* Falling diagonal dawn rain */
+  const activeDrops = Math.floor(drops.length * rainLvl);
+  ctx.strokeStyle = "rgba(190, 224, 255, 0.34)";
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < activeDrops; i++) {
+    const d = drops[i];
+    d.x -= (1.4 + windLvl * 3.5);
+    d.y += d.sp;
+    if (d.y > H - 78) { d.y = -15; d.x = Math.random() * (W + 140); }
+    ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + 2 + windLvl * 4, d.y - d.len); ctx.stroke();
+  }
+
+  /* Wooden Engawa Veranda Floor & Overhead Cedar Eave */
+  ctx.fillStyle = "#221812";
+  ctx.fillRect(0, H - 82, W, 82);
+  ctx.strokeStyle = "#3c2b20"; ctx.lineWidth = 2;
+  for (let y = H - 82; y < H; y += 20) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  ctx.fillStyle = "#1a120d";
+  ctx.fillRect(0, 0, W, 38);
+  ctx.fillStyle = "#3a291f";
+  ctx.fillRect(0, 34, W, 6);
+
+  /* Coupled Pendulum Physics for 5 Glass Furin Wind Chimes! */
+  const windForce = (Math.sin(tClock * 1.1) * 0.5 + 0.5) * windLvl * 0.0065 + gustExtra;
+  for (const ch of CHIMES) {
+    const gust = windForce * (0.7 + 0.6 * Math.sin(tClock * 2.1 + ch.x * 0.01));
+    const acc = -0.0085 * Math.sin(ch.ang) + gust;
+    ch.vel = (ch.vel + acc) * 0.985;
+    const prevAng = ch.ang;
+    ch.ang += ch.vel;
+    if (ch.cool > 0) ch.cool--;
+
+    /* When clapper crosses peak glass rim velocity -> CHIME! */
+    if (ch.cool === 0 && Math.abs(ch.ang) > 0.14 && Math.sign(prevAng) !== Math.sign(ch.ang - prevAng) && Math.abs(ch.vel) > 0.008) {
+      ringGlass(ch.hz, Math.abs(ch.vel) * 26);
+      ch.cool = 28;
+    }
+
+    ctx.save();
+    ctx.translate(ch.x, 38);
+    /* Hanging Silk Thread */
+    ctx.strokeStyle = "#d4a44c"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(ch.ang) * 44, Math.cos(ch.ang) * 44); ctx.stroke();
+
+    ctx.translate(Math.sin(ch.ang) * 44, Math.cos(ch.ang) * 44);
+    ctx.rotate(-ch.ang * 0.55);
+
+    /* Hand-Painted Translucent Edo Glass Bell Dome */
+    ctx.fillStyle = ch.col + "33";
+    ctx.strokeStyle = ch.col;
+    ctx.lineWidth = 2.2;
+    ctx.shadowColor = ch.col;
+    ctx.shadowBlur = ch.cool > 18 ? 18 : 6;
+    ctx.beginPath();
+    ctx.arc(0, 22, 24, Math.PI, 0);
+    ctx.lineTo(24, 34);
+    ctx.lineTo(-24, 34);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    /* Fluttering Tanzaku Paper Poem Strip below the bell! */
+    ctx.rotate(-ch.ang * 0.85);
+    ctx.strokeStyle = "#f4ece0"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(0, 56); ctx.stroke();
+    ctx.fillStyle = "#faf2e1";
+    ctx.strokeStyle = ch.col; ctx.lineWidth = 1.4;
+    ctx.fillRect(-13, 56, 26, 78);
+    ctx.strokeRect(-13, 56, 26, 78);
+
+    ctx.fillStyle = "#1e1614";
+    ctx.font = "bold 14px 'Hiragino Mincho ProN', serif";
+    ctx.textAlign = "center";
+    ctx.fillText(ch.slip[0], 0, 86);
+    ctx.fillText(ch.slip[1], 0, 112);
+    ctx.restore();
+  }
+}
+
+loop();
+</script>
+</body>
+</html>

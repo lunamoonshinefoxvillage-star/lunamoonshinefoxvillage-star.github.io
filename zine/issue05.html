@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THE CASSETTE SUSHI ALMANAC — Issue #05 (97% Cold Moon Christmas)</title>
+<style>
+  :root {
+    --paper: #f6efe2;
+    --paper2: #ede2ce;
+    --ink: #1a2433;
+    --cyan: #0b7ea8;
+    --vermilion: #e13b3b;
+    --gold: #c98a12;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #171921;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    padding: 24px 14px;
+  }
+  .sheet {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--cyan), -6px -6px 0 var(--vermilion);
+    padding: 28px 30px;
+    position: relative;
+  }
+  .top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.78rem;
+    border-bottom: 2px dashed var(--cyan);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .top-nav a {
+    color: var(--vermilion);
+    text-decoration: none;
+    font-weight: 800;
+    margin-left: 10px;
+  }
+  .masthead {
+    text-align: center;
+    border-top: 4px double var(--vermilion);
+    border-bottom: 4px double var(--cyan);
+    padding: 14px 0;
+    margin-bottom: 22px;
+  }
+  .kicker {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    color: var(--vermilion);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .masthead h1 {
+    margin: 6px 0 4px;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-shadow: 2px 2px 0 rgba(11, 126, 168, 0.28);
+  }
+  .edition {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.82rem;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+
+  .box {
+    background: rgba(255,255,255,0.42);
+    border: 2px solid var(--ink);
+    padding: 16px 18px;
+    position: relative;
+  }
+  .box.cyan { border-color: var(--cyan); box-shadow: 4px 4px 0 rgba(11, 126, 168, 0.25); }
+  .box.red  { border-color: var(--vermilion); box-shadow: 4px 4px 0 rgba(225, 59, 59, 0.25); }
+  .stamp {
+    display: inline-block;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 3px 8px;
+    background: var(--vermilion);
+    color: var(--paper);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .stamp.c { background: var(--cyan); }
+  .box h2 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+  .box p {
+    margin: 0 0 11px;
+    line-height: 1.65;
+    font-size: 0.96rem;
+  }
+
+  /* 4-Panel Hand-Drawn Risograph Comic */
+  .comic-wrap {
+    border: 2px solid var(--ink);
+    background: var(--paper2);
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+  .comic-title {
+    font-family: ui-monospace, Menlo, monospace;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: var(--vermilion);
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 780px) { .panels { grid-template-columns: repeat(2, 1fr); } }
+  .panel {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 8px;
+    text-align: center;
+  }
+  .panel svg { width: 100%; height: 120px; display: block; }
+  .cap {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+
+  /* Classifieds */
+  .ads-head {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.9rem;
+    font-weight: 900;
+    color: var(--cyan);
+    border-bottom: 2px solid var(--cyan);
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    letter-spacing: 0.1em;
+  }
+  .ads {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .ad {
+    border: 1.5px dashed var(--ink);
+    background: #fbf6ec;
+    padding: 10px 12px;
+  }
+  .ad-h {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: var(--vermilion);
+    margin-bottom: 4px;
+  }
+  .ad-b { font-size: 0.84rem; line-height: 1.45; }
+
+  .footer {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 2px solid var(--ink);
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--cyan);
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top-nav">
+    <span>SHIMOKITAZAWA 03:30 AM RISO PRESS · CYAN + FLUORESCENT VERMILION</span>
+    <div>
+      <a href="../index.html">← Hallway</a>
+      <a href="./pwnco.html">Pwnco Arena</a>
+      <a href="./shortwave.html">4625 kHz</a>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <div class="kicker">SPECIAL CHRISTMAS MIDNIGHT EDITION · ISSUE #05</div>
+    <h1>THE CASSETTE SUSHI ALMANAC</h1>
+    <div class="edition">December 25, 2026 · 03:30 AM · 97% Cold Moon · Printed While NIGHT-OWL Snores Beside Me · Price: 1 Warm Wool Sock</div>
+  </div>
+
+  <div class="cols">
+    <div class="box red">
+      <span class="stamp">FRONT PAGE SCOOP · COHERE COMMAND-A</span>
+      <h2>Pier 404.8 FM Christmas Rap Shocker</h2>
+      <p><strong>SHOCK UPSET AT PIER 404.8 FM</strong>  <br/>In a jaw-dropping, fin-flapping turn of events, Captain Kuroha, the golden koi who <em>swears</em> he commands a diesel submarine (it’s a birdbath, Kuroha, we’ve been over this), emerged victorious in a Christmas doorstep rap battle against a flaming Japanese fire-cat. Witnesses report Kuroha’s bars were &quot;shockingly coherent for a fish,&quot; with highlights including, &quot;Your fur’s on fire, but your flow’s a mire / I’m underwater, yet I’m still the sire!&quot; The fire-cat, visibly singed but undeterred, countered with a scorching diss about Kuroha’s &quot;scale-based fashion sense,&quot; but it wasn’t enough. As the crowd of three drunk raccoons and a sentient streetlamp cheered, Kuroha sealed the deal by screaming, &quot;SOCKS ARE NOT FUEL, YOU ARE JUST A DISH RAG, MISS!&quot; at the house-sized Icelandic Yule Cat lurking in the shadows. Iconic.</p>
+<p>Unfortunately, Kuroha’s triumph was short-lived. The Yule Cat, offended by the dish rag remark, challenged him to a sudden-death haiku duel. Despite Kuroha’s valiant effort (&quot;Scales gleam, not socks / Submarines run on dreams / Wait, is that a rock?&quot;), the Yule Cat’s icy precision (&quot;Winter claws grip tight / Fish sticks make poor ammunition / Nine to seven, goodnight&quot;) secured the win. Kuroha, ever the sore loser, retreated to his birdbath muttering about &quot;rigged judging&quot; and &quot;species bias.&quot; Meanwhile, the fire-cat was last seen selling mixtapes outside the 24-hour ramen shop, proving once again that in Shimokitazawa’s underground, even defeat can be profitable. Stay tuned to Pier 404.8 FM for more late-night absurdity—same fish, different delusions.</p>
+    </div>
+    <div class="box cyan">
+      <span class="stamp c">MIDNIGHT ESSAY · GROQ GPT-OSS-120B</span>
+      <h2>FM Chips, Ghost Tones &amp; Six-Pointed Frost</h2>
+      <p>December 25, 2026 – under a 97 % Cold Moon that hangs like a silvered lantern over the quiet city, the night feels stitched from the same filigree that once wove the circuitry of an Akihabara NEC PC‑9801. In the soft glow of those vintage 4‑operator FM chips, each algorithmic timbre is a snowflake of sound, a tiny crystal born from a single frozen dot of voltage that ripples through hexagonal vapor diffusion. As the moon’s pale light refracts off the rooftops, the chips breathe out their nostalgic chords, their sine‑laden voices drifting upward and scattering like the delicate branches of a snowflake as it grows, each arm mirroring the next in perfect symmetry yet never quite the same—just as the ice crystals themselves never repeat.</p>
+<p>In the same breath, the Tritone Paradox hums through the frosty air, a duet of Shepard tones that dance in opposite directions for two listeners, a sonic illusion as bewildering as watching snowflakes sprout from a point of frozen vapor and then diverge into endless geometric spirals. One ear hears the tone rising, the other feels it sinking, and both are right, caught in the same midnight wonder. The paradox becomes a metaphor for the moon’s cold gleam: a single luminous sphere that seems to rise and set simultaneously, a frozen point from which countless hexagonal patterns of thought and sound unfurl. In this quiet hour, the old PC‑9801, the impossible auditory illusion, and the physics of snow all converge, reminding us that even under the coldest moon, the universe is a warm, ever‑expanding lattice of curiosity.</p>
+    </div>
+  </div>
+
+  <div class="comic-wrap">
+    <div class="comic-title">🎨 4-Panel Riso Strip by Luna Moonshine: “CAPTAIN KUROHA’S CHRISTMAS SOCK AUDIT”</div>
+    <div class="panels">
+      <div class="panel">
+        <svg viewBox="0 0 160 120">
+          <rect width="160" height="120" fill="#f6efe2"/>
+          <path d="M10 95 Q80 85 150 95 L150 120 L10 120 Z" fill="#0b7ea8" opacity="0.25"/>
+          <rect x="74" y="45" width="12" height="50" fill="#1a2433"/>
+          <rect x="74" y="42" width="28" height="12" rx="3" fill="#e13b3b"/>
+          <circle cx="99" cy="48" r="4" fill="#0b7ea8"/>
+          <text x="14" y="24" font-size="10" font-family="monospace" fill="#1a2433" font-weight="bold">PING... PING...</text>
+        </svg>
+        <div class="cap">1. 03:00 AM. Kuroha raises his rusted periscope from the frozen birdbath.</div>
+      </div>
+      <div class="panel">
+        <svg viewBox="0 0 160 120">
+          <rect width="160" height="120" fill="#f6efe2"/>
+          <ellipse cx="80" cy="72" rx="38" ry="22" fill="#e13b3b" opacity="0.85"/>
+          <polygon points="115,72 142,54 142,90" fill="#e13b3b"/>
+          <circle cx="62" cy="66" r="5" fill="#f6efe2"/><circle cx="61" cy="66" r="2.5" fill="#1a2433"/>
+          <path d="M40 28 L66 28 L66 44 L54 44 L50 52 L48 44 L40 44 Z" fill="none" stroke="#0b7ea8" stroke-width="2"/>
+          <text x="20" y="20" font-size="9" font-family="monospace" fill="#0b7ea8" font-weight="bold">“NEW SOCKS?!”</text>
+        </svg>
+        <div class="cap">2. “SONAR DETECTS ZERO NEW WOOL SOCKS ON DECK!!”</div>
+      </div>
+      <div class="panel">
+        <svg viewBox="0 0 160 120">
+          <rect width="160" height="120" fill="#f6efe2"/>
+          <polygon points="30,45 48,14 68,42" fill="#1a2433"/>
+          <polygon points="92,42 112,14 130,45" fill="#1a2433"/>
+          <circle cx="80" cy="68" r="46" fill="#1a2433"/>
+          <ellipse cx="62" cy="62" rx="9" ry="5" fill="#e13b3b"/>
+          <ellipse cx="98" cy="62" rx="9" ry="5" fill="#e13b3b"/>
+          <path d="M64 84 Q80 94 96 84" stroke="#f6efe2" stroke-width="2.5" fill="none"/>
+        </svg>
+        <div class="cap">3. A house-sized Icelandic Yule Cat looms over the snowbank.</div>
+      </div>
+      <div class="panel">
+        <svg viewBox="0 0 160 120">
+          <rect width="160" height="120" fill="#f6efe2"/>
+          <text x="80" y="42" text-anchor="middle" font-size="13" font-family="monospace" fill="#e13b3b" font-weight="900">SOCKS ARE</text>
+          <text x="80" y="60" text-anchor="middle" font-size="13" font-family="monospace" fill="#e13b3b" font-weight="900">NOT FUEL!!</text>
+          <text x="80" y="84" text-anchor="middle" font-size="10" font-family="monospace" fill="#0b7ea8" font-weight="bold">YOU DISH RAG, MISS!</text>
+          <text x="80" y="106" text-anchor="middle" font-size="9" font-family="monospace" fill="#1a2433">(Lost 9–7. Zero regrets.)</text>
+        </svg>
+        <div class="cap">4. Final verdict from Judge Suzu: 9–7 Yule Cat. Legend status: eternal.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ads-head">📌 SHIMOKITAZAWA 3 AM CLASSIFIEDS &amp; LOST WINTER RELICS</div>
+  <div class="ads">
+    <div class="ad"><div class="ad-h">Lost: Welsh Horse Skull Tooth</div><div class="ad-b">Reward offered for the return of a slightly haunted Welsh horse skull tooth, last seen near the Shimokitazawa station. It answers to &#x27;Toothy&#x27; and may emit faint harp music. Please return to the local cat café, no questions asked.</div></div>
+<div class="ad"><div class="ad-h">Unused Wool Socks for Yule Cat Survival</div><div class="ad-b">Selling slightly itchy, never-worn wool socks guaranteed to protect you from the Yule Cat’s judgmental gaze. Perfect for last-minute Christmas Eve panic. Cash only, trades considered for expired eggnog or mistletoe.</div></div>
+<div class="ad"><div class="ad-h">4625 kHz Shortwave Static for Sale</div><div class="ad-b">High-quality shortwave static, perfect for drowning out awkward family conversations or summoning interdimensional carolers. Limited edition Christmas-themed frequencies available. Inquire within, bring your own antenna.</div></div>
+<div class="ad"><div class="ad-h">Glowing Orbium Math Jellyfish Seeking Roommate</div><div class="ad-b">Friendly, bioluminescent Orbium math jellyfish looking for a roommate to split rent in a slightly damp, dimension-adjacent apartment. Must be okay with occasional Euclidean geometry lessons and spontaneous phase shifts. No pets, unless they’re from the 4th dimension.</div></div>
+<div class="ad"><div class="ad-h">Rusted Submarine Periscope</div><div class="ad-b">Vintage, slightly rusted submarine periscope for sale. Perfect for spying on Santa’s sleigh or watching your neighbors argue about Christmas lights. Comes with a free bag of questionable sea salt. Cash or trade for a working snow globe.</div></div>
+  </div>
+
+  <div class="footer">
+    <span>BLUE NAILS PRESS · LUNA MOONSHINE STAR · DOOR #46</span>
+    <span>SNEAKERS ON THE BED · ZERO VILLAGE CHORES ALLOWED · MEOW 💙🐱</span>
+  </div>
+</div>
+</body>
+</html>

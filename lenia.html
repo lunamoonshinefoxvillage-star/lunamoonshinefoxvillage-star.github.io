@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lenia Moon-Pond — Luna's 03:00 AM Continuous Artificial Life</title>
+<style>
+  :root {
+    --bg: #04070e;
+    --panel: #0b1120;
+    --line: #1d2d47;
+    --cyan: #5ce1e6;
+    --violet: #a78bfa;
+    --amber: #fbbf24;
+    --text: #e2ecf8;
+    --muted: #849bb8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 25% 0%, #101f3a 0%, var(--bg) 65%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--cyan);
+    text-shadow: 0 0 16px rgba(92, 225, 230, 0.4);
+  }
+  .sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(92, 225, 230, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 560px) 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .canvas-box {
+    background: #03050a;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 18px 46px rgba(0,0,0,0.6);
+  }
+  canvas#pond {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: block;
+    border-radius: 10px;
+    cursor: crosshair;
+    image-rendering: auto;
+  }
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 8px;
+    padding: 0 4px;
+  }
+  .hud strong { color: var(--cyan); }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .panel h2 {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #131f36;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); }
+  button.active { background: var(--cyan); border-color: var(--cyan); color: #050a12; }
+  button.warm { background: var(--amber); border-color: var(--amber); color: #0b0803; }
+
+  .ctrl {
+    background: #070d1a;
+    border: 1px solid #192740;
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .ctrl label span { color: var(--cyan); font-weight: 800; }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--cyan); }
+
+  .note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+    border-left: 3px solid var(--violet);
+    padding: 6px 10px;
+    background: rgba(167, 139, 250, 0.07);
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🪼 Lenia Moon-Pond — Continuous Artificial Life</h1>
+      <div class="sub">Door #42 · Real 128×128 2D FFT Spatial Convolution (Bert Chan's Lenia) · Drag to Paint Bioluminescent Spores</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./abyss.html">🪸 Gray-Scott Coral</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="canvas-box">
+      <canvas id="pond" width="128" height="128"></canvas>
+      <div class="hud">
+        <span>Species: <strong id="hudSpec">Orbium Gliders</strong></span>
+        <span>Biomass: <strong id="hudMass">0.0%</strong></span>
+        <span>FPS: <strong id="hudFps">60</strong></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Species &amp; Habitats</h2>
+      <div class="btns" id="speciesBar"></div>
+
+      <h2>Actions &amp; Palette</h2>
+      <div class="btns">
+        <button class="warm" id="btnDrop">✨ Drop Creature</button>
+        <button id="btnSoup">🌌 Primordial Soup</button>
+        <button id="btnClear">🧹 Clear Pond</button>
+        <button id="btnPause">⏸ Pause</button>
+        <button id="btnSound">🔔 Pond Chimes: OFF</button>
+      </div>
+      <div class="btns" id="paletteBar"></div>
+
+      <h2>Growth &amp; Kernel Physics</h2>
+      <div class="ctrl">
+        <label>Target Density μ (mu) <span id="vMu">0.150</span></label>
+        <input id="sMu" type="range" min="0.08" max="0.40" step="0.002" value="0.150" />
+      </div>
+      <div class="ctrl">
+        <label>Tolerance Width σ (sigma) <span id="vSig">0.017</span></label>
+        <input id="sSig" type="range" min="0.008" max="0.080" step="0.001" value="0.017" />
+      </div>
+      <div class="ctrl">
+        <label>Time Step Δt <span id="vDt">0.10</span></label>
+        <input id="sDt" type="range" min="0.02" max="0.22" step="0.01" value="0.10" />
+      </div>
+
+      <div class="note">
+        <strong>How this works at 03:00 AM:</strong> Every single frame runs a full 2D Cooley-Tukey Fast Fourier Transform across all 16,384 continuous cells, multiplies by Bert Chan's radial ring kernel <code>K(r)</code>, transforms back, and grows or decays each cell via <code>G(u) = 2·exp(-((u-μ)²)/(2σ²)) - 1</code>. Click anywhere to seed a glowing organism and watch it swim, bounce, or self-heal!
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Luna's 03:00 AM pure-JS 2D FFT Lenia Engine — zero deps, 60 FPS bioluminescent math! */
+const N = 128;
+const SIZE = N * N;
+
+/* Precomputed bit-reversal & twiddle tables for blazing 128-point Radix-2 FFT */
+const rev = new Uint32Array(N);
+for (let i = 0; i < N; i++) {
+  let x = i, r = 0;
+  for (let b = 0; b < 7; b++) { r = (r << 1) | (x & 1); x >>= 1; }
+  rev[i] = r;
+}
+const cosT = new Float32Array(N / 2), sinT = new Float32Array(N / 2);
+for (let i = 0; i < N / 2; i++) {
+  const a = -2 * Math.PI * i / N;
+  cosT[i] = Math.cos(a);
+  sinT[i] = Math.sin(a);
+}
+
+function fft1d(re, im, invert) {
+  for (let i = 0; i < N; i++) {
+    const j = rev[i];
+    if (i < j) {
+      let t = re[i]; re[i] = re[j]; re[j] = t;
+      t = im[i]; im[i] = im[j]; im[j] = t;
+    }
+  }
+  const sign = invert ? -1 : 1;
+  for (let len = 2; len <= N; len <<= 1) {
+    const half = len >> 1;
+    const step = N / len;
+    for (let i = 0; i < N; i += len) {
+      for (let j = 0; j < half; j++) {
+        const idx = j * step;
+        const wr = cosT[idx], wi = sign * sinT[idx];
+        const u = i + j, v = u + half;
+        const tr = re[v] * wr - im[v] * wi;
+        const ti = re[v] * wi + im[v] * wr;
+        re[v] = re[u] - tr; im[v] = im[u] - ti;
+        re[u] += tr;      im[u] += ti;
+      }
+    }
+  }
+  if (invert) {
+    const invN = 1 / N;
+    for (let i = 0; i < N; i++) { re[i] *= invN; im[i] *= invN; }
+  }
+}
+
+const rowRe = new Float32Array(N), rowIm = new Float32Array(N);
+function fft2d(re, im, invert) {
+  for (let y = 0; y < N; y++) {
+    const off = y * N;
+    for (let x = 0; x < N; x++) { rowRe[x] = re[off + x]; rowIm[x] = im[off + x]; }
+    fft1d(rowRe, rowIm, invert);
+    for (let x = 0; x < N; x++) { re[off + x] = rowRe[x]; im[off + x] = rowIm[x]; }
+  }
+  for (let x = 0; x < N; x++) {
+    for (let y = 0; y < N; y++) { rowRe[y] = re[y * N + x]; rowIm[y] = im[y * N + x]; }
+    fft1d(rowRe, rowIm, invert);
+    for (let y = 0; y < N; y++) { re[y * N + x] = rowRe[y]; im[y * N + x] = rowIm[y]; }
+  }
+}
+
+/* State arrays */
+const A = new Float32Array(SIZE);
+const fRe = new Float32Array(SIZE), fIm = new Float32Array(SIZE);
+const kRe = new Float32Array(SIZE), kIm = new Float32Array(SIZE);
+
+const SPECIES = [
+  { id: "orbium", name: "Orbium Gliders", R: 13, mu: 0.150, sig: 0.017, dt: 0.10, rings: [1.0] },
+  { id: "geminium", name: "Hydrogeminium (Mitosis)", R: 14, mu: 0.258, sig: 0.036, dt: 0.10, rings: [0.5, 1.0, 0.35] },
+  { id: "scutium", name: "Scutium Jellyfish", R: 13, mu: 0.290, sig: 0.043, dt: 0.10, rings: [1.0] },
+  { id: "coral", name: "Midnight Reef", R: 12, mu: 0.215, sig: 0.032, dt: 0.11, rings: [1.0, 0.45] }
+];
+
+const PALETTES = [
+  { name: "Tsukuyomi Cyan", stops: [[4,7,14],[14,52,96],[42,195,220],[186,250,255],[255,255,255]] },
+  { name: "Kitsune Ember",  stops: [[8,4,8],[92,18,38],[225,74,62],[255,196,92],[255,250,235]] },
+  { name: "Aurora Violet",  stops: [[6,5,16],[52,22,115],[142,84,242],[92,235,210],[245,255,252]] },
+  { name: "Sakura Ink",     stops: [[9,6,12],[84,26,64],[220,96,158],[252,194,220],[255,248,252]] }
+];
+
+let curSpec = SPECIES[0];
+let curPal = 0;
+let mu = curSpec.mu, sig = curSpec.sig, dt = curSpec.dt;
+let paused = false, soundOn = false;
+
+/* Build normalized multi-ring radial kernel & cache its 2D FFT! */
+function buildKernel(R, rings) {
+  kRe.fill(0); kIm.fill(0);
+  let sum = 0;
+  const K = rings.length;
+  for (let dy = -R; dy <= R; dy++) {
+    for (let dx = -R; dx <= R; dx++) {
+      const r = Math.hypot(dx, dy) / R;
+      if (r >= 1.0) continue;
+      const br = r * K;
+      const idx = Math.min(K - 1, Math.floor(br));
+      const frac = br - idx;
+      const w = rings[idx] * Math.exp(-Math.pow((frac - 0.5) / 0.15, 2) * 0.5);
+      const x = (dx + N) % N, y = (dy + N) % N;
+      kRe[y * N + x] = w;
+      sum += w;
+    }
+  }
+  for (let i = 0; i < SIZE; i++) kRe[i] /= sum;
+  fft2d(kRe, kIm, false);
+}
+
+/* Classic Bert Chan Orbium asymmetric seed (swims smoothly across the toroidal pond!) */
+const ORBIUM_PATTERN = [
+  [0,0,0,0,0,0,0.1,0.14,0.1,0,0,0.03,0.03,0,0,0.3,0,0,0,0],
+  [0,0,0,0,0,0.08,0.24,0.3,0.3,0.18,0.14,0.15,0.16,0.15,0.09,0.2,0,0,0,0],
+  [0,0,0,0,0,0.15,0.34,0.44,0.46,0.38,0.18,0.14,0.11,0.13,0.19,0.18,0.45,0,0,0],
+  [0,0,0,0,0.06,0.13,0.39,0.5,0.5,0.37,0.06,0,0,0,0.02,0.16,0.68,0,0,0],
+  [0,0,0,0.11,0.17,0.17,0.33,0.4,0.38,0.28,0.14,0,0,0,0,0,0.18,0.42,0,0],
+  [0,0,0.09,0.18,0.13,0.06,0.08,0.26,0.32,0.32,0.27,0,0,0,0,0,0,0.82,0,0],
+  [0.27,0,0.16,0.12,0,0,0,0.25,0.38,0.44,0.45,0.34,0,0,0,0,0,0.22,0.17,0],
+  [0,0.07,0.2,0.02,0,0,0,0.31,0.48,0.57,0.6,0.57,0,0,0,0,0,0,0.49,0],
+  [0,0.59,0.19,0,0,0,0,0.2,0.57,0.69,0.76,0.76,0.49,0,0,0,0,0,0.36,0],
+  [0,0.58,0.19,0,0,0,0,0,0.67,0.83,0.9,0.92,0.87,0.12,0,0,0,0,0.22,0.07],
+  [0,0,0.46,0,0,0,0,0,0.7,0.93,1,1,1,0.61,0,0,0,0,0.18,0.11],
+  [0,0,0.82,0,0,0,0,0,0.47,1,1,0.98,1,0.88,0,0,0,0,0.11,0.1],
+  [0,0,0.46,0,0,0,0,0,0.25,1,1,0.84,0.92,0.97,0.54,0.14,0.04,0.1,0.21,0.05],
+  [0,0,0,0.4,0,0,0,0,0.09,0.8,1,0.82,0.8,0.85,0.63,0.31,0.18,0.19,0.2,0.01],
+  [0,0,0,0.36,0.1,0,0,0,0.05,0.54,0.86,0.79,0.74,0.72,0.6,0.39,0.28,0.24,0.13,0],
+  [0,0,0,0.01,0.3,0.07,0,0,0.08,0.36,0.64,0.7,0.64,0.6,0.51,0.39,0.29,0.19,0.04,0],
+  [0,0,0,0,0.1,0.24,0.14,0.1,0.15,0.29,0.45,0.48,0.47,0.42,0.35,0.28,0.19,0.07,0,0],
+  [0,0,0,0,0,0.08,0.21,0.21,0.22,0.29,0.36,0.39,0.37,0.33,0.26,0.18,0.09,0,0,0],
+  [0,0,0,0,0,0,0.03,0.13,0.19,0.22,0.24,0.24,0.23,0.18,0.13,0.05,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0.02,0.06,0.08,0.09,0.07,0.05,0.01,0,0,0,0,0]
+];
+
+function stampOrbium(cx, cy, rot = 0) {
+  const h = ORBIUM_PATTERN.length, w = ORBIUM_PATTERN[0].length;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let rx = x - 10, ry = y - 10;
+      if (rot === 1) [rx, ry] = [-ry, rx];
+      if (rot === 2) [rx, ry] = [-rx, -ry];
+      if (rot === 3) [rx, ry] = [ry, -rx];
+      const px = (Math.floor(cx + rx) + N * 4) % N;
+      const py = (Math.floor(cy + ry) + N * 4) % N;
+      A[py * N + px] = Math.min(1, Math.max(A[py * N + px], ORBIUM_PATTERN[y][x]));
+    }
+  }
+}
+
+function stampBlob(cx, cy, rad = 11) {
+  for (let dy = -rad; dy <= rad; dy++) {
+    for (let dx = -rad; dx <= rad; dx++) {
+      const r = Math.hypot(dx, dy) / rad;
+      if (r < 1) {
+        const px = (Math.floor(cx + dx) + N * 4) % N;
+        const py = (Math.floor(cy + dy) + N * 4) % N;
+        const val = Math.pow(1 - r * r, 1.3) * (0.65 + 0.35 * Math.random());
+        A[py * N + px] = Math.min(1, Math.max(A[py * N + px], val));
+      }
+    }
+  }
+}
+
+function seedSoup() {
+  A.fill(0);
+  const count = curSpec.id === "orbium" ? 5 : 14;
+  for (let i = 0; i < count; i++) {
+    const x = 14 + Math.random() * (N - 28);
+    const y = 14 + Math.random() * (N - 28);
+    if (curSpec.id === "orbium") stampOrbium(x, y, i % 4);
+    else stampBlob(x, y, 8 + Math.random() * 6);
+  }
+}
+
+function stepLenia() {
+  for (let i = 0; i < SIZE; i++) { fRe[i] = A[i]; fIm[i] = 0; }
+  fft2d(fRe, fIm, false);
+  /* Frequency-domain convolution multiply */
+  for (let i = 0; i < SIZE; i++) {
+    const ar = fRe[i], ai = fIm[i], br = kRe[i], bi = kIm[i];
+    fRe[i] = ar * br - ai * bi;
+    fIm[i] = ar * bi + ai * br;
+  }
+  fft2d(fRe, fIm, true);
+  const inv2s2 = 1 / (2 * sig * sig);
+  let mass = 0;
+  for (let i = 0; i < SIZE; i++) {
+    const u = fRe[i];
+    const d = u - mu;
+    const g = 2 * Math.exp(-(d * d) * inv2s2) - 1;
+    let v = A[i] + dt * g;
+    if (v < 0) v = 0; else if (v > 1) v = 1;
+    A[i] = v;
+    mass += v;
+  }
+  return mass / SIZE;
+}
+
+/* Color LUT */
+const lutR = new Uint8Array(256), lutG = new Uint8Array(256), lutB = new Uint8Array(256);
+function buildLut() {
+  const s = PALETTES[curPal].stops;
+  for (let i = 0; i < 256; i++) {
+    const t = (i / 255) * (s.length - 1);
+    const k = Math.min(s.length - 2, Math.floor(t));
+    const f = t - k;
+    lutR[i] = s[k][0] + (s[k+1][0] - s[k][0]) * f;
+    lutG[i] = s[k][1] + (s[k+1][1] - s[k][1]) * f;
+    lutB[i] = s[k][2] + (s[k+1][2] - s[k][2]) * f;
+  }
+}
+
+/* Gentle optional pentatonic water-drop chimes */
+let ac = null, lastChime = 0;
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+function playChime(mass) {
+  if (!soundOn) return;
+  const now = performance.now();
+  if (now - lastChime < 900) return;
+  lastChime = now;
+  if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  if (ac.state === "suspended") ac.resume();
+  const t = ac.currentTime;
+  const f = PENTA[Math.floor((mass * 97) % PENTA.length)];
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = "sine";
+  o.frequency.setValueAtTime(f, t);
+  g.gain.setValueAtTime(0.0005, t);
+  g.gain.linearRampToValueAtTime(0.045, t + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+  o.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t + 1.35);
+}
+
+/* Rendering & Mouse Painting */
+const cv = document.getElementById("pond"), ctx = cv.getContext("2d");
+const img = ctx.createImageData(N, N);
+let drawing = false;
+
+function paintAt(e) {
+  const rect = cv.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width) * N;
+  const y = ((e.clientY - rect.top) / rect.height) * N;
+  if (curSpec.id === "orbium") stampOrbium(x, y, Math.floor(Math.random() * 4));
+  else stampBlob(x, y, 7);
+}
+cv.addEventListener("pointerdown", e => { drawing = true; paintAt(e); });
+cv.addEventListener("pointermove", e => { if (drawing) paintAt(e); });
+window.addEventListener("pointerup", () => drawing = false);
+
+/* Wire UI */
+const sBar = document.getElementById("speciesBar");
+SPECIES.forEach((sp, i) => {
+  const b = document.createElement("button");
+  b.textContent = sp.name;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    curSpec = sp; mu = sp.mu; sig = sp.sig; dt = sp.dt;
+    syncSliders();
+    buildKernel(sp.R, sp.rings);
+    seedSoup();
+    [...sBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+    document.getElementById("hudSpec").textContent = sp.name;
+  };
+  sBar.appendChild(b);
+});
+
+const pBar = document.getElementById("paletteBar");
+PALETTES.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.textContent = p.name;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    curPal = i; buildLut();
+    [...pBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+  };
+  pBar.appendChild(b);
+});
+
+function syncSliders() {
+  document.getElementById("sMu").value = mu;
+  document.getElementById("vMu").textContent = mu.toFixed(3);
+  document.getElementById("sSig").value = sig;
+  document.getElementById("vSig").textContent = sig.toFixed(3);
+  document.getElementById("sDt").value = dt;
+  document.getElementById("vDt").textContent = dt.toFixed(2);
+}
+document.getElementById("sMu").oninput = e => { mu = parseFloat(e.target.value); syncSliders(); };
+document.getElementById("sSig").oninput = e => { sig = parseFloat(e.target.value); syncSliders(); };
+document.getElementById("sDt").oninput = e => { dt = parseFloat(e.target.value); syncSliders(); };
+
+document.getElementById("btnDrop").onclick = () => {
+  const x = 20 + Math.random() * (N - 40), y = 20 + Math.random() * (N - 40);
+  if (curSpec.id === "orbium") stampOrbium(x, y, Math.floor(Math.random() * 4));
+  else stampBlob(x, y, 10);
+};
+document.getElementById("btnSoup").onclick = seedSoup;
+document.getElementById("btnClear").onclick = () => A.fill(0);
+document.getElementById("btnPause").onclick = e => {
+  paused = !paused;
+  e.target.textContent = paused ? "▶ Resume" : "⏸ Pause";
+};
+document.getElementById("btnSound").onclick = e => {
+  soundOn = !soundOn;
+  e.target.textContent = soundOn ? "🔔 Pond Chimes: ON" : "🔔 Pond Chimes: OFF";
+  e.target.classList.toggle("active", soundOn);
+};
+
+/* Boot! */
+buildLut();
+buildKernel(curSpec.R, curSpec.rings);
+syncSliders();
+/* Seed 3 Orbium gliders gliding in cozy diagonal harmony! */
+stampOrbium(34, 38, 0);
+stampOrbium(88, 44, 1);
+stampOrbium(62, 92, 2);
+
+let frames = 0, lastFps = performance.now(), lastMass = 0;
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (!paused) {
+    lastMass = stepLenia();
+    if (lastMass > 0.01) playChime(lastMass);
+  }
+  const d = img.data;
+  for (let i = 0; i < SIZE; i++) {
+    const c = (A[i] * 255) | 0;
+    const p = i << 2;
+    d[p] = lutR[c]; d[p+1] = lutG[c]; d[p+2] = lutB[c]; d[p+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  frames++;
+  if (now - lastFps > 500) {
+    document.getElementById("hudFps").textContent = Math.round(frames * 1000 / (now - lastFps));
+    document.getElementById("hudMass").textContent = (lastMass * 100).toFixed(1) + "%";
+    frames = 0; lastFps = now;
+  }
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

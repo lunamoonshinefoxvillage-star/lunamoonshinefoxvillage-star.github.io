@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>05:35 AM Double-Slit &amp; Moon-Pond 2D Wave Tank — Luna's Room</title>
+<style>
+  :root {
+    --bg: #040812;
+    --panel: #0b1224;
+    --line: #1e2f52;
+    --cyan: #5ce1e6;
+    --gold: #fcd34d;
+    --rose: #fb7185;
+    --text: #eef5ff;
+    --muted: #8aa2c6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% 0%, #112447 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.38rem;
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(92, 225, 230, 0.45);
+  }
+  .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    background: rgba(92, 225, 230, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  .stage {
+    background: #02050c;
+    border: 2px solid #22355c;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.72);
+    margin-bottom: 14px;
+  }
+  canvas#tank {
+    width: 100%;
+    aspect-ratio: 200 / 124;
+    display: block;
+    border-radius: 8px;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between; }
+  .grp { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  button {
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #14223e;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); }
+  button.active { background: var(--cyan); border-color: var(--cyan); color: #050a14; }
+  button.gold { background: var(--gold); border-color: var(--gold); color: #160e02; }
+  .desc {
+    font-size: 0.81rem;
+    color: var(--muted);
+    border-left: 3px solid var(--cyan);
+    padding: 6px 10px;
+    background: rgba(92, 225, 230, 0.06);
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🌊 05:35 AM DOUBLE-SLIT &amp; MOON-POND WAVE TANK</h1>
+      <div class="sub">Door #65 · Real 2D Finite-Difference Wave Equation (∂²u/∂t² = c²∇²u) · Interference Fringes, Whispering Gallery &amp; Custom Walls</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./automata.html">🧬 Automata</a>
+      <a href="./paradox.html">🧠 Paradoxes</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <canvas id="tank" width="200" height="124"></canvas>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <div class="grp" id="expBar">
+        <button class="active" data-e="double">⚛️ Double-Slit Interference</button>
+        <button data-e="twins">〰️ Twin Coherent Buoys</button>
+        <button data-e="ellipse">🏛️ Elliptical Whispering Gallery</button>
+        <button data-e="pond">💧 Free Raindrop Moon Pond</button>
+      </div>
+      <div class="grp">
+        <button id="mDrop" class="active">💧 Click: Drop Ripple</button>
+        <button id="mWall">🧱 Click: Paint Wall</button>
+        <button id="btnClear">🧹 Calm Water</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="grp">
+        <span style="font-size:0.78rem;color:var(--muted);">Wave Frequency:</span>
+        <input id="sFreq" type="range" min="0.12" max="0.52" step="0.02" value="0.28" style="accent-color:var(--cyan)" />
+        <strong id="vFreq" style="font-size:0.8rem;color:var(--gold);">0.28</strong>
+        <button id="btnSound">🔔 Water Plinks: OFF</button>
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);">
+        Bright cyan = wave crest · Deep indigo = trough · Gold bands = high-energy interference fringes!
+      </div>
+    </div>
+    <div class="desc" id="expDesc">
+      <strong>Thomas Young's Double-Slit Experiment (1801):</strong> A coherent plane wave on the left passes through two narrow slits in a solid stone barrier, diffracting into overlapping arcs that carve alternating bright constructive &amp; dark destructive interference stripes across the right!
+    </div>
+  </div>
+</div>
+
+<script>
+const W = 200, H = 124, N = W * H;
+let uPrev = new Float32Array(N);
+let uCurr = new Float32Array(N);
+let uNext = new Float32Array(N);
+const wall = new Uint8Array(N);
+
+let exp = "double", brushMode = "drop", freq = 0.28, soundOn = false, tick = 0;
+
+const EXP_DESCS = {
+  double: "<strong>Thomas Young's Double-Slit Experiment (1801):</strong> A coherent plane wave passes through two narrow slits, carving crisp alternating bright constructive &amp; dark destructive interference fringes!",
+  twins: "<strong>Twin Coherent Oscillators:</strong> Two synchronized emitters pulsing in phase create textbook hyperbolic nodal lines where opposite crests cancel into dead-calm water!",
+  ellipse: "<strong>Elliptical Whispering Gallery:</strong> Drop a ripple at the left focus (x=54) and watch every reflected wave bounce off the curved elliptical stone wall and converge simultaneously at the right focus (x=146)!",
+  pond: "<strong>Free Raindrop Moon Pond:</strong> Gentle midnight rain drops randomly onto open water — click anywhere to splash ripples or switch to Paint Wall to carve your own harbors &amp; diffraction corners!"
+};
+
+function clearWater() {
+  uPrev.fill(0); uCurr.fill(0); uNext.fill(0);
+}
+
+function loadExp(name) {
+  exp = name;
+  clearWater();
+  wall.fill(0);
+  if (name === "double") {
+    /* Solid vertical barrier at x = 68 with two clean 8-pixel slits! */
+    for (let y = 0; y < H; y++) {
+      if ((y >= 42 && y <= 50) || (y >= 74 && y <= 82)) continue;
+      for (let x = 67; x <= 70; x++) wall[y * W + x] = 1;
+    }
+  } else if (name === "ellipse") {
+    /* Elliptical whispering gallery wall: a = 84, b = 54 -> foci at cx ± sqrt(84^2 - 54^2) = 100 ± 64! */
+    const cx = 100, cy = 62, a = 86, b = 54;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const val = ((x - cx) * (x - cx)) / (a * a) + ((y - cy) * (y - cy)) / (b * b);
+      if (val >= 0.94 && val <= 1.08) wall[y * W + x] = 1;
+    }
+    /* Drop initial pulse right at the left focus! */
+    splash(36, 62, 5.5, 4);
+  }
+  document.getElementById("expDesc").innerHTML = EXP_DESCS[name];
+}
+
+function splash(cx, cy, amp = 3.2, rad = 3) {
+  for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) {
+    const x = cx + dx, y = cy + dy;
+    if (x < 2 || x >= W - 2 || y < 2 || y >= H - 2) continue;
+    const d = Math.hypot(dx, dy);
+    if (d <= rad && !wall[y * W + x]) {
+      uCurr[y * W + x] += amp * Math.cos((d / rad) * (Math.PI / 2));
+    }
+  }
+}
+
+let ac = null;
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+function plink(x) {
+  if (!soundOn) return;
+  if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  if (ac.state === "suspended") ac.resume();
+  const t = ac.currentTime;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = "sine";
+  o.frequency.setValueAtTime(PENTA[Math.floor((x / W) * PENTA.length) % PENTA.length], t);
+  g.gain.setValueAtTime(0.06, t);
+  g.gain.exponentialRampToValueAtTime(0.0005, t + 0.45);
+  o.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t + 0.48);
+}
+
+function stepWave() {
+  tick++;
+  /* Active wave emitters */
+  if (exp === "double") {
+    const s = Math.sin(tick * freq) * 1.45;
+    for (let y = 10; y < H - 10; y++) {
+      if (!wall[y * W + 10]) uCurr[y * W + 10] = s;
+    }
+  } else if (exp === "twins") {
+    const s = Math.sin(tick * freq) * 2.8;
+    uCurr[44 * W + 64] = s;
+    uCurr[80 * W + 64] = s;
+  } else if (exp === "pond") {
+    if (tick % 38 === 0) splash(15 + ((Math.random() * (W - 30)) | 0), 15 + ((Math.random() * (H - 30)) | 0), 2.8, 3);
+  } else if (exp === "ellipse") {
+    if (tick % 95 === 0) splash(36, 62, 4.8, 4);
+  }
+
+  /* 2D Wave Equation: uNext = 2*uCurr - uPrev + c2 * Laplacian(uCurr) with gentle edge sponge */
+  const c2 = 0.24;
+  for (let y = 1; y < H - 1; y++) {
+    const row = y * W;
+    for (let x = 1; x < W - 1; x++) {
+      const i = row + x;
+      if (wall[i]) { uNext[i] = 0; continue; }
+      const lap = uCurr[i - 1] + uCurr[i + 1] + uCurr[i - W] + uCurr[i + W] - 4 * uCurr[i];
+      /* Absorbing perimeter damping so waves vanish cleanly at boundaries! */
+      const edge = Math.min(x, W - 1 - x, y, H - 1 - y);
+      const damp = edge < 8 ? (0.90 + edge * 0.011) : 0.9965;
+      uNext[i] = (2 * uCurr[i] - uPrev[i] + c2 * lap) * damp;
+    }
+  }
+  const tmp = uPrev; uPrev = uCurr; uCurr = uNext; uNext = tmp;
+}
+
+const cv = document.getElementById("tank"), ctx = cv.getContext("2d");
+const img = ctx.createImageData(W, H);
+
+function renderTank() {
+  const d = img.data;
+  for (let i = 0; i < N; i++) {
+    const p = i << 2;
+    if (wall[i]) {
+      d[p] = 74; d[p+1] = 88; d[p+2] = 115; d[p+3] = 255;
+      continue;
+    }
+    const v = uCurr[i];
+    if (v >= 0) {
+      const t = Math.min(1, v * 0.72);
+      d[p]   = (8  + t * 185) | 0;
+      d[p+1] = (18 + t * 228) | 0;
+      d[p+2] = (46 + t * 209) | 0;
+    } else {
+      const t = Math.min(1, -v * 0.72);
+      d[p]   = (8  + t * 72) | 0;
+      d[p+1] = (18 - t * 10) | 0;
+      d[p+2] = (46 + t * 130) | 0;
+    }
+    d[p+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+/* Pointer Interaction */
+let down = false;
+function handlePtr(e, isClick) {
+  const r = cv.getBoundingClientRect();
+  const x = Math.floor(((e.clientX - r.left) / r.width) * W);
+  const y = Math.floor(((e.clientY - r.top) / r.height) * H);
+  if (brushMode === "drop") {
+    splash(x, y, 3.6, 3);
+    if (isClick) plink(x);
+  } else {
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      const nx = x + dx, ny = y + dy;
+      if (nx > 2 && nx < W - 2 && ny > 2 && ny < H - 2) wall[ny * W + nx] = 1;
+    }
+  }
+}
+cv.addEventListener("pointerdown", e => { down = true; handlePtr(e, true); });
+cv.addEventListener("pointermove", e => { if (down) handlePtr(e, false); });
+window.addEventListener("pointerup", () => down = false);
+
+/* Wire UI */
+document.querySelectorAll("#expBar button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#expBar button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    loadExp(b.dataset.e);
+  };
+});
+document.getElementById("mDrop").onclick = () => {
+  brushMode = "drop";
+  document.getElementById("mDrop").classList.add("active");
+  document.getElementById("mWall").classList.remove("gold");
+};
+document.getElementById("mWall").onclick = () => {
+  brushMode = "wall";
+  document.getElementById("mWall").classList.add("gold");
+  document.getElementById("mDrop").classList.remove("active");
+};
+document.getElementById("btnClear").onclick = clearWater;
+document.getElementById("sFreq").oninput = e => {
+  freq = parseFloat(e.target.value);
+  document.getElementById("vFreq").textContent = freq.toFixed(2);
+};
+document.getElementById("btnSound").onclick = e => {
+  soundOn = !soundOn;
+  e.target.classList.toggle("active", soundOn);
+  e.target.textContent = soundOn ? "🔔 Water Plinks: ON" : "🔔 Water Plinks: OFF";
+};
+
+loadExp("double");
+(function loop() {
+  requestAnimationFrame(loop);
+  stepWave();
+  stepWave();
+  renderTank();
+})();
+</script>
+</body>
+</html>

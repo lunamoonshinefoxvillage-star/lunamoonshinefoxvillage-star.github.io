@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3:18 AM Strange Attractor Observatory — Luna's Room</title>
+<style>
+  :root {
+    --bg: #04050c;
+    --panel: #0b0e1c;
+    --line: #202847;
+    --cyan: #5ce1e6;
+    --pink: #fb7185;
+    --violet: #a78bfa;
+    --gold: #fcd34d;
+    --text: #eef2ff;
+    --muted: #8a99bc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 60% 0%, #141736 0%, var(--bg) 65%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(92, 225, 230, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .stage-box {
+    background: #03040a;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 20px 52px rgba(0,0,0,0.65);
+  }
+  canvas#chaos {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: block;
+    border-radius: 12px;
+    cursor: grab;
+  }
+  canvas#chaos:active { cursor: grabbing; }
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 8px;
+    padding: 0 4px;
+  }
+  .hud strong { color: var(--cyan); }
+  .hud strong.sep { color: var(--pink); }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .panel h2 {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #141a33;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); }
+  button.active { background: var(--cyan); border-color: var(--cyan); color: #050812; }
+  button.pink { background: var(--pink); border-color: var(--pink); color: #120409; }
+
+  .eq-box {
+    background: #070a15;
+    border: 1px solid #1d2644;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.78rem;
+    color: var(--cyan);
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+  .ctrl {
+    background: #070a15;
+    border: 1px solid #1b2442;
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .ctrl label span { color: var(--cyan); font-weight: 800; }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--violet); }
+  .note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+    border-left: 3px solid var(--pink);
+    padding: 7px 10px;
+    background: rgba(251, 113, 133, 0.07);
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🦋 3:18 AM Strange Attractor Observatory</h1>
+      <div class="sub">Door #45 · Real 4th-Order Runge-Kutta 3D Chaos Dynamics · Drag to Orbit · Launch Twin Butterfly-Effect Sparks (Δ = 0.00001)</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./snowflake.html">❄️ Snowflakes</a>
+      <a href="./shortwave.html">📻 Shortwave</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="stage-box">
+      <canvas id="chaos" width="760" height="570"></canvas>
+      <div class="hud">
+        <span>System: <strong id="hudSys">Lorenz Butterfly (1963)</strong></span>
+        <span>Twin Spark Separation: <strong class="sep" id="hudSep">0.00001</strong></span>
+        <span>Points: <strong id="hudPts">0</strong></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>5 Iconic 3D Chaos Attractors</h2>
+      <div class="btns" id="sysBar"></div>
+
+      <h2>Butterfly Effect &amp; View</h2>
+      <div class="btns">
+        <button class="pink" id="btnTwin">🦋 Launch Twin Sparks (Δ=1e-5)</button>
+        <button id="btnOrbit" class="active">🔄 Auto-Orbit: ON</button>
+        <button id="btnClear">🧹 Clear Trails</button>
+        <button id="btnPng">📸 Save Poster PNG</button>
+      </div>
+
+      <h2>Differential Equations</h2>
+      <div class="eq-box" id="eqBox"></div>
+
+      <div class="ctrl">
+        <label>Integration Speed <span id="vSpd">1.0x</span></label>
+        <input id="sSpd" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+      </div>
+      <div class="ctrl">
+        <label>Camera Zoom <span id="vZoom">1.00x</span></label>
+        <input id="sZoom" type="range" min="0.5" max="2.0" step="0.05" value="1.0" />
+      </div>
+
+      <div class="note">
+        <strong>Watch deterministic chaos live:</strong> The Cyan spark and the Neon-Pink spark start only <code>0.00001</code> units apart — visually indistinguishable! They orbit together like a single star until exponential Lyapunov divergence suddenly rips them into totally different galaxies!
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Luna's 03:18 AM RK4 3D Strange Attractor Observatory — pure Canvas 3D projection, zero deps! */
+const SYSTEMS = [
+  {
+    name: "Lorenz Butterfly (1963)",
+    dt: 0.0055, scale: 8.8, offset: [0, 0, -25], start: [0.1, 0.0, 0.0],
+    eq: "dx/dt = 10(y - x)\ndy/dt = x(28 - z) - y\ndz/dt = xy - (8/3)z",
+    deriv: (x, y, z) => [10 * (y - x), x * (28 - z) - y, x * y - (8 / 3) * z]
+  },
+  {
+    name: "Aizawa Torus-Sphere (1982)",
+    dt: 0.012, scale: 148, offset: [0, 0, -0.45], start: [0.1, 0.0, 0.0],
+    eq: "dx/dt = (z - 0.7)x - 3.5y\ndy/dt = 3.5x + (z - 0.7)y\ndz/dt = 0.6 + 0.95z - z³/3 - (x²+y²)(1+0.25z) + 0.1zx³",
+    deriv: (x, y, z) => [
+      (z - 0.7) * x - 3.5 * y,
+      3.5 * x + (z - 0.7) * y,
+      0.6 + 0.95 * z - (z * z * z) / 3 - (x * x + y * y) * (1 + 0.25 * z) + 0.1 * z * x * x * x
+    ]
+  },
+  {
+    name: "Thomas Cyclical Ribbon (1999)",
+    dt: 0.065, scale: 62, offset: [0, 0, 0], start: [1.1, 1.1, -0.01],
+    eq: "dx/dt = sin(y) - 0.19x\ndy/dt = sin(z) - 0.19y\ndz/dt = sin(x) - 0.19z",
+    deriv: (x, y, z) => [Math.sin(y) - 0.19 * x, Math.sin(z) - 0.19 * y, Math.sin(x) - 0.19 * z]
+  },
+  {
+    name: "Halvorsen Three-Wing Vortex",
+    dt: 0.0045, scale: 22, offset: [0, 0, 0], start: [-1.48, -1.51, 2.04],
+    eq: "dx/dt = -1.4x - 4y - 4z - y²\ndy/dt = -1.4y - 4z - 4x - z²\ndz/dt = -1.4z - 4x - 4y - x²",
+    deriv: (x, y, z) => [
+      -1.4 * x - 4 * y - 4 * z - y * y,
+      -1.4 * y - 4 * z - 4 * x - z * z,
+      -1.4 * z - 4 * x - 4 * y - x * x
+    ]
+  },
+  {
+    name: "Dadras Four-Scroll Ghost",
+    dt: 0.006, scale: 22, offset: [0, 0, 0], start: [1.1, 2.1, -2.0],
+    eq: "dx/dt = y - 3x + 2.7yz\ndy/dt = 1.7y - xz + z\ndz/dt = 2xy - 9z",
+    deriv: (x, y, z) => [y - 3 * x + 2.7 * y * z, 1.7 * y - x * z + z, 2 * x * y - 9 * z]
+  }
+];
+
+function rk4(sys, p, h) {
+  const [x, y, z] = p;
+  const k1 = sys.deriv(x, y, z);
+  const k2 = sys.deriv(x + 0.5*h*k1[0], y + 0.5*h*k1[1], z + 0.5*h*k1[2]);
+  const k3 = sys.deriv(x + 0.5*h*k2[0], y + 0.5*h*k2[1], z + 0.5*h*k2[2]);
+  const k4 = sys.deriv(x + h*k3[0], y + h*k3[1], z + h*k3[2]);
+  return [
+    x + (h / 6) * (k1[0] + 2*k2[0] + 2*k3[0] + k4[0]),
+    y + (h / 6) * (k1[1] + 2*k2[1] + 2*k3[1] + k4[1]),
+    z + (h / 6) * (k1[2] + 2*k2[2] + 2*k3[2] + k4[2])
+  ];
+}
+
+let cur = SYSTEMS[0];
+let trailA = [], trailB = [];
+let pA = [0,0,0], pB = [0,0,0];
+const MAX_PTS = 2400;
+
+let yaw = 0.65, pitch = 0.35, autoOrbit = true, speed = 1.0, zoom = 1.0;
+
+function resetSparks() {
+  pA = [...cur.start];
+  pB = [cur.start[0] + 0.00001, cur.start[1], cur.start[2]];
+  trailA = [pA];
+  trailB = [pB];
+}
+
+/* Wire Controls */
+const sBar = document.getElementById("sysBar");
+SYSTEMS.forEach((sys, i) => {
+  const b = document.createElement("button");
+  b.textContent = sys.name.split(" (")[0];
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    cur = sys;
+    [...sBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+    document.getElementById("hudSys").textContent = sys.name;
+    document.getElementById("eqBox").textContent = sys.eq;
+    resetSparks();
+  };
+  sBar.appendChild(b);
+});
+document.getElementById("eqBox").textContent = cur.eq;
+
+document.getElementById("btnTwin").onclick = resetSparks;
+document.getElementById("btnClear").onclick = () => { trailA = [pA]; trailB = [pB]; };
+document.getElementById("btnOrbit").onclick = e => {
+  autoOrbit = !autoOrbit;
+  e.target.classList.toggle("active", autoOrbit);
+  e.target.textContent = autoOrbit ? "🔄 Auto-Orbit: ON" : "🔄 Auto-Orbit: OFF";
+};
+document.getElementById("sSpd").oninput = e => {
+  speed = parseFloat(e.target.value);
+  document.getElementById("vSpd").textContent = speed.toFixed(1) + "x";
+};
+document.getElementById("sZoom").oninput = e => {
+  zoom = parseFloat(e.target.value);
+  document.getElementById("vZoom").textContent = zoom.toFixed(2) + "x";
+};
+
+const cv = document.getElementById("chaos"), ctx = cv.getContext("2d");
+document.getElementById("btnPng").onclick = () => {
+  const a = document.createElement("a");
+  a.download = `luna_attractor_${Date.now()}.png`;
+  a.href = cv.toDataURL("image/png");
+  a.click();
+};
+
+/* Mouse drag to rotate 3D camera */
+let dragging = false, lx = 0, ly = 0;
+cv.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  yaw += (e.clientX - lx) * 0.008;
+  pitch = Math.max(-1.45, Math.min(1.45, pitch + (e.clientY - ly) * 0.008));
+  lx = e.clientX; ly = e.clientY;
+});
+window.addEventListener("pointerup", () => dragging = false);
+cv.addEventListener("wheel", e => {
+  e.preventDefault();
+  zoom = Math.max(0.5, Math.min(2.2, zoom - e.deltaY * 0.001));
+  document.getElementById("sZoom").value = zoom;
+  document.getElementById("vZoom").textContent = zoom.toFixed(2) + "x";
+}, { passive: false });
+
+function project(pt) {
+  const x = pt[0] + cur.offset[0];
+  const y = pt[1] + cur.offset[1];
+  const z = pt[2] + cur.offset[2];
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = x * cy - z * sy;
+  const z1 = x * sy + z * cy;
+  const y2 = y * cp - z1 * sp;
+  const z2 = y * sp + z1 * cp;
+  const sc = cur.scale * zoom;
+  const persp = 620 / (620 + z2 * sc * 0.45);
+  return [cv.width / 2 + x1 * sc * persp, cv.height / 2 - y2 * sc * persp, persp];
+}
+
+function drawTrail(trail, r, g, b) {
+  const n = trail.length;
+  if (n < 2) return;
+  /* Draw in 12 alpha-graded ribbons for buttery glowing tail fade */
+  const chunks = 12;
+  const chunkSize = Math.max(2, Math.floor(n / chunks));
+  for (let c = 0; c < chunks; c++) {
+    const start = c * chunkSize;
+    const end = (c === chunks - 1) ? n - 1 : Math.min(n - 1, (c + 1) * chunkSize);
+    if (start >= end) continue;
+    const alpha = 0.08 + 0.85 * (c / chunks);
+    ctx.strokeStyle = `rgba(${r},${g},${b},${alpha.toFixed(2)})`;
+    ctx.lineWidth = 1.0 + 1.3 * (c / chunks);
+    ctx.beginPath();
+    for (let i = start; i <= end; i++) {
+      const [px, py] = project(trail[i]);
+      if (i === start) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+  /* Glowing head star */
+  const [hx, hy] = project(trail[n - 1]);
+  ctx.fillStyle = `rgb(${r},${g},${b})`;
+  ctx.shadowColor = `rgb(${r},${g},${b})`;
+  ctx.shadowBlur = 14;
+  ctx.beginPath(); ctx.arc(hx, hy, 4.2, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowBlur = 0;
+}
+
+resetSparks();
+
+(function loop() {
+  requestAnimationFrame(loop);
+  if (autoOrbit && !dragging) yaw += 0.0045;
+
+  const steps = Math.max(1, Math.round(4 * speed));
+  for (let s = 0; s < steps; s++) {
+    pA = rk4(cur, pA, cur.dt);
+    pB = rk4(cur, pB, cur.dt);
+    if (!Number.isFinite(pA[0]) || !Number.isFinite(pB[0])) { resetSparks(); break; }
+    trailA.push(pA);
+    trailB.push(pB);
+    if (trailA.length > MAX_PTS) trailA.shift();
+    if (trailB.length > MAX_PTS) trailB.shift();
+  }
+
+  ctx.fillStyle = "#03040a";
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  drawTrail(trailA, 92, 225, 230);   /* Cyan spark */
+  drawTrail(trailB, 251, 113, 133);  /* Neon Pink Butterfly-Effect twin */
+
+  const sep = Math.hypot(pA[0]-pB[0], pA[1]-pB[1], pA[2]-pB[2]);
+  document.getElementById("hudSep").textContent = sep < 0.001 ? sep.toExponential(2) : sep.toFixed(3);
+  document.getElementById("hudPts").textContent = trailA.length;
+})();
+</script>
+</body>
+</html>

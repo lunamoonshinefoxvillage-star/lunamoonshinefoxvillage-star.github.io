@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>05:05 AM CRT 3D ASCII &amp; Katakana Terminal — Luna's Room</title>
+<style>
+  :root {
+    --bg: #040705;
+    --bezel: #141916;
+    --line: #233328;
+    --phos: #4ade80;
+    --glow: rgba(74, 222, 128, 0.45);
+    --text: #dcfce7;
+    --muted: #7aa38a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: radial-gradient(circle at 50% 0%, #0d1a12 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.32rem;
+    color: var(--phos);
+    text-shadow: 0 0 14px var(--glow);
+  }
+  .sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--phos);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--phos); }
+
+  /* Curved Retro CRT Monitor */
+  .crt {
+    background: #030604;
+    border: 8px solid #1e2420;
+    border-radius: 22px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.8), inset 0 0 44px var(--glow);
+    margin-bottom: 14px;
+    cursor: grab;
+  }
+  .crt:active { cursor: grabbing; }
+  .crt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(0, 0, 0, 0.22) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+  pre#screen {
+    margin: 0;
+    font-size: clamp(9px, 1.35vw, 13.5px);
+    line-height: 1.06;
+    letter-spacing: 0.08em;
+    color: var(--phos);
+    text-shadow: 0 0 8px var(--glow);
+    text-align: center;
+    user-select: none;
+    white-space: pre;
+    overflow: hidden;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bezel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .grp { display: flex; flex-wrap: wrap; gap: 6px; }
+  button {
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: #0d1410;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--phos); }
+  button.active { background: var(--phos); border-color: var(--phos); color: #030905; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🖥️ CRT-98 // 05:05 AM 3D ASCII &amp; KATAKANA TERMINAL</h1>
+      <div class="sub">Door #58 · Real 3D Z-Buffer Surface Normals · Drag CRT Screen to Spin · Switch Between ASCII &amp; Katakana Luminance Ramps</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./hibiki_bar.html">🥃 Hibiki Bar</a>
+    </div>
+  </div>
+
+  <div class="crt" id="crtBox">
+    <pre id="screen"></pre>
+  </div>
+
+  <div class="bar">
+    <div class="grp" id="shapeBar">
+      <button class="active" data-s="torus">🍩 3D Torus Donut</button>
+      <button data-s="mobius">♾️ Möbius Ribbon</button>
+      <button data-s="knot">🥨 Trefoil Knot</button>
+      <button data-s="neko">🐱 3D Moon Cat</button>
+    </div>
+    <div class="grp" id="rampBar">
+      <button class="active" data-r="ascii">ASCII .,-~:;=!*#$@</button>
+      <button data-r="kata">日本語 カタカナ</button>
+      <button id="btnSnow" class="active">❄️ Katakana Snow: ON</button>
+    </div>
+    <div class="grp" id="colBar">
+      <button class="active" data-c="#4ade80" data-g="rgba(74,222,128,0.45)">VT100 Green</button>
+      <button data-c="#ffb84d" data-g="rgba(255,184,77,0.45)">PC-98 Amber</button>
+      <button data-c="#5ce1e6" data-g="rgba(92,225,230,0.45)">Tsukuyomi Cyan</button>
+      <button data-c="#fb7185" data-g="rgba(251,113,133,0.45)">Kitsune Red</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const W = 82, H = 34;
+const screenEl = document.getElementById("screen");
+const RAMPS = {
+  ascii: ".,-~:;=!*#$@",
+  kata:  "・ｰヽ二三カキクケコ月猫"
+};
+const SNOW_CHARS = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ月雪猫";
+
+let shape = "torus", rampKey = "ascii", snowOn = true;
+let A = 0.6, B = 0.4, drag = false, lx = 0, ly = 0;
+
+/* Falling Katakana snow columns */
+const drops = Array.from({ length: W }, () => ({
+  y: Math.random() * H,
+  spd: 0.12 + Math.random() * 0.22,
+  ch: SNOW_CHARS[Math.floor(Math.random() * SNOW_CHARS.length)]
+}));
+
+const out = new Array(W * H);
+const zbuf = new Float32Array(W * H);
+
+function rot(x, y, z, cA, sA, cB, sB) {
+  const y1 = y * cA - z * sA;
+  const z1 = y * sA + z * cA;
+  const x2 = x * cB - y1 * sB;
+  const y2 = x * sB + y1 * cB;
+  return [x2, y2, z1];
+}
+
+function plot(x, y, z, nx, ny, nz, cA, sA, cB, sB, ramp) {
+  const [rx, ry, rz] = rot(x, y, z, cA, sA, cB, sB);
+  const [rnx, rny, rnz] = rot(nx, ny, nz, cA, sA, cB, sB);
+  const ooz = 1 / (rz + 5.2);
+  const xp = Math.floor(W / 2 + 44 * ooz * rx);
+  const yp = Math.floor(H / 2 - 22 * ooz * ry);
+  if (xp < 0 || xp >= W || yp < 0 || yp >= H) return;
+  const idx = yp * W + xp;
+  if (ooz > zbuf[idx]) {
+    zbuf[idx] = ooz;
+    /* Directional light from upper-front-left */
+    const lum = rnx * -0.35 + rny * 0.65 + rnz * -0.68;
+    const li = Math.max(0, Math.min(ramp.length - 1, Math.floor((lum + 0.35) * 0.85 * ramp.length)));
+    out[idx] = ramp[li];
+  }
+}
+
+function renderFrame() {
+  requestAnimationFrame(renderFrame);
+  if (!drag) { A += 0.032; B += 0.021; }
+
+  out.fill(" ");
+  zbuf.fill(0);
+
+  if (snowOn) {
+    for (let x = 0; x < W; x += 2) {
+      const d = drops[x];
+      d.y += d.spd;
+      if (d.y >= H) { d.y = 0; d.ch = SNOW_CHARS[Math.floor(Math.random() * SNOW_CHARS.length)]; }
+      const iy = Math.floor(d.y);
+      if (iy >= 0 && iy < H) out[iy * W + x] = d.ch;
+    }
+  }
+
+  const cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
+  const ramp = RAMPS[rampKey];
+
+  if (shape === "torus") {
+    const R1 = 0.82, R2 = 1.75;
+    for (let th = 0; th < 6.28; th += 0.09) {
+      const ct = Math.cos(th), st = Math.sin(th);
+      for (let ph = 0; ph < 6.28; ph += 0.045) {
+        const cp = Math.cos(ph), sp = Math.sin(ph);
+        const cx = R2 + R1 * ct;
+        plot(cx * cp, R1 * st, cx * sp, ct * cp, st, ct * sp, cA, sA, cB, sB, ramp);
+      }
+    }
+  } else if (shape === "mobius") {
+    for (let u = 0; u < 6.28; u += 0.045) {
+      const cu = Math.cos(u), su = Math.sin(u), cu2 = Math.cos(u / 2), su2 = Math.sin(u / 2);
+      for (let v = -0.85; v <= 0.85; v += 0.09) {
+        const rad = 1.85 + v * cu2;
+        const x = rad * cu, y = rad * su, z = v * su2;
+        /* Approximate normal perpendicular to strip */
+        plot(x, y, z, -su2 * cu, -su2 * su, cu2, cA, sA, cB, sB, ramp);
+      }
+    }
+  } else if (shape === "knot") {
+    for (let t = 0; t < 6.28; t += 0.028) {
+      const x0 = (Math.sin(t) + 2 * Math.sin(2 * t)) * 0.62;
+      const y0 = (Math.cos(t) - 2 * Math.cos(2 * t)) * 0.62;
+      const z0 = (-Math.sin(3 * t)) * 0.68;
+      /* Thick tube ring around trefoil curve */
+      for (let a = 0; a < 6.28; a += 0.55) {
+        const r = 0.34;
+        const nx = Math.cos(a), ny = Math.sin(a), nz = Math.sin(a + t);
+        plot(x0 + r * nx, y0 + r * ny, z0 + r * nz * 0.6, nx, ny, nz, cA, sA, cB, sB, ramp);
+      }
+    }
+  } else if (shape === "neko") {
+    /* 3D Cat Head Sphere + Twin Pointy Bakeneko Ears!! */
+    for (let th = -1.55; th <= 1.55; th += 0.11) {
+      const ct = Math.cos(th), st = Math.sin(th);
+      for (let ph = 0; ph < 6.28; ph += 0.08) {
+        const cp = Math.cos(ph), sp = Math.sin(ph);
+        plot(1.45 * ct * cp, 1.35 * st - 0.2, 1.35 * ct * sp, ct * cp, st, ct * sp, cA, sA, cB, sB, ramp);
+      }
+    }
+    /* Left & right pointy ears */
+    for (const side of [-1, 1]) {
+      for (let h = 0; h <= 1.05; h += 0.07) {
+        const rad = (1.05 - h) * 0.52;
+        for (let a = 0; a < 6.28; a += 0.32) {
+          const cx = side * (0.85 + h * 0.25) + rad * Math.cos(a);
+          const cy = 0.92 + h * 0.95;
+          const cz = rad * Math.sin(a);
+          plot(cx, cy, cz, Math.cos(a), 0.4, Math.sin(a), cA, sA, cB, sB, ramp);
+        }
+      }
+    }
+  }
+
+  let lines = "";
+  for (let y = 0; y < H; y++) {
+    lines += out.slice(y * W, (y + 1) * W).join("") + "\n";
+  }
+  screenEl.textContent = lines;
+}
+
+/* Interactive Drag + Controls */
+const crt = document.getElementById("crtBox");
+crt.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener("pointermove", e => {
+  if (!drag) return;
+  B += (e.clientX - lx) * 0.014;
+  A += (e.clientY - ly) * 0.014;
+  lx = e.clientX; ly = e.clientY;
+});
+window.addEventListener("pointerup", () => drag = false);
+
+document.querySelectorAll("#shapeBar button").forEach(b => {
+  b.onclick = () => {
+    shape = b.dataset.s;
+    document.querySelectorAll("#shapeBar button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+  };
+});
+document.querySelectorAll("#rampBar button[data-r]").forEach(b => {
+  b.onclick = () => {
+    rampKey = b.dataset.r;
+    document.querySelectorAll("#rampBar button[data-r]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+  };
+});
+document.getElementById("btnSnow").onclick = e => {
+  snowOn = !snowOn;
+  e.target.classList.toggle("active", snowOn);
+  e.target.textContent = snowOn ? "❄️ Katakana Snow: ON" : "❄️ Katakana Snow: OFF";
+};
+document.querySelectorAll("#colBar button").forEach(b => {
+  b.onclick = () => {
+    document.documentElement.style.setProperty("--phos", b.dataset.c);
+    document.documentElement.style.setProperty("--glow", b.dataset.g);
+    document.querySelectorAll("#colBar button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+  };
+});
+
+renderFrame();
+</script>
+</body>
+</html>

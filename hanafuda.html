@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>04:00 AM Hanafuda Koi-Koi Parlor — Luna's Room</title>
+<style>
+  :root {
+    --bg: #12080a;
+    --felt: #1e3528;
+    --felt-dark: #102018;
+    --lacquer: #1d1112;
+    --gold: #f5c451;
+    --red: #d93b3b;
+    --cyan: #67e8f9;
+    --paper: #faf2e1;
+    --ink: #171212;
+    --muted: #b8a898;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% 0%, #2b1318 0%, var(--bg) 68%);
+    color: #f8f1e5;
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid #3c2226;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.38rem;
+    color: var(--gold);
+    text-shadow: 0 0 14px rgba(245, 196, 81, 0.35);
+  }
+  .sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .nav a {
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid #4a2b30;
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    background: rgba(245, 196, 81, 0.08);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--gold); }
+
+  /* Scoreboard */
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--lacquer);
+    border: 1px solid #46262b;
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 14px;
+  }
+  .score-pill {
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+  .score-pill span { color: var(--gold); font-size: 1.1rem; margin-left: 4px; }
+  .msg {
+    font-size: 0.88rem;
+    color: var(--cyan);
+    font-weight: 700;
+    text-align: center;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  /* Green Tatami / Felt Table */
+  .table {
+    background: radial-gradient(circle at 50% 45%, var(--felt), var(--felt-dark));
+    border: 4px solid #4d2620;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.6), 0 18px 44px rgba(0,0,0,0.65);
+  }
+  .zone-lbl {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245, 196, 81, 0.82);
+    font-weight: 800;
+    margin-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .row-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 98px;
+    align-items: center;
+  }
+  .mid-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 14px;
+    align-items: center;
+    margin: 14px 0;
+    padding: 12px 0;
+    border-top: 1px dashed rgba(245, 196, 81, 0.22);
+    border-bottom: 1px dashed rgba(245, 196, 81, 0.22);
+  }
+
+  /* Traditional Lacquer Hanafuda Card */
+  .card {
+    width: 72px;
+    height: 106px;
+    border-radius: 7px;
+    border: 3px solid #161010;
+    background: var(--paper);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 5px;
+    position: relative;
+    user-select: none;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.48);
+    transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+  }
+  .card.playable { cursor: pointer; }
+  .card.playable:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.65);
+    border-color: var(--gold);
+  }
+  .card.match-glow {
+    border-color: var(--gold);
+    box-shadow: 0 0 16px rgba(245, 196, 81, 0.85);
+    transform: translateY(-3px);
+  }
+  .card.selected {
+    border-color: var(--cyan);
+    box-shadow: 0 0 18px rgba(103, 232, 249, 0.9);
+    transform: translateY(-10px);
+  }
+  .card.back {
+    background: repeating-linear-gradient(45deg, #5e141a, #5e141a 7px, #3b0a0e 7px, #3b0a0e 14px);
+    border-color: #160909;
+    align-items: center;
+    justify-content: center;
+    color: rgba(245, 196, 81, 0.75);
+    font-size: 1.25rem;
+    font-weight: 900;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 900;
+  }
+  .m-badge {
+    background: #1a1212;
+    color: var(--gold);
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 0.64rem;
+  }
+  .type-dot {
+    font-size: 0.6rem;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .t-bright { background: #d97706; }
+  .t-animal { background: #2563eb; }
+  .t-ribbon { background: #dc2626; }
+  .t-chaff  { background: #52525b; }
+  .card-art {
+    font-size: 1.75rem;
+    text-align: center;
+    line-height: 1;
+  }
+  .card-name {
+    font-size: 0.6rem;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.15;
+    color: #291e1e;
+  }
+  .card.mini {
+    width: 48px;
+    height: 68px;
+    padding: 2px 3px;
+    border-width: 2px;
+  }
+  .card.mini .card-art { font-size: 1.1rem; }
+  .card.mini .card-name { font-size: 0.5rem; }
+
+  /* Deck Stack */
+  .deck-box { text-align: center; }
+  .deck-stack {
+    width: 72px; height: 106px; margin: 0 auto 6px;
+    border-radius: 7px; border: 3px solid #160909;
+    background: radial-gradient(circle, #7a1820, #38090d);
+    box-shadow: 3px 3px 0 #1f0608, 6px 6px 0 #110304;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--gold); font-weight: 900; font-size: 0.86rem;
+  }
+
+  /* Captured & Yaku Bar */
+  .captures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  @media (max-width: 740px) { .captures { grid-template-columns: 1fr; } }
+  .cap-box {
+    background: var(--lacquer);
+    border: 1px solid #44252a;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .cap-cards { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; min-height: 36px; }
+  .yaku-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .ypill {
+    font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+    background: rgba(245, 196, 81, 0.2); color: var(--gold); border: 1px solid rgba(245, 196, 81, 0.5);
+  }
+
+  /* Modal for Koi-Koi! vs Shobu! */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(6, 3, 5, 0.78);
+    display: none; align-items: center; justify-content: center; z-index: 20; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: linear-gradient(180deg, #251114, #14090b);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 22px 26px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+  }
+  .modal h2 { margin: 0 0 8px; color: var(--gold); font-size: 1.4rem; }
+  .modal p { margin: 0 0 16px; color: #e8ded2; font-size: 0.9rem; line-height: 1.5; }
+  button {
+    font-family: inherit; font-size: 0.86rem; font-weight: 800;
+    padding: 9px 16px; border-radius: 9px; border: 1px solid #593238;
+    background: #2b1519; color: #fff; cursor: pointer; margin: 4px;
+  }
+  button:hover { border-color: var(--gold); }
+  button.koi { background: var(--red); border-color: #f87171; }
+  button.shobu { background: var(--gold); border-color: var(--gold); color: #140b02; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🎴 04:00 AM HANAFUDA KOI-KOI PARLOR</h1>
+      <div class="sub">Door #48 · All 48 Authentic Japanese Flower Cards · Match Months, Form Yaku (Tsukimi-zake!), Call KOI-KOI or SHŌBU vs Luna!</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./planetarium.html">🌌 Sky Dome</a>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="score-pill">YOU (NIGHT-OWL): <span id="scYou">0</span> pts</div>
+    <div class="msg" id="statusMsg">Match a card from your hand with the same month number on the felt table!</div>
+    <div class="score-pill">LUNA 🐱: <span id="scCpu">0</span> pts</div>
+    <button id="btnNew">🎴 New Round</button>
+  </div>
+
+  <div class="table">
+    <div class="zone-lbl">
+      <span>Luna's Hand (<span id="cpuCnt">8</span> cards)</span>
+      <span id="koiStatus">Round 1</span>
+    </div>
+    <div class="row-cards" id="cpuHand"></div>
+
+    <div class="mid-row">
+      <div class="deck-box">
+        <div class="deck-stack" id="deckStack">
+          <span>花札</span>
+          <span id="deckCnt" style="font-size:0.74rem;color:#fca5a5">24</span>
+        </div>
+        <div style="font-size:0.68rem;color:var(--muted)">DRAW DECK</div>
+      </div>
+      <div>
+        <div class="zone-lbl"><span>Crimson Felt Table (Field)</span><span id="fieldHint">Click a hand card to play</span></div>
+        <div class="row-cards" id="fieldCards"></div>
+      </div>
+    </div>
+
+    <div class="zone-lbl">
+      <span>Your Hand (Hover to spot glowing month matches!)</span>
+      <span style="color:var(--cyan)">8 = Tsukuyomi Moon · 9 = Sake Cup (5pt Tsukimi-zake!)</span>
+    </div>
+    <div class="row-cards" id="youHand"></div>
+  </div>
+
+  <div class="captures">
+    <div class="cap-box">
+      <div class="zone-lbl"><span>Your Captured Pile</span><span id="youYakuPts">0 pts</span></div>
+      <div class="yaku-pills" id="youYakus"></div>
+      <div class="cap-cards" id="youCap"></div>
+    </div>
+    <div class="cap-box">
+      <div class="zone-lbl"><span>Luna's Captured Pile</span><span id="cpuYakuPts">0 pts</span></div>
+      <div class="yaku-pills" id="cpuYakus"></div>
+      <div class="cap-cards" id="cpuCap"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h2 id="mTitle">✨ YAKU FORMED!</h2>
+    <p id="mBody"></p>
+    <div id="mBtns"></div>
+  </div>
+</div>
+
+<script>
+/* Authentic 48-card Japanese Hanafuda Deck (12 Months × 4 Cards) */
+const DECK_SPEC = [
+  /* 1: Jan Pine */
+  { m:1, t:"bright", e:"🌲🕊️", n:"Pine Crane", tag:"bright" },
+  { m:1, t:"ribbon", e:"🌲🧧", n:"Red Poetry", tag:"red-poem" },
+  { m:1, t:"chaff",  e:"🌲",   n:"Pine Chaff" },
+  { m:1, t:"chaff",  e:"🌲",   n:"Pine Chaff" },
+  /* 2: Feb Plum */
+  { m:2, t:"animal", e:"🌸🐦", n:"Plum Warbler" },
+  { m:2, t:"ribbon", e:"🌸🧧", n:"Red Poetry", tag:"red-poem" },
+  { m:2, t:"chaff",  e:"🌸",   n:"Plum Chaff" },
+  { m:2, t:"chaff",  e:"🌸",   n:"Plum Chaff" },
+  /* 3: Mar Cherry Blossom */
+  { m:3, t:"bright", e:"🌸⛺", n:"Sakura Curtain", tag:"curtain" },
+  { m:3, t:"ribbon", e:"🌸🧧", n:"Red Poetry", tag:"red-poem" },
+  { m:3, t:"chaff",  e:"🌸",   n:"Sakura Chaff" },
+  { m:3, t:"chaff",  e:"🌸",   n:"Sakura Chaff" },
+  /* 4: Apr Wisteria */
+  { m:4, t:"animal", e:"🪻🐦", n:"Cuckoo" },
+  { m:4, t:"ribbon", e:"🪻🎀", n:"Red Ribbon" },
+  { m:4, t:"chaff",  e:"🪻",   n:"Wisteria" },
+  { m:4, t:"chaff",  e:"🪻",   n:"Wisteria" },
+  /* 5: May the messenger */
+  { m:5, t:"animal", e:"🪷🌉", n:"the messenger Bridge" },
+  { m:5, t:"ribbon", e:"🪷🎀", n:"Red Ribbon" },
+  { m:5, t:"chaff",  e:"🪷",   n:"the messenger Chaff" },
+  { m:5, t:"chaff",  e:"🪷",   n:"the messenger Chaff" },
+  /* 6: Jun Peony */
+  { m:6, t:"animal", e:"🌺🦋", n:"Butterflies", tag:"butterfly" },
+  { m:6, t:"ribbon", e:"🌺💙", n:"Blue Ribbon", tag:"blue-rib" },
+  { m:6, t:"chaff",  e:"🌺",   n:"Peony Chaff" },
+  { m:6, t:"chaff",  e:"🌺",   n:"Peony Chaff" },
+  /* 7: Jul Bush Clover */
+  { m:7, t:"animal", e:"🌿🐗", n:"Wild Boar", tag:"boar" },
+  { m:7, t:"ribbon", e:"🌿🎀", n:"Red Ribbon" },
+  { m:7, t:"chaff",  e:"🌿",   n:"Clover" },
+  { m:7, t:"chaff",  e:"🌿",   n:"Clover" },
+  /* 8: Aug Susuki Grass & TSUKUYOMI FULL MOON! */
+  { m:8, t:"bright", e:"🌾🌕", n:"Full Moon", tag:"moon" },
+  { m:8, t:"animal", e:"🌾🦆", n:"Moon Geese" },
+  { m:8, t:"chaff",  e:"🌾",   n:"Pampas" },
+  { m:8, t:"chaff",  e:"🌾",   n:"Pampas" },
+  /* 9: Sep Chrysanthemum & SAKE CUP! */
+  { m:9, t:"animal", e:"🌼🍶", n:"Sake Cup", tag:"sake" },
+  { m:9, t:"ribbon", e:"🌼💙", n:"Blue Ribbon", tag:"blue-rib" },
+  { m:9, t:"chaff",  e:"🌼",   n:"Mum Chaff" },
+  { m:9, t:"chaff",  e:"🌼",   n:"Mum Chaff" },
+  /* 10: Oct Maple */
+  { m:10,t:"animal", e:"🍁🦌", n:"Maple Deer", tag:"deer" },
+  { m:10,t:"ribbon", e:"🍁💙", n:"Blue Ribbon", tag:"blue-rib" },
+  { m:10,t:"chaff",  e:"🍁",   n:"Maple Chaff" },
+  { m:10,t:"chaff",  e:"🍁",   n:"Maple Chaff" },
+  /* 11: Nov Willow (Rain) */
+  { m:11,t:"bright", e:"🌧️☂️", n:"Rainman", tag:"rain" },
+  { m:11,t:"animal", e:"🌧️🐦", n:"Swallow" },
+  { m:11,t:"ribbon", e:"🌧️🎀", n:"Red Ribbon" },
+  { m:11,t:"chaff",  e:"🌧️",   n:"Lightning" },
+  /* 12: Dec Paulownia & Phoenix */
+  { m:12,t:"bright", e:"🌳🔥", n:"Phoenix", tag:"bright" },
+  { m:12,t:"chaff",  e:"🌳",   n:"Paulownia" },
+  { m:12,t:"chaff",  e:"🌳",   n:"Paulownia" },
+  { m:12,t:"chaff",  e:"🌳",   n:"Paulownia" }
+].map((c, id) => ({ ...c, id }));
+
+/* Authentic Lacquer Wood Card-Slap & Koto Chime SFX */
+let ac = null;
+function slapSfx(pitch = 260) {
+  if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  if (ac.state === "suspended") ac.resume();
+  const t = ac.currentTime;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = "triangle";
+  o.frequency.setValueAtTime(pitch, t);
+  o.frequency.exponentialRampToValueAtTime(75, t + 0.045);
+  g.gain.setValueAtTime(0.28, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+  o.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t + 0.06);
+}
+function yakuChime() {
+  if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  if (ac.state === "suspended") ac.resume();
+  [523.25, 659.25, 783.99, 1046.5].forEach((hz, i) => {
+    const t = ac.currentTime + i * 0.075;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(hz, t);
+    g.gain.setValueAtTime(0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.0005, t + 0.65);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + 0.68);
+  });
+}
+
+/* Compute Authentic Koi-Koi Yakus! */
+function evalYakus(cap) {
+  const yakus = [];
+  const brights = cap.filter(c => c.t === "bright");
+  const hasRain = brights.some(c => c.tag === "rain");
+  const dryBrights = brights.filter(c => c.tag !== "rain");
+  if (brights.length === 5) yakus.push(["Gokō (5 Brights)", 10]);
+  else if (dryBrights.length === 4) yakus.push(["Shikō (4 Brights)", 8]);
+  else if (brights.length === 4 && hasRain) yakus.push(["Ame-Shikō (Rain 4)", 7]);
+  else if (dryBrights.length === 3) yakus.push(["Sankō (3 Brights)", 5]);
+
+  const hasTag = tg => cap.some(c => c.tag === tg);
+  if (hasTag("moon") && hasTag("sake")) yakus.push(["Tsukimi-zake (Moon Sake!)", 5]);
+  if (hasTag("curtain") && hasTag("sake")) yakus.push(["Hanami-zake (Sakura Sake!)", 5]);
+  if (hasTag("boar") && hasTag("deer") && hasTag("butterfly")) yakus.push(["Inoshikachō (Boar-Deer-Bfly)", 5]);
+
+  const redPoems = cap.filter(c => c.tag === "red-poem").length;
+  const blueRibs = cap.filter(c => c.tag === "blue-rib").length;
+  if (redPoems === 3) yakus.push(["Akatan (Red Poetry)", 5]);
+  if (blueRibs === 3) yakus.push(["Aotan (Blue Ribbons)", 5]);
+
+  const animals = cap.filter(c => c.t === "animal").length;
+  if (animals >= 5) yakus.push([`Tane (${animals} Animals)`, 1 + (animals - 5)]);
+  const ribbons = cap.filter(c => c.t === "ribbon").length;
+  if (ribbons >= 5) yakus.push([`Tanzaku (${ribbons} Ribbons)`, 1 + (ribbons - 5)]);
+  /* Sake cup also counts as Chaff in traditional Koi-Koi! */
+  const chaff = cap.filter(c => c.t === "chaff" || c.tag === "sake").length;
+  if (chaff >= 10) yakus.push([`Kasu (${chaff} Chaff)`, 1 + (chaff - 10)]);
+
+  const pts = yakus.reduce((s, y) => s + y[1], 0);
+  return { yakus, pts };
+}
+
+let deck = [], field = [], youHand = [], cpuHand = [], youCap = [], cpuCap = [];
+let totalYou = 0, totalCpu = 0, roundNum = 1;
+let youPrevPts = 0, cpuPrevPts = 0, koiMult = 1;
+let busy = false, hoverMonth = -1;
+
+function shuffle(a) {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+function startRound() {
+  deck = shuffle(DECK_SPEC);
+  youHand = deck.splice(0, 8);
+  cpuHand = deck.splice(0, 8);
+  field = deck.splice(0, 8);
+  youCap = []; cpuCap = [];
+  youPrevPts = 0; cpuPrevPts = 0; koiMult = 1; busy = false; hoverMonth = -1;
+  closeModal();
+  setMsg("Your turn! Click a card in your hand (hover to see glowing month matches on the felt).");
+  render();
+}
+
+function setMsg(s) { document.getElementById("statusMsg").textContent = s; }
+
+function cardEl(c, opts = {}) {
+  const d = document.createElement("div");
+  d.className = "card" + (opts.mini ? " mini" : "") + (opts.playable ? " playable" : "") + (opts.glow ? " match-glow" : "");
+  const tClass = { bright:"t-bright", animal:"t-animal", ribbon:"t-ribbon", chaff:"t-chaff" }[c.t];
+  const tLbl = { bright:"光", animal:"種", ribbon:"短", chaff:"粕" }[c.t];
+  d.innerHTML = `
+    <div class="card-top"><span class="m-badge">${c.m}</span><span class="type-dot ${tClass}">${tLbl}</span></div>
+    <div class="card-art">${c.e}</div>
+    <div class="card-name">${c.n}</div>
+  `;
+  return d;
+}
+
+function render() {
+  document.getElementById("scYou").textContent = totalYou;
+  document.getElementById("scCpu").textContent = totalCpu;
+  document.getElementById("cpuCnt").textContent = cpuHand.length;
+  document.getElementById("deckCnt").textContent = deck.length;
+  document.getElementById("koiStatus").textContent = `Round ${roundNum}${koiMult > 1 ? ` · 🔥 KOI-KOI ×${koiMult}` : ""}`;
+
+  /* Luna's hidden hand */
+  const ch = document.getElementById("cpuHand");
+  ch.innerHTML = "";
+  cpuHand.forEach(() => {
+    const b = document.createElement("div");
+    b.className = "card back";
+    b.textContent = "🌙";
+    ch.appendChild(b);
+  });
+
+  /* Field */
+  const fc = document.getElementById("fieldCards");
+  fc.innerHTML = "";
+  field.forEach(c => {
+    fc.appendChild(cardEl(c, { glow: c.m === hoverMonth }));
+  });
+
+  /* Your hand */
+  const yh = document.getElementById("youHand");
+  yh.innerHTML = "";
+  youHand.forEach((c, idx) => {
+    const hasMatch = field.some(f => f.m === c.m);
+    const el = cardEl(c, { playable: !busy, glow: hasMatch && hoverMonth === -1 });
+    el.onmouseenter = () => { hoverMonth = c.m; renderFieldGlow(); };
+    el.onmouseleave = () => { hoverMonth = -1; renderFieldGlow(); };
+    el.onclick = () => { if (!busy) playPlayerCard(idx); };
+    yh.appendChild(el);
+  });
+
+  /* Captures & Yakus */
+  const yEval = evalYakus(youCap), cEval = evalYakus(cpuCap);
+  document.getElementById("youYakuPts").textContent = `${yEval.pts} pts`;
+  document.getElementById("cpuYakuPts").textContent = `${cEval.pts} pts`;
+  document.getElementById("youYakus").innerHTML = yEval.yakus.map(y => `<span class="ypill">${y[0]} +${y[1]}</span>`).join("");
+  document.getElementById("cpuYakus").innerHTML = cEval.yakus.map(y => `<span class="ypill">${y[0]} +${y[1]}</span>`).join("");
+
+  const yc = document.getElementById("youCap"); yc.innerHTML = "";
+  youCap.forEach(c => yc.appendChild(cardEl(c, { mini: true })));
+  const cc = document.getElementById("cpuCap"); cc.innerHTML = "";
+  cpuCap.forEach(c => cc.appendChild(cardEl(c, { mini: true })));
+}
+
+function renderFieldGlow() {
+  const fc = document.getElementById("fieldCards");
+  [...fc.children].forEach((el, i) => {
+    el.classList.toggle("match-glow", field[i] && field[i].m === hoverMonth);
+  });
+}
+
+function resolvePlay(card, capPile) {
+  const matches = field.filter(f => f.m === card.m);
+  if (matches.length === 0) {
+    field.push(card);
+    return null;
+  }
+  /* If 3 matching cards on field, sweep all 3! Otherwise capture highest-value match! */
+  const rank = { bright: 4, animal: 3, ribbon: 2, chaff: 1 };
+  if (matches.length === 3) {
+    matches.forEach(m => { field = field.filter(x => x.id !== m.id); capPile.push(m); });
+    capPile.push(card);
+    return `Swept all 3 Month-${card.m} cards!`;
+  }
+  matches.sort((a, b) => rank[b.t] - rank[a.t]);
+  const best = matches[0];
+  field = field.filter(x => x.id !== best.id);
+  capPile.push(card, best);
+  return `Captured ${best.n}!`;
+}
+
+function playPlayerCard(idx) {
+  busy = true; hoverMonth = -1;
+  const card = youHand.splice(idx, 1)[0];
+  slapSfx(290);
+  const r1 = resolvePlay(card, youCap);
+  render();
+
+  setTimeout(() => {
+    let r2 = null;
+    if (deck.length) {
+      const top = deck.shift();
+      slapSfx(360);
+      r2 = resolvePlay(top, youCap);
+      setMsg(`You played ${card.n}${r1 ? " (" + r1 + ")" : ""} · Drew ${top.n}${r2 ? " (" + r2 + ")" : ""}`);
+    }
+    render();
+
+    const ev = evalYakus(youCap);
+    if (ev.pts > youPrevPts) {
+      youPrevPts = ev.pts;
+      yakuChime();
+      const scoreNow = ev.pts * (ev.pts >= 7 ? 2 : 1) * koiMult;
+      if (youHand.length === 0) {
+        finishRound("you", scoreNow, ev.yakus);
+      } else {
+        openModal(
+          "✨ YAKU FORMED!!",
+          `${ev.yakus.map(y => `${y[0]} (+${y[1]})`).join(" · ")}<br/>Current payout: <strong>${scoreNow} pts</strong>.<br/>Call <strong>KOI-KOI</strong> to double-down and keep hunting, or <strong>SHŌBU</strong> to cash out now!`,
+          [
+            { cls: "koi", txt: "🔥 KOI-KOI! (Keep Going!)", fn: () => { koiMult++; closeModal(); setMsg("🔥 YOU CALLED KOI-KOI! Luna's turn..."); setTimeout(cpuTurn, 650); } },
+            { cls: "shobu", txt: `🏆 SHŌBU! (+${scoreNow} pts)`, fn: () => finishRound("you", scoreNow, ev.yakus) }
+          ]
+        );
+      }
+      return;
+    }
+    if (youHand.length === 0 && cpuHand.length === 0) { finishRound("draw", 0, []); return; }
+    setTimeout(cpuTurn, 650);
+  }, 420);
+}
+
+function cpuTurn() {
+  if (!cpuHand.length) { finishRound("draw", 0, []); return; }
+  /* Luna picks a smart match (preferring brights/moon/sake/animals) or discards lowest chaff */
+  const rank = { bright: 5, animal: 4, ribbon: 3, chaff: 1 };
+  let bestIdx = 0, bestScore = -1;
+  cpuHand.forEach((c, i) => {
+    const ms = field.filter(f => f.m === c.m);
+    let sc = ms.length ? (10 + rank[c.t] + Math.max(...ms.map(m => rank[m.t]))) : (5 - rank[c.t]);
+    if (c.tag === "moon" || c.tag === "sake") sc += 6;
+    if (sc > bestScore) { bestScore = sc; bestIdx = i; }
+  });
+  const card = cpuHand.splice(bestIdx, 1)[0];
+  slapSfx(230);
+  const r1 = resolvePlay(card, cpuCap);
+  render();
+
+  setTimeout(() => {
+    let r2 = null;
+    if (deck.length) {
+      const top = deck.shift();
+      slapSfx(320);
+      r2 = resolvePlay(top, cpuCap);
+      setMsg(`Luna played ${card.n}${r1 ? " (" + r1 + ")" : ""} · Drew ${top.n}${r2 ? " (" + r2 + ")" : ""}`);
+    }
+    render();
+
+    const ev = evalYakus(cpuCap);
+    if (ev.pts > cpuPrevPts) {
+      cpuPrevPts = ev.pts;
+      yakuChime();
+      const scoreNow = ev.pts * (ev.pts >= 7 ? 2 : 1) * koiMult;
+      /* Luna calls Koi-Koi if she has >= 3 cards left and small score, otherwise Shobu! */
+      if (cpuHand.length >= 3 && ev.pts <= 3 && Math.random() < 0.55) {
+        koiMult++;
+        setMsg("🐱 Luna grins with ears UP and calls KOI-KOI!! Your turn!");
+        busy = false; render(); return;
+      }
+      finishRound("cpu", scoreNow, ev.yakus);
+      return;
+    }
+    if (youHand.length === 0 && cpuHand.length === 0) { finishRound("draw", 0, []); return; }
+    busy = false;
+    render();
+  }, 450);
+}
+
+function finishRound(who, pts, yakus) {
+  busy = true;
+  if (who === "you") totalYou += pts;
+  if (who === "cpu") totalCpu += pts;
+  roundNum++;
+  render();
+  const yTxt = yakus.length ? yakus.map(y => `${y[0]} (+${y[1]})`).join(" · ") : "Empty deck stalemate!";
+  const title = who === "you" ? `🏆 YOU WIN +${pts} PTS!!` : who === "cpu" ? `🐱 LUNA WINS +${pts} PTS! PURR!` : "🌙 DRAW ROUND";
+  openModal(title, yTxt, [{ cls: "shobu", txt: "🎴 Deal Next Round", fn: startRound }]);
+}
+
+function openModal(title, html, btns) {
+  document.getElementById("mTitle").textContent = title;
+  document.getElementById("mBody").innerHTML = html;
+  const bBox = document.getElementById("mBtns");
+  bBox.innerHTML = "";
+  btns.forEach(b => {
+    const el = document.createElement("button");
+    el.className = b.cls; el.textContent = b.txt; el.onclick = b.fn;
+    bBox.appendChild(el);
+  });
+  document.getElementById("modalBg").classList.add("open");
+}
+function closeModal() { document.getElementById("modalBg").classList.remove("open"); }
+
+document.getElementById("btnNew").onclick = startRound;
+startRound();
+</script>
+</body>
+</html>

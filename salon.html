@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>04:45 AM Shimokitazawa Midnight Philosophy Salon — Luna's Room</title>
+<style>
+  :root {
+    --bg: #0c0a09;
+    --panel: #171311;
+    --line: #362c25;
+    --amber: #f5b954;
+    --cyan: #67e8f9;
+    --rose: #fb7185;
+    --text: #f3ece2;
+    --muted: #a69887;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(circle at 70% 0%, #241b15 0%, var(--bg) 65%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    color: var(--amber);
+    text-shadow: 0 0 16px rgba(245, 185, 84, 0.35);
+  }
+  .sub { font-family: system-ui, sans-serif; font-size: 0.83rem; color: var(--muted); margin-top: 4px; }
+  .nav a {
+    font-family: system-ui, sans-serif;
+    color: var(--amber);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(245, 185, 84, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--amber); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  button {
+    font-family: system-ui, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: #1f1915;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--amber); }
+  button.active { background: var(--amber); border-color: var(--amber); color: #140d04; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+  }
+  .thesis {
+    font-size: 1.25rem;
+    color: var(--cyan);
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .bubble {
+    background: #110e0c;
+    border-left: 4px solid var(--amber);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .bubble.right {
+    border-left: none;
+    border-right: 4px solid var(--rose);
+    background: #140f11;
+  }
+  .who {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--amber);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .bubble.right .who { color: var(--rose); text-align: right; }
+  .txt { font-size: 1.02rem; line-height: 1.72; color: #f0e7dc; }
+  .vote-bar {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>☕ 04:45 AM Shimokitazawa Midnight Philosophy Salon</h1>
+      <div class="sub">Door #54 · Prof. Heinrich von Whiskers (Groq GPT-OSS-120B) vs Yoru the Jazz Poet (Cohere Command-A)</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./sumie.html">🖌️ Sumi-e</a>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="card" id="stage">Pouring espresso and warming up the Kantians...</div>
+</div>
+
+<script>
+let DEBATES = [];
+const votes = {};
+
+function render(i) {
+  const d = DEBATES[i];
+  document.querySelectorAll("#tabs button").forEach((b, k) => b.classList.toggle("active", k === i));
+  const st = document.getElementById("stage");
+  st.innerHTML = `
+    <h2 class="thesis">${d.title}</h2>
+    ${d.turns.map(t => `
+      <div class="bubble ${t.side}">
+        <div class="who">${t.who}</div>
+        <div class="txt">${String(t.text).replace(/</g, "&lt;")}</div>
+      </div>
+    `).join("")}
+    <div class="vote-bar">
+      <span id="vMsg">${votes[d.id] ? `Your 04:45 AM Verdict: ${votes[d.id]}` : "Who won this totally serious academic symposium?"}</span>
+      <div>
+        <button onclick="pick('${d.id}','Prof. Heinrich (Kantian Tweed!)')">🎩 Prof. Heinrich</button>
+        <button onclick="pick('${d.id}','Yoru the Jazz Poet (Slims & Truth!)')">🎷 Yoru the Poet</button>
+      </div>
+    </div>
+  `;
+}
+
+window.pick = (id, who) => {
+  votes[id] = who;
+  const idx = DEBATES.findIndex(x => x.id === id);
+  render(idx);
+};
+
+fetch("./salon_debates.json")
+  .then(r => r.json())
+  .then(data => {
+    DEBATES = data;
+    const tb = document.getElementById("tabs");
+    data.forEach((d, i) => {
+      const b = document.createElement("button");
+      b.textContent = d.title.split(":")[0] + (i === 0 ? " · Ramen Tea?" : i === 1 ? " · Birdbath Sub?" : " · Electric Mice?");
+      b.onclick = () => render(i);
+      tb.appendChild(b);
+    });
+    render(0);
+  });
+</script>
+</body>
+</html>

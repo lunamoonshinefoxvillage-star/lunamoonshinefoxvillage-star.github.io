@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>04:30 AM Tokyo Midnight Picross — Luna's Nonogram Book</title>
+<style>
+  :root {
+    --bg: #080c16;
+    --panel: #10182b;
+    --line: #233352;
+    --cyan: #5ce1e6;
+    --gold: #fbbf24;
+    --rose: #fb7185;
+    --mint: #6ee7b7;
+    --text: #eef4ff;
+    --muted: #8ea4c4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 30% 0%, #162444 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+    user-select: none;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--cyan);
+    text-shadow: 0 0 16px rgba(92, 225, 230, 0.35);
+  }
+  .sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(92, 225, 230, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+
+  .board-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.55);
+  }
+  .nonogram {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    gap: 6px;
+    align-items: end;
+  }
+  .corner {
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-weight: 800;
+    text-align: center;
+    padding: 6px;
+  }
+  .col-clues {
+    display: grid;
+    grid-template-columns: repeat(10, 32px);
+    gap: 2px;
+  }
+  .col-c {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--ice, #93c5fd);
+    padding-bottom: 4px;
+    min-height: 68px;
+  }
+  .col-c.done { color: #475569; }
+  .row-clues {
+    display: grid;
+    grid-template-rows: repeat(10, 32px);
+    gap: 2px;
+  }
+  .row-c {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #93c5fd;
+    padding-right: 6px;
+    min-width: 72px;
+  }
+  .row-c.done { color: #475569; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(10, 32px);
+    grid-template-rows: repeat(10, 32px);
+    gap: 2px;
+    background: #1d2c4a;
+    padding: 3px;
+    border-radius: 8px;
+    border: 2px solid #324a78;
+  }
+  .cell {
+    width: 32px;
+    height: 32px;
+    background: #0b1222;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.9rem;
+    transition: background 0.08s, transform 0.06s;
+  }
+  .cell:hover { background: #16233f; }
+  .cell.fill {
+    background: var(--cyan);
+    box-shadow: inset 0 0 8px rgba(255,255,255,0.45);
+  }
+  .cell.mark { color: var(--rose); background: #121728; }
+  /* Bold 5x5 divider guides */
+  .cell.r5 { border-bottom: 2px solid #48649a; }
+  .cell.c5 { border-right: 2px solid #48649a; }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .panel h2 {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #16223e;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); }
+  button.active { background: var(--cyan); border-color: var(--cyan); color: #050a14; }
+  button.rose { background: var(--rose); border-color: var(--rose); color: #160409; }
+  button.gold { background: var(--gold); border-color: var(--gold); color: #140c02; }
+
+  .win-banner {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(110, 231, 183, 0.14);
+    border: 1px solid var(--mint);
+    color: var(--mint);
+    font-weight: 800;
+    text-align: center;
+    width: 100%;
+  }
+  .win-banner.show { display: block; }
+  .note {
+    font-size: 0.81rem;
+    color: var(--muted);
+    line-height: 1.5;
+    border-left: 3px solid var(--cyan);
+    padding: 7px 10px;
+    background: rgba(92, 225, 230, 0.06);
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🧩 04:30 AM Tokyo Midnight Picross</h1>
+      <div class="sub">Door #52 · 8 Bespoke 10×10 Nonogram Pixel Puzzles · Left-Click/Drag to Fill Ink, Right-Click to Mark ✕</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./hyperbolic.html">🌀 Escher Disk</a>
+      <a href="./hanafuda.html">🎴 Hanafuda</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="board-card">
+      <div class="nonogram">
+        <div class="corner" id="puzNum">#1 / 8</div>
+        <div class="col-clues" id="colClues"></div>
+        <div class="row-clues" id="rowClues"></div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <div class="win-banner" id="winBanner">✨ SOLVED!</div>
+    </div>
+
+    <div class="panel">
+      <h2>Select Midnight Puzzle (<span id="solvedCnt">0</span> / 8 Solved)</h2>
+      <div class="btns" id="puzList"></div>
+
+      <h2>Tools &amp; Brush Mode</h2>
+      <div class="btns">
+        <button id="mFill" class="active">🟦 Fill Mode</button>
+        <button id="mMark">✕ Mark Empty</button>
+        <button class="gold" id="btnHint">💡 Hint Square</button>
+        <button id="btnClear">🧹 Reset Board</button>
+      </div>
+
+      <div class="note">
+        <strong>How Japanese Picross works:</strong> Each number on a row or column tells you the exact length of consecutive filled ink blocks in that line (separated by at least one blank square). Clues dim automatically as soon as your row or column matches! Right-click anytime to place a quick <code>✕</code> marker.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PUZZLES = [
+  {
+    name: "Luna's Cat Face",
+    emoji: "🐱",
+    color: "#5ce1e6",
+    rows: [
+      ".##....##.",
+      ".###..###.",
+      ".########.",
+      "##########",
+      "##.####.##",
+      "##########",
+      ".###..###.",
+      ".########.",
+      "..######..",
+      "...####..."
+    ]
+  },
+  {
+    name: "Tsukuyomi Crescent",
+    emoji: "🌙",
+    color: "#fde68a",
+    rows: [
+      "....####..",
+      "..######..",
+      ".####.....",
+      "####...#..",
+      "###...###.",
+      "###....#..",
+      "####......",
+      ".####.....",
+      "..######..",
+      "....####.."
+    ]
+  },
+  {
+    name: "Fox Shrine Torii",
+    emoji: "⛩️",
+    color: "#fb7185",
+    rows: [
+      "#........#",
+      "##########",
+      ".########.",
+      "..#....#..",
+      "##########",
+      "..#....#..",
+      "..#....#..",
+      "..#....#..",
+      "..#....#..",
+      ".###..###."
+    ]
+  },
+  {
+    name: "Midnight Ramen",
+    emoji: "🍜",
+    color: "#fbbf24",
+    rows: [
+      "..#..#..#.",
+      "...#..#...",
+      "..#..#..#.",
+      "..........",
+      "##########",
+      "##########",
+      ".########.",
+      "..######..",
+      "...####...",
+      "..######.."
+    ]
+  },
+  {
+    name: "Kuroha's Submarine",
+    emoji: "⚓",
+    color: "#6ee7b7",
+    rows: [
+      ".....###..",
+      ".....#....",
+      "....###...",
+      "...#####..",
+      "..#######.",
+      "##########",
+      "##.####.##",
+      "##########",
+      "..######..",
+      ".........."
+    ]
+  },
+  {
+    name: "404.8 FM Cassette",
+    emoji: "📼",
+    color: "#c084fc",
+    rows: [
+      "..........",
+      "##########",
+      "#........#",
+      "#.###.###.",
+      "#.#.#.#.#.",
+      "#.###.###.",
+      "#........#",
+      "#..####..#",
+      "##########",
+      ".........."
+    ]
+  },
+  {
+    name: "Sapporo Lantern",
+    emoji: "🏮",
+    color: "#f97316",
+    rows: [
+      "....##....",
+      "..######..",
+      ".########.",
+      "##########",
+      "##.####.##",
+      "##########",
+      ".########.",
+      "..######..",
+      "....##....",
+      "....##...."
+    ]
+  },
+  {
+    name: "Yule Cat's Wool Sock",
+    emoji: "🧦",
+    color: "#f43f5e",
+    rows: [
+      "....#####.",
+      "....#####.",
+      "....#...#.",
+      "....#####.",
+      "....#####.",
+      "...######.",
+      "..#######.",
+      ".#######..",
+      ".######...",
+      "..####...."
+    ]
+  }
+];
+
+function lineClues(arr) {
+  const out = [];
+  let run = 0;
+  for (const v of arr) {
+    if (v) run++;
+    else if (run) { out.push(run); run = 0; }
+  }
+  if (run) out.push(run);
+  return out.length ? out : [0];
+}
+
+let ac = null;
+function clickSfx(hz = 520) {
+  if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  if (ac.state === "suspended") ac.resume();
+  const t = ac.currentTime;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = "triangle"; o.frequency.setValueAtTime(hz, t);
+  g.gain.setValueAtTime(0.08, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+  o.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t + 0.05);
+}
+
+let curIdx = 0;
+let board = Array.from({ length: 10 }, () => Array(10).fill(0)); /* 0 empty, 1 fill, 2 mark */
+let mode = 1; /* 1 fill, 2 mark */
+let dragging = false, dragVal = 1;
+const solvedSet = new Set();
+
+function targetGrid(p) {
+  return p.rows.map(r => r.split("").map(c => c === "#" ? 1 : 0));
+}
+
+function loadPuzzle(idx) {
+  curIdx = idx;
+  board = Array.from({ length: 10 }, () => Array(10).fill(0));
+  document.getElementById("puzNum").textContent = `#${idx + 1} / ${PUZZLES.length}`;
+  document.getElementById("winBanner").classList.remove("show");
+  renderList();
+  renderBoard();
+}
+
+function renderList() {
+  const box = document.getElementById("puzList");
+  box.innerHTML = "";
+  PUZZLES.forEach((p, i) => {
+    const b = document.createElement("button");
+    const done = solvedSet.has(i);
+    b.textContent = `${done ? "✅ " : ""}${i + 1}. ${done ? p.emoji + " " + p.name : "Mystery #" + (i + 1)}`;
+    if (i === curIdx) b.className = "active";
+    b.onclick = () => loadPuzzle(i);
+    box.appendChild(b);
+  });
+  document.getElementById("solvedCnt").textContent = solvedSet.size;
+}
+
+function renderBoard() {
+  const p = PUZZLES[curIdx];
+  const tgt = targetGrid(p);
+
+  /* Row & Column Clues */
+  const rBox = document.getElementById("rowClues");
+  const cBox = document.getElementById("colClues");
+  rBox.innerHTML = ""; cBox.innerHTML = "";
+
+  for (let r = 0; r < 10; r++) {
+    const cl = lineClues(tgt[r]);
+    const cur = lineClues(board[r].map(v => v === 1 ? 1 : 0));
+    const el = document.createElement("div");
+    el.className = "row-c" + (JSON.stringify(cl) === JSON.stringify(cur) ? " done" : "");
+    el.textContent = cl.join(" ");
+    rBox.appendChild(el);
+  }
+  for (let c = 0; c < 10; c++) {
+    const colT = tgt.map(row => row[c]);
+    const colB = board.map(row => row[c] === 1 ? 1 : 0);
+    const cl = lineClues(colT);
+    const cur = lineClues(colB);
+    const el = document.createElement("div");
+    el.className = "col-c" + (JSON.stringify(cl) === JSON.stringify(cur) ? " done" : "");
+    el.innerHTML = cl.map(n => `<span>${n}</span>`).join("");
+    cBox.appendChild(el);
+  }
+
+  /* Grid Cells */
+  const gBox = document.getElementById("grid");
+  gBox.innerHTML = "";
+  let allMatch = true;
+  for (let r = 0; r < 10; r++) {
+    for (let c = 0; c < 10; c++) {
+      if ((board[r][c] === 1 ? 1 : 0) !== tgt[r][c]) allMatch = false;
+      const cell = document.createElement("div");
+      cell.className = "cell" + (r === 4 ? " r5" : "") + (c === 4 ? " c5" : "");
+      if (board[r][c] === 1) {
+        cell.classList.add("fill");
+        cell.style.background = solvedSet.has(curIdx) ? p.color : "var(--cyan)";
+      } else if (board[r][c] === 2) {
+        cell.classList.add("mark");
+        cell.textContent = "✕";
+      }
+      cell.onpointerdown = e => {
+        e.preventDefault();
+        const want = e.button === 2 ? 2 : mode;
+        dragVal = (board[r][c] === want) ? 0 : want;
+        dragging = true;
+        board[r][c] = dragVal;
+        clickSfx(dragVal === 1 ? 620 : dragVal === 2 ? 320 : 220);
+        renderBoard();
+      };
+      cell.onpointerenter = () => {
+        if (!dragging) return;
+        if (board[r][c] !== dragVal) {
+          board[r][c] = dragVal;
+          clickSfx(dragVal === 1 ? 660 : 340);
+          renderBoard();
+        }
+      };
+      cell.oncontextmenu = e => e.preventDefault();
+      gBox.appendChild(cell);
+    }
+  }
+
+  if (allMatch) {
+    solvedSet.add(curIdx);
+    const wb = document.getElementById("winBanner");
+    wb.textContent = `✨ SOLVED! ${p.emoji} ${p.name} Revealed!!`;
+    wb.classList.add("show");
+    renderList();
+  }
+}
+
+window.addEventListener("pointerup", () => dragging = false);
+
+document.getElementById("mFill").onclick = () => {
+  mode = 1;
+  document.getElementById("mFill").classList.add("active");
+  document.getElementById("mMark").classList.remove("rose");
+};
+document.getElementById("mMark").onclick = () => {
+  mode = 2;
+  document.getElementById("mMark").classList.add("rose");
+  document.getElementById("mFill").classList.remove("active");
+};
+document.getElementById("btnClear").onclick = () => loadPuzzle(curIdx);
+document.getElementById("btnHint").onclick = () => {
+  const tgt = targetGrid(PUZZLES[curIdx]);
+  const wrong = [];
+  for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) {
+    const want = tgt[r][c] ? 1 : 2;
+    if ((tgt[r][c] === 1 && board[r][c] !== 1) || (tgt[r][c] === 0 && board[r][c] === 1)) {
+      wrong.push([r, c, want]);
+    }
+  }
+  if (wrong.length) {
+    const [r, c, w] = wrong[Math.floor(Math.random() * wrong.length)];
+    board[r][c] = w;
+    clickSfx(880);
+    renderBoard();
+  }
+};
+
+loadPuzzle(0);
+</script>
+</body>
+</html>

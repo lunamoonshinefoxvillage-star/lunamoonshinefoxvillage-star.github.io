@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Antikythera Mechanism (~100 BC) — Luna's 05:00 AM Brass Star Computer</title>
+<style>
+  :root {
+    --bg: #080a0b;
+    --panel: #131718;
+    --line: #2d3836;
+    --bronze: #c9974c;
+    --gold: #f0c975;
+    --patina: #5bb8a6;
+    --rose: #fb7185;
+    --text: #f2ece1;
+    --muted: #98a39f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 40% 0%, #1a2422 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(240, 201, 117, 0.35);
+  }
+  .sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--patina);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(91, 184, 166, 0.08);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--patina); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+
+  .mech-box {
+    background: #0a0d0e;
+    border: 2px solid #3c3424;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 22px 58px rgba(0,0,0,0.7);
+  }
+  canvas#mech {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .panel h2 {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--gold);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .stat {
+    background: #0c1011;
+    border: 1px solid #25302e;
+    border-radius: 9px;
+    padding: 9px 11px;
+  }
+  .stat .k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat .v { font-size: 0.98rem; font-weight: 800; color: var(--gold); margin-top: 3px; }
+  .stat .v.pat { color: var(--patina); }
+  .stat .v.ecl { color: var(--rose); }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #1d2324;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--gold); }
+  button.active { background: var(--gold); border-color: var(--gold); color: #161004; }
+  button.pat { background: var(--patina); border-color: var(--patina); color: #051412; }
+
+  .ctrl {
+    background: #0c1011;
+    border: 1px solid #25302e;
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .ctrl label span { color: var(--gold); font-weight: 800; }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--bronze); }
+
+  .note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+    border-left: 3px solid var(--patina);
+    padding: 7px 10px;
+    background: rgba(91, 184, 166, 0.08);
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>⚙️ ANTIKYTHERA MECHANISM (~100 BC) — BRASS STAR COMPUTER</h1>
+      <div class="sub">Door #56 · Real 254/19 Metonic Lunar Train, 223-Month Saros Eclipse Dial, Hipparchus Anomaly &amp; Rotating Moon Phase Sphere</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./karesansui.html">🪨 Zen Garden</a>
+      <a href="./planetarium.html">🌌 Planetarium</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="mech-box">
+      <canvas id="mech" width="760" height="570"></canvas>
+    </div>
+
+    <div class="panel">
+      <h2>Astronomical Readout</h2>
+      <div class="readout">
+        <div class="stat"><div class="k">Simulated Date</div><div class="v" id="rDate">2026 Dec 25</div></div>
+        <div class="stat"><div class="k">Lunar Phase</div><div class="v pat" id="rMoon">97% Waning Gibbous</div></div>
+        <div class="stat"><div class="k">Metonic 19-Yr Cycle</div><div class="v" id="rMetonic">Yr 1 / 19 (M 1)</div></div>
+        <div class="stat"><div class="k">Saros Eclipse Dial</div><div class="v ecl" id="rSaros">Month 0 / 223</div></div>
+        <div class="stat"><div class="k">Solar Zodiac</div><div class="v" id="rZodiac">Capricorn (♑)</div></div>
+        <div class="stat"><div class="k">Panhellenic Games</div><div class="v pat" id="rGames">Isthmia / Nemea</div></div>
+      </div>
+
+      <h2>Hand Crank &amp; Cutaway</h2>
+      <div class="btns">
+        <button id="btnCrank" class="active">⚙️ Crank Forward</button>
+        <button id="btnRev">⏪ Crank Back</button>
+        <button id="btnPause">⏸ Hold</button>
+        <button id="btnXray" class="pat">🔍 Brass X-Ray: ON</button>
+        <button id="btnTick">🔔 Gear Tick SFX: OFF</button>
+        <button id="btnNow">🎄 Jump to Dec 25, 2026</button>
+      </div>
+
+      <div class="ctrl">
+        <label>Crank Speed (Days / sec) <span id="vSpd">12 d/s</span></label>
+        <input id="sSpd" type="range" min="1" max="120" step="1" value="12" />
+      </div>
+
+      <div class="note">
+        <strong>Real 2,100-year-old gear math:</strong> Every time the main solar wheel completes <code>19</code> turns, the <code>127×2 = 254</code>-tooth lunar train drives the Moon through exactly <code>254</code> sidereal orbits (<code>235</code> full moon cycles), while the <code>223</code>-tooth Saros gear tracks lunar &amp; solar eclipse seasons to the hour — plus Hipparchus's pin-and-slot epicycle speeds the Moon up at perigee!
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Luna's 05:00 AM Antikythera Mechanism Gear Train Simulator — zero deps, pure brass & math! */
+const cv = document.getElementById("mech"), ctx = cv.getContext("2d");
+
+/* Epoch: Dec 25, 2026 (0.97 illumination, ~1.2 days past Dec 24 Full Moon -> synodic age ~15.97 days) */
+const EPOCH_MS = Date.UTC(2026, 11, 25, 5, 0, 0);
+const SYNODIC = 29.530588;
+const SIDEREAL = 27.321661;
+const ANOMALISTIC = 27.55455;
+const TROPICAL_YR = 365.24219;
+
+let daysFromEpoch = 0;
+let dir = 1, running = true, speed = 12, xray = true, tickOn = false;
+let lastTickDay = 0;
+
+const ZODIAC = [
+  "Capricorn ♑","Aquarius ♒","Pisces ♓","Aries ♈","Taurus ♉","Gemini ♊",
+  "Cancer ♋","Leo ♌","Virgo ♍","Libra ♎","Scorpio ♏","Sagittarius ♐"
+];
+const GAMES = ["OLYMPIA (Yr 1)", "NEMEA (Yr 2)", "ISTHMIA (Yr 3)", "PYTHIA (Yr 4)"];
+
+let ac = null;
+function gearTick() {
+  if (!tickOn) return;
+  if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  if (ac.state === "suspended") ac.resume();
+  const t = ac.currentTime;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = "triangle";
+  o.frequency.setValueAtTime(1650 + Math.random() * 180, t);
+  o.frequency.exponentialRampToValueAtTime(420, t + 0.018);
+  g.gain.setValueAtTime(0.06, t);
+  g.gain.exponentialRampToValueAtTime(0.0005, t + 0.022);
+  o.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t + 0.025);
+}
+
+/* Draw authentic antique toothed bronze gear with spokes & verdigris patina */
+function drawGear(cx, cy, r, teeth, angle, fill, rim, alpha = 1.0) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+
+  const outer = r + Math.max(4, r * 0.09);
+  const inner = r - Math.max(2, r * 0.04);
+  ctx.beginPath();
+  for (let i = 0; i < teeth; i++) {
+    const a0 = (i / teeth) * Math.PI * 2;
+    const a1 = ((i + 0.35) / teeth) * Math.PI * 2;
+    const a2 = ((i + 0.55) / teeth) * Math.PI * 2;
+    const a3 = ((i + 0.90) / teeth) * Math.PI * 2;
+    if (i === 0) ctx.moveTo(Math.cos(a0) * inner, Math.sin(a0) * inner);
+    else ctx.lineTo(Math.cos(a0) * inner, Math.sin(a0) * inner);
+    ctx.lineTo(Math.cos(a1) * outer, Math.sin(a1) * outer);
+    ctx.lineTo(Math.cos(a2) * outer, Math.sin(a2) * outer);
+    ctx.lineTo(Math.cos(a3) * inner, Math.sin(a3) * inner);
+  }
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = rim;
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+
+  /* Cutaway 4-spoke bronze wheel interior */
+  ctx.fillStyle = "#0a0d0e";
+  const holeR = r * 0.72, hubR = r * 0.24;
+  for (let s = 0; s < 4; s++) {
+    const sa = s * (Math.PI / 2) + 0.18;
+    const ea = (s + 1) * (Math.PI / 2) - 0.18;
+    ctx.beginPath();
+    ctx.arc(0, 0, holeR, sa, ea);
+    ctx.arc(0, 0, hubR, ea, sa, true);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.fillStyle = rim;
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.10, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function drawMoonSphere(cx, cy, r, synPhase) {
+  /* synPhase: 0 = New, 0.5 = Full, 1.0 = New */
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.fillStyle = "#111618";
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+
+  const illum = 0.5 * (1 - Math.cos(synPhase * Math.PI * 2));
+  ctx.fillStyle = "#f4edd4";
+  ctx.shadowColor = "#f0c975";
+  ctx.shadowBlur = 10;
+  ctx.beginPath();
+  if (synPhase <= 0.5) {
+    /* Waxing: right side lit */
+    ctx.arc(0, 0, r - 1, -Math.PI/2, Math.PI/2);
+    ctx.ellipse(0, 0, Math.abs(Math.cos(synPhase * Math.PI * 2)) * (r - 1), r - 1, 0, Math.PI/2, -Math.PI/2, synPhase > 0.25);
+  } else {
+    /* Waning: left side lit */
+    ctx.arc(0, 0, r - 1, Math.PI/2, -Math.PI/2);
+    ctx.ellipse(0, 0, Math.abs(Math.cos(synPhase * Math.PI * 2)) * (r - 1), r - 1, 0, -Math.PI/2, Math.PI/2, synPhase < 0.75);
+  }
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "#c9974c"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+  return illum;
+}
+
+function drawSpiralDial(cx, cy, rOuter, turns, progress, label, sub) {
+  ctx.save();
+  ctx.fillStyle = "#0e1314";
+  ctx.strokeStyle = "#c9974c";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, rOuter, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  /* Engraved Archimedes bronze spiral track */
+  ctx.strokeStyle = "rgba(91, 184, 166, 0.45)";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  const steps = turns * 48;
+  for (let i = 0; i <= steps; i++) {
+    const f = i / steps;
+    const a = -Math.PI / 2 + f * turns * Math.PI * 2;
+    const rad = rOuter * (0.28 + 0.64 * f);
+    const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  /* Sliding bronze pointer on the exact spiral turn */
+  const p = ((progress % 1) + 1) % 1;
+  const pa = -Math.PI / 2 + p * turns * Math.PI * 2;
+  const pr = rOuter * (0.28 + 0.64 * p);
+  ctx.strokeStyle = "#f0c975"; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(pa) * pr, cy + Math.sin(pa) * pr); ctx.stroke();
+  ctx.fillStyle = "#fb7185";
+  ctx.beginPath(); ctx.arc(cx + Math.cos(pa) * pr, cy + Math.sin(pa) * pr, 4.5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = "#f0c975"; ctx.font = "bold 11px ui-monospace, monospace"; ctx.textAlign = "center";
+  ctx.fillText(label, cx, cy + rOuter + 15);
+  ctx.fillStyle = "#98a39f"; ctx.font = "10px ui-monospace, monospace";
+  ctx.fillText(sub, cx, cy + rOuter + 28);
+  ctx.restore();
+}
+
+function render() {
+  ctx.fillStyle = "#080b0c";
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  /* Antique brushed bronze chassis plate */
+  ctx.strokeStyle = "rgba(201, 151, 76, 0.35)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(14, 14, cv.width - 28, cv.height - 28);
+
+  const solarTurns = daysFromEpoch / TROPICAL_YR;
+  const solarAng = -Math.PI / 2 + solarTurns * Math.PI * 2;
+  /* Hipparchus lunar anomaly: epicyclic pin-and-slot wobble (~6.3 deg!) */
+  const anomAng = (daysFromEpoch / ANOMALISTIC) * Math.PI * 2;
+  const moonSidAng = -Math.PI / 2 + (daysFromEpoch / SIDEREAL) * Math.PI * 2 + 0.11 * Math.sin(anomAng);
+  const synAge = (((15.97 + daysFromEpoch) % SYNODIC) + SYNODIC) % SYNODIC;
+  const synPhase = synAge / SYNODIC;
+
+  /* LEFT: MAIN ZODIAC & EPICYCLIC GEAR TRAIN */
+  const fx = 255, fy = 285, fR = 200;
+
+  if (xray) {
+    /* Meshing internal bronze gears visible under the X-ray cutaway! */
+    drawGear(fx, fy, 146, 48, solarAng, "rgba(148,104,48,0.42)", "#c9974c", 0.9); /* Main b1 drive wheel */
+    drawGear(fx + 108, fy - 76, 62, 24, -solarAng * 2.0, "rgba(91,184,166,0.30)", "#5bb8a6", 0.9); /* Transfer gear */
+    drawGear(fx, fy, 92, 36, moonSidAng, "rgba(196,148,74,0.38)", "#f0c975", 0.9); /* Lunar train */
+    drawGear(fx - 96, fy + 86, 54, 20, -moonSidAng * 1.8, "rgba(180,120,60,0.35)", "#d4a44c", 0.88);
+    /* Hipparchus eccentric pin-and-slot sub-gear */
+    drawGear(fx + Math.cos(anomAng)*14, fy + Math.sin(anomAng)*14, 42, 16, anomAng * 2, "rgba(251,113,133,0.28)", "#fb7185", 0.9);
+  }
+
+  /* Engraved Bronze Zodiac Ring */
+  ctx.strokeStyle = "#c9974c"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(fx, fy, fR, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = "rgba(201,151,76,0.45)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(fx, fy, fR - 28, 0, Math.PI * 2); ctx.stroke();
+
+  const signs = ["♑","♒","♓","♈","♉","♊","♋","♌","♍","♎","♏","♐"];
+  for (let i = 0; i < 12; i++) {
+    const a = -Math.PI / 2 + (i / 12) * Math.PI * 2;
+    ctx.strokeStyle = "rgba(201,151,76,0.38)";
+    ctx.beginPath();
+    ctx.moveTo(fx + Math.cos(a) * (fR - 28), fy + Math.sin(a) * (fR - 28));
+    ctx.lineTo(fx + Math.cos(a) * fR, fy + Math.sin(a) * fR);
+    ctx.stroke();
+    const ma = a + Math.PI / 12;
+    ctx.fillStyle = "#f0c975"; ctx.font = "15px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(signs[i], fx + Math.cos(ma) * (fR - 14), fy + Math.sin(ma) * (fR - 14));
+  }
+
+  /* Golden Sun Pointer */
+  ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3.2;
+  ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + Math.cos(solarAng) * (fR - 34), fy + Math.sin(solarAng) * (fR - 34)); ctx.stroke();
+  ctx.fillStyle = "#fbbf24";
+  ctx.beginPath(); ctx.arc(fx + Math.cos(solarAng) * (fR - 34), fy + Math.sin(solarAng) * (fR - 34), 7, 0, Math.PI * 2); ctx.fill();
+
+  /* Silver Moon Pointer + Rotating Half-Silver Lunar Phase Sphere! */
+  ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + Math.cos(moonSidAng) * (fR - 58), fy + Math.sin(moonSidAng) * (fR - 58)); ctx.stroke();
+  const illum = drawMoonSphere(fx, fy, 26, synPhase);
+
+  ctx.fillStyle = "#f0c975"; ctx.font = "bold 12px ui-monospace, monospace"; ctx.textAlign = "center";
+  ctx.fillText("FRONT ZODIAC & HIPPARCHUS LUNAR DIAL", fx, fy + fR + 24);
+
+  /* RIGHT: METONIC 19-YEAR SPIRAL + SAROS 223-MONTH ECLIPSE DIAL + OLYMPIC GAMES */
+  const metProg = (daysFromEpoch / (19 * TROPICAL_YR));
+  const sarosProg = (daysFromEpoch / (223 * SYNODIC));
+  drawSpiralDial(605, 165, 96, 5, metProg, "METONIC SPIRAL (235 MONTHS)", "19 Solar Years = 254 Lunar Orbits");
+  drawSpiralDial(605, 405, 96, 4, sarosProg, "SAROS ECLIPSE DIAL (223 MO)", "18 Yr 11 Day Eclipse Predictor");
+
+  /* Update HTML Readouts */
+  const dObj = new Date(EPOCH_MS + daysFromEpoch * 86400000);
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  document.getElementById("rDate").textContent = `${dObj.getUTCFullYear()} ${months[dObj.getUTCMonth()]} ${String(dObj.getUTCDate()).padStart(2,"0")}`;
+
+  const pct = Math.round(illum * 100);
+  const phaseLbl = pct > 97 ? "Full Moon" : pct < 3 ? "New Moon" : synPhase < 0.5 ? (pct > 50 ? "Waxing Gibbous" : "Waxing Crescent") : (pct > 50 ? "Waning Gibbous" : "Waning Crescent");
+  document.getElementById("rMoon").textContent = `${pct}% ${phaseLbl}`;
+
+  const metYr = Math.floor((((solarTurns % 19) + 19) % 19)) + 1;
+  const metMo = Math.floor((((daysFromEpoch / SYNODIC) % 235 + 235) % 235)) + 1;
+  document.getElementById("rMetonic").textContent = `Yr ${metYr}/19 · Month ${metMo}`;
+
+  const sarosMo = Math.floor((((daysFromEpoch / SYNODIC) % 223 + 223) % 223));
+  /* Eclipse season flares roughly every 6 synodic months near nodes! */
+  const nearEclipse = (pct > 95 || pct < 5) && (sarosMo % 6 === 0);
+  document.getElementById("rSaros").textContent = nearEclipse ? `⚠️ ECLIPSE NODE (M ${sarosMo})` : `Month ${sarosMo} / 223`;
+
+  const zIdx = Math.floor((((solarTurns % 1) + 1) % 1) * 12);
+  document.getElementById("rZodiac").textContent = ZODIAC[zIdx];
+  const gIdx = ((Math.floor(dObj.getUTCFullYear()) % 4) + 4) % 4;
+  document.getElementById("rGames").textContent = GAMES[gIdx];
+}
+
+/* Controls */
+document.getElementById("btnCrank").onclick = () => { dir = 1; running = true; };
+document.getElementById("btnRev").onclick = () => { dir = -1; running = true; };
+document.getElementById("btnPause").onclick = () => { running = !running; };
+document.getElementById("btnNow").onclick = () => { daysFromEpoch = 0; render(); };
+document.getElementById("btnXray").onclick = e => {
+  xray = !xray;
+  e.target.classList.toggle("pat", xray);
+  e.target.textContent = xray ? "🔍 Brass X-Ray: ON" : "🔍 Brass X-Ray: OFF";
+};
+document.getElementById("btnTick").onclick = e => {
+  tickOn = !tickOn;
+  e.target.classList.toggle("active", tickOn);
+  e.target.textContent = tickOn ? "🔔 Gear Tick SFX: ON" : "🔔 Gear Tick SFX: OFF";
+};
+document.getElementById("sSpd").oninput = e => {
+  speed = parseInt(e.target.value, 10);
+  document.getElementById("vSpd").textContent = `${speed} d/s`;
+};
+
+let lastT = performance.now();
+(function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  if (running) {
+    daysFromEpoch += dir * speed * dt;
+    if (Math.abs(daysFromEpoch - lastTickDay) >= Math.max(1, speed * 0.14)) {
+      lastTickDay = daysFromEpoch;
+      gearTick();
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>

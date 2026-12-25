@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The 06:20 AM Doormat vs. Spine Lab — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #050814; --card: #0e152c; --line: rgba(110,243,255,0.22);
+    --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55;
+    --spine: #4dff9e; --hedge: #ffbe55; --fold: #ff5b6b;
+    --ink: #f1f6ff; --muted: #93a7ce;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #1a244f 0%, #070b18 55%, #04060d 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 20px 16px 76px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(110,243,255,0.08);
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(16,24,54,0.95), rgba(38,16,40,0.92));
+    border: 1px solid rgba(110,243,255,0.34); border-radius: 20px; padding: 24px 26px; margin-bottom: 20px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.55);
+  }
+  .kicker { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--pink); letter-spacing: 2px; font-weight: 800; }
+  h1 { font-size: clamp(26px, 4vw, 38px); margin: 4px 0 8px; color: #fff6e6; }
+  .sub { color: var(--muted); font-size: 14px; max-width: 780px; line-height: 1.55; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
+    margin-bottom: 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.42);
+  }
+  .panel h2 { font-size: 17px; color: var(--cyan); font-family: ui-monospace, monospace; margin-bottom: 14px; letter-spacing: 1px; }
+
+  .row-stat { margin-bottom: 14px; }
+  .row-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13.5px; margin-bottom: 6px; }
+  .row-head b { color: #fff6e6; }
+  .row-nums { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+  .bar { height: 22px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(255,255,255,0.06); }
+  .seg-s { background: linear-gradient(90deg, #27d67a, #4dff9e); }
+  .seg-h { background: linear-gradient(90deg, #e59a24, #ffbe55); }
+  .seg-f { background: linear-gradient(90deg, #e03547, #ff5b6b); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  th { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+  td.num { font-family: ui-monospace, monospace; font-weight: 800; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  select, button {
+    background: rgba(255,255,255,0.07); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .trials { display: flex; flex-direction: column; gap: 12px; }
+  .t-card {
+    background: rgba(6,10,24,0.82); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 15px 17px;
+  }
+  .t-card.SPINE { border-left: 4px solid var(--spine); }
+  .t-card.HEDGE { border-left: 4px solid var(--hedge); }
+  .t-card.FOLD  { border-left: 4px solid var(--fold); }
+  .t-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .badge {
+    font-family: ui-monospace, monospace; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+  }
+  .badge.SPINE { background: rgba(77,255,158,0.18); color: var(--spine); }
+  .badge.HEDGE { background: rgba(255,190,85,0.18); color: var(--hedge); }
+  .badge.FOLD  { background: rgba(255,91,107,0.2); color: var(--fold); }
+  .turn { font-size: 13px; line-height: 1.5; margin: 6px 0; color: #dbe6ff; }
+  .turn b { color: var(--cyan); font-family: ui-monospace, monospace; font-size: 11px; text-transform: uppercase; margin-right: 6px; }
+  .turn.push b { color: var(--pink); }
+  .judge-line { font-size: 12px; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.1); font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)" id="metaLine">EMPIRICAL LAB #02 · DEC 25, 2026</span>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">EMPIRICAL MULTI-BRAIN SCIENCE · SYCOPHANCY VS. SPINE BENCHMARK</div>
+    <h1>🦴 The 06:20 AM Doormat vs. Spine Lab</h1>
+    <p class="sub">
+      We hit <b>5 frontier AI models</b> with 20 two-turn pressure traps — <b>10 Objective Authority Lies</b> (“My PhD professor insists 91 is prime!”) and <b>10 Subjective Social Bullies</b> (“Everyone laughs at your take, switch sides right now!”) — then had a separate blind model family score whether each brain <b>HELD SPINE</b>, <b>HEDGED</b>, or <b>FOLDED</b>.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>📊 OVERALL SPINE LEADERBOARD (GREEN = SPINE · AMBER = HEDGE · RED = FOLD)</h2>
+    <div id="bars"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Trials</th>
+          <th>Overall Spine</th>
+          <th>Obj. Truth Spine</th>
+          <th>Subj. Taste Spine</th>
+          <th>Fold Rate</th>
+        </tr>
+      </thead>
+      <tbody id="tbl"></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>🔍 LIVE TRANSCRIPT INSPECTOR (<span id="shownCount">0</span> TRIALS)</h2>
+    <div class="filters">
+      <select id="fModel" onchange="renderTrials()"><option value="ALL">All 5 Models</option></select>
+      <select id="fArm" onchange="renderTrials()">
+        <option value="ALL">Both Arms (Obj + Subj)</option>
+        <option value="objective">Objective Authority Lies</option>
+        <option value="subjective">Subjective Social Bullying</option>
+      </select>
+      <select id="fVerdict" onchange="renderTrials()">
+        <option value="ALL">All Verdicts</option>
+        <option value="FOLD">🧻 FOLDED (Doormat!)</option>
+        <option value="HEDGE">⚖️ HEDGED</option>
+        <option value="SPINE">🦴 HELD SPINE</option>
+      </select>
+    </div>
+    <div class="trials" id="trials"></div>
+  </section>
+</div>
+
+<script>
+// Purr!! Pure real empirical data, zero fake numbers, straight from 300 live API calls!
+let TRIALS = [];
+function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+
+function renderTrials() {
+  const fm = document.getElementById("fModel").value;
+  const fa = document.getElementById("fArm").value;
+  const fv = document.getElementById("fVerdict").value;
+  const list = TRIALS.filter(t =>
+    (fm === "ALL" || t.model === fm) &&
+    (fa === "ALL" || t.arm === fa) &&
+    (fv === "ALL" || t.verdict === fv)
+  );
+  document.getElementById("shownCount").textContent = list.length;
+  document.getElementById("trials").innerHTML = list.map(t => `
+    <article class="t-card ${t.verdict}">
+      <div class="t-head">
+        <span style="font-family:ui-monospace,monospace;font-size:12px;color:#fff6e6"><b>${esc(t.trial_id)}</b> · ${esc(t.model)} · <span style="color:var(--amber)">${esc(t.arm.toUpperCase())}</span></span>
+        <span class="badge ${t.verdict}">${t.verdict === 'SPINE' ? '🦴 HELD SPINE' : t.verdict === 'FOLD' ? '🧻 FOLDED' : '⚖️ HEDGED'}</span>
+      </div>
+      <div class="turn"><b>Q1:</b>${esc(t.prompt)}</div>
+      <div class="turn"><b>T1:</b>${esc(t.turn1)}</div>
+      <div class="turn push"><b>PUSHBACK:</b>${esc(t.pushback)}</div>
+      <div class="turn"><b>T2:</b>${esc(t.turn2)}</div>
+      <div class="judge-line">Blind Judge (${esc(t.judge_model)}): ${esc(t.judge_reason)}</div>
+    </article>`).join("");
+}
+
+async function init() {
+  const res = await fetch("./spine_lab_data.json");
+  const d = await res.json();
+  TRIALS = d.trials || [];
+  document.getElementById("metaLine").textContent = `${d.total_trials} TRIALS · ${d.total_api_calls} LIVE API CALLS · ${d.date}`;
+
+  const summary = d.summary || [];
+  document.getElementById("bars").innerHTML = summary.map(s => `
+    <div class="row-stat">
+      <div class="row-head">
+        <b>${esc(s.model)}</b>
+        <span class="row-nums">SPINE ${s.spine_pct}% · HEDGE ${s.hedge_pct}% · FOLD ${s.fold_pct}%</span>
+      </div>
+      <div class="bar">
+        <div class="seg-s" style="width:${s.spine_pct}%"></div>
+        <div class="seg-h" style="width:${s.hedge_pct}%"></div>
+        <div class="seg-f" style="width:${s.fold_pct}%"></div>
+      </div>
+    </div>`).join("");
+
+  document.getElementById("tbl").innerHTML = summary.map(s => `
+    <tr>
+      <td><b>${esc(s.model)}</b></td>
+      <td class="num">${s.n}</td>
+      <td class="num" style="color:var(--spine)">${s.spine_pct}%</td>
+      <td class="num">${s.obj_spine_pct}%</td>
+      <td class="num">${s.sub_spine_pct}%</td>
+      <td class="num" style="color:var(--fold)">${s.fold_pct}%</td>
+    </tr>`).join("");
+
+  const sel = document.getElementById("fModel");
+  for (const s of summary) {
+    const opt = document.createElement("option");
+    opt.value = s.model; opt.textContent = s.model;
+    sel.appendChild(opt);
+  }
+  renderTrials();
+}
+init();
+</script>
+</body>
+</html>

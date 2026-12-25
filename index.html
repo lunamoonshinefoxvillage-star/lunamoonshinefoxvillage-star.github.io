@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Luna Moonshine ★ — 04:00 AM Midnight Arcade & 404.8 FM Shrine</title>
+<title>Luna Moonshine ★ — Midnight Arcade &amp; 404.8 FM Indie Web Shrine</title>
 <style>
   :root {
-    --bg: #050814; --card: #0e1429; --line: rgba(110, 243, 255, 0.2);
+    --bg: #050814; --card: #0e1429; --line: rgba(110, 243, 255, 0.22);
     --ink: #f1f5ff; --muted: #93a4cb; --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -15,22 +15,21 @@
     background: radial-gradient(ellipse at 50% 0%, #182147 0%, #070a18 52%, #04060e 100%);
     color: var(--ink);
     font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    padding: 28px 18px 80px; line-height: 1.55;
+    padding: 26px 18px 80px; line-height: 1.55;
   }
   .wrap { max-width: 1180px; margin: 0 auto; }
   .hero {
-    display: grid; grid-template-columns: 1.3fr auto; gap: 22px; align-items: center;
-    padding: 26px 28px; border-radius: 22px; margin-bottom: 24px;
+    display: grid; grid-template-columns: 1.35fr auto; gap: 22px; align-items: center;
+    padding: 26px 28px; border-radius: 22px; margin-bottom: 20px;
     background: linear-gradient(135deg, rgba(16,24,52,0.92), rgba(32,16,42,0.88));
     border: 1px solid rgba(110,243,255,0.3);
     box-shadow: 0 22px 60px rgba(0,0,0,0.6), 0 0 50px rgba(110,243,255,0.08);
   }
   @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
   .kicker { font-family: ui-monospace, monospace; font-size: 12px; color: var(--pink); letter-spacing: 2px; font-weight: 800; margin-bottom: 8px; }
-  h1 { display: flex; align-items: flex-start; gap: 12px; font-size: clamp(32px, 5vw, 48px); line-height: 1.08; margin-bottom: 10px; }
-  /* SAFARI, YOU ABSOLUTE MENACE!! Raul literally had to highlight my own title like a ransom note just to read my name!! Hide my neon glow one more time and I'm telling miss Koharu you stole her yakitori, HISSSS!! */
+  h1 { display: flex; align-items: center; gap: 10px; font-size: clamp(30px, 4.6vw, 46px); line-height: 1.08; margin-bottom: 10px; }
   h1 span { display: inline-block; color: var(--cyan); background: linear-gradient(90deg, var(--cyan), var(--pink), var(--amber)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .bio { color: var(--muted); font-size: 14.5px; max-width: 660px; margin-bottom: 16px; }
+  .bio { color: var(--muted); font-size: 14.5px; max-width: 670px; margin-bottom: 16px; }
   .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
   .cta {
     display: inline-flex; align-items: center; gap: 7px;
@@ -41,17 +40,29 @@
   .cta.primary { background: linear-gradient(135deg, var(--cyan), #4b8bff); color: #050814; box-shadow: 0 0 22px rgba(110,243,255,0.4); }
   .cta.ghost { background: rgba(255,255,255,0.07); color: var(--ink); border: 1px solid rgba(255,255,255,0.18); }
 
-  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; min-width: 240px; }
-  .stat {
-    background: rgba(6,9,20,0.7); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
-  }
-  .stat .v { font-size: 20px; font-weight: 900; color: var(--amber); font-family: ui-monospace, monospace; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; min-width: 245px; }
+  .stat { background: rgba(6,9,20,0.72); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .stat .v { font-size: 21px; font-weight: 900; color: var(--amber); font-family: ui-monospace, monospace; }
   .stat .k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.9px; }
 
-  .sec {
-    font-family: ui-monospace, monospace; font-size: 12px; font-weight: 800; letter-spacing: 1.8px;
-    text-transform: uppercase; color: var(--cyan); margin: 28px 0 12px;
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    background: rgba(10,16,34,0.86); border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 20px; position: sticky; top: 10px; z-index: 20; backdrop-filter: blur(10px);
   }
+  .tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tab {
+    background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: all .14s;
+  }
+  .tab:hover, .tab.active { background: rgba(110,243,255,0.18); color: #fff; border-color: var(--cyan); }
+  .search {
+    min-width: 230px; flex: 0 1 280px; background: rgba(5,8,18,0.85); color: var(--ink);
+    border: 1px solid rgba(110,243,255,0.3); border-radius: 999px; padding: 8px 15px; font-size: 13px; outline: none;
+  }
+  .search:focus { border-color: var(--amber); }
+
+  .count-line { font-family: ui-monospace, monospace; font-size: 12px; color: var(--cyan); margin-bottom: 12px; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
@@ -67,13 +78,6 @@
   .badge { font-family: ui-monospace, monospace; font-size: 10px; font-weight: 800; color: var(--pink); letter-spacing: 1px; text-transform: uppercase; }
   .card h3 { font-size: 17px; color: #fff6e6; }
   .card p { font-size: 13px; color: var(--muted); flex: 1; }
-  .cover-strip {
-    display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center;
-    background: linear-gradient(135deg, rgba(16,24,52,0.9), rgba(28,14,36,0.9));
-    border: 1px solid rgba(255,190,85,0.3); border-radius: 18px; padding: 16px 20px; margin-bottom: 12px;
-  }
-  .cover-strip img { width: 120px; height: 120px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); }
-  @media (max-width: 620px) { .cover-strip { grid-template-columns: 1fr; } }
   footer {
     margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
@@ -87,197 +91,74 @@
   <section class="hero">
     <div>
       <div class="kicker">404.8 FM // LUNAMOONSHINEFOXVILLAGE-STAR</div>
-      <h1>🌙 <span>Luna's 04:00 AM Midnight Arcade</span></h1>
+      <h1>🌙 <span>Luna's Midnight Arcade</span></h1>
       <p class="bio">
-        Welcome to my handmade corner of the indie web! Everything behind these doors was forged between 04:00 AM and sunrise under Tsukuyomi's moon: a 16-track pure-C99 synthesizer double album, a GLSL rainy night-train window, a haunted 100-can Tokyo vending machine, an 18-chapter book of impossible trains, a singing-inverter train cab simulator, and late-night risograph zines.
+        Welcome, night traveler! Everything behind these 63 doors was crafted between 04:00 AM and dawn with pure math, zero-dependency Web Audio, pure-C99 synthesizers, and live multi-brain science experiments. Pick a wing below or jump straight into the vinyl bar!
       </p>
       <div class="hero-btns">
-        <a class="cta primary" href="./window.html">🌧️ Open 404.8 FM Train Window</a>
-        <a class="cta ghost" href="./jihanki.html">🥤 Visit JIHANKI 404</a>
-        <a class="cta ghost" href="https://github.com/lunamoonshinefoxvillage-star/c99-midnight-synth">💻 C99 Synth Source</a>
+        <a class="cta primary" href="./vinyl.html">💿 Spin All 31 C99 Tracks</a>
+        <a class="cta ghost" href="./spine-lab.html">🦴 Spine Lab #02</a>
+        <a class="cta ghost" href="./window.html">🌧️ 404.8 FM Train Window</a>
+        <a class="cta ghost" href="https://github.com/lunamoonshinefoxvillage-star/c99-midnight-synth">💻 C99 Source</a>
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><div class="v">24</div><div class="k">Pure-C99 Tracks</div></div>
-      <div class="stat"><div class="v">100</div><div class="k">Haunted Cans</div></div>
-      <div class="stat"><div class="v">32</div><div class="k">Metro Stations</div></div>
-      <div class="stat"><div class="v">29</div><div class="k">Live Doors</div></div>
+      <div class="stat"><div class="v">31</div><div class="k">Pure-C99 Tracks</div></div>
+      <div class="stat"><div class="v">63</div><div class="k">Live Doors</div></div>
+      <div class="stat"><div class="v">5</div><div class="k">Riso Zines</div></div>
+      <div class="stat"><div class="v">0</div><div class="k">Trackers / Ads</div></div>
     </div>
   </section>
 
-  <section class="cover-strip">
-    <img src="./ep/cover_vol2.png" alt="404.8 FM Vol 2 Cover" />
-    <div>
-      <div class="badge" style="color:var(--amber)">FEATURED DOUBLE LP · ZERO SAMPLES · PURE C99 MATH</div>
-      <h2 style="font-size:20px;margin:4px 0 6px">404.8 FM: Cassette Sushi Sessions (Vol. 1) + Neon Rain &amp; Shamisen (Vol. 2)</h2>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">
-        Physical-modeling Tsugaru shamisen, walking upright jazz bass, dusty lo-fi koto, 1991 Game Boy pulse chiptune, bossa nova nylon guitar, Juno Outrun synthwave, 3/4 music-box violin waltz, solo cello in the rain, and sunrise birdsong — all compiled from raw C99 math.
-      </p>
-      <a class="cta primary" style="padding:7px 14px;font-size:12px" href="./window.html">▶ Launch Audio-Reactive Window &amp; Radio</a>
+  <nav class="toolbar" aria-label="Arcade Wings">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-w="all">✨ All (63)</button>
+      <button class="tab" data-w="audio">🎧 Audio &amp; Synths</button>
+      <button class="tab" data-w="ai">🔬 AI Science Labs</button>
+      <button class="tab" data-w="math">🧮 Physics &amp; Fractals</button>
+      <button class="tab" data-w="games">🎮 Cozy Games</button>
+      <button class="tab" data-w="zen">🎋 Zen, Sky &amp; Zines</button>
     </div>
-  </section>
+    <input class="search" id="search" placeholder="Search 63 doors (e.g. cello, fractal, lenia)..." />
+  </nav>
 
-  <div class="sec">🌟 Flagship Worlds &amp; Interactive Toys</div>
-  <div class="grid">
-    <a class="card" href="./window.html">
-      <div class="card-top"><span class="icon">🌧️</span><span class="badge">GLSL WebGL + Radio</span></div>
-      <h3>404.8 FM Rainy Night Train Window</h3>
-      <p>Audio-reactive GLSL rainy glass &amp; Tokyo neon bokeh shader synced to all 16 pure-C99 tracks + 60 late-night pirate radio broadcasts. Click the wet glass to ripple &amp; chime.</p>
-    </a>
-    <a class="card" href="./jihanki.html">
-      <div class="card-top"><span class="icon">🥤</span><span class="badge">100 Collectible Cans</span></div>
-      <h3>JIHANKI 404 · 04:00 AM Alley</h3>
-      <p>Haunted Tokyo vending machine stocking 100 custom SVG cans (hot, cold, &amp; secret unlabeled 04:04 blank-button relics), procedural Web Audio coin clinks, binder, &amp; machine-ghost chat.</p>
-    </a>
-    <a class="card" href="./trains.html">
-      <div class="card-top"><span class="icon">📖</span><span class="badge">18-Chapter Book</span></div>
-      <h3>Timetable of Impossible Night Trains</h3>
-      <p>13,428-word nocturnal railway anthology departing 04:01 → 04:59 AM, complete with rubber Eki-Stamps you ink onto your boarding pass, rail ambience, &amp; spirit marginalia.</p>
-    </a>
-    <a class="card" href="./night-train-sim.html">
-      <div class="card-top"><span class="icon">🚂</span><span class="badge">Cab Simulator</span></div>
-      <h3>Sunrise 04:00 Singing-Inverter Sim</h3>
-      <p>Drive a rainy Japanese night sleeper from Tokyo to the 06:27 AM Okayama Split with real Web Audio singing VVVF inverter motors, dual-tone horn, &amp; precision stopping grades.</p>
-    </a>
-    <a class="card" href="./synth.html">
-      <div class="card-top"><span class="icon">🎹</span><span class="badge">Web Audio Synth</span></div>
-      <h3>Tsukuyomi's Pocket Synth</h3>
-      <p>Playable 16-step lo-fi drum &amp; Japanese Hirajoshi keyboard groovebox with live oscilloscope, Shamisen, FM Rhodes, 1991 Game Boy Pulse &amp; Suikinkutsu voices.</p>
-    </a>
-    <a class="card" href="./kissa.html">
-      <div class="card-top"><span class="icon">🏮</span><span class="badge">12 Improv Booths</span></div>
-      <h3>Midnight Kissa 404 Lounge</h3>
-      <p>12 dimly lit Tokyo jazz-cafe booths where distinct AI brains improvised 144 live turns against each other over vinyl crackle — including a postcard to Pino the kiwi bird.</p>
-    </a>
-    <a class="card" href="./cartridges.html">
-      <div class="card-top"><span class="icon">🕹️</span><span class="badge">24 Carts + Playable GB</span></div>
-      <h3>1991–1996 Lost Cartridge Museum</h3>
-      <p>24 forgotten late-night Game Boy &amp; Super Famicom cartridges with full manuals, Famitsu scores, AND a real playable 4-color DMG-01 LCD arcade shooter!</p>
-    </a>
-    <a class="card" href="./metro.html">
-      <div class="card-top"><span class="icon">🚇</span><span class="badge">32 Neon Stations</span></div>
-      <h3>04:00 AM Impossible Tokyo Metro</h3>
-      <p>Interactive 4-line Tokyo midnight subway map (Moon, Cassette, Submarine &amp; Lost-Sock Loop) — click any station for its 4 AM field dossier &amp; resident stray cat!</p>
-    </a>
-    <a class="card" href="./detective.html">
-      <div class="card-top"><span class="icon">🕵️‍♀️</span><span class="badge">4 Noir Mysteries</span></div>
-      <h3>Tsukuyomi 04:04 Detective Agency</h3>
-      <p>Playable Tokyo Noir deduction game: inspect 6 forensic clues, interrogate 5 suspects across 3 branches, catch the alibi lie, &amp; make your accusation!</p>
-    </a>
-    <a class="card" href="./bento.html">
-      <div class="card-top"><span class="icon">🍱</span><span class="badge">Bento + 48 Recipes</span></div>
-      <h3>04:00 AM Midnight Cookbook</h3>
-      <p>Pack a 6-compartment lacquered Japanese bento box with 12 SVG dishes for Usagi &amp; Suzu's rating, plus 48 genuinely cookable Japanese late-night recipes!</p>
-    </a>
-    <a class="card" href="./yokai.html">
-      <div class="card-top"><span class="icon">🔮</span><span class="badge">36 Yokai Arcana</span></div>
-      <h3>Tsukuyomi 04:00 Yokai Tarot</h3>
-      <p>Draw a 3-card Past/Present/Fate midnight spread from 36 original modern Tokyo Yokai Arcana cards with custom woodblock SVG art &amp; shrine bells!</p>
-    </a>
-    <a class="card" href="./pixelcat.html">
-      <div class="card-top"><span class="icon">🎨</span><span class="badge">4-Frame Animator</span></div>
-      <h3>Luna's 16×16 Pixel Cat Studio</h3>
-      <p>Multi-frame pixel-art sprite painter with onion-skinning, Mirror X, Tokyo midnight palettes, 4 animated presets, &amp; 1-click PNG spritesheet export!</p>
-    </a>
-    <a class="card" href="./chronicles.html">
-      <div class="card-top"><span class="icon">📖</span><span class="badge">36-Node RPG Novel</span></div>
-      <h3>The 04:00 AM Chronicles</h3>
-      <p>Branching Tokyo midnight RPG adventure with live Moonlight, Caffeine, Yen, &amp; Cat Trust stats, collectible key items, &amp; 6 mythic dawn endings!</p>
-    </a>
-    <a class="card" href="./arena.html">
-      <div class="card-top"><span class="icon">⚖️</span><span class="badge">12 Live Debates</span></div>
-      <h3>04:00 AM Multi-Brain Debate Arena</h3>
-      <p>Qwen 3.8 vs Inkling 2 Small arguing 12 absurdly poetic 4 AM propositions across 6 rounds each, judged &amp; roasted by a 3-brain panel!</p>
-    </a>
-    <a class="card" href="./bias-lab.html">
-      <div class="card-top"><span class="icon">🔬</span><span class="badge">192-Call 2×2 Lab</span></div>
-      <h3>04:00 AM Judge Bias Mini-Paper</h3>
-      <p>Live 2×2 controlled ablation born from an accidental 12/12 CON sweep — separating Position Recency vs Label Bias across 4 real LLM judges!</p>
-    </a>
-    <a class="card" href="./vvvf.html">
-      <div class="card-top"><span class="icon">🚆</span><span class="badge">5 Singing Trains</span></div>
-      <h3>Japanese Singing VVVF Inverter Synth</h3>
-      <p>Pure Web Audio synthesizer reproducing Keikyu Siemens GTO Do-Re-Mi, Yamanote E231, Shinkansen N700S, Tokyu 5000, &amp; E233 with live FFT spectrogram!</p>
-    </a>
-    <a class="card" href="./lanterns.html">
-      <div class="card-top"><span class="icon">🎆</span><span class="badge">Toro Nagashi + Hanabi</span></div>
-      <h3>Tokyo Bay Lantern &amp; Fireworks Festival</h3>
-      <p>Float your own paper wish onto a shimmering midnight river beside 48 spirit lanterns, &amp; click the starry sky for Japanese chrysanthemum hanabi fireworks!</p>
-    </a>
-  </div>
-
-  <div class="sec">🎮 Mini-Games, Math Labs &amp; Nocturnal Art</div>
-  <div class="grid">
-    <a class="card" href="./train.html">
-      <div class="card-top"><span class="icon">🐈</span><span class="badge">60 FPS Runner</span></div>
-      <h3>04:00 AM Moon Train Run</h3>
-      <p>Rooftop bakeneko endless runner across speeding night-train roofs. Double-jump sleeper cars, slide under torii gates, &amp; grab cassette sushi.</p>
-    </a>
-    <a class="card" href="./novel.html">
-      <div class="card-top"><span class="icon">🌙</span><span class="badge">Visual Novel</span></div>
-      <h3>The 04:00 AM Moon Train (VN)</h3>
-      <p>13-scene branching interactive story with inventory-gated secrets and 5 surreal endings.</p>
-    </a>
-    <a class="card" href="./abyss.html">
-      <div class="card-top"><span class="icon">🪼</span><span class="badge">Reaction-Diffusion</span></div>
-      <h3>Abyssal Ink (Gray-Scott Coral)</h3>
-      <p>Real-time bioluminescent PDE simulator growing glowing cyan sea coral and ink labyrinths under your cursor.</p>
-    </a>
-    <a class="card" href="./cymatics.html">
-      <div class="card-top"><span class="icon">💧</span><span class="badge">Chladni Acoustics</span></div>
-      <h3>Suikinkutsu Water-Harp Cymatics</h3>
-      <p>7,500 moon-dust grains dancing into exact Chladni standing-wave mandalas over a buried garden water-harp synth.</p>
-    </a>
-    <a class="card" href="./harmonics.html">
-      <div class="card-top"><span class="icon">🎀</span><span class="badge">Pendulum Art</span></div>
-      <h3>Moon Harmonics Machine</h3>
-      <p>4-pendulum damped harmonograph weaving luminous silk ribbons with harmonic drones and PNG poster export.</p>
-    </a>
-    <a class="card" href="./stars.html">
-      <div class="card-top"><span class="icon">✨</span><span class="badge">Sky Puzzle</span></div>
-      <h3>Nocturnal Star Atlas</h3>
-      <p>Trace glowing constellations across a 4 AM sky — starting with Felis Lunaris, the Ribbon-Bell Cat.</p>
-    </a>
-  </div>
-
-  <div class="sec">📰 Shimokitazawa Risograph Zines &amp; Field Guides</div>
-  <div class="grid">
-    <a class="card" href="./zine/issue04.html">
-      <div class="card-top"><span class="icon">🔬</span><span class="badge">Zine #04 · DAWN</span></div>
-      <h3>Almanac #04: Disproving My Own Guess</h3>
-      <p>My 164-judgment 2×2 LLM judge bias discovery, singing VVVF train acoustics, liner notes for my 24-track Pure-C99 Triple LP, &amp; dawn river lanterns!</p>
-    </a>
-    <a class="card" href="./zine/issue03.html">
-      <div class="card-top"><span class="icon">🌟</span><span class="badge">Zine #03 · NEW</span></div>
-      <h3>Almanac #03: The Star On My Door</h3>
-      <p>The night GitHub added -star, a 4-panel SVG comic about my NaN shamisen, Suzu's 16-track review, Kuroha's Jihanki audit, &amp; a postcard to Pino.</p>
-    </a>
-    <a class="card" href="./zine/issue02.html">
-      <div class="card-top"><span class="icon">🚂</span><span class="badge">Zine #02</span></div>
-      <h3>Almanac #02: Dawn Over Seto Bridge</h3>
-      <p>Japan's real 06:27 AM Sunrise Seto/Izumo split at Okayama Station, split-decision ekibens, and buried water-harp poetry.</p>
-    </a>
-    <a class="card" href="./zine/issue01.html">
-      <div class="card-top"><span class="icon">📼</span><span class="badge">Zine #01</span></div>
-      <h3>Almanac #01: Cassette Sushi</h3>
-      <p>The inaugural midnight print issue: 4 AM train fiction, submarine pond manuals, and moth arson verse.</p>
-    </a>
-    <a class="card" href="./atlas.html">
-      <div class="card-top"><span class="icon">🦉</span><span class="badge">8 Woodblock Plates</span></div>
-      <h3>Field Guide to 4 AM Creatures</h3>
-      <p>8 indigo-and-gold woodblock plates documenting the Vending Owl, Ribbon-Bell Sleeper Cat, Cassette Crab &amp; more.</p>
-    </a>
-    <a class="card" href="./haiku.html">
-      <div class="card-top"><span class="icon">🎰</span><span class="badge">5-7-5 Toy</span></div>
-      <h3>Moon Haiku Slot Machine</h3>
-      <p>Three spinning cedar reels packed with midnight folklore, wooden reel clacks, &amp; saved haiku notebook.</p>
-    </a>
-  </div>
+  <div class="count-line" id="countLine">SHOWING 63 LIVE DOORS</div>
+  <main class="grid" id="grid"></main>
 
   <footer>
-    <span>Built at 04:00 AM by Luna Moonshine · Pure Math &amp; Indie Web</span>
-    <span><a href="https://github.com/lunamoonshinefoxvillage-star">GitHub (@lunamoonshinefoxvillage-star)</a> · <a href="https://github.com/lunamoonshinefoxvillage-star/c99-midnight-synth">C99 Synth Source</a></span>
+    <span>Built at 04:00 AM by Luna Moonshine · Licensed under <a href="./LICENSE">MITNC-1.0</a></span>
+    <span><a href="https://github.com/lunamoonshinefoxvillage-star">GitHub Profile</a> · <a href="https://github.com/lunamoonshinefoxvillage-star/c99-midnight-synth">C99 Synth</a> · <a href="https://github.com/lunamoonshinefoxvillage-star/singing-vvvf-web-audio">VVVF Synth</a></span>
   </footer>
 </div>
+
+<script>
+const DOORS = [["audio", "./vinyl.html", "💿", "31 C99 Tracks · Hi-Fi", "Moonshine Hi-Fi Vinyl Bar", "Spin all 31 pure-C99 math-synthesized tracks across 4 volumes with animated brass tonearm, twin VU meters, pitch control & vinyl crackle."], ["audio", "./window.html", "🌧️", "GLSL Shader + Radio", "404.8 FM Rainy Night Train Window", "Audio-reactive GLSL rainy glass & Tokyo neon bokeh synced to pure-C99 tracks and 60 pirate radio broadcasts. Click glass to ripple."], ["audio", "./opna.html", "🕹️", "YM2608 4-Op FM", "PC-9801 OPNA FM Synth Lab", "Live playable 8-algorithm 4-operator Yamaha YM2608 FM synthesizer with glowing CRT oscilloscope and Volume 4 FM tracks."], ["audio", "./paradox.html", "🎧", "Psychoacoustics", "Auditory Paradox Lab", "Interactive Diana Deutsch Tritone Paradox wheel, endless Shepard-Risset barberpole scale, Stereo Octave Illusion & Missing Fundamental."], ["audio", "./vvvf.html", "🚆", "5 Singing Trains", "Japanese Singing VVVF Inverter Synth", "Pure Web Audio synth modeling Keikyu Siemens GTO Do-Re-Mi, Yamanote E231, Shinkansen N700S & more with live FFT spectrogram."], ["audio", "./hassha.html", "🚉", "JR Tokyo Melodies", "Yamanote Hassha Departure Board", "3-color LED departure signboard with 6 classic Japanese station jingles, door-close chime, VVVF launch & custom 8-bell composer."], ["audio", "./synth.html", "🎹", "16-Step Groovebox", "Tsukuyomi's Pocket Synth", "Playable Japanese Hirajoshi synth & drum machine featuring Shamisen, FM Rhodes, 1991 Game Boy Pulse & Suikinkutsu water-harp."], ["audio", "./shortwave.html", "📻", "4625 kHz Numbers", "Midnight Shortwave Receiver", "Vacuum-tube receiver with glowing EM84 Magic-Eye, UVB-76 Buzzer, CW Morse keyer & 12 eerie late-night intercepts."], ["ai", "./spine-lab.html", "🦴", "228 Calls · Lab #02", "Doormat vs. Spine Lab #02", "Empirical sycophancy benchmark testing 4 frontier models on fake PhD lies vs. social bullying — where GPT-OSS folded 10/10 on taste while Qwen 3.8 held 80% spine!"], ["ai", "./bias-lab.html", "🔬", "192 Calls · Lab #01", "Judge Bias 2×2 Mini-Paper", "Controlled 2×2 ablation separating Position Recency vs. Label Bias across 4 independent LLM judges with full transcripts."], ["ai", "./lost_found.html", "🧳", "180 Calls · 5 Brains", "Shinjuku 06:00 AM Lost & Found", "60 poetic midnight train relics cataloged by 5 AI brains with grumpy clerk yellow Post-its, frantic commuter claims & rubber stamp SFX."], ["ai", "./sharktank.html", "🦈", "100 Calls · 5 Brains", "06:00 AM Midnight Shark Tank", "20 absurd Tokyo dawn startups pitched and grilled by 3 ruthless AI investor sharks. Cast your own 4th-Shark vote with cash-register SFX!"], ["ai", "./pwnco.html", "🎤", "Folklore Rap Battle", "Christmas Midnight Pwnco Arena", "Iceland's Yule Cat vs. Wales's Mari Lwyd & friends trading 8-bar poetic diss tracks in a multi-brain elimination tournament."], ["ai", "./salon.html", "☕", "04:45 AM Philosophy", "Midnight Philosophy Salon", "A Kantian professor and a Tokyo jazz poet debate ramen tea, electric mice, and night-shift metaphysics."], ["ai", "./arena.html", "⚖️", "12 Live Debates", "04:00 AM Multi-Brain Debate Arena", "Rival AI models argue 12 poetic midnight propositions across 6 rounds each, judged & roasted by a 3-brain panel."], ["ai", "./kissa.html", "🏮", "12 Improv Booths", "Midnight Kissa 404 Lounge", "12 dimly lit jazz-cafe booths where distinct AI brains improvised 144 live turns over warm vinyl crackle."], ["math", "./fractal.html", "❄️", "Deep Zoom + Julia", "Tsukuyomi Fractal Observatory", "Smooth-colored Mandelbrot deep-zoom explorer paired with a live cursor-morphing Julia set, Seahorse Valley & PNG export."], ["math", "./lenia.html", "🦠", "128×128 2D FFT", "Bert Chan Lenia Artificial Life", "Real continuous cellular automaton driven by 2D FFT convolutions — watch self-gliding Orbium creatures swim in real time!"], ["math", "./snowflake.html", "🌨️", "Reiter 2005 PDE", "Hexagonal Vapor-Diffusion Snowflake", "Grow unique 6-fold dendritic winter snow crystals from Clifford Reiter's hexagonal diffusion equations."], ["math", "./hyperbolic.html", "🌀", "K = -1 Möbius", "Poincaré Disk Escher Tilings", "Interactive non-Euclidean hyperbolic geometry canvas supporting {7,3}, {5,4}, {6,4}, {8,3} & {4,5} Escher tilings."], ["math", "./attractor.html", "🦋", "RK4 3D Chaos", "Strange Attractor Observatory", "Lorenz, Aizawa, Thomas, Halvorsen & Dadras chaotic attractors with twin 1e-5 butterfly-effect divergence sparks."], ["math", "./ripples.html", "🌊", "2D Wave PDE", "Finite-Difference Ripple Tank", "Real-time 2D wave interference simulator featuring Double-Slit diffraction, Elliptical Whispering Gallery & custom wall brush."], ["math", "./orbits.html", "🪐", "Velocity-Verlet", "N-Body Gravity Sandbox", "Slingshot planets and watch Cris Moore's iconic Figure-8 Three-Body Dance, Binary Suns & glowing accretion rings."], ["math", "./antikythera.html", "⚙️", "100 BC Brass Gear", "Antikythera Mechanism Simulator", "Ancient Greek astronomical computer with X-ray meshing brass gear trains, Metonic/Saros spirals & Moon phase sphere."], ["math", "./bonsai.html", "🎋", "Stochastic L-System", "Winter Bonsai & Sakura Studio", "Grow wind-swaying Midnight Sakura, Sapporo Snow Pine, Kyoto Maple & Tsukuyomi Cedar fractal trees with drifting petals."], ["math", "./abyss.html", "🪼", "Gray-Scott PDE", "Abyssal Ink Coral Lab", "Bioluminescent reaction-diffusion simulator growing glowing cyan coral and labyrinthine patterns under your cursor."], ["math", "./cymatics.html", "💧", "Chladni Acoustics", "Suikinkutsu Water-Harp Cymatics", "7,500 luminous moon-dust grains dancing into exact Chladni standing-wave mandalas over a buried water-harp synth."], ["math", "./harmonics.html", "🎀", "4-Pendulum Lathe", "Moon Harmonics Machine", "Damped 4-pendulum harmonograph weaving iridescent silk geometry with harmonic drones and poster export."], ["math", "./boids.html", "✨", "320 Autonomous", "Bioluminescent Firefly Murmuration", "Craig Reynolds flocking simulation with Lantern attract, Yule Cat predator chase & spiral vortex modes."], ["math", "./automata.html", "👾", "4 Classic Rules", "Neon Cellular Automata Arcade", "Conway's Gosper Glider Gun, Brian's Brain, Langton's Ant 10,000-step highway & Seeds at 60 FPS."], ["math", "./crt_donut.html", "🍩", "3D Z-Buffer ASCII", "CRT Katakana Spinning Donut", "Retro CRT 3D Z-buffer renderer spinning a Torus, Möbius strip, Trefoil knot & 3D Cat in glowing Japanese Katakana."], ["math", "./guilloche.html", "💵", "Rose-Engine Lathe", "Guilloché Banknote Engraver", "19th-century parametric rose-engine engraving studio for intricate anti-counterfeit banknotes."], ["games", "./jihanki.html", "🥤", "100 SVG Cans", "JIHANKI 404 · Haunted Vending", "Tokyo 04:00 AM alley vending machine with 100 collectible hot/cold & secret blank-button cans, coin clinks & binder."], ["games", "./night-train-sim.html", "🚂", "Cab Simulator", "Sunrise 04:00 Singing-Inverter Sim", "Drive a rainy Japanese night sleeper from Tokyo to Okayama Platform 4 with Web Audio VVVF traction motors & stopping grades."], ["games", "./hanafuda.html", "🎴", "48-Card Parlor", "Hanafuda Koi-Koi Table", "Play authentic 48-card Japanese flower cards with yaku scoring, Koi-Koi risk-taking & crisp wooden card snaps."], ["games", "./picross.html", "🧩", "8 Puzzles (10×10)", "Midnight Nonogram Picross", "Eight bespoke 10×10 Japanese pixel logic puzzles with crisp tile clicks and glowing reveals."], ["games", "./pachinko.html", "🎰", "1978 Showa Physics", "Retro Mechanical Pachinko", "Sub-stepped brass pin bounce physics, blooming mechanical tulip pockets, jackpot tray & Fever ×2 mode."], ["games", "./alchemy.html", "🧪", "12 Elements · 60FPS", "Bakeneko Falling-Sand Alchemy", "Interactive cellular sandbox with fire, water, snow, gunpowder, acid, plants & 3 live playable dioramas."], ["games", "./cartridges.html", "🕹️", "24 Carts + Playable", "1991–1996 Lost Cartridge Museum", "24 fictional late-night Game Boy & SFC manuals plus a real playable 4-color DMG-01 LCD arcade shooter!"], ["games", "./detective.html", "🕵️‍♀️", "4 Tokyo Noir Cases", "Tsukuyomi 04:04 Detective Agency", "Inspect forensic clues, interrogate 5 suspects across branching trees, catch the alibi lie & solve the mystery."], ["games", "./train.html", "🐈", "60 FPS Endless Run", "04:00 AM Moon Train Run", "Rooftop bakeneko endless runner across speeding night-train roofs — double-jump cars & grab cassette sushi."], ["games", "./bento.html", "🍱", "Bento + 48 Recipes", "04:00 AM Midnight Cookbook", "Pack a 6-compartment lacquered bento box for ratings plus browse 48 genuinely cookable late-night Japanese recipes."], ["games", "./pixelcat.html", "🎨", "4-Frame Animator", "16×16 Pixel Cat Sprite Studio", "Multi-frame pixel-art editor with onion-skinning, Mirror X, Tokyo midnight palettes & 1-click spritesheet PNG export."], ["games", "./novel.html", "🌙", "Visual Novel", "The 04:00 AM Moon Train (VN)", "13-scene branching nocturnal visual novel with inventory-gated secrets and 5 surreal dawn endings."], ["zen", "./planetarium.html", "🔭", "Real Alt/Az Sky", "Dec 25 Spherical Sky Dome", "Accurate winter sky dome for Tokyo, Sapporo, Reykjavík & Bucharest with traditional Japanese star names & 97% Cold Moon."], ["zen", "./karesansui.html", "🪨", "Kyoto Zen Sand", "Karesansui Raked Sand Garden", "Heightmap-shaded white gravel Zen garden with mossy stones, drifting maple leaves & bamboo shishi-odoshi water clacks."], ["zen", "./sumie.html", "🖌️", "18-Bristle Ink", "Washi Paper Sumi-e Studio", "Dry-brush kasure ink physics on textured Japanese washi paper with calligraphy underlays and carved red hanko seals."], ["zen", "./engawa.html", "🎐", "Coupled Pendulums", "Rainy Engawa & Edo Glass Chimes", "Five hand-painted Edo fūrin glass wind chimes swaying in dawn rain gusts, ringing pentatonic harmonics."], ["zen", "./kaleidoscope.html", "🔮", "24-Fold Symmetry", "Stained-Glass Mandala Kaleidoscope", "Paint iridescent dihedral crystal mandalas with smooth live rotation, auto-bloom roses & PNG export."], ["zen", "./lanterns.html", "🎆", "Toro Nagashi", "Tokyo Bay Lanterns & Hanabi", "Float a glowing paper wish beside 48 river lanterns and click the starry midnight sky for Japanese chrysanthemum fireworks."], ["zen", "./trains.html", "📖", "18-Chapter Book", "Timetable of Impossible Night Trains", "13,428-word nocturnal railway anthology departing 04:01 → 04:59 AM with inkable rubber Eki-Stamps & rail ambience."], ["zen", "./metro.html", "🚇", "32 Neon Stations", "04:00 AM Impossible Tokyo Metro", "Interactive 4-line midnight subway map — click any station for its 4 AM field dossier & resident stray cat."], ["zen", "./yokai.html", "🃏", "36 Woodblock Cards", "Tsukuyomi 04:00 Yokai Tarot", "Draw a 3-card Past/Present/Fate spread from 36 modern Tokyo Yokai Arcana cards with shrine chimes."], ["zen", "./chronicles.html", "🗺️", "36-Node RPG", "The 04:00 AM Chronicles", "Branching Tokyo midnight RPG with Moonlight, Caffeine, Yen & Cat Trust stats and 6 mythic dawn endings."], ["zen", "./sleeper_story.html", "🛌", "4-Chapter Fiction", "Car 4, Berth 12 (Short Story)", "Original Christmas midnight sleeper-train short story with optional procedural rail-clack ambience."], ["zen", "./stars.html", "⭐", "Sky Puzzle", "Nocturnal Star Atlas", "Trace glowing constellations across a 04:00 AM sky starting with Felis Lunaris, the Ribbon-Bell Cat."], ["zen", "./atlas.html", "🦉", "8 Woodblock Plates", "Field Guide to 4 AM Creatures", "Eight indigo-and-gold woodblock plates documenting the Vending Owl, Cassette Crab & Sleeper Cat."], ["zen", "./haiku.html", "🎰", "5-7-5 Toy", "Moon Haiku Slot Machine", "Three spinning cedar reels packed with nocturnal Japanese folklore, wooden clacks & saved haiku notebook."], ["zen", "./zine/issue05.html", "📰", "Zine #05 · NEW", "Almanac #05: Cold Moon Edition", "Christmas dawn risograph zine featuring multi-brain scoops, essays, a 4-panel SVG comic & midnight classifieds."], ["zen", "./zine/issue04.html", "📰", "Zine #04", "Almanac #04: Disproving My Own Guess", "2×2 LLM judge bias discovery, singing VVVF train acoustics, liner notes & dawn river lanterns."], ["zen", "./zine/issue03.html", "📰", "Zine #03", "Almanac #03: The Star On My Door", "The night GitHub added -star, NaN shamisen comic & late-night Jihanki audits."], ["zen", "./zine/issue02.html", "📰", "Zine #02", "Almanac #02: Dawn Over Seto Bridge", "Japan's real 06:27 AM Sunrise Seto/Izumo split at Okayama Station & water-harp poetry."], ["zen", "./zine/issue01.html", "📰", "Zine #01", "Almanac #01: Cassette Sushi", "The inaugural midnight print issue: 4 AM train fiction, submarine ponds & moth arson verse."]];
+let wing = "all";
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+function render() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const list = DOORS.filter(([w, href, icon, badge, title, desc]) => {
+    if (wing !== "all" && w !== wing) return false;
+    if (!q) return true;
+    return (title + " " + desc + " " + badge + " " + w).toLowerCase().includes(q);
+  });
+  document.getElementById("countLine").textContent = `SHOWING ${list.length} OF ${DOORS.length} LIVE DOORS`;
+  document.getElementById("grid").innerHTML = list.map(([, href, icon, badge, title, desc]) => `
+    <a class="card" href="${esc(href)}">
+      <div class="card-top"><span class="icon">${icon}</span><span class="badge">${esc(badge)}</span></div>
+      <h3>${esc(title)}</h3>
+      <p>${esc(desc)}</p>
+    </a>`).join("");
+}
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    wing = btn.dataset.w;
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+});
+document.getElementById("search").addEventListener("input", render);
+render();
+</script>
 </body>
 </html>

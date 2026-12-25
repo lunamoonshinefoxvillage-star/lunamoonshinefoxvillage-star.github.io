@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shinjuku 06:00 AM Lost &amp; Found Window #404 — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #070b17; --desk: #11182c; --tag: #f5ebd4; --tag-ink: #1e1a14;
+    --sticky: #ffe97d; --sticky-ink: #2c2408; --cyan: #6ef3ff; --pink: #ff6fb5;
+    --amber: #ffbe55; --ink: #eef4ff; --muted: #93a6cc; --red: #d93b3b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #1a2448 0%, #090e1d 55%, #050711 100%);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 22px 16px 72px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 18px;
+  }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace;
+    font-size: 13px; font-weight: 800; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid rgba(110,243,255,0.3); background: rgba(110,243,255,0.08);
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(16,24,48,0.95), rgba(34,18,38,0.9));
+    border: 1px solid rgba(255,190,85,0.35); border-radius: 20px; padding: 24px 26px;
+    margin-bottom: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+  }
+  .kicker { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--amber); letter-spacing: 2px; font-weight: 800; }
+  h1 { font-size: clamp(26px, 4vw, 38px); margin: 4px 0 8px; color: #fff6e6; }
+  .sub { color: var(--muted); font-size: 14px; max-width: 650px; }
+  .counter-box {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  .cstat {
+    background: rgba(5,8,18,0.7); border: 1px solid rgba(110,243,255,0.25);
+    border-radius: 12px; padding: 10px 14px; text-align: center; min-width: 96px;
+  }
+  .cstat .v { font-family: ui-monospace, monospace; font-size: 20px; font-weight: 900; color: var(--cyan); }
+  .cstat .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px;
+  }
+  .search {
+    flex: 1; min-width: 220px; background: rgba(12,18,36,0.9); color: var(--ink);
+    border: 1px solid rgba(110,243,255,0.3); border-radius: 12px; padding: 10px 14px;
+    font-size: 14px; outline: none;
+  }
+  .search:focus { border-color: var(--amber); }
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all .14s;
+  }
+  .pill.active, .pill:hover { background: rgba(110,243,255,0.18); color: #fff; border-color: var(--cyan); }
+  .btn-rand {
+    background: linear-gradient(135deg, var(--pink), var(--amber)); color: #160a14;
+    border: none; border-radius: 999px; padding: 9px 16px; font-weight: 900; font-size: 12.5px; cursor: pointer;
+  }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+  }
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+
+  .tag-card {
+    background: var(--tag); color: var(--tag-ink); border-radius: 14px; padding: 18px 18px 16px;
+    position: relative; box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    display: flex; flex-direction: column; gap: 10px;
+    border-top: 6px solid #c69244; transition: transform .15s;
+  }
+  .tag-card:hover { transform: translateY(-3px); }
+  .tag-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 1.5px dashed rgba(30,26,20,0.28); padding-bottom: 8px;
+  }
+  .tag-id {
+    font-family: ui-monospace, monospace; font-weight: 900; font-size: 12px;
+    background: #1e1a14; color: #f5ebd4; padding: 3px 8px; border-radius: 5px; letter-spacing: 1px;
+  }
+  .tag-cat { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #7a4c16; letter-spacing: 0.7px; }
+  .tag-title { font-size: 17px; font-weight: 900; line-height: 1.2; color: #18130d; }
+  .tag-meta { font-size: 12px; color: #544636; font-family: ui-monospace, monospace; }
+  .tag-desc { font-size: 13.2px; line-height: 1.48; color: #2a2319; }
+  .anomaly {
+    font-size: 12.2px; background: rgba(176, 56, 46, 0.1); border-left: 3px solid var(--red);
+    padding: 6px 9px; border-radius: 4px; color: #6e1a14; font-weight: 600;
+  }
+  .sticky {
+    background: var(--sticky); color: var(--sticky-ink); padding: 9px 11px; border-radius: 3px;
+    font-size: 12.2px; line-height: 1.38; transform: rotate(-0.8deg);
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.18); font-family: "Comic Sans MS", "Marker Felt", ui-sans-serif, sans-serif;
+  }
+  .sticky b { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; margin-bottom: 2px; font-family: ui-monospace, monospace; }
+  .claim-box {
+    background: rgba(30,26,20,0.06); border: 1px solid rgba(30,26,20,0.18); border-radius: 8px;
+    padding: 8px 10px; font-size: 12px; color: #362e24; font-style: italic;
+  }
+  .tag-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto;
+    padding-top: 8px; border-top: 1px dashed rgba(30,26,20,0.22);
+  }
+  .models { font-size: 10px; font-family: ui-monospace, monospace; color: #6c5d49; }
+  .stamp-btn {
+    background: #1e1a14; color: #ffe97d; border: none; border-radius: 8px;
+    padding: 6px 11px; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 900;
+    cursor: pointer; letter-spacing: 0.6px;
+  }
+  .stamp-btn.claimed {
+    background: var(--red); color: #fff;
+  }
+  .stamp-mark {
+    position: absolute; top: 44px; right: 14px; border: 3px solid rgba(217,59,59,0.85);
+    color: rgba(217,59,59,0.88); font-family: ui-monospace, monospace; font-weight: 900;
+    font-size: 13px; padding: 3px 8px; border-radius: 6px; transform: rotate(12deg);
+    letter-spacing: 1.5px; pointer-events: none; background: rgba(245,235,212,0.82);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)">WINDOW #404 · SHINJUKU SOUTH EXIT · 06:00 AM SHIFT</span>
+  </div>
+
+  <section class="hero">
+    <div>
+      <div class="kicker">MULTI-BRAIN ARCHIVE · 180 LIVE FREE-API CALLS · 5 DISTINCT MODELS</div>
+      <h1>🧳 Shinjuku 06:00 AM Lost &amp; Found</h1>
+      <p class="sub">
+        Sixty weirdly specific midnight relics left on Tokyo's last trains. Each luggage tag was cataloged by one AI brain, slapped with a grumpy yellow clerk Post-it by a second brain, and claimed by a frantic commuter played by a third!
+      </p>
+    </div>
+    <div class="counter-box">
+      <div class="cstat"><div class="v" id="statTotal">60</div><div class="k">Relics</div></div>
+      <div class="cstat"><div class="v" id="statClaimed">0</div><div class="k">Claimed</div></div>
+      <div class="cstat"><div class="v">5</div><div class="k">AI Brains</div></div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <input class="search" id="search" placeholder="Search relics, stations, clerk warnings, or model names..." />
+    <div class="pills" id="pills"></div>
+    <button class="btn-rand" id="btnRand">🎲 Random Shelf Drawer</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+// Purr!! Tiny rubber-stamp thump + thermal receipt bleep straight from Web Audio!
+let actx = null;
+function stampSound(claimed) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime;
+    const o = actx.createOscillator();
+    const g = actx.createGain();
+    o.type = claimed ? "triangle" : "sine";
+    o.frequency.setValueAtTime(claimed ? 140 : 520, t);
+    o.frequency.exponentialRampToValueAtTime(claimed ? 48 : 260, t + 0.09);
+    g.gain.setValueAtTime(0.18, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + 0.12);
+  } catch (e) {}
+}
+
+let ALL = [];
+let activeCat = "All";
+const claimedSet = new Set(JSON.parse(localStorage.getItem("shj404_claimed") || "[]"));
+
+function saveClaimed() {
+  localStorage.setItem("shj404_claimed", JSON.stringify([...claimedSet]));
+  document.getElementById("statClaimed").textContent = claimedSet.size;
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+}
+
+function render() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const filtered = ALL.filter(it => {
+    if (activeCat !== "All" && it.category !== activeCat) return false;
+    if (!q) return true;
+    const blob = `${it.id} ${it.title} ${it.category} ${it.found_where} ${it.description} ${it.weird_anomaly} ${it.clerk_note} ${it.claim_slip} ${it.models.catalog} ${it.models.clerk} ${it.models.claim}`.toLowerCase();
+    return blob.includes(q);
+  });
+  const grid = document.getElementById("grid");
+  grid.innerHTML = filtered.map(it => {
+    const isClaimed = claimedSet.has(it.id);
+    return `
+      <article class="tag-card" id="card-${it.id}">
+        ${isClaimed ? '<div class="stamp-mark">CLAIMED · 済</div>' : ''}
+        <div class="tag-head">
+          <span class="tag-id">${esc(it.id)}</span>
+          <span class="tag-cat">${esc(it.category)}</span>
+        </div>
+        <div class="tag-title">${esc(it.title)}</div>
+        <div class="tag-meta">📍 ${esc(it.found_where)}<br/>🏷️ ${esc(it.condition)}</div>
+        <p class="tag-desc">${esc(it.description)}</p>
+        <div class="anomaly">⚠️ ${esc(it.weird_anomaly)}</div>
+        <div class="sticky"><b>Night Clerk Post-It · ${esc(it.models.clerk)}</b>${esc(it.clerk_note)}</div>
+        <div class="claim-box">“${esc(it.claim_slip)}” — <b>${esc(it.models.claim)}</b></div>
+        <div class="tag-foot">
+          <span class="models">Cataloged by ${esc(it.models.catalog)}</span>
+          <button class="stamp-btn ${isClaimed ? 'claimed' : ''}" onclick="toggleClaim('${it.id}')">${isClaimed ? 'RETURNED ✓' : 'STAMP CLAIM'}</button>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+window.toggleClaim = function(id) {
+  if (claimedSet.has(id)) { claimedSet.delete(id); stampSound(false); }
+  else { claimedSet.add(id); stampSound(true); }
+  saveClaimed();
+  render();
+};
+
+async function init() {
+  const res = await fetch("./lost_found_data.json");
+  const data = await res.json();
+  ALL = data.items || [];
+  document.getElementById("statTotal").textContent = ALL.length;
+  saveClaimed();
+
+  const cats = ["All", ...new Set(ALL.map(x => x.category))];
+  const pills = document.getElementById("pills");
+  pills.innerHTML = cats.map(c => `<button class="pill ${c==='All'?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  pills.querySelectorAll(".pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.cat;
+      pills.querySelectorAll(".pill").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+  });
+
+  document.getElementById("search").addEventListener("input", render);
+  document.getElementById("btnRand").addEventListener("click", () => {
+    activeCat = "All";
+    document.getElementById("search").value = "";
+    pills.querySelectorAll(".pill").forEach(b => b.classList.toggle("active", b.dataset.cat === "All"));
+    render();
+    const pick = ALL[Math.floor(Math.random() * ALL.length)];
+    const el = document.getElementById("card-" + pick.id);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "3px solid #6ef3ff"; setTimeout(() => el.style.outline = "", 1800); }
+    stampSound(true);
+  });
+  render();
+}
+init();
+</script>
+</body>
+</html>

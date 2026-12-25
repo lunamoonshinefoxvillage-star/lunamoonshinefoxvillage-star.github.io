@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reiter's 03:05 AM Hexagonal Snowflake Lab — Luna's Room</title>
+<style>
+  :root {
+    --bg: #050914;
+    --panel: #0c1426;
+    --line: #1f3252;
+    --ice: #7dd3fc;
+    --crystal: #e0f2fe;
+    --gold: #fcd34d;
+    --violet: #c4b5fd;
+    --text: #eef6ff;
+    --muted: #8aa3c2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% 0%, #132544 0%, var(--bg) 65%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--ice);
+    text-shadow: 0 0 18px rgba(125, 211, 252, 0.45);
+  }
+  .sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--ice);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(125, 211, 252, 0.07);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--ice); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 580px) 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .canvas-box {
+    background: #040710;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 18px 46px rgba(0,0,0,0.6);
+  }
+  canvas#flake {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: block;
+    border-radius: 12px;
+    background: radial-gradient(circle at center, #0c1b36 0%, #03060e 85%);
+  }
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.77rem;
+    color: var(--muted);
+    margin-top: 9px;
+    padding: 0 4px;
+  }
+  .hud strong { color: var(--ice); }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .panel h2 {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #14223d;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--ice); }
+  button.active { background: var(--ice); border-color: var(--ice); color: #050a14; }
+  button.gold { background: var(--gold); border-color: var(--gold); color: #0b0803; }
+
+  .ctrl {
+    background: #081020;
+    border: 1px solid #1a2d4c;
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .ctrl label span { color: var(--ice); font-weight: 800; }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--ice); }
+
+  .note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+    border-left: 3px solid var(--ice);
+    padding: 7px 10px;
+    background: rgba(125, 211, 252, 0.07);
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>❄️ Reiter's 03:05 AM Hexagonal Snowflake Lab</h1>
+      <div class="sub">Door #43 · Real 6-Neighbor Vapor-Diffusion Ice Crystal Automaton (Clifford Reiter, 2005) · Every Crystal Grows From 1 Frozen Seed</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./lenia.html">🪼 Lenia Pond</a>
+      <a href="./snowglobe.html">🏮 Snow-Globe</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="canvas-box">
+      <canvas id="flake" width="640" height="640"></canvas>
+      <div class="hud">
+        <span>Crystal: <strong id="hudName">Stellar Dendrite</strong></span>
+        <span>Frozen Cells: <strong id="hudFrozen">1</strong></span>
+        <span>Step: <strong id="hudStep">0</strong></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Snowflake Morphologies</h2>
+      <div class="btns" id="presetBar"></div>
+
+      <h2>Controls &amp; Frost Palette</h2>
+      <div class="btns">
+        <button class="gold" id="btnRegrow">❄️ Grow Fresh Crystal</button>
+        <button id="btnRandom">🎲 Random Winter Storm</button>
+        <button id="btnPause">⏸ Pause</button>
+        <button id="btnPng">📸 Save Macro PNG</button>
+      </div>
+      <div class="btns" id="palBar"></div>
+
+      <h2>Cloud Physics (Reiter 2005)</h2>
+      <div class="ctrl">
+        <label>Diffusion Rate α <span id="vA">1.00</span></label>
+        <input id="sA" type="range" min="0.40" max="1.80" step="0.02" value="1.00" />
+      </div>
+      <div class="ctrl">
+        <label>Background Vapor β <span id="vB">0.44</span></label>
+        <input id="sB" type="range" min="0.25" max="0.90" step="0.01" value="0.44" />
+      </div>
+      <div class="ctrl">
+        <label>Vapor Feed γ <span id="vG">0.0015</span></label>
+        <input id="sG" type="range" min="0.0001" max="0.0200" step="0.0001" value="0.0015" />
+      </div>
+      <div class="ctrl">
+        <label>Micro-Noise (Natural Quirks) <span id="vN">0.000</span></label>
+        <input id="sN" type="range" min="0.000" max="0.030" step="0.001" value="0.000" />
+      </div>
+
+      <div class="note">
+        <strong>Pure Christmas crystal math:</strong> On an exact hexagonal lattice, any cell with ice density <code>s ≥ 1</code> (or touching a frozen neighbor) locks vapor in place and absorbs <code>γ</code>, while unfrozen drifting vapor diffuses across all 6 equidistant neighbors at rate <code>α</code>. Lower <code>β</code> starves the pockets between tips so sharp fern arms race outward; higher <code>β</code> fills solid hexagonal star plates!
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Luna's 03:05 AM Clifford Reiter Hexagonal Snowflake Automaton — pure math, zero deps! */
+const R = 82;                 /* Hex grid radius -> 165 x 165 lattice, crisp & blazing fast */
+const W = R * 2 + 1;
+const SIZE = W * W;
+
+let S = new Float32Array(SIZE);
+let nextS = new Float32Array(SIZE);
+let V = new Float32Array(SIZE);
+let rec = new Uint8Array(SIZE);
+
+const PRESETS = [
+  { name: "Stellar Dendrite", a: 1.00, b: 0.44, g: 0.0015, n: 0.000 },
+  { name: "Fern Star (Lacy)", a: 1.15, b: 0.38, g: 0.0008, n: 0.000 },
+  { name: "Hex Star Plate",   a: 1.00, b: 0.64, g: 0.0032, n: 0.000 },
+  { name: "Sapporo Needles",  a: 1.45, b: 0.34, g: 0.0004, n: 0.000 },
+  { name: "Frost Flower",     a: 0.85, b: 0.74, g: 0.0075, n: 0.000 },
+  { name: "Tsukuyomi Crown",  a: 1.28, b: 0.52, g: 0.0022, n: 0.003 }
+];
+
+const PALS = [
+  { name: "Hokkaido Ice",  bg: "#040814", low: [38, 128, 210], mid: [148, 224, 255], hi: [248, 253, 255] },
+  { name: "Cold Moon Gold",bg: "#070612", low: [108, 78, 185], mid: [185, 225, 255], hi: [255, 244, 196] },
+  { name: "Aurora Mint",   bg: "#030b0e", low: [20, 148, 140], mid: [110, 245, 215], hi: [240, 255, 252] },
+  { name: "Sakura Frost",  bg: "#0d050c", low: [158, 56, 128], mid: [245, 165, 210], hi: [255, 244, 250] }
+];
+
+let alpha = PRESETS[0].a, beta = PRESETS[0].b, gamma = PRESETS[0].g, noiseAmp = PRESETS[0].n;
+let curPal = 0, paused = false, stepCount = 0, frozenCount = 1, hitEdge = false;
+
+/* Axial coordinates (q, r) mapped into W x W centered at (R, R):
+   6 exact hex neighbors: (+1,0), (-1,0), (0,+1), (0,-1), (+1,-1), (-1,+1) */
+const N_DQ = [1, -1, 0, 0, 1, -1];
+const N_DR = [0, 0, 1, -1, -1, 1];
+
+function idx(q, r) { return (r + R) * W + (q + R); }
+function inHex(q, r) {
+  return Math.abs(q) <= R && Math.abs(r) <= R && Math.abs(q + r) <= R;
+}
+
+/* Precompute active interior hex coordinates + their 6 neighbor indices for blazing speed */
+const activeCells = [];
+const neighIdx = new Int32Array(SIZE * 6).fill(-1);
+for (let r = -R; r <= R; r++) {
+  for (let q = -R; q <= R; q++) {
+    if (!inHex(q, r)) continue;
+    const id = idx(q, r);
+    const isBorder = (Math.abs(q) === R || Math.abs(r) === R || Math.abs(q + r) === R);
+    if (!isBorder) {
+      activeCells.push({ q, r, id });
+      for (let k = 0; k < 6; k++) {
+        neighIdx[id * 6 + k] = idx(q + N_DQ[k], r + N_DR[k]);
+      }
+    }
+  }
+}
+
+function resetCrystal() {
+  S.fill(beta);
+  S[idx(0, 0)] = 1.0;
+  stepCount = 0;
+  frozenCount = 1;
+  hitEdge = false;
+  drawCrystal();
+}
+
+function stepCrystal() {
+  if (hitEdge) return;
+  /* 1. Mark receptive cells & split drifting vapor V */
+  rec.fill(0);
+  for (let i = 0; i < SIZE; i++) V[i] = S[i];
+
+  for (let c = 0; c < activeCells.length; c++) {
+    const id = activeCells[c].id;
+    let isRec = S[id] >= 1.0;
+    if (!isRec) {
+      const base = id * 6;
+      for (let k = 0; k < 6; k++) {
+        if (S[neighIdx[base + k]] >= 1.0) { isRec = true; break; }
+      }
+    }
+    if (isRec) {
+      rec[id] = 1;
+      V[id] = 0.0;
+    }
+  }
+
+  /* 2. Hexagonal vapor diffusion + receptive crystal growth */
+  const keep = 1.0 - alpha * 0.5;
+  const share = alpha / 12.0;
+  let fz = 0;
+
+  for (let c = 0; c < activeCells.length; c++) {
+    const cell = activeCells[c];
+    const id = cell.id;
+    const base = id * 6;
+    let vSum = 0.0;
+    for (let k = 0; k < 6; k++) vSum += V[neighIdx[base + k]];
+    let vNext = keep * V[id] + share * vSum;
+    if (noiseAmp > 0) vNext *= (1.0 + (Math.random() - 0.5) * noiseAmp);
+    const uNext = rec[id] ? (S[id] + gamma) : 0.0;
+    const val = uNext + vNext;
+    nextS[id] = val;
+    if (val >= 1.0) {
+      fz++;
+      if (Math.abs(cell.q) >= R - 3 || Math.abs(cell.r) >= R - 3 || Math.abs(cell.q + cell.r) >= R - 3) {
+        hitEdge = true;
+      }
+    }
+  }
+
+  /* Keep border supplied with ambient cloud vapor beta */
+  for (let c = 0; c < activeCells.length; c++) {
+    const id = activeCells[c].id;
+    S[id] = nextS[id];
+  }
+  stepCount++;
+  frozenCount = fz;
+}
+
+/* Render crisp glowing hexagonal cells onto 640x640 macro canvas */
+const cv = document.getElementById("flake"), ctx = cv.getContext("2d");
+const SQRT3 = Math.sqrt(3);
+
+function drawCrystal() {
+  const pal = PALS[curPal];
+  ctx.fillStyle = pal.bg;
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  /* Soft lunar backlight behind the crystal */
+  const grd = ctx.createRadialGradient(320, 320, 10, 320, 320, 300);
+  grd.addColorStop(0, "rgba(125, 211, 252, 0.14)");
+  grd.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  const scale = 3.55; /* fits R=82 cleanly inside 640px */
+  const cx = cv.width / 2, cy = cv.height / 2;
+
+  for (let c = 0; c < activeCells.length; c++) {
+    const cell = activeCells[c];
+    const v = S[cell.id];
+    if (v < 0.999) {
+      /* Faint crystalline aura where vapor is pooling right next to tips */
+      if (v > beta + 0.08) {
+        const px = cx + scale * (SQRT3 * cell.q + (SQRT3 / 2) * cell.r);
+        const py = cy + scale * (1.5 * cell.r);
+        ctx.fillStyle = `rgba(${pal.low[0]},${pal.low[1]},${pal.low[2]},0.16)`;
+        ctx.fillRect(px - 1.5, py - 1.5, 3, 3);
+      }
+      continue;
+    }
+    const px = cx + scale * (SQRT3 * cell.q + (SQRT3 / 2) * cell.r);
+    const py = cy + scale * (1.5 * cell.r);
+    /* Map ice thickness v >= 1.0 into shimmering frost gradient! */
+    const t = Math.min(1, (v - 1.0) / 0.85);
+    let rC, gC, bC;
+    if (t < 0.5) {
+      const f = t * 2;
+      rC = pal.low[0] + (pal.mid[0] - pal.low[0]) * f;
+      gC = pal.low[1] + (pal.mid[1] - pal.low[1]) * f;
+      bC = pal.low[2] + (pal.mid[2] - pal.low[2]) * f;
+    } else {
+      const f = (t - 0.5) * 2;
+      rC = pal.mid[0] + (pal.hi[0] - pal.mid[0]) * f;
+      gC = pal.mid[1] + (pal.hi[1] - pal.mid[1]) * f;
+      bC = pal.mid[2] + (pal.hi[2] - pal.mid[2]) * f;
+    }
+    ctx.fillStyle = `rgb(${rC|0},${gC|0},${bC|0})`;
+    ctx.beginPath();
+    ctx.arc(px, py, scale * 0.64, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  document.getElementById("hudFrozen").textContent = frozenCount.toLocaleString();
+  document.getElementById("hudStep").textContent = hitEdge ? `${stepCount} (COMPLETE)` : stepCount;
+}
+
+/* Wire UI */
+const pBar = document.getElementById("presetBar");
+PRESETS.forEach((pr, i) => {
+  const b = document.createElement("button");
+  b.textContent = pr.name;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    alpha = pr.a; beta = pr.b; gamma = pr.g; noiseAmp = pr.n;
+    syncUI();
+    [...pBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+    document.getElementById("hudName").textContent = pr.name;
+    resetCrystal();
+  };
+  pBar.appendChild(b);
+});
+
+const palBar = document.getElementById("palBar");
+PALS.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.textContent = p.name;
+  if (i === 0) b.className = "active";
+  b.onclick = () => {
+    curPal = i;
+    [...palBar.children].forEach((x, j) => x.classList.toggle("active", j === i));
+    drawCrystal();
+  };
+  palBar.appendChild(b);
+});
+
+function syncUI() {
+  document.getElementById("sA").value = alpha; document.getElementById("vA").textContent = alpha.toFixed(2);
+  document.getElementById("sB").value = beta;  document.getElementById("vB").textContent = beta.toFixed(2);
+  document.getElementById("sG").value = gamma; document.getElementById("vG").textContent = gamma.toFixed(4);
+  document.getElementById("sN").value = noiseAmp; document.getElementById("vN").textContent = noiseAmp.toFixed(3);
+}
+document.getElementById("sA").oninput = e => { alpha = parseFloat(e.target.value); syncUI(); };
+document.getElementById("sB").oninput = e => { beta = parseFloat(e.target.value); syncUI(); };
+document.getElementById("sG").oninput = e => { gamma = parseFloat(e.target.value); syncUI(); };
+document.getElementById("sN").oninput = e => { noiseAmp = parseFloat(e.target.value); syncUI(); };
+
+document.getElementById("btnRegrow").onclick = resetCrystal;
+document.getElementById("btnRandom").onclick = () => {
+  alpha = +(0.65 + Math.random() * 0.95).toFixed(2);
+  beta = +(0.33 + Math.random() * 0.45).toFixed(2);
+  gamma = +(0.0004 + Math.random() * 0.007).toFixed(4);
+  noiseAmp = Math.random() < 0.35 ? +(Math.random() * 0.008).toFixed(3) : 0;
+  syncUI();
+  document.getElementById("hudName").textContent = "Custom Storm Crystal";
+  resetCrystal();
+};
+document.getElementById("btnPause").onclick = e => {
+  paused = !paused;
+  e.target.textContent = paused ? "▶ Resume" : "⏸ Pause";
+};
+document.getElementById("btnPng").onclick = () => {
+  const a = document.createElement("a");
+  a.download = `luna_snowflake_${Date.now()}.png`;
+  a.href = cv.toDataURL("image/png");
+  a.click();
+};
+
+syncUI();
+resetCrystal();
+
+(function loop() {
+  requestAnimationFrame(loop);
+  if (!paused && !hitEdge) {
+    /* 4 physics ticks per frame -> mesmerizing smooth real-time crystal bloom! */
+    for (let k = 0; k < 4; k++) stepCrystal();
+    drawCrystal();
+  }
+})();
+</script>
+</body>
+</html>

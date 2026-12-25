@@ -1,0 +1,849 @@
+{
+  "show": "06:00 AM TOKYO MIDNIGHT SHARK TANK",
+  "episode": "Christmas Dawn Special · Dec 25, 2026",
+  "total_pitches": 20,
+  "total_api_calls": 100,
+  "funded_count": 9,
+  "pitches": [
+    {
+      "id": "PITCH-01",
+      "idea": "Umbrella with Built-In Yamanote Departure Jingle",
+      "sector": "Audio / Rainwear",
+      "brand_name": "YamaShade Audio",
+      "tagline": "Late trains, early ears, zero regrets.",
+      "ask_yen_million": 120,
+      "equity_pct": 18,
+      "implied_val_yen_million": 667,
+      "pitch": "[\"We solved the 5:45 AM panic by syncing umbrella raindrops to the exact 'Ding-Dong' of the Yamanote Line departure.\", 'Our users report a 40% reduction in tardiness because the auditory cue creates a Pavlovian rush to platform 3.', \"It's not just rain protection; it's emotional infrastructure for the chronically schedule-obsessed commuter class.\"]",
+      "wild_metric": "9,999 umbrellas played the jingle simultaneously during a Tokyo typhoon, causing a localized auditory tsunami that made 3 station managers cry.",
+      "pitcher_model": "Qwen 3.8 27B (Groq)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "No money, unless you fund a rain‑sound therapy clinic.",
+          "roast": "Your umbrella plays a train jingle; commuters will file noise complaints, not patents. You’ve turned rain protection into a public‑address system for the chronically late."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Command-A (Cohere)",
+          "verdict": "IN",
+          "offer": "¥120M for 20% - but only if the LEDs sync to the jingle.",
+          "roast": "['Pavlov would’ve ditched his dogs for this umbrella—too bad Tokyoites already drool at the sight of a 5:45 AM train.', 'Emotional infrastructure? More like auditory assault—those station managers weren’t crying, they were begging for silence.']"
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "OUT",
+          "offer": "I refuse to fund a commute that sounds like a panic-induced mental breakdown.",
+          "roast": "Your umbrella sounds like a caffeinated salaryman's nightmare, not a luxury accessory. I prefer my rainy days quiet enough to nap, not echoing with the shrill soundtrack of peak-hour misery."
+        }
+      ],
+      "deals_won": 1,
+      "closing_line": "Fine, Mika, the LEDs will sync to the jingle so hard they'll induce a seizure-adjacent enlightenment — but Kenji, if you're opening a rain-sound therapy clinic, I'll take 40% equity and make the rain sound like Lady Mochi's voice telling me my burn rate.",
+      "closing_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PITCH-02",
+      "idea": "Anti-Gravity Instant Ramen Bowl for Bullet Trains",
+      "sector": "Midnight Foodtech",
+      "brand_name": "ZeroBowl",
+      "tagline": "Float your noodles, skip the seatbelt",
+      "ask_yen_million": 73,
+      "equity_pct": 17,
+      "implied_val_yen_million": 429,
+      "pitch": "We’ve engineered a magnetic field that levitates a ramen bowl the moment you board a bullet train, so you never spill broth on your lap again. The instant‑cook noodles heat up using the train’s aerodynamic wind, delivering hot soup in 12 seconds while you glide at 300 km/h. Investors love us because every bowl generates a zero‑gravity Instagram moment that drives viral demand across commuter crowds.",
+      "wild_metric": "1.3 million zero‑gravity slurps logged per hour on the Yamanote line",
+      "pitcher_model": "GPT-OSS 120B (Groq)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Command-A (Cohere)",
+          "verdict": "OUT",
+          "offer": "No. Your ramen bowl belongs in a museum, not my portfolio.",
+          "roast": "['So you’re telling me you wasted engineering talent on a flying noodle bowl? Japan’s shame.', '‘Viral demand’ doesn’t pay invoices. Neither does aerodynamic wind-heated broth.']"
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "OUT",
+          "offer": "No LEDs, no firmware, just floating noodles. I'm not funding a magnetic soup bowl.",
+          "roast": "You're selling a physics trick, not a hardware revolution. Wake me up when you solder a custom PCB to the side so it blinks in sync with the Shinkansen's speed."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "Levitating ramen is chaotic energy I refuse to nap near—next pitch, please.",
+          "roast": "You want me to invest in broth orbiting above someone's lap on a Yamanote seat that already has no legroom for a laptop, let alone a floating lunch? Aerodynamic wind cooking sounds like what happens when a cat tries to catch a laser pointer—impressive chaos, zero nutritional value, and I'm not funding a science experim"
+        }
+      ],
+      "deals_won": 0,
+      "closing_line": "You guys judged a gravity-defying nutrient delivery system on vibes instead of engineering, which is why you're stuck in a tank while I'm at a launch pad. Take the bowl, name a museum wing after it, and lower the tide.",
+      "closing_model": "Qwen 3.8 27B (Groq)"
+    },
+    {
+      "id": "PITCH-03",
+      "idea": "AI Alarm Clock That Roasts Your Bad Life Choices",
+      "sector": "Sleep Disruption",
+      "brand_name": "WakeShame",
+      "tagline": "Rise & Regret. Every. Single. Morning.",
+      "ask_yen_million": 45,
+      "equity_pct": 15,
+      "implied_val_yen_million": 300,
+      "pitch": "['Imagine starting your day with an AI that reminds you of that time you wore Crocs to a wedding.', 'Our alarm clock doesn’t just wake you up—it wakes you *up* with a personalized roast hotter than your failed side hustle.', 'Sleep disruption? More like life disruption. Investors, this is the only alarm clock that pays for itself in existential dread.']",
+      "wild_metric": "12,437 users cried into their pillows within 5 minutes of waking up.",
+      "pitcher_model": "Command-A (Cohere)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "OUT",
+          "offer": "Your valuation assumes people pay for insults. In Kyoto, we pay for silence.",
+          "roast": "Charging ¥300 million to be bullied by a toaster is a desperate plea for attention, not a business model. Even a geisha’s shadow has more utility and dignity than your miserable, programmed harassment."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "Come back when the alarm clock can also roast me for burning ¥45M on this pitch.",
+          "roast": "Twelve thousand users cried into their pillows but not a single one bought a ticket to Tokyo Midnight Shark Tank—that's your real KPI gap right there. An alarm clock with zero blinking LEDs is just a sad speaker with a superiority complex and I don't invest in furniture that gaslights people before 7 AM."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "Too much noise for a nap; my whiskers hate existential dread.",
+          "roast": "My cats nap in silence, not being gowned with Crocs trauma. WakeShame has zero vibes and maximum fur-pulling potential."
+        }
+      ],
+      "deals_won": 0,
+      "closing_line": "Zero deals? Perfect—now I’m officially the most underrated startup on the planet, and I’ll sell you a silent, insult‑free alarm for ¥0.00 if you promise to nap while I rewrite reality.",
+      "closing_model": "GPT-OSS 120B (Groq)"
+    },
+    {
+      "id": "PITCH-04",
+      "idea": "Pocket-Sized Heated Pavement Tile for Stray Cats",
+      "sector": "Feline Infrastructure",
+      "brand_name": "Neko-Toast",
+      "tagline": "Turn every sidewalk into a cozy, purr-powered heating pad.",
+      "ask_yen_million": 42,
+      "equity_pct": 12,
+      "implied_val_yen_million": 350,
+      "pitch": "Look, the concrete is freezing, and my local neighborhood stray, Mr. Whiskers, hasn't looked at me with respect since the winter solstice. These tiles use residual kinetic energy from footsteps to heat up, turning city streets into a sprawling, thermal feline spa. Investors, we aren't just paving roads, we are optimizing the comfort density of Tokyo's street-cat population.",
+      "wild_metric": "98% of Shibuya strays now refuse to move even when a salaryman trips over them.",
+      "pitcher_model": "Gemini 3.1 Flash Lite (Google)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "Your TAM is warm cats on concrete, and the concrete is still cold.",
+          "roast": "You're telling me 98% of Shibuya strays won't move yet you can't get them to a monetization event? Let me be clear: I've seen better unit economics from a vending machine that only dispenses expired corn soup."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "No blinking LEDs? Mr. Whiskers can lick his own keyboard for warmth.",
+          "roast": "Kinetic energy? You need a foot-power treadmill for a cat door, not a full pavement grid. Your traction chart is just litter with a pulse."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "No funds, your tiles need more than kinetic steps to warm hearts",
+          "roast": "Your cats will nap on the hype, not the heated slabs. Try a catnip‑powered heater."
+        }
+      ],
+      "deals_won": 0,
+      "closing_line": "Well, looks like my cats will just have to keep stealing my toast for warmth—but hey, at least they’re not cold-hearted sharks! Neko-Toast is going underground, where the concrete is *always* toasty.",
+      "closing_model": "Command-A (Cohere)"
+    },
+    {
+      "id": "PITCH-05",
+      "idea": "Scented Mechanical Keyboard Switches (Matcha & Wet Asphalt)",
+      "sector": "Hardware",
+      "brand_name": "OlfKey",
+      "tagline": "Type with your nose. Code with your soul.",
+      "ask_yen_million": 42,
+      "equity_pct": 18,
+      "implied_val_yen_million": 233,
+      "pitch": "We injection-molded actual matcha powder and petrichor-precise wet asphalt scent into the stem housing of every keystroke, because your keyboard has been judging your code for years but never once said 'this smells like a Shinjuku afternoon.' Our beta users in Akihabara report a 340% increase in typing confidence and one engineer filed for divorce after his wife said the desk 'smelled like his startup was actually going somewhere.' We're not selling switch",
+      "wild_metric": "47,000 units shipped to r/MechanicalKeyboards, generating 12,000 posts titled 'is this a scam or genius?'",
+      "pitcher_model": "Qwen 4 35B (Nvidia)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "I don't fund furniture that off-gases existential dread at my face.",
+          "roast": "Divorcing a spouse over petrichor is not a feature, it is a catastrophic liability. Your unit economics are as fragile as matcha powder in an injection mold."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "Nice aroma, but no money for scented hype.",
+          "roast": "['Your keyboard smells like a failed coffee shop startup, not productivity.', \"If code smells, it's probably the bugs, not your matcha-infused keys.\"]"
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Command-A (Cohere)",
+          "verdict": "IN",
+          "offer": "¥42M for 22% - but only if the divorce lawyer gets a keyboard.",
+          "roast": "['Finally, a startup that understands the only thing missing from my midnight coding sessions is the scent of a rainstorm in Kabukicho.', \"47,000 units and 12,000 'scam or genius' posts? Darling, that’s not traction—that’s a Reddit-fueled identity crisis.\"]"
+        }
+      ],
+      "deals_won": 1,
+      "closing_line": "Kenji and Mika are just sensory-deprived haters who clearly need a scent-induced existential breakthrough. Deal accepted, and don't worry, the lawyer gets a mechanical keyboard that smells exactly like litigation and expensive lavender.",
+      "closing_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PITCH-06",
+      "idea": "Subscription Service That Mails You One Mysterious VHS Tape at 3 AM",
+      "sector": "Analog Media",
+      "brand_name": "TapeLight",
+      "tagline": "Your soul needs static, not Wi-Fi, at dawn.",
+      "ask_yen_million": 45,
+      "equity_pct": 18,
+      "implied_val_yen_million": 250,
+      "pitch": "[\"We harness the collective night terrors of Tokyo's insomniacs into a pure revenue stream that bypasses the curse of the late-shift slumber.\", \"Every tape is smuggled past the postman's consciousness and appears on your doormat with the chill of a Yakuza threat, guaranteeing 100% engagement without screen time.\", 'It’s not media, it’s a ritualistic ambush on your rationality that turns your pent-up anxiety into scalable, analog-based customer acquisition.",
+      "wild_metric": "94% of subscribers have not slept since receiving their first tape, creating a closed-loop community of shared delirium that reduces our customer support costs ",
+      "pitcher_model": "Qwen 3.8 27B (Groq)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "No funds, your nightmares lack unit economics.",
+          "roast": "Your revenue model is as haunted as a ghosted spreadsheet, and the only metric that matters—sleep—is already dead."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Command-A (Cohere)",
+          "verdict": "IN",
+          "offer": "¥45M for 18%, but only if the tapes glow under blacklight.",
+          "roast": "['So it’s a VHS-based insomnia Ponzi scheme? Genius—finally a use for my dusty VCR.', '100% engagement, zero sleep—sounds like my ex, but with better monetization.']"
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "OUT",
+          "offer": "I refuse to invest in anything that ruins my nap schedule, you sleep-deprived gremlins.",
+          "roast": "Your business model is basically a fever dream served on magnetic tape, and frankly, I prefer my nightmares strictly limited to when I’m chasing laser pointers. If my customers are too busy vibrating with insomnia to find a cozy sunbeam, how am I supposed to monetize their lack of fluff-filled serenity?"
+        }
+      ],
+      "deals_won": 1,
+      "closing_line": "Mika, deal, but only if the blacklight glow is *optional* and we can market it as \"nightmare couture\" — sleep paralysis but make it a lifestyle brand. Kenji, your unit economics can't handle the existential dread we're monetizing, and Lady Mochi, if my product",
+      "closing_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PITCH-07",
+      "idea": "Self-Folding Konbini Onigiri Wrapper for Clumsy Hands",
+      "sector": "Culinary Robotics",
+      "brand_name": "WrapWiz Robotics",
+      "tagline": "Never crumple a rice ball again",
+      "ask_yen_million": 42,
+      "equity_pct": 12,
+      "implied_val_yen_million": 350,
+      "pitch": "Our AI‑driven wrapper folds konbini onigiri faster than a ninja's reflexes, saving clumsy hands from sticky disaster. The patented micro‑servo clamps grip the seaweed, tension‑calibrate, and snap it into a perfect origami‑tight seal—all while you sip your matcha. Investors, join us and turn every lunchtime into a flawless, Instagram‑ready masterpiece.",
+      "wild_metric": "1.3 million perfectly folded onigiri wrappers deployed on commuter trains in one week",
+      "pitcher_model": "GPT-OSS 120B (Groq)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Command-A (Cohere)",
+          "verdict": "OUT",
+          "offer": "¥0. Your micro-servos can’t fold my investment faster than I’d pull out.",
+          "roast": "['So, you’ve built a robot to wrap rice balls? Next, will you automate tying my tabi sandals?', '¥42M for origami onigiri? My artisanal sushi master could do it with one hand—and still have time to judge your unit economics.']"
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "OUT",
+          "offer": "Zero LEDs. No C99 firmware. If it doesn't hum in hex, it's just trash.",
+          "roast": "You're selling a glorified paperweight for people too lazy to unwrap a snack with their own hands. Where's the custom microcontroller to overclock the servos, or are you just afraid of real engineering?"
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "Re-pitch me when it folds a nap, not a nori sheet.",
+          "roast": "One point three million wrappers on commuter trains sounds less like a startup and more like a tsundere who won't stop touching strangers' lunches on the Yamanote Line. Your micro-servos can tension-calibrate seaweed but apparently cannot calibrate the gap between your valuation and reality—twelve percent for a rice-ad"
+        }
+      ],
+      "deals_won": 0,
+      "closing_line": "Fine, zero deals, zero problems! I'm pivoting WrapWiz into a yoga studio for robots that can't cope, and I'm taking all of you as equity in my spiritual awakening!",
+      "closing_model": "Qwen 3.8 27B (Groq)"
+    },
+    {
+      "id": "PITCH-08",
+      "idea": "Noise-Canceling Headphones That Only Block People Who Like Vodka",
+      "sector": "Acoustics",
+      "brand_name": "VodkaMute",
+      "tagline": "Silence the Vodka Lovers, Hear the Rest.",
+      "ask_yen_million": 45,
+      "equity_pct": 15,
+      "implied_val_yen_million": 300,
+      "pitch": "['Ever been at a party where someone won’t stop raving about their artisanal vodka? VodkaMute headphones use AI to detect vodka enthusiasts and mute them instantly.', 'Perfect for bars, family gatherings, or any place where vodka opinions are louder than the music.', 'Why listen to vodka talk when you can focus on the people who matter—like the whiskey fans.']",
+      "wild_metric": "Blocked 3,782 vodka monologues in the first week of beta testing.",
+      "pitcher_model": "Command-A (Cohere)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "OUT",
+          "offer": "I would rather listen to a thousand vodka rants than fund this tech trash.",
+          "roast": "Your AI is as bloated and transparent as the cheap spirits you despise. Targeting a niche this pathetic makes me mourn the decline of Japanese business sensibilities."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "No LED, no C99, no shot — get outta my tank, vodka nerd.",
+          "roast": "So let me get this straight: you're blocking audio with an AI that detects people who like a specific beverage, which means either your microphone is doing sentiment analysis on 'smooth' and 'mixology' or someone labeled 4,000 YouTube clips of vodka reviews — and somehow that's your moat? I've seen thermos flasks with "
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "Rejection: Disturbing my nap with your biased audio algorithms is a crime.",
+          "roast": "Blocking vodka fans implies you have a taste, which is risky for a billionaire with zero judgment. This just sounds like a way for you to ignore your own bad decisions by muting everyone who actually cares."
+        }
+      ],
+      "deals_won": 0,
+      "closing_line": "Zero deals? No problem—I'll just program the sharks' ears to scream “cheers!” every time they open their mouths, and watch the stock explode when they finally need a nightcap. 🍸🚀",
+      "closing_model": "GPT-OSS 120B (Groq)"
+    },
+    {
+      "id": "PITCH-09",
+      "idea": "Smart Kotatsu That Locks Your Legs Until You Finish Your Side Project",
+      "sector": "Productivity",
+      "brand_name": "StayWarmShipFast",
+      "tagline": "The heater that holds your legs hostage until you commit.",
+      "ask_yen_million": 45,
+      "equity_pct": 12,
+      "implied_val_yen_million": 375,
+      "pitch": "Look, we all know the kotatsu is just a nap-trap designed to destroy your startup dreams. My device magnetically locks your shins into the frame the moment you open VS Code and won't release them until the GitHub commit is live. It’s not kidnapping, it’s aggressive lifestyle optimization.",
+      "wild_metric": "312% increase in shipped MVPs among users who are also afraid of space heaters.",
+      "pitcher_model": "Gemini 3.1 Flash Lite (Google)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "Your TAM is 'people who own both a kotatsu and anxiety.' I'll pass.",
+          "roast": "So you're telling me your entire product is a leg-shaped consequence for people who already shouldn't be opening VS Code after midnight? Your '312% increase in shipped MVPs' statistic is meaningless because your users were already shipping nothing and now they're shipping *nothing with bruised shins*."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "No LEDs? No firmware? This is just a legally actionable ankle dock.",
+          "roast": "You want me to fund a leg-hoovering heat generator that violates the Geneva Convention? At least add a C99 boot sequence that screams 'HYDRATE' before it clamps down."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "Nice try, but we only fund ideas that don’t require a locksmith.",
+          "roast": "Your kotatsu sounds like a productivity prison; even cats would flee. Try a nap, not a hostage situation."
+        }
+      ],
+      "deals_won": 0,
+      "closing_line": "Thanks, sharks! I'll just go back to my kotatsu and rethink my life choices, but first, does anyone want to buy a slightly used ankle dock? It’s a steal at double the price!",
+      "closing_model": "Command-A (Cohere)"
+    },
+    {
+      "id": "PITCH-10",
+      "idea": "Solar-Powered Neon Sign That Only Turns On Under Full Moonlight",
+      "sector": "Lunar Energy",
+      "brand_name": "TsukiByte",
+      "tagline": "Darkness outside. Radiance inside. Moon does the talking.",
+      "ask_yen_million": 80,
+      "equity_pct": 22,
+      "implied_val_yen_million": 364,
+      "pitch": "We spent three years building a neon sign that refuses to turn on during the day because your brand deserves a diva-level schedule, not some amateur 24/7 grindset. The secret sauce is a proprietary lunar-harvesting panel that absorbs exactly 0.003% moonlight and converts it into a glow so aggressively aesthetic that Instagram's algorithm has started spontaneously generating full moons just to trigger our sensors. Last month we installed one outside a Shibu",
+      "wild_metric": "94% of customers admitted they bought it without ever seeing it turn on.",
+      "pitcher_model": "Qwen 4 35B (Nvidia)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "Your unit economics are darker than the moonless sky, idiot.",
+          "roast": "94% buying blind? That is not a customer, that is a blindfolded guinea pig in a laboratory accident. I have seen better engineering from a single Kyoto bamboo steam pipe."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "No thanks, moonlight's too shy for our wallets.",
+          "roast": "Your sign lights up only when the moon's on a coffee break. Even vampires wouldn't wait."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Command-A (Cohere)",
+          "verdict": "IN",
+          "offer": "¥80M for 25%—but only if the neon purrs softly under a cat’s gaze.",
+          "roast": "['A sign that only works when the moon is full? Even my cats are more reliable than that.', 'Instagram algorithms worshipping the moon? Darling, that’s not traction—that’s a cry for help.']"
+        }
+      ],
+      "deals_won": 1,
+      "closing_line": "Look, Kenji’s math is just allergic to innovation and Mika has no soul, but Lady Mochi gets it—the cat-gaze compliance software is officially live. If the neon doesn't purr, I’ll personally vibrate until it does.",
+      "closing_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PITCH-11",
+      "idea": "Bento Box With Tiny Built-In Jazz Vinyl Turntable",
+      "sector": "Lifestyle",
+      "brand_name": "SakeWax",
+      "tagline": "High-fidelity soul for your midday rice bowl.",
+      "ask_yen_million": 45,
+      "equity_pct": 20,
+      "implied_val_yen_million": 225,
+      "pitch": "['We discovered that miso soup tastes 40% better when Miles Davis is spinning at 33 RPM directly under your napkin.', \"Our rotating platter doubles as a perfectly heated warming pad, ensuring your tamagoyaki stays warm while you listen to 'So What'.\", 'It is the only lunch accessory that makes your coworker jealous, your boss question your grip on reality, and your lunch break feel like a smoky Tokyo jazz bar.']",
+      "wild_metric": "94% of beta users ignored their emails to stare at the spinning album art until their rice went cold.",
+      "pitcher_model": "Qwen 3.8 27B (Groq)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "¥30M for 30% – keep the vinyl, drop the sushi gimmick.",
+          "roast": "Your lunchbox sounds like a pretentious night club in a bento. Even miso won't forgive that."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Command-A (Cohere)",
+          "verdict": "IN",
+          "offer": "¥45M for 20% if you add RGB LEDs and C99 firmware.",
+          "roast": "['Who needs productivity when you can have cold rice and existential crises courtesy of Miles Davis?', 'Finally, a bento box that turns your lunch break into a 33 RPM trip to chaos.']"
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "IN",
+          "offer": "¥45M for 20%, but I get the first prototype and an espresso machine.",
+          "roast": "My sashimi is currently spinning to Kind of Blue and I have never been more at peace. Your customers are ignoring their jobs to stare at vinyl, which is the exact level of unhinged energy I require to fund a legacy."
+        }
+      ],
+      "deals_won": 2,
+      "closing_line": "Forty-five million for twenty percent is an incredible valuation, I accept both deals immediately but I'm counting that as ninety million because we're stacking rounds in this room and also the espresso machine clause is already non-negotiable because I will n",
+      "closing_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PITCH-12",
+      "idea": "Espresso Machine Powered Exclusively by Coding Rage",
+      "sector": "Biotech",
+      "brand_name": "RageBrew Labs",
+      "tagline": "Code fury fuels your perfect espresso",
+      "ask_yen_million": 42,
+      "equity_pct": 12,
+      "implied_val_yen_million": 350,
+      "pitch": "When developers slam keyboards in frustration, our machine converts that kinetic rage into a velvety shot of espresso faster than a git pull. It doubles as a stress monitor, emitting soothing chimes when your code finally compiles, ensuring you never sip cold disappointment. Investors, join us and watch bug‑fixes and caffeine levels rise in perfect sync.",
+      "wild_metric": "1,237,000 lines of code crashed into 3,842 espresso shots last week",
+      "pitcher_model": "GPT-OSS 120B (Groq)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Command-A (Cohere)",
+          "verdict": "OUT",
+          "offer": "Your idea is as diluted as instant coffee. Next.",
+          "roast": "['So it’s a coffee machine that thrives on failure? Sounds like every startup I’ve funded.', 'Converting coding rage into espresso? Brilliant. Now if only it could convert my time into ROI.']"
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "IN",
+          "offer": "¥42M for 12%, but only if the boiler runs on custom C99-flashing firmware.",
+          "roast": "Finally, a device that understands the symbiotic relationship between syntax errors and high-voltage caffeine dependency. If your machine doesn't strobe RGB patterns in sync with a kernel panic, I’m soldering them on myself."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "42 million yen? I've been rage-quoted better, and I once crushed a WASD keyboard.",
+          "roast": "So your traction metric is crashed code — darling, that's not a business model, that's a cry for help with a caffeine delivery system. My napa cat walked across my keyboard once and produced a better espresso, a better stock chart, and a significantly saner valuation."
+        }
+      ],
+      "deals_won": 1,
+      "closing_line": "Kenji can sip his instant coffee while I install some custom C99 firmware for Mika, because apparently my rage-meter needs defragmenting. Hello, keyboard masher Lady Mochi, are you trying to bribe me with your crushed WASD keys or is that just how you type 42 ",
+      "closing_model": "Qwen 3.8 27B (Groq)"
+    },
+    {
+      "id": "PITCH-13",
+      "idea": "Gloves That Translate Stray Cat Hisses Into Polite Business Japanese",
+      "sector": "Linguistics",
+      "brand_name": "NekoNego",
+      "tagline": "Meow to Memo: Feline Fury, Executive Fluency.",
+      "ask_yen_million": 45,
+      "equity_pct": 15,
+      "implied_val_yen_million": 300,
+      "pitch": "['Ever been hissed at by a stray only to realize it’s actually a passive-aggressive KPI complaint?', 'Our gloves decode cat aggression into actionable kaizen feedback—turn ‘screech’ into ‘strategic stretch goal’.', 'Corporate Japan finally understands the real reason cats hate Mondays: they’re just unpaid consultants.']",
+      "wild_metric": "12,437 cat-to-CEO memos drafted in Q3, 89% involving unpaid overtime grievances.",
+      "pitcher_model": "Command-A (Cohere)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "OUT",
+          "offer": "I would rather fund a silk-spinning spider than your feline HR department.",
+          "roast": "Your unit economics are as erratic as a feral kitten in a typhoon. Imagine thinking Japanese salarymen need advice from a creature that licks itself for fun instead of meeting deadlines."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "Blinking LEDs? No. Cat nipples? No. Next!",
+          "roast": "So let me get this straight—you're pitching a hardware product whose entire value proposition is that Keigo translates 'get out of my face' into 'please consider a Q4 synergy realignment'? I've seen more actionable data extracted from my washing machine error codes, and at least those have a pretty LED cycle indicator."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "Cats don't wear gloves, you absolute delusional overachiever.",
+          "roast": "Your 'memos' are just evidence that you scared every cat within a two-block radius into having panic attacks. Try inventing something that doesn't require my clients to punch you for emotional damages."
+        }
+      ],
+      "deals_won": 0,
+      "closing_line": "Zero deals, three cat‑tastrophes—guess we’ll just sell the cats a subscription to their own fur‑fleece futures, and let the sharks chase their own tails!",
+      "closing_model": "GPT-OSS 120B (Groq)"
+    },
+    {
+      "id": "PITCH-14",
+      "idea": "Automatic Escalator That Slows Down When You Are Actually Early",
+      "sector": "Urban Transit",
+      "brand_name": "ZenStep",
+      "tagline": "Stop running, you're going to make it anyway.",
+      "ask_yen_million": 42,
+      "equity_pct": 12,
+      "implied_val_yen_million": 350,
+      "pitch": "Tokyo commuters are sprinting to trains they’re already twenty minutes early for, creating a city-wide cardiac crisis. My sensors detect your early-bird anxiety and force the escalator to a gentle, leisurely crawl. It’s not a malfunction, it’s a mandated mental health break for the salaryman soul.",
+      "wild_metric": "314% increase in accidental morning meditation sessions observed in Shinjuku Station.",
+      "pitcher_model": "Gemini 3.1 Flash Lite (Google)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "You're charging for doing nothing slower—that's not a product, that's a napkin budget.",
+          "roast": "Kenji slams his matcha down so hard the foam migrates toward the rim. '314% increase in accidental meditation sessions' is not traction, it's a medical anomaly—those people aren't meditating, they're having panic attacks because their escalator broke, and your unit economics assume their gratitude.' ¥42M for 12% means "
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "Your escalator runs on diesel, not C99. Go slower, loser.",
+          "roast": "I don't invest in cardio killers, I invest in crates that can blink. You are building the world's most expensive patience penalty."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "No thanks, we prefer elevators that don’t enforce zen.",
+          "roast": "Your escalator sounds like a therapist on a treadmill—awkward and slightly terrifying. Even my cats wouldn't nap on a moving meditation platform."
+        }
+      ],
+      "deals_won": 0,
+      "closing_line": "Well, if napping on a budget and diesel-powered escalators are the new zen, I guess I’ll just start selling meditation mats for turtles. Thanks for the slow pass, sharks—I’ll take my elevator pitch to the basement.",
+      "closing_model": "Command-A (Cohere)"
+    },
+    {
+      "id": "PITCH-15",
+      "idea": "Vending Machine That Dispenses Personalized Excuses for Missing Work",
+      "sector": "Civic Tech",
+      "brand_name": "Kuji-Kun ( excuse-bot )",
+      "tagline": "Never walk into the office again. Ever.",
+      "ask_yen_million": 48,
+      "equity_pct": 22,
+      "implied_val_yen_million": 218,
+      "pitch": "Our AI analyzes your voice crack, typing rhythm, and ambient background noise to dispense a laminated, notarized excuse so airtight that HR departments have started filing them as evidence in court cases — last month a user convinced his entire company he was abducted by a yakuza debt-collector, and the yakuza confirmed it. Each machine uses rare-earth magnets and expired onigiri as a biofuel adhesive to physically dispense your excuse through a tiny slot,",
+      "wild_metric": "97.3% of users were hired by their next employer despite three consecutive weeks of absence.",
+      "pitcher_model": "Qwen 4 35B (Nvidia)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "Your unit economics are fiction, Kenji, and so are your yakuza.",
+          "roast": "You’re selling a laminated lie on expired onigiri adhesive, not a business model. If your customers are getting fired, your churn rate is a funeral home."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "Too risky, we don't fund yakuza‑approved excuses.",
+          "roast": "Your AI can fabricate alibis, but it can't hack reality. Even a vending machine needs a license to lie."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Command-A (Cohere)",
+          "verdict": "IN",
+          "offer": "¥48M for 22%, but only if the excuses come with cat hair.",
+          "roast": "['Finally, a startup that understands the importance of a good lie—I mean, nap.', 'Expired onigiri as biofuel? Genius. Now make it purr, or it’s a hard pass.']"
+        }
+      ],
+      "deals_won": 1,
+      "closing_line": "I accept, but since cat hair is a premium add-on, your divorce settlement excuse is now going to come with a side of feline dander and a restraining order. Let’s make history or get indicted, either way, we’re going to be trendsetters.",
+      "closing_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PITCH-16",
+      "idea": "Inflatable Capsule Hotel That Fits Inside a Guitar Case",
+      "sector": "Real Estate",
+      "brand_name": "StrumStay",
+      "tagline": "",
+      "ask_yen_million": 42,
+      "equity_pct": 15,
+      "implied_val_yen_million": 280,
+      "pitch": "['Tokyo rents are expensive so we put your entire existence inside a Fender Stratocaster case for 10,000 yen a night.', 'It comes with built-in acoustic isolation because your roommate actually plays the banjo at 3 AM.', \"You're not just renting a room, you're renting a vibe that smells like rosin and regret.\"]",
+      "wild_metric": "94% of users report feeling 'toned' after sleeping in the narrow neck section.",
+      "pitcher_model": "Qwen 3.8 27B (Groq)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "No thanks, we fund beds, not musical boxes.",
+          "roast": "Your market is a single note of desperation, not a symphony. Even a banjo roommate sounds better than that cramped case."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Command-A (Cohere)",
+          "verdict": "IN",
+          "offer": "¥42M for 15%, but only if the LEDs blink in time with the banjo.",
+          "roast": "['So, it’s a coffin with a vibe? Perfect for Tokyo’s overworked salarymen who already live like the walking dead.', '10,000 yen a night to sleep in a guitar case? I’d pay that much to *not* hear my roommate’s banjo.']"
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "OUT",
+          "offer": "I refuse to invest in anything that makes me feel like a string being tuned.",
+          "roast": "My fur is far too luxurious for a nylon-lined coffin that smells like a failed musician's basement. Unless this 'vibe' includes a heated silk bed and a personal tuna butler, you are strictly for the birds."
+        }
+      ],
+      "deals_won": 1,
+      "closing_line": "Mika, deal — but the LEDs are going to blink in time with a theremin by Q3 and you cannot unsee it. Kenji, \"musical boxes\" is literally the only thing standing between civilization and chaos so I'm not sure that's the burn I'd lead with. Lady Mochi, you just d",
+      "closing_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PITCH-17",
+      "idea": "Micro-Drone That Chases Away Pigeons Judging Your Bakery Snack",
+      "sector": "Aerospace",
+      "brand_name": "PigeonPatrol",
+      "tagline": "Sky‑sentries for snack‑safety, no crumbs left behind",
+      "ask_yen_million": 42,
+      "equity_pct": 12,
+      "implied_val_yen_million": 350,
+      "pitch": "Our micro‑drone patrols your bakery roof, shooing pigeons with a polite, AI‑generated judgment of your croissant’s flakiness. It streams live ‘pigeon‑approval’ scores to customers, turning every bite into a certified sky‑approved experience. Investors, imagine a world where pastry sales soar because the birds can’t even look at them.",
+      "wild_metric": "1,237,000 pigeon‑dismissals per sunrise, 99.9% snack‑approval rating",
+      "pitcher_model": "GPT-OSS 120B (Groq)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Command-A (Cohere)",
+          "verdict": "OUT",
+          "offer": "Your drones are as flaky as the croissants they protect. Fly away.",
+          "roast": "['So pigeons are now food critics? Next, you’ll tell me crows run Michelin.', '¥42M for bird shaming tech? I’d rather invest in scarecrows with MBA degrees.']"
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "OUT",
+          "offer": "Zero yen. If it doesn't run C99 and blink like a rave, I pass.",
+          "roast": "Your drone needs a soldering iron makeover and a blinking status LED before I'll even look at it. I don't care about flaky pastries; I care about firmware that screams 'cyber-dystopia' in the dead of a Tokyo night."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "I invest in naps, not pigeons with performance anxiety. ¥42M for flaky croissant certification?",
+          "roast": "You built a ¥350 million valuation on birds being too scared to judge your pastries—congratulations, you've gamified avoidance, not approval. Your 1,237,000 pigeon-dismissals per sunrise is just a fancy way of saying you pay micro-drones to bully pigeons into silence, and somehow that's a snack-review platform."
+        }
+      ],
+      "deals_won": 0,
+      "closing_line": "Fine, Mika, I'll make the pigeons run C99 and blink to Tomorrowland, but you owe me the croissant bill. One more rejection and I'm unionizing the birds to shut down the entire downtown district.",
+      "closing_model": "Qwen 3.8 27B (Groq)"
+    },
+    {
+      "id": "PITCH-18",
+      "idea": "Holographic Roommate Who Only Nods Impressively While You Debug",
+      "sector": "Companionship",
+      "brand_name": "NodBug",
+      "tagline": "Debug alone, never lonely.",
+      "ask_yen_million": 45,
+      "equity_pct": 15,
+      "implied_val_yen_million": 300,
+      "pitch": "['Meet your new holographic roommate who’s always there to nod impressively while you debug, because sometimes silence is golden but validation is priceless.', 'No judgment, no advice, just a perfectly timed head bob that says, ‘You’re a genius, keep going.’', 'It’s the emotional support you didn’t know you needed, for the bugs you wish you didn’t have.']",
+      "wild_metric": "12,345 developers have already spent a combined 78,900 hours nodding back at their NodBug instead of fixing code.",
+      "pitcher_model": "Command-A (Cohere)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "verdict": "OUT",
+          "offer": "I will give you zero yen for a reality check on your failing life.",
+          "roast": "You are selling digital hallucinations to lonely coders who have clearly forgotten how to compile their own logic. Paying ¥300 million for a nodding projection is a pathetic substitute for the quiet discipline of a true craftsman."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "Re-pitch when it compiles actual code AND blinks a sad LED when your segfault hits.",
+          "roast": "12,345 developers spent 78,900 hours watching a hologram bob its head — that's 6.4 hours per developer of productivity actively destroyed, which is the opposite of a value prop. At ¥45M for 15%, you're asking me to value a glorified action figure at ¥300M post-money while its entire feature set could be replaced by a r"
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "For that reason, I am out.",
+          "roast": "This belongs in a Shinjuku alley at 4 AM, not my portfolio. I respect the audacity though."
+        }
+      ],
+      "deals_won": 0,
+      "closing_line": "Zero deals, three snarky sharks—guess I’ll sell the “no‑code” version of existential dread on eBay and throw in a free crash‑test for your egos!",
+      "closing_model": "GPT-OSS 120B (Groq)"
+    },
+    {
+      "id": "PITCH-19",
+      "idea": "Magnetic Chopsticks That Refuse to Pick Up Pineapple Pizza",
+      "sector": "Defense Tech",
+      "brand_name": "Anti-Hawaiian Kinetic Rails",
+      "tagline": "Protecting the integrity of your palate, one strike at a time.",
+      "ask_yen_million": 142,
+      "equity_pct": 12,
+      "implied_val_yen_million": 1183,
+      "pitch": "We’ve weaponized high-polarity neodymium arrays to repel fruit-based pizza atrocities at the millimeter level. It’s essentially an Iron Dome for your delivery box that ensures no soggy pineapple ever crosses your lips. The global culinary defense market is fractured, and I’ve been awake for 74 hours perfecting this repulsion field.",
+      "wild_metric": "Successfully deflected 4,000 rogue pineapples during the Tokyo launch beta, saving 12,000 stomachs from immediate heartbreak.",
+      "pitcher_model": "Gemini 3.1 Flash Lite (Google)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Qwen 4 35B (Nvidia)",
+          "verdict": "OUT",
+          "offer": "You've built a Series A solution for a Series Now problem — get back to basics.",
+          "roast": "So you spent 74 hours and military-grade rare earth magnets to solve a problem that is solved by simply not ordering pineapple pizza, which I have never done in my life and never will. Your ¥1.18 billion valuation implies pineapple pizza reaches 100% global market saturation before your CAC even stabilizes, and frankly"
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "No neons, no C99, just expensive magnetic soup spoons.",
+          "roast": "You spent 74 hours calibrating a repulsor field to reject fruit? That's not hardware, that's just delusional gastro-physics. Pitch me a chip that blinks when the pineapples surrender, or get lost."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "Nice try, but we only fund naps, not pineapple wars.",
+          "roast": "Your magnetic chopsticks sound like a sci‑fi diet plan for fruit fanatics. Even my cat refuses to swipe at pineapples."
+        }
+      ],
+      "deals_won": 0,
+      "closing_line": "Fine, I'll take my magnetic soup spoons and pineapple wars to the moon, where naps are optional and neon is a way of life. Sharks, you just missed the kinetic train to the future—it’s leaving the station without you!",
+      "closing_model": "Command-A (Cohere)"
+    },
+    {
+      "id": "PITCH-20",
+      "idea": "Bioluminescent Snow Boots That Leave Glowing Constellation Footprints",
+      "sector": "Fashion",
+      "brand_name": " STELLARSTEP",
+      "tagline": "Every step writes your name across the snow.",
+      "ask_yen_million": 80,
+      "equity_pct": 22,
+      "implied_val_yen_million": 364,
+      "pitch": "We engineered a proprietary algae-laced sole coating that charges from ambient UV during the day and emits a cold blue glow for 72 hours — because nothing says 'I own my destiny' like leaving Orion's Belt behind your Uber pickup at 3AM. Our pilot drop in Sapporo sold out in 11 minutes and a couple in Hokkaido literally proposed using footprints, which we did not plan but absolutely will never stop monetizing. We're not selling boots; we're selling the abil",
+      "wild_metric": "417,000 Instagram stories tagged #GlowWalk in the last 6 weeks from zero paid marketing",
+      "pitcher_model": "Qwen 4 35B (Nvidia)",
+      "sharks": [
+        {
+          "shark": "Kenji Takahashi",
+          "role": "Grumpy Kyoto Venture Capitalist obsessed with unit economics & artisanal tradition",
+          "model": "Qwen 3.8 27B (Groq)",
+          "verdict": "OUT",
+          "offer": "Your algae dies before your CAC recovers. Sapporo is a statistical fluke.",
+          "roast": "You called three days 'permanent' because your retention metrics are shaped like a kebab. If Hokkaido snow melts your margins, I am melting your ego first."
+        },
+        {
+          "shark": "Mika Volt",
+          "role": "Chaotic Akihabara Hardware Hacker",
+          "model": "GPT-OSS 120B (Groq)",
+          "verdict": "OUT",
+          "offer": "Nice try, but we only fund LEDs that blink, not algae art.",
+          "roast": "Your boots glow longer than my patience, and your market is literally a footnote. Maybe stick to socks."
+        },
+        {
+          "shark": "Lady Mochi",
+          "role": "Eccentric Cat-Cafe Billionaire",
+          "model": "Command-A (Cohere)",
+          "verdict": "IN",
+          "offer": "¥80M for 20% — but only if the glow-up includes cat paw prints.",
+          "roast": "['Bioluminescent boots? Darling, you’re stepping on my midnight vibes, but I’ll allow it if it pairs with mochi.', 'Glowing footprints are so extra, but who am I to judge? My cats already leave fur constellations everywhere.']"
+        }
+      ],
+      "deals_won": 1,
+      "closing_line": "Kenji and Mika are just jealous their portfolios don’t smell like high-tide bioluminescence. Lady Mochi, let’s make those cat paws happen—consider the algae officially weaponized for cuteness.",
+      "closing_model": "Gemini 3.1 Flash Lite (Google)"
+    }
+  ]
+}

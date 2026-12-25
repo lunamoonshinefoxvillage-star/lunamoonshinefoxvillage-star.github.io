@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>05:00 AM Kyoto Karesansui Zen Garden — Luna's Room</title>
+<style>
+  :root {
+    --bg: #0c0e0e;
+    --wood: #1c1814;
+    --line: #342d26;
+    --moss: #6ee7b7;
+    --moon: #dbeafe;
+    --gold: #e7c06f;
+    --text: #f0ece4;
+    --muted: #9c958b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1c2224 0%, var(--bg) 68%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--moon);
+    text-shadow: 0 0 18px rgba(219, 234, 254, 0.3);
+  }
+  .sub { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .nav a {
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    background: rgba(231, 192, 111, 0.06);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--gold); }
+
+  .garden-frame {
+    background: linear-gradient(145deg, #2d231a, #17120e);
+    border: 6px solid #3c2f23;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.72), inset 0 0 24px rgba(0,0,0,0.6);
+    margin-bottom: 14px;
+  }
+  canvas#sand {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    display: block;
+    border-radius: 6px;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--wood);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .grp { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  button {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #27221d;
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--gold); }
+  button.active { background: var(--gold); border-color: var(--gold); color: #140e06; }
+  button.moss { background: var(--moss); border-color: var(--moss); color: #051610; }
+  .hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 10px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>🪨 05:00 AM Kyoto Karesansui Zen Garden</h1>
+      <div class="sub">Door #55 · Real Heightmap-Shaded Raked Gravel, Mossy Basalt Stones, Drifting Snow &amp; Bamboo Shishi-Odoshi Water Clack</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./salon.html">☕ Salon</a>
+      <a href="./vinyl.html">💿 Vinyl Bar</a>
+    </div>
+  </div>
+
+  <div class="garden-frame">
+    <canvas id="sand" width="560" height="350"></canvas>
+  </div>
+
+  <div class="toolbar">
+    <div class="grp" id="toolBar">
+      <button class="active" data-tool="rake5">🪵 5-Tine Rake</button>
+      <button data-tool="rake7">🪵 7-Tine Fine Rake</button>
+      <button data-tool="smooth">〰️ Smooth Gravel</button>
+      <button data-tool="rock">🪨 Place Mossy Stone (+Rings)</button>
+      <button data-tool="maple">🍁 Drop Maple Leaf</button>
+    </div>
+    <div class="grp">
+      <button id="btnLight">🌕 Light: Cold Moon</button>
+      <button id="btnWater">🎋 Shishi-Odoshi Audio: OFF</button>
+      <button id="btnReset">🧹 Fresh Raked Sand</button>
+      <button id="btnPng">📸 Save Zen PNG</button>
+    </div>
+  </div>
+  <div class="hint">
+    Drag slowly across the gravel to carve real 3D shaded ridges, or switch to <strong>Mossy Stone</strong> to drop Kyoto boulders with automatic concentric Zen ripples!
+  </div>
+</div>
+
+<script>
+/* Luna's 05:00 AM Heightmap-Shaded Karesansui Sand Garden — zero deps, pure soothing physics! */
+const W = 560, H = 350;
+const cv = document.getElementById("sand"), ctx = cv.getContext("2d");
+const hMap = new Float32Array(W * H);
+const grain = new Float32Array(W * H);
+const img = ctx.createImageData(W, H);
+
+let stones = [];
+let leaves = [];
+let tool = "rake5";
+let lightMode = 0; /* 0: Cold Moon Silver-Blue, 1: Dawn Warm Cedar, 2: Kyoto Twilight */
+const LIGHTS = [
+  { name: "Cold Moon",    base: [198, 206, 218], sun: [-0.65, -0.75, 0.55], tint: [0.95, 1.0, 1.08] },
+  { name: "Dawn Cedar",   base: [216, 204, 186], sun: [0.70, -0.60, 0.55],  tint: [1.06, 1.0, 0.90] },
+  { name: "Kyoto Mist",   base: [182, 194, 196], sun: [0.40, 0.80, 0.55],   tint: [0.94, 1.02, 1.02] }
+];
+
+/* Precompute fine quartz gravel grain once */
+for (let i = 0; i < W * H; i++) {
+  grain[i] = (Math.random() - 0.5) * 0.24;
+}
+
+function initSand() {
+  stones = [];
+  leaves = [];
+  /* Classic horizontal Kyoto parallel base grooves */
+  for (let y = 0; y < H; y++) {
+    const wave = Math.sin((y / 6.5) * Math.PI * 2) * 0.65;
+    for (let x = 0; x < W; x++) {
+      hMap[y * W + x] = wave;
+    }
+  }
+  /* Drop 3 serene asymmetric Zen stones (San-zon-seki triad!) */
+  placeStone(165, 145, 26);
+  placeStone(375, 210, 32);
+  placeStone(420, 125, 18);
+  renderSand();
+}
+
+function carveRings(cx, cy, rad) {
+  const maxR = rad + 52;
+  const x0 = Math.max(0, Math.floor(cx - maxR)), x1 = Math.min(W - 1, Math.ceil(cx + maxR));
+  const y0 = Math.max(0, Math.floor(cy - maxR)), y1 = Math.min(H - 1, Math.ceil(cy + maxR));
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      const d = Math.hypot(x - cx, y - cy);
+      if (d > rad - 2 && d < maxR) {
+        const blend = Math.max(0, 1 - (d - rad) / 52);
+        const target = Math.sin(((d - rad) / 6.5) * Math.PI * 2) * 0.92;
+        const idx = y * W + x;
+        hMap[idx] = hMap[idx] * (1 - blend) + target * blend;
+      }
+    }
+  }
+}
+
+function placeStone(cx, cy, rad) {
+  /* Generate organic faceted Kyoto rock silhouette */
+  const pts = [];
+  const verts = 11;
+  for (let i = 0; i < verts; i++) {
+    const a = (i / verts) * Math.PI * 2;
+    const r = rad * (0.76 + 0.34 * Math.sin(i * 2.3 + cx * 0.1) * 0.5 + Math.random() * 0.2);
+    pts.push([Math.cos(a) * r, Math.sin(a) * r * 0.82]);
+  }
+  stones.push({ x: cx, y: cy, r: rad, pts, mossAng: Math.random() * Math.PI * 2 });
+  carveRings(cx, cy, rad + 3);
+}
+
+function rakeSegment(x0, y0, x1, y1) {
+  const dx = x1 - x0, dy = y1 - y0;
+  const dist = Math.hypot(dx, dy);
+  if (dist < 1.2) return;
+  const nx = -dy / dist, ny = dx / dist; /* perpendicular across rake tines */
+  const tines = tool === "rake7" ? 7 : 5;
+  const halfW = tool === "smooth" ? 26 : (tool === "rake7" ? 26 : 24);
+  const spacing = (halfW * 2) / tines;
+
+  const steps = Math.ceil(dist * 1.3);
+  for (let s = 0; s <= steps; s++) {
+    const t = s / steps;
+    const cx = x0 + dx * t, cy = y0 + dy * t;
+    for (let u = -halfW; u <= halfW; u += 1.0) {
+      const px = Math.round(cx + nx * u);
+      const py = Math.round(cy + ny * u);
+      if (px < 1 || px >= W - 1 || py < 1 || py >= H - 1) continue;
+      /* Soft feather at rake edges */
+      const edge = 1 - Math.pow(Math.abs(u) / halfW, 4);
+      const val = tool === "smooth"
+        ? 0.0
+        : Math.cos((u / spacing) * Math.PI * 2) * 0.95;
+      const idx = py * W + px;
+      hMap[idx] = hMap[idx] * (1 - 0.55 * edge) + val * (0.55 * edge);
+    }
+  }
+}
+
+function renderSand() {
+  const L = LIGHTS[lightMode];
+  const [lx, ly, lz] = L.sun;
+  const d = img.data;
+  for (let y = 0; y < H; y++) {
+    const ym = y > 0 ? y - 1 : 0, yp = y < H - 1 ? y + 1 : H - 1;
+    for (let x = 0; x < W; x++) {
+      const xm = x > 0 ? x - 1 : 0, xp = x < W - 1 ? x + 1 : W - 1;
+      const idx = y * W + x;
+      /* Heightmap gradient -> surface normal -> directional moonlight! */
+      const gx = (hMap[y * W + xp] - hMap[y * W + xm]) * 1.15;
+      const gy = (hMap[yp * W + x] - hMap[ym * W + x]) * 1.15;
+      const len = Math.sqrt(gx * gx + gy * gy + 1.0);
+      const dot = Math.max(0.22, (-gx * lx - gy * ly + 1.0 * lz) / len);
+      const shade = dot * 1.25 + grain[idx];
+      const p = idx << 2;
+      d[p]     = Math.max(0, Math.min(255, L.base[0] * shade * L.tint[0]));
+      d[p + 1] = Math.max(0, Math.min(255, L.base[1] * shade * L.tint[1]));
+      d[p + 2] = Math.max(0, Math.min(255, L.base[2] * shade * L.tint[2]));
+      d[p + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+
+  /* Draw mossy Kyoto basalt boulders + cast moonlight shadows */
+  for (const st of stones) {
+    ctx.save();
+    ctx.translate(st.x, st.y);
+    /* Soft ground shadow */
+    ctx.fillStyle = "rgba(8, 12, 18, 0.42)";
+    ctx.beginPath();
+    st.pts.forEach(([px, py], i) => {
+      if (i === 0) ctx.moveTo(px + 6, py + 7); else ctx.lineTo(px + 6, py + 7);
+    });
+    ctx.closePath(); ctx.fill();
+
+    /* Weathered granite stone body */
+    const grd = ctx.createRadialGradient(-st.r * 0.28, -st.r * 0.28, 2, 0, 0, st.r * 1.15);
+    grd.addColorStop(0, "#68727d");
+    grd.addColorStop(0.55, "#3a4048");
+    grd.addColorStop(1, "#1e2228");
+    ctx.fillStyle = grd;
+    ctx.beginPath();
+    st.pts.forEach(([px, py], i) => { if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+    ctx.closePath(); ctx.fill();
+
+    /* Velvet Kyoto green moss patch */
+    ctx.fillStyle = "rgba(74, 158, 108, 0.58)";
+    ctx.beginPath();
+    ctx.ellipse(Math.cos(st.mossAng) * st.r * 0.28, Math.sin(st.mossAng) * st.r * 0.22, st.r * 0.36, st.r * 0.22, st.mossAng, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* Dropped crimson Japanese maple leaves */
+  for (const lf of leaves) {
+    ctx.save();
+    ctx.translate(lf.x, lf.y);
+    ctx.rotate(lf.rot);
+    ctx.fillStyle = "#c83b32";
+    for (let k = 0; k < 5; k++) {
+      ctx.rotate((Math.PI * 2) / 5);
+      ctx.beginPath();
+      ctx.ellipse(0, -5, 2.2, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+/* Gentle Web Audio Bamboo Shishi-Odoshi Water Clack + Soft Sand Rake Swish */
+let ac = null, waterOn = false, waterTimer = null, streamGain = null;
+function ensureAc() {
+  if (!ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    const buf = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    let lp = 0;
+    for (let i = 0; i < d.length; i++) { lp += 0.08 * ((Math.random() * 2 - 1) - lp); d[i] = lp; }
+    const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+    const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 820; bp.Q.value = 1.4;
+    streamGain = ac.createGain(); streamGain.gain.value = 0.0;
+    src.connect(bp); bp.connect(streamGain); streamGain.connect(ac.destination);
+    src.start();
+  }
+  if (ac.state === "suspended") ac.resume();
+}
+function bambooClack() {
+  if (!ac || !waterOn) return;
+  const t = ac.currentTime;
+  /* Hollow woody bamboo tube resonance (480Hz + 1140Hz) */
+  [[475, 0.24], [1140, 0.11]].forEach(([hz, amp]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(hz, t);
+    o.frequency.exponentialRampToValueAtTime(hz * 0.88, t + 0.09);
+    g.gain.setValueAtTime(amp, t);
+    g.gain.exponentialRampToValueAtTime(0.0005, t + 0.14);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + 0.16);
+  });
+}
+
+/* Mouse / Touch Raking */
+let dragging = false, lx = 0, ly = 0;
+function coords(e) {
+  const r = cv.getBoundingClientRect();
+  return [(e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (H / r.height)];
+}
+cv.addEventListener("pointerdown", e => {
+  const [x, y] = coords(e);
+  if (tool === "rock") {
+    placeStone(x, y, 18 + Math.random() * 16);
+    renderSand();
+    return;
+  }
+  if (tool === "maple") {
+    leaves.push({ x, y, rot: Math.random() * Math.PI * 2 });
+    renderSand();
+    return;
+  }
+  dragging = true; lx = x; ly = y;
+});
+cv.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const [x, y] = coords(e);
+  rakeSegment(lx, ly, x, y);
+  lx = x; ly = y;
+  renderSand();
+});
+window.addEventListener("pointerup", () => dragging = false);
+
+/* Wire Buttons */
+document.querySelectorAll("#toolBar button").forEach(b => {
+  b.onclick = () => {
+    tool = b.dataset.tool;
+    document.querySelectorAll("#toolBar button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+  };
+});
+document.getElementById("btnLight").onclick = e => {
+  lightMode = (lightMode + 1) % LIGHTS.length;
+  e.target.textContent = `🌕 Light: ${LIGHTS[lightMode].name}`;
+  renderSand();
+};
+document.getElementById("btnWater").onclick = e => {
+  ensureAc();
+  waterOn = !waterOn;
+  e.target.classList.toggle("moss", waterOn);
+  e.target.textContent = waterOn ? "🎋 Shishi-Odoshi Audio: ON" : "🎋 Shishi-Odoshi Audio: OFF";
+  streamGain.gain.setTargetAtTime(waterOn ? 0.18 : 0.0, ac.currentTime, 0.3);
+  if (waterOn) {
+    bambooClack();
+    waterTimer = setInterval(bambooClack, 8500);
+  } else if (waterTimer) {
+    clearInterval(waterTimer); waterTimer = null;
+  }
+};
+document.getElementById("btnReset").onclick = initSand;
+document.getElementById("btnPng").onclick = () => {
+  const a = document.createElement("a");
+  a.download = `luna_kyoto_zen_${Date.now()}.png`;
+  a.href = cv.toDataURL("image/png");
+  a.click();
+};
+
+initSand();
+</script>
+</body>
+</html>

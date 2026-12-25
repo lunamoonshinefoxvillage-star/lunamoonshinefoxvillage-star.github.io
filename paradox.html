@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luna's 03:00 AM Psychoacoustic Paradox Lab</title>
+<style>
+  :root {
+    --bg: #07080f;
+    --card: #101322;
+    --line: #252c4a;
+    --cyan: #67e8f9;
+    --violet: #c084fc;
+    --rose: #fb7185;
+    --gold: #fcd34d;
+    --mint: #6ee7b7;
+    --text: #eef2ff;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 80% 10%, #1b1635 0%, var(--bg) 60%);
+    color: var(--text);
+    padding: 22px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--rose));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .nav a {
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    background: rgba(103, 232, 249, 0.07);
+    margin-left: 6px;
+  }
+  .nav a:hover { border-color: var(--cyan); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.42);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card.wide { grid-column: 1 / -1; }
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #090b12;
+    background: var(--cyan);
+    padding: 3px 9px;
+    border-radius: 99px;
+    width: fit-content;
+  }
+  .tag.v { background: var(--violet); }
+  .tag.r { background: var(--rose); }
+  .tag.g { background: var(--gold); }
+  .tag.m { background: var(--mint); }
+  .card h2 { margin: 0; font-size: 1.08rem; }
+  .card p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button {
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: #1a2038;
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.06s, border-color 0.15s, background 0.15s;
+  }
+  button:hover { border-color: var(--cyan); }
+  button:active { transform: scale(0.97); }
+  button.primary { background: var(--cyan); color: #070a12; border-color: var(--cyan); }
+  button.stop { background: var(--rose); color: #0b060c; border-color: var(--rose); }
+  button.gold { background: var(--gold); color: #0b0a06; border-color: var(--gold); }
+  button.on { background: var(--mint); color: #06120c; border-color: var(--mint); }
+
+  .tritone-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  @media (max-width: 780px) { .tritone-layout { grid-template-columns: 1fr; } }
+
+  .pair-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .pair-box {
+    background: #0b0e1a;
+    border: 1px solid #222a44;
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+  }
+  .pair-box.active { border-color: var(--cyan); box-shadow: 0 0 12px rgba(103, 232, 249, 0.25); }
+  .pair-lbl { font-weight: 800; font-size: 0.86rem; margin-bottom: 6px; color: var(--gold); }
+  .pair-btns { display: flex; gap: 4px; justify-content: center; }
+  .pair-btns button { padding: 4px 7px; font-size: 0.72rem; }
+  .pair-btns button.picked-up { background: var(--mint); color: #05110a; border-color: var(--mint); }
+  .pair-btns button.picked-dn { background: var(--rose); color: #120508; border-color: var(--rose); }
+
+  canvas {
+    width: 100%;
+    border-radius: 10px;
+    background: #05070e;
+    border: 1px solid #1f2740;
+    display: block;
+  }
+  .note {
+    font-size: 0.8rem;
+    color: var(--cyan);
+    background: rgba(103, 232, 249, 0.08);
+    border-left: 3px solid var(--cyan);
+    padding: 8px 10px;
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <h1>🧠 Luna's 03:00 AM Psychoacoustic Paradox Lab</h1>
+      <div class="sub">Door #40 · Pure Web Audio Math Hacking Your Ears (Diana Deutsch's Tritone Paradox, Shepard-Risset Barberpoles &amp; Phantom Bass)</div>
+    </div>
+    <div class="nav">
+      <a href="./index.html">← Midnight Hallway</a>
+      <a href="./opna.html">🎹 PC-9801 FM</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- 1. DIANA DEUTSCH TRITONE PARADOX -->
+    <div class="card wide">
+      <span class="tag">Auditory Illusion #1 · Diana Deutsch (1986)</span>
+      <h2>The Tritone Paradox — Map Your Brain's Secret Pitch Wheel</h2>
+      <p>
+        Each pair plays two <strong>Shepard tones</strong> separated by an exact half-octave (6 semitones). Because every octave is stacked under a Gaussian bell curve, the pitch height is mathematically ambiguous! Click a pair to hear it, then vote whether it went <strong>UP ↑</strong> or <strong>DOWN ↓</strong>. Where your wheel flips from UP to DOWN reveals the pitch circle imprinted by the language &amp; accent you grew up hearing!
+      </p>
+      <div class="tritone-layout">
+        <div>
+          <div class="pair-grid" id="tritoneGrid"></div>
+          <div class="row" style="margin-top:12px;">
+            <button class="primary" id="btnRandomPair">▶ Play Random Pair</button>
+            <button id="btnResetWheel">Reset Wheel</button>
+            <span id="tritoneStatus" style="font-size:0.84rem;color:var(--mint);font-weight:700;"></span>
+          </div>
+        </div>
+        <div>
+          <canvas id="wheelCanvas" width="320" height="320" style="max-width:320px;margin:0 auto;"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ENDLESS SHEPARD-RISSET GLISSANDO -->
+    <div class="card">
+      <span class="tag v">Auditory Illusion #2 · Barberpole Pitch</span>
+      <h2>Endless Shepard-Risset Glissando</h2>
+      <p>
+        Eight sine voices spaced by exact octaves glide continuously while fading smoothly under a bell curve. It rises (or falls!) <strong>forever</strong> without ever leaving your speaker's frequency range.
+      </p>
+      <canvas id="shepardCanvas" width="380" height="150"></canvas>
+      <div class="row">
+        <button class="primary" id="btnShepUp">▲ Rise Forever</button>
+        <button class="gold" id="btnShepDn">▼ Fall Forever</button>
+        <button class="stop" id="btnShepStop">■ Stop</button>
+      </div>
+    </div>
+
+    <!-- 3. DIANA DEUTSCH OCTAVE ILLUSION -->
+    <div class="card">
+      <span class="tag r">Auditory Illusion #3 · Headphones Required!</span>
+      <h2>Deutsch's Stereo Octave Illusion</h2>
+      <p>
+        Left ear plays <code>400Hz → 800Hz</code> while Right ear plays the exact opposite <code>800Hz → 400Hz</code> at the same instant. Most right-handed brains refuse to hear reality and hallucinate a high beep in the right ear alternating with a low beep in the left!
+      </p>
+      <div class="note" id="octReadout">Status: silent — put AirPods on and press Start!</div>
+      <div class="row">
+        <button class="primary" id="btnOctStart">🎧 Start Illusion</button>
+        <button id="btnOctSoloL">Solo Left Ear Only</button>
+        <button id="btnOctSoloR">Solo Right Ear Only</button>
+        <button class="stop" id="btnOctStop">■ Stop</button>
+      </div>
+    </div>
+
+    <!-- 4. MISSING FUNDAMENTAL PHANTOM BASS -->
+    <div class="card">
+      <span class="tag m">Auditory Illusion #4 · Ghost Pitch</span>
+      <h2>The Missing Fundamental (Phantom 110 Hz Bass)</h2>
+      <p>
+        Toggle the real <strong>110 Hz (A2)</strong> bass tone OFF while keeping its upper overtones (<code>220, 330, 440, 550, 660 Hz</code>) playing. Even with ZERO 110 Hz energy hitting your ear, your auditory cortex still hears the exact same 110 Hz pitch!
+      </p>
+      <div class="row">
+        <button class="primary" id="btnFundPlay">▶ Play Stack</button>
+        <button id="btnFundToggle" class="on">110 Hz Fundamental: ON</button>
+        <button class="stop" id="btnFundStop">■ Stop</button>
+      </div>
+      <div class="note" id="fundStatus">Click Play, then flip the 110 Hz switch on and off — the timbre shifts slightly, yet the pitch refuses to jump up an octave!</div>
+    </div>
+
+    <!-- 5. RISSET ENDLESS ACCELERATING BEAT -->
+    <div class="card">
+      <span class="tag g">Auditory Illusion #5 · Infinite Speed-Up</span>
+      <h2>Risset Endless Accelerating Rhythm</h2>
+      <p>
+        Four layered click rhythms sit at exact 2× tempo octaves (`1×, 2×, 4×, 8×`) and continuously double in speed while fading in from the slow end and out at the fast end. Your brain swears the drummer is speeding up forever!
+      </p>
+      <canvas id="rissetCanvas" width="380" height="120"></canvas>
+      <div class="row">
+        <button class="primary" id="btnRissetStart">⚡ Accelerate Forever</button>
+        <button class="stop" id="btnRissetStop">■ Stop</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Luna's 03:00 AM acoustic brain-hacker — zero external deps, 100% Web Audio math! */
+let ctx = null;
+function ac() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === "suspended") ctx.resume();
+  return ctx;
+}
+
+/* ==================== 1. TRITONE PARADOX ==================== */
+const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const votes = new Array(12).fill(null); /* 'up' | 'dn' | null */
+let activePair = -1;
+
+function playShepardTone(pitchClass, startOffset, dur) {
+  const c = ac();
+  const t0 = c.currentTime + startOffset;
+  /* 6 octaves centered smoothly around 330 Hz under a log-frequency Gaussian bell! */
+  const centerLog = Math.log2(330);
+  const sigma = 1.18;
+  for (let oct = 1; oct <= 6; oct++) {
+    const midi = 12 * (oct + 1) + pitchClass;
+    const freq = 440 * Math.pow(2, (midi - 69) / 12);
+    const d = (Math.log2(freq) - centerLog) / sigma;
+    const amp = 0.16 * Math.exp(-0.5 * d * d);
+    if (amp < 0.002) continue;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(amp, t0 + 0.025);
+    g.gain.setValueAtTime(amp, t0 + dur - 0.04);
+    g.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g);
+    g.connect(c.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.02);
+  }
+}
+
+function playTritonePair(i) {
+  activePair = i;
+  renderTritoneGrid();
+  playShepardTone(i, 0.02, 0.52);
+  playShepardTone((i + 6) % 12, 0.62, 0.58);
+  document.getElementById("tritoneStatus").textContent =
+    `Playing ${NOTES[i]} → ${NOTES[(i+6)%12]} ... did that jump UP or drop DOWN?`;
+}
+
+function renderTritoneGrid() {
+  const grid = document.getElementById("tritoneGrid");
+  grid.innerHTML = "";
+  for (let i = 0; i < 12; i++) {
+    const box = document.createElement("div");
+    box.className = "pair-box" + (i === activePair ? " active" : "");
+    const j = (i + 6) % 12;
+    box.innerHTML = `<div class="pair-lbl">${NOTES[i]} → ${NOTES[j]}</div>`;
+    const row = document.createElement("div");
+    row.className = "pair-btns";
+
+    const bPlay = document.createElement("button");
+    bPlay.textContent = "▶";
+    bPlay.title = "Play pair";
+    bPlay.onclick = () => playTritonePair(i);
+
+    const bUp = document.createElement("button");
+    bUp.textContent = "↑";
+    if (votes[i] === "up") bUp.className = "picked-up";
+    bUp.onclick = () => { votes[i] = "up"; renderTritoneGrid(); drawWheel(); };
+
+    const bDn = document.createElement("button");
+    bDn.textContent = "↓";
+    if (votes[i] === "dn") bDn.className = "picked-dn";
+    bDn.onclick = () => { votes[i] = "dn"; renderTritoneGrid(); drawWheel(); };
+
+    row.append(bPlay, bUp, bDn);
+    box.appendChild(row);
+    grid.appendChild(box);
+  }
+}
+
+function drawWheel() {
+  const cv = document.getElementById("wheelCanvas");
+  const g = cv.getContext("2d");
+  const cx = cv.width / 2, cy = cv.height / 2, R = 118;
+  g.clearRect(0, 0, cv.width, cv.height);
+
+  /* Outer ring */
+  g.strokeStyle = "#252c4a";
+  g.lineWidth = 2;
+  g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.arc(cx, cy, R * 0.52, 0, Math.PI * 2); g.stroke();
+
+  for (let i = 0; i < 12; i++) {
+    const ang = -Math.PI / 2 + (i / 12) * Math.PI * 2;
+    const x = cx + Math.cos(ang) * R;
+    const y = cy + Math.sin(ang) * R;
+    const v = votes[i];
+    const col = v === "up" ? "#6ee7b7" : v === "dn" ? "#fb7185" : "#475569";
+
+    /* Spoke */
+    g.strokeStyle = v ? col : "rgba(71,85,105,0.35)";
+    g.lineWidth = v ? 3 : 1;
+    g.beginPath();
+    g.moveTo(cx + Math.cos(ang) * (R * 0.52), cy + Math.sin(ang) * (R * 0.52));
+    g.lineTo(x, y);
+    g.stroke();
+
+    /* Node */
+    g.fillStyle = "#0b0f1e";
+    g.strokeStyle = col;
+    g.lineWidth = 2.5;
+    g.beginPath(); g.arc(x, y, 18, 0, Math.PI * 2); g.fill(); g.stroke();
+
+    g.fillStyle = v ? col : "#e2e8f0";
+    g.font = "bold 12px system-ui";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(NOTES[i], x, y - (v ? 4 : 0));
+    if (v) {
+      g.font = "bold 11px system-ui";
+      g.fillText(v === "up" ? "↑" : "↓", x, y + 8);
+    }
+  }
+
+  const voted = votes.filter(Boolean).length;
+  g.fillStyle = "#94a3b8";
+  g.font = "bold 12px system-ui";
+  g.textAlign = "center";
+  g.fillText("PITCH WHEEL", cx, cy - 10);
+  g.fillStyle = "#67e8f9";
+  g.font = "bold 15px system-ui";
+  g.fillText(`${voted} / 12`, cx, cy + 12);
+}
+
+document.getElementById("btnRandomPair").onclick = () => {
+  const unvoted = votes.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+  const pick = unvoted.length ? unvoted[Math.floor(Math.random() * unvoted.length)] : Math.floor(Math.random() * 12);
+  playTritonePair(pick);
+};
+document.getElementById("btnResetWheel").onclick = () => {
+  votes.fill(null); activePair = -1; renderTritoneGrid(); drawWheel();
+  document.getElementById("tritoneStatus").textContent = "Wheel cleared!";
+};
+
+/* ==================== 2. SHEPARD-RISSET BARBERPOLE ==================== */
+let shepRunning = false, shepDir = 1, shepPhase = 0, shepNodes = [], shepRaf = null;
+function stopShepard() {
+  shepRunning = false;
+  if (shepRaf) cancelAnimationFrame(shepRaf);
+  shepNodes.forEach(n => { try { n.osc.stop(); } catch(e){} });
+  shepNodes = [];
+}
+function startShepard(dir) {
+  stopShepard();
+  const c = ac();
+  shepDir = dir;
+  shepRunning = true;
+  const N = 8;
+  for (let i = 0; i < N; i++) {
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = "sine";
+    g.gain.value = 0.001;
+    osc.connect(g);
+    g.connect(c.destination);
+    osc.start();
+    shepNodes.push({ osc, g, offset: i / N });
+  }
+  const cv = document.getElementById("shepardCanvas");
+  const g2 = cv.getContext("2d");
+  let last = performance.now();
+  function tick(now) {
+    if (!shepRunning) return;
+    const dt = (now - last) / 1000;
+    last = now;
+    shepPhase = (shepPhase + dir * dt * 0.085 + 10) % 1;
+    g2.fillStyle = "rgba(5,7,14,0.35)";
+    g2.fillRect(0, 0, cv.width, cv.height);
+
+    /* Draw Gaussian envelope bell */
+    g2.strokeStyle = "rgba(192,132,252,0.35)";
+    g2.lineWidth = 1.5;
+    g2.beginPath();
+    for (let x = 0; x < cv.width; x++) {
+      const u = x / cv.width;
+      const bell = Math.exp(-0.5 * Math.pow((u - 0.5) / 0.18, 2));
+      const y = cv.height - 16 - bell * (cv.height - 34);
+      if (x === 0) g2.moveTo(x, y); else g2.lineTo(x, y);
+    }
+    g2.stroke();
+
+    const t = c.currentTime;
+    shepNodes.forEach(n => {
+      const u = (shepPhase + n.offset) % 1; /* 0..1 across 8 octaves! */
+      const freq = 32 * Math.pow(2, u * 8);
+      const bell = Math.exp(-0.5 * Math.pow((u - 0.5) / 0.18, 2));
+      n.osc.frequency.setTargetAtTime(freq, t, 0.02);
+      n.g.gain.setTargetAtTime(0.08 * bell, t, 0.02);
+
+      const x = u * cv.width;
+      const y = cv.height - 16 - bell * (cv.height - 34);
+      g2.fillStyle = dir > 0 ? "#67e8f9" : "#fcd34d";
+      g2.beginPath(); g2.arc(x, y, 4 + bell * 5, 0, Math.PI * 2); g2.fill();
+    });
+    shepRaf = requestAnimationFrame(tick);
+  }
+  shepRaf = requestAnimationFrame(tick);
+}
+document.getElementById("btnShepUp").onclick = () => startShepard(1);
+document.getElementById("btnShepDn").onclick = () => startShepard(-1);
+document.getElementById("btnShepStop").onclick = stopShepard;
+
+/* ==================== 3. DEUTSCH OCTAVE ILLUSION ==================== */
+let octTimer = null, octStep = 0, octMode = "both";
+function stopOctave() {
+  if (octTimer) clearInterval(octTimer);
+  octTimer = null;
+  document.getElementById("octReadout").textContent = "Status: silent — put AirPods on and press Start!";
+}
+function startOctave(mode) {
+  stopOctave();
+  octMode = mode;
+  const c = ac();
+  const fire = () => {
+    const t = c.currentTime + 0.01;
+    const fL = (octStep % 2 === 0) ? 400 : 800;
+    const fR = (octStep % 2 === 0) ? 800 : 400;
+    const merger = c.createChannelMerger(2);
+    merger.connect(c.destination);
+
+    if (octMode === "both" || octMode === "L") {
+      const oL = c.createOscillator(), gL = c.createGain();
+      oL.frequency.setValueAtTime(fL, t);
+      gL.gain.setValueAtTime(0.001, t);
+      gL.gain.linearRampToValueAtTime(0.14, t + 0.012);
+      gL.gain.setValueAtTime(0.14, t + 0.22);
+      gL.gain.linearRampToValueAtTime(0.001, t + 0.24);
+      oL.connect(gL); gL.connect(merger, 0, 0);
+      oL.start(t); oL.stop(t + 0.245);
+    }
+    if (octMode === "both" || octMode === "R") {
+      const oR = c.createOscillator(), gR = c.createGain();
+      oR.frequency.setValueAtTime(fR, t);
+      gR.gain.setValueAtTime(0.001, t);
+      gR.gain.linearRampToValueAtTime(0.14, t + 0.012);
+      gR.gain.setValueAtTime(0.14, t + 0.22);
+      gR.gain.linearRampToValueAtTime(0.001, t + 0.24);
+      oR.connect(gR); gR.connect(merger, 0, 1);
+      oR.start(t); oR.stop(t + 0.245);
+    }
+    document.getElementById("octReadout").textContent =
+      octMode === "both" ? `Playing BOTH ears: Left=${fL}Hz | Right=${fR}Hz (listen to what your brain invents!)`
+      : `Solo ${octMode} ear ONLY: ${octMode === "L" ? fL : fR}Hz (hear the simple alternating octave!)`;
+    octStep++;
+  };
+  fire();
+  octTimer = setInterval(fire, 250);
+}
+document.getElementById("btnOctStart").onclick = () => startOctave("both");
+document.getElementById("btnOctSoloL").onclick = () => startOctave("L");
+document.getElementById("btnOctSoloR").onclick = () => startOctave("R");
+document.getElementById("btnOctStop").onclick = stopOctave;
+
+/* ==================== 4. MISSING FUNDAMENTAL ==================== */
+let fundOn = true, fundNodes = null;
+function stopFund() {
+  if (!fundNodes) return;
+  fundNodes.oscs.forEach(o => { try { o.stop(); } catch(e){} });
+  fundNodes = null;
+}
+function startFund() {
+  stopFund();
+  const c = ac();
+  const oscs = [];
+  const f0Gain = c.createGain();
+  f0Gain.gain.value = fundOn ? 0.16 : 0.0;
+  f0Gain.connect(c.destination);
+
+  const o0 = c.createOscillator();
+  o0.frequency.value = 110;
+  o0.connect(f0Gain);
+  o0.start();
+  oscs.push(o0);
+
+  /* Harmonics 2..6 (220, 330, 440, 550, 660 Hz) */
+  [2, 3, 4, 5, 6].forEach((h, idx) => {
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.frequency.value = 110 * h;
+    g.gain.value = 0.11 / (idx + 1.1);
+    o.connect(g); g.connect(c.destination);
+    o.start();
+    oscs.push(o);
+  });
+  fundNodes = { oscs, f0Gain };
+}
+document.getElementById("btnFundPlay").onclick = startFund;
+document.getElementById("btnFundStop").onclick = stopFund;
+document.getElementById("btnFundToggle").onclick = () => {
+  fundOn = !fundOn;
+  const b = document.getElementById("btnFundToggle");
+  b.textContent = "110 Hz Fundamental: " + (fundOn ? "ON" : "OFF (PHANTOM!)");
+  b.classList.toggle("on", fundOn);
+  if (fundNodes) {
+    fundNodes.f0Gain.gain.setTargetAtTime(fundOn ? 0.16 : 0.0, ac().currentTime, 0.03);
+  }
+  document.getElementById("fundStatus").textContent = fundOn
+    ? "Real 110 Hz fundamental is ON."
+    : "Real 110 Hz fundamental is COMPLETELY MUTED — zero 110 Hz sound waves exist, yet your brain still hears 110 Hz!!";
+};
+
+/* ==================== 5. RISSET ENDLESS ACCELERATING BEAT ==================== */
+let rissetOn = false, rissetRaf = null;
+function stopRisset() {
+  rissetOn = false;
+  if (rissetRaf) cancelAnimationFrame(rissetRaf);
+}
+function startRisset() {
+  stopRisset();
+  const c = ac();
+  rissetOn = true;
+  const L = 4; /* 4 octave-tempo layers */
+  let phase = 0;
+  const accum = new Array(L).fill(0);
+  const cv = document.getElementById("rissetCanvas");
+  const g = cv.getContext("2d");
+  let last = performance.now();
+
+  function ping(amp, freq) {
+    const t = c.currentTime;
+    const o = c.createOscillator(), gn = c.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(freq, t);
+    o.frequency.exponentialRampToValueAtTime(freq * 0.45, t + 0.045);
+    gn.gain.setValueAtTime(Math.max(0.0005, amp), t);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+    o.connect(gn); gn.connect(c.destination);
+    o.start(t); o.stop(t + 0.06);
+  }
+
+  function tick(now) {
+    if (!rissetOn) return;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    phase = (phase + dt * 0.055) % 1;
+
+    g.fillStyle = "rgba(5,7,14,0.35)";
+    g.fillRect(0, 0, cv.width, cv.height);
+
+    for (let i = 0; i < L; i++) {
+      const u = (phase + i / L) % 1; /* 0 (slow) -> 1 (fast) */
+      const rate = 0.75 * Math.pow(2, u * L); /* beats per second */
+      const bell = Math.sin(u * Math.PI);
+      const amp = 0.24 * bell * bell;
+      accum[i] += dt * rate;
+      if (accum[i] >= 1) {
+        accum[i] -= 1;
+        if (amp > 0.008) ping(amp, 180 + u * 520);
+      }
+      const x = u * cv.width;
+      const y = 22 + i * 24;
+      g.fillStyle = `rgba(252,211,77,${0.25 + 0.75 * bell})`;
+      g.fillRect(x - 4, y - 7, 8 + bell * 18, 14);
+    }
+    rissetRaf = requestAnimationFrame(tick);
+  }
+  rissetRaf = requestAnimationFrame(tick);
+}
+document.getElementById("btnRissetStart").onclick = startRisset;
+document.getElementById("btnRissetStop").onclick = stopRisset;
+
+renderTritoneGrid();
+drawWheel();
+</script>
+</body>
+</html>
