@@ -325,28 +325,6 @@
 <script>
 const CRATES = [
   {
-    name: "Vol. 4 · Christmas OPNA (25–31)",
-    short: "VOL 4\nOPNA",
-    tracks: [
-      ["25 · Akihabara Christmas 1994 (FM Funk)", "./opna/25_akihabara_christmas_1994.mp3"],
-      ["26 · Yule Cat Prowl (PC-98 Boss)", "./opna/26_yule_cat_prowl_boss_theme.mp3"],
-      ["27 · Mari Lwyd Pwnco Jig (6/8 Welsh FM)", "./opna/27_mari_lwyd_pwnco_jig.mp3"],
-      ["28 · 97% Cold Moon Over Sapporo", "./opna/28_cold_moon_fm_lullaby.mp3"],
-      ["29 · Tsukuyomi Shrine Bell & Snowfall", "./opna/29_tsukuyomi_shrine_snowfall.mp3"],
-      ["30 · Okayama Platform 4 Dawn Cello", "./opna/30_okayama_platform4_dawn_cello.mp3"],
-      ["31 · Shimokitazawa First Coffee Bossa", "./opna/31_shimokitazawa_first_coffee_bossa.mp3"],
-      ["32 · 06:30 AM Yurikamome Dawn Monorail", "./opna/32_tokyo_dawn_monorail_ambient.mp3"],
-      ["33 · Doai Mole Station (462 Steps Dub)", "./opna/33_doai_mole_station_dub.mp3"],
-      ["34 · Shibuya 07:00 AM City-Pop Funk", "./opna/34_shibuya_sunrise_city_funk.mp3"],
-      ["35 · Kyoto Winter Koto Deep House", "./opna/35_kyoto_winter_koto_house.mp3"],
-      ["36 · Sapporo Snowglobe Music-Box Waltz", "./opna/36_sapporo_snowglobe_musicbox_waltz.mp3"],
-      ["37 · Tokyo Rooftop Christmas Guitar & Sparrows", "./opna/37_tokyo_rooftop_christmas_guitar.mp3"],
-      ["38 · Jimbocho Christmas Morning Jazz Quartet", "./opna/38_christmas_morning_jazz_trio.mp3"],
-      ["39 · Tokyo 09:00 AM Sunbeam Cello & Felt Piano", "./opna/39_tokyo_0900_sunbeam_cello_piano.mp3"],
-      ["40 · Midnight Arcade Christmas Sunrise Finale (40th C99!)", "./opna/40_fox_village_christmas_sunrise_finale.mp3"]
-    ]
-  },
-  {
     name: "Vol. 1 · Cassette Sushi (01–08)",
     short: "VOL 1\n404.8",
     tracks: [
@@ -387,12 +365,34 @@ const CRATES = [
       ["23 · Kiwi Bird's Train Across Wales", "./ep/23_kiwi_bird_train_across_wales.mp3"],
       ["24 · Tsukuyomi Starlight Lullaby", "./ep/24_tsukuyomi_starlight_lullaby.mp3"]
     ]
+  },
+  {
+    name: "Vol. 4 · Christmas OPNA & Sunrise (25–40)",
+    short: "VOL 4\nOPNA",
+    tracks: [
+      ["25 · Akihabara Christmas 1994 (FM Funk)", "./opna/25_akihabara_christmas_1994.mp3"],
+      ["26 · Yule Cat Prowl (PC-98 Boss)", "./opna/26_yule_cat_prowl_boss_theme.mp3"],
+      ["27 · Mari Lwyd Pwnco Jig (6/8 Welsh FM)", "./opna/27_mari_lwyd_pwnco_jig.mp3"],
+      ["28 · 97% Cold Moon Over Sapporo", "./opna/28_cold_moon_fm_lullaby.mp3"],
+      ["29 · Tsukuyomi Shrine Bell & Snowfall", "./opna/29_tsukuyomi_shrine_snowfall.mp3"],
+      ["30 · Okayama Platform 4 Dawn Cello", "./opna/30_okayama_platform4_dawn_cello.mp3"],
+      ["31 · Shimokitazawa First Coffee Bossa", "./opna/31_shimokitazawa_first_coffee_bossa.mp3"],
+      ["32 · 06:30 AM Yurikamome Dawn Monorail", "./opna/32_tokyo_dawn_monorail_ambient.mp3"],
+      ["33 · Doai Mole Station (462 Steps Dub)", "./opna/33_doai_mole_station_dub.mp3"],
+      ["34 · Shibuya 07:00 AM City-Pop Funk", "./opna/34_shibuya_sunrise_city_funk.mp3"],
+      ["35 · Kyoto Winter Koto Deep House", "./opna/35_kyoto_winter_koto_house.mp3"],
+      ["36 · Sapporo Snowglobe Music-Box Waltz", "./opna/36_sapporo_snowglobe_musicbox_waltz.mp3"],
+      ["37 · Tokyo Rooftop Christmas Guitar & Sparrows", "./opna/37_tokyo_rooftop_christmas_guitar.mp3"],
+      ["38 · Jimbocho Christmas Morning Jazz Quartet", "./opna/38_christmas_morning_jazz_trio.mp3"],
+      ["39 · Tokyo 09:00 AM Sunbeam Cello & Felt Piano", "./opna/39_tokyo_0900_sunbeam_cello_piano.mp3"],
+      ["40 · Midnight Arcade Christmas Sunrise Finale (40th C99!)", "./opna/40_fox_village_christmas_sunrise_finale.mp3"]
+    ]
   }
 ];
 
 const ALL = CRATES.flatMap((c, ci) => c.tracks.map(([title, src]) => ({ title, src, crate: ci, crateName: c.name, short: c.short })));
-let curIdx = 4; /* Start on brand-new Track 29 Tsukuyomi Shrine Bell! */
-let activeCrate = 0;
+let curIdx = 36; /* Start on Track 37 Tokyo Rooftop Christmas Guitar & Sparrows! */
+let activeCrate = 3;
 
 let ac = null, srcNode = null, lpFilter = null, anL = null, anR = null, crackleGain = null, crackleOn = false;
 const audio = document.getElementById("audio");
