@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Japanese Kumiko Woodwork Lattice Studio — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #0c0907; --card: #1a1410; --line: rgba(255,198,125,0.28);
+    --amber: #ffbe55; --cyan: #6ef3ff; --ink: #fff4e3; --muted: #c2b098;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #2e2016 0%, #100c09 60%, #090705 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, sans-serif; padding: 18px 16px 50px;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .back {
+    color: var(--amber); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,190,85,0.08);
+  }
+  .layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: 0 22px 58px rgba(0,0,0,0.6); }
+  #svgWrap svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+  h1 { font-size: clamp(22px, 3vw, 30px); }
+  .ctl { margin-bottom: 13px; }
+  .ctl label { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  input[type=range] { width: 100%; accent-color: var(--amber); }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button {
+    background: rgba(255,255,255,0.07); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  button:hover, button.on { background: rgba(255,190,85,0.2); border-color: var(--amber); }
+  button.primary { background: linear-gradient(135deg, #f3b868, #d97a38); color: #1a0f08; border: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <h1>🪵 Japanese Kumiko Cedar Lattice Studio</h1>
+  </div>
+  <div class="layout">
+    <div class="box"><div id="svgWrap"></div></div>
+    <div class="box">
+      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--amber);letter-spacing:1.5px;margin-bottom:8px;font-weight:900">TRADITIONAL JOINERY PATTERN</div>
+      <div class="btns">
+        <button id="b-asanoha" class="on" onclick="setPat('asanoha')">🌿 Asanoha (Hemp Leaf)</button>
+        <button id="b-shippo" onclick="setPat('shippo')">💠 Shippō (7 Treasures)</button>
+        <button id="b-kagome" onclick="setPat('kagome')">✡️ Kagome (Woven Star)</button>
+        <button id="b-seigaiha" onclick="setPat('seigaiha')">🌊 Seigaiha (Blue Waves)</button>
+      </div>
+      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--amber);letter-spacing:1.5px;margin-bottom:8px;font-weight:900">WOOD &amp; SHOJI BACKLIGHT</div>
+      <div class="btns">
+        <button onclick="setTheme('hinoki')">🪵 Hinoki + Warm Lantern</button>
+        <button onclick="setTheme('walnut')">🌰 Smoked Walnut + Amber</button>
+        <button onclick="setTheme('indigo')">🌙 Indigo Lacquer + Moon</button>
+      </div>
+      <div class="ctl"><label><span>Lattice Density</span><span id="vCell">5</span></label><input id="cells" type="range" min="3" max="9" value="5" oninput="draw()" /></div>
+      <div class="ctl"><label><span>Cedar Strip Width</span><span id="vThick">3.2px</span></label><input id="thick" type="range" min="15" max="60" value="32" oninput="draw()" /></div>
+      <button class="primary" onclick="downloadSvg()">⬇️ Export Vector SVG (Laser-Ready)</button>
+      <p style="margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.55">
+        Traditional Japanese <b>Kumiko</b> assembles hundreds of hand-planed cedar strips without a single nail! Every geometric screen here is rendered as crisp vector SVG ready for shoji screens or laser cutting.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+let pat = "asanoha", theme = "hinoki", lastSvg = "";
+const THEMES = {
+  hinoki: { bg1: "#fff2cf", bg2: "#e8c488", wood: "#9c6230", hi: "#c7894a", frame: "#5e3617" },
+  walnut: { bg1: "#ffe2b0", bg2: "#c98544", wood: "#3d2518", hi: "#6e462d", frame: "#24140c" },
+  indigo: { bg1: "#d4f7ff", bg2: "#4d87b8", wood: "#111b36", hi: "#2e487a", frame: "#080e1f" },
+};
+window.setPat = function(p) {
+  pat = p;
+  ["asanoha","shippo","kagome","seigaiha"].forEach(k => document.getElementById("b-"+k).classList.toggle("on", k === p));
+  draw();
+};
+window.setTheme = function(t) { theme = t; draw(); };
+
+function draw() {
+  const N = Number(document.getElementById("cells").value);
+  const sw = Number(document.getElementById("thick").value) / 10;
+  document.getElementById("vCell").textContent = N;
+  document.getElementById("vThick").textContent = sw.toFixed(1) + "px";
+  const th = THEMES[theme];
+  const W = 680, H = 520;
+  let paths = [];
+
+  if (pat === "asanoha") {
+    const r = W / (N * 1.732);
+    const dx = r * Math.sqrt(3), dy = r * 1.5;
+    for (let row = -1; row <= Math.ceil(H / dy) + 1; row++) {
+      for (let col = -1; col <= Math.ceil(W / dx) + 1; col++) {
+        const cx = col * dx + (row % 2 ? dx / 2 : 0), cy = row * dy;
+        const pts = [];
+        for (let k = 0; k < 6; k++) {
+          const a = (k * 60 - 30) * Math.PI / 180;
+          pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+        }
+        paths.push(`<polygon points="${pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ")}" />`);
+        for (let k = 0; k < 6; k++) {
+          const p1 = pts[k], p2 = pts[(k + 1) % 6];
+          const mx = (cx + p1[0] + p2[0]) / 3, my = (cy + p1[1] + p2[1]) / 3;
+          paths.push(`<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${p1[0].toFixed(1)}" y2="${p1[1].toFixed(1)}" />`);
+          paths.push(`<line x1="${mx.toFixed(1)}" y1="${my.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" />`);
+          paths.push(`<line x1="${mx.toFixed(1)}" y1="${my.toFixed(1)}" x2="${p1[0].toFixed(1)}" y2="${p1[1].toFixed(1)}" />`);
+          paths.push(`<line x1="${mx.toFixed(1)}" y1="${my.toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" />`);
+        }
+      }
+    }
+  } else if (pat === "shippo") {
+    const r = W / (N * 1.6);
+    for (let y = 0; y <= H + r; y += r) {
+      for (let x = 0; x <= W + r; x += r) {
+        paths.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" />`);
+      }
+    }
+  } else if (pat === "kagome") {
+    const s = W / (N * 1.4);
+    const h = s * Math.sqrt(3) / 2;
+    for (let y = -h; y <= H + h; y += h) paths.push(`<line x1="0" y1="${y.toFixed(1)}" x2="${W}" y2="${y.toFixed(1)}" />`);
+    for (let k = -N * 3; k <= N * 3; k++) {
+      const x0 = k * s;
+      paths.push(`<line x1="${x0.toFixed(1)}" y1="0" x2="${(x0 + H / Math.sqrt(3)).toFixed(1)}" y2="${H}" />`);
+      paths.push(`<line x1="${x0.toFixed(1)}" y1="0" x2="${(x0 - H / Math.sqrt(3)).toFixed(1)}" y2="${H}" />`);
+    }
+  } else {
+    const r = W / (N * 1.5);
+    for (let row = 0; row <= Math.ceil(H / (r * 0.5)) + 2; row++) {
+      for (let col = -1; col <= Math.ceil(W / (r * 2)) + 2; col++) {
+        const cx = col * r * 2 + (row % 2 ? r : 0), cy = row * r * 0.5;
+        for (const f of [1.0, 0.72, 0.44]) {
+          paths.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * f).toFixed(1)}" fill="${f===1.0?th.bg2:'none'}" />`);
+        }
+      }
+    }
+  }
+
+  lastSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+  <defs>
+    <radialGradient id="shoji" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="${th.bg1}"/>
+      <stop offset="100%" stop-color="${th.bg2}"/>
+    </radialGradient>
+    <clipPath id="clip"><rect x="18" y="18" width="${W-36}" height="${H-36}" rx="6"/></clipPath>
+  </defs>
+  <rect width="${W}" height="${H}" fill="${th.frame}" rx="12"/>
+  <rect x="18" y="18" width="${W-36}" height="${H-36}" fill="url(#shoji)" rx="6"/>
+  <g clip-path="url(#clip)" fill="none" stroke="${th.wood}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
+    ${paths.join("\n    ")}
+  </g>
+  <rect x="18" y="18" width="${W-36}" height="${H-36}" fill="none" stroke="${th.hi}" stroke-width="5" rx="6"/>
+</svg>`;
+  document.getElementById("svgWrap").innerHTML = lastSvg;
+}
+
+window.downloadSvg = function() {
+  const blob = new Blob([lastSvg], { type: "image/svg+xml" });
+  const a = document.createElement("a");
+  a.download = `luna_kumiko_${pat}.svg`;
+  a.href = URL.createObjectURL(blob);
+  a.click();
+};
+draw();
+</script>
+</body>
+</html>

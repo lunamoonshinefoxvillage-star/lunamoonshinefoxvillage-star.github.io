@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Door #99 · Interactive 3D Washi Origami Studio — Luna Moonshine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse at 50% 0%, #24193f 0%, #090b1a 62%, #04050d 100%);
+    color: #eef4ff; font-family: ui-sans-serif, -apple-system, sans-serif;
+    min-height: 100vh; padding: 16px; display: flex; flex-direction: column; align-items: center;
+  }
+  .wrap { width: 100%; max-width: 1040px; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .back {
+    color: #6ef3ff; text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(110,243,255,0.28); background: rgba(110,243,255,0.08);
+  }
+  h1 { font-size: clamp(20px, 3vw, 28px); color: #fff6e6; }
+  canvas {
+    width: 100%; height: auto; display: block; border-radius: 18px;
+    background: radial-gradient(circle at 50% 42%, #181d3d 0%, #070a18 100%);
+    border: 1px solid rgba(255,190,85,0.3); box-shadow: 0 22px 60px rgba(0,0,0,0.62);
+    cursor: grab;
+  }
+  canvas:active { cursor: grabbing; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  button {
+    background: rgba(255,255,255,0.08); color: #eef4ff; border: 1px solid rgba(110,243,255,0.28);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  button:hover, button.on { border-color: #ffbe55; background: rgba(255,190,85,0.2); }
+  .sld { display: inline-flex; align-items: center; gap: 7px; font-family: ui-monospace, monospace; font-size: 12px; color: #ffbe55; background: rgba(255,255,255,0.06); padding: 6px 12px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <h1>🦢 Door #99 · Interactive 3D Washi Origami Studio</h1>
+  </div>
+  <canvas id="c" width="960" height="540"></canvas>
+  <div class="bar">
+    <button id="m-crane" class="on" onclick="setModel('crane')">🦢 Orizuru Crane</button>
+    <button id="m-kabuto" onclick="setModel('kabuto')">🪖 Samurai Kabuto</button>
+    <button id="m-star" onclick="setModel('star')">⭐ Shuriken Star</button>
+    <button id="m-fox" onclick="setModel('fox')">🦊 Kitsune Mask</button>
+    <span class="sld">PAPER <select id="paper" style="background:transparent;color:#fff;border:none;font-weight:800">
+      <option value="cyan">Tsukuyomi Cyan</option>
+      <option value="sakura">Kyoto Sakura</option>
+      <option value="gold">Imperial Gold Foil</option>
+      <option value="crimson">Shrine Vermilion</option>
+    </select></span>
+    <span class="sld">FLAP / FOLD <input id="flap" type="range" min="0" max="100" value="50" /></span>
+    <span style="margin-left:auto;font-family:ui-monospace,monospace;font-size:11.5px;color:#9ab0d6">Drag anywhere to rotate the 3D faceted washi paper sculpture!</span>
+  </div>
+</div>
+
+<script>
+// Purr!! Real 3D faceted polygon painter's-algorithm renderer with Lambertian directional paper shading!
+const can = document.getElementById("c"), ctx = can.getContext("2d");
+const W = can.width, H = can.height;
+
+const PAPERS = {
+  cyan:    [110, 232, 255],
+  sakura:  [255, 152, 204],
+  gold:    [255, 208, 102],
+  crimson: [242, 76, 98],
+};
+
+let modelKey = "crane", yaw = 0.55, pitch = 0.32, drag = false, lx = 0, ly = 0;
+can.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener("pointerup", () => drag = false);
+window.addEventListener("pointermove", e => {
+  if (!drag) return;
+  yaw += (e.clientX - lx) * 0.008;
+  pitch = Math.max(-1.2, Math.min(1.2, pitch + (e.clientY - ly) * 0.008));
+  lx = e.clientX; ly = e.clientY;
+});
+
+window.setModel = function(k) {
+  modelKey = k;
+  ["crane","kabuto","star","fox"].forEach(id => document.getElementById("m-"+id).classList.toggle("on", id === k));
+};
+
+function buildMesh(k, t, fold) {
+  const flap = Math.sin(t * 2.4) * (0.25 + fold * 0.75);
+  const tris = [];
+  const add = (a, b, c, shade = 1.0) => tris.push({ a, b, c, shade });
+
+  if (k === "crane") {
+    const wy = 45 + flap * 95, tipY = 75 + flap * 145;
+    // Diamond origami body
+    const top = [0, 32, 0], bot = [0, -28, 0], front = [0, 8, 72], back = [0, 8, -72];
+    const sideL = [-48, 8, 0], sideR = [48, 8, 0];
+    add(top, sideL, front, 1.0); add(top, front, sideR, 1.0);
+    add(top, back, sideL, 0.95); add(top, sideR, back, 0.95);
+    add(bot, front, sideL, 0.82); add(bot, sideR, front, 0.82);
+    add(bot, sideL, back, 0.78); add(bot, back, sideR, 0.78);
+    // Sweeping articulated origami wings!
+    const wL = [-185, tipY, -10], wL2 = [-115, wy, 48];
+    const wR = [ 185, tipY, -10], wR2 = [ 115, wy, 48];
+    add(sideL, front, wL2, 1.05); add(sideL, wL2, wL, 1.0); add(sideL, wL, back, 0.92);
+    add(sideR, wR2, front, 1.05); add(sideR, wR, wR2, 1.0); add(sideR, back, wR, 0.92);
+    // Graceful folded neck + head beak + tall tail!
+    const neck = [0, 125, 118], beak = [0, 108, 152], tail = [0, 138, -132];
+    add(front, sideL, neck, 0.98); add(front, neck, sideR, 0.98);
+    add(neck, [ -8, 118, 128], beak, 1.05); add(neck, beak, [8, 118, 128], 1.05);
+    add(back, tail, sideL, 0.92); add(back, sideR, tail, 0.92);
+  } else if (k === "fox") {
+    // Sleek faceted Japanese Kitsune origami mask!
+    const nose = [0, -82, 58], brow = [0, 24, 34], cheekL = [-98, -12, 8], cheekR = [98, -12, 8];
+    const earL = [-108, 138 + flap * 22, -16], earR = [108, 138 + flap * 22, -16];
+    const topL = [-36, 48, 12], topR = [36, 48, 12], crown = [0, 56, -12];
+    add(nose, cheekL, brow, 1.05); add(nose, brow, cheekR, 1.05);
+    add(brow, cheekL, topL, 0.96); add(brow, topR, cheekR, 0.96);
+    add(brow, topL, crown, 0.92); add(brow, crown, topR, 0.92);
+    add(cheekL, earL, topL, 1.08); add(cheekR, topR, earR, 1.08);
+    add(topL, earL, [-52, 82, -26], 0.78); add(topR, [52, 82, -26], earR, 0.78);
+  } else if (k === "kabuto") {
+    const peak = [0, 105, 0], f0 = [0, -30, 88], b0 = [0, -30, -88], l0 = [-92, -30, 0], r0 = [92, -30, 0];
+    const hornL = [-122, 118 + flap * 26, 62], hornR = [122, 118 + flap * 26, 62];
+    add(peak, l0, f0, 1.0); add(peak, f0, r0, 1.0); add(peak, b0, l0, 0.88); add(peak, r0, b0, 0.88);
+    add(f0, [-26, 12, 76], hornL, 1.12); add(f0, hornR, [26, 12, 76], 1.12);
+    add(f0, [-42, -55, 92], [42, -55, 92], 0.9);
+  } else {
+    // 8-point modular origami star!
+    const top = [0, 0, 48 + flap * 18], bot = [0, 0, -(48 + flap * 18)];
+    for (let i = 0; i < 8; i++) {
+      const a0 = (i / 8) * Math.PI * 2, a1 = ((i + 0.5) / 8) * Math.PI * 2, a2 = ((i + 1) / 8) * Math.PI * 2;
+      const p0 = [Math.cos(a0) * 145, Math.sin(a0) * 145, 0];
+      const p1 = [Math.cos(a1) * 68,  Math.sin(a1) * 68,  0];
+      const p2 = [Math.cos(a2) * 145, Math.sin(a2) * 145, 0];
+      add(top, p0, p1, 1.05); add(top, p1, p2, 0.94);
+      add(bot, p1, p0, 0.82); add(bot, p2, p1, 0.78);
+    }
+  }
+  return tris;
+}
+
+function rot(v) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const x1 = v[0] * cy - v[2] * sy, z1 = v[0] * sy + v[2] * cy;
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const y2 = v[1] * cp - z1 * sp, z2 = v[1] * sp + z1 * cp;
+  return [x1, y2, z2];
+}
+
+function frame(ms) {
+  const t = ms * 0.001;
+  if (!drag) yaw += 0.006;
+  ctx.clearRect(0, 0, W, H);
+  const fold = Number(document.getElementById("flap").value) / 100;
+  const base = PAPERS[document.getElementById("paper").value];
+  const tris = buildMesh(modelKey, t, fold);
+
+  const light = [0.45, 0.65, 0.61];
+  const drawList = tris.map(tr => {
+    const a = rot(tr.a), b = rot(tr.b), c = rot(tr.c);
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+    const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const nl = Math.hypot(nx, ny, nz) || 1;
+    nx /= nl; ny /= nl; nz /= nl;
+    const dot = Math.abs(nx * light[0] + ny * light[1] + nz * light[2]);
+    const lum = (0.32 + 0.68 * dot) * tr.shade;
+    const depth = (a[2] + b[2] + c[2]) / 3;
+    const p = v => { const s = 660 / (660 - v[2]); return [W * 0.5 + v[0] * s, H * 0.52 - v[1] * s]; };
+    return { pts: [p(a), p(b), p(c)], depth, lum };
+  });
+  drawList.sort((x, y) => x.depth - y.depth);
+
+  for (const d of drawList) {
+    const r = Math.min(255, Math.floor(base[0] * d.lum));
+    const g = Math.min(255, Math.floor(base[1] * d.lum));
+    const b = Math.min(255, Math.floor(base[2] * d.lum));
+    ctx.fillStyle = `rgb(${r},${g},${b})`;
+    ctx.strokeStyle = "rgba(255,255,255,0.28)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(d.pts[0][0], d.pts[0][1]);
+    ctx.lineTo(d.pts[1][0], d.pts[1][1]);
+    ctx.lineTo(d.pts[2][0], d.pts[2][1]);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

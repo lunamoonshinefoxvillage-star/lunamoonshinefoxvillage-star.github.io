@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reality v2026.12.25 · Christmas Hotfix Patch Notes — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #050814; --card: #0e152c; --line: rgba(110,243,255,0.22);
+    --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55; --green: #4dff9e; --red: #ff5b6b;
+    --ink: #f1f6ff; --muted: #93a7ce;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #1c244f 0%, #070b18 55%, #04060d 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 20px 16px 76px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(110,243,255,0.08);
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(16,24,54,0.95), rgba(38,14,42,0.92));
+    border: 1px solid rgba(110,243,255,0.34); border-radius: 20px; padding: 24px 26px; margin-bottom: 18px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.55);
+  }
+  .kicker { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--green); letter-spacing: 2px; font-weight: 900; }
+  h1 { font-size: clamp(26px, 4vw, 38px); margin: 4px 0 8px; color: #fff6e6; }
+  .sub { color: var(--muted); font-size: 14px; max-width: 760px; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .pill {
+    background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .pill.active, .pill:hover { background: rgba(110,243,255,0.18); color: #fff; border-color: var(--cyan); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .c-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: ui-monospace, monospace; font-size: 11px; }
+  .tag { padding: 2px 8px; border-radius: 6px; font-weight: 900; font-size: 10.5px; }
+  .tag.BUGFIX { background: rgba(110,243,255,0.18); color: var(--cyan); }
+  .tag.BUFF { background: rgba(77,255,158,0.18); color: var(--green); }
+  .tag.NERF { background: rgba(255,91,107,0.2); color: var(--red); }
+  .tag.KNOWN { background: rgba(255,190,85,0.2); color: var(--amber); }
+  h3 { font-size: 16.5px; color: #fff6e6; }
+  .note { font-size: 13.2px; color: #dce7ff; line-height: 1.5; }
+  .forum {
+    margin-top: auto; background: rgba(255,92,168,0.09); border-left: 3px solid var(--pink);
+    border-radius: 6px; padding: 8px 10px; font-size: 12.2px; color: #ffd9ec;
+  }
+  .forum b { display: block; font-family: ui-monospace, monospace; font-size: 10px; color: var(--pink); margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--green)">CHANGELOG v2026.12.25 · 100 LIVE FREE-API CALLS</span>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">OFFICIAL UNIVERSE HOTFIX · PRODUCTION BUILD 2026.12.25</div>
+    <h1>🛠️ Patch Notes for Reality v2026.12.25</h1>
+    <p class="sub">
+      Fifty long-overdue universe bugfixes, balance nerfs, feline physics buffs, and known spacetime issues authored by 4 frontier AI devs — each immediately roasted by a salty player on the Reality Patch Notes Forum!
+    </p>
+  </section>
+
+  <div class="pills" id="pills"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+let NOTES = [], subFilter = "All";
+function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+function render() {
+  const list = NOTES.filter(n => subFilter === "All" || n.subsystem === subFilter);
+  document.getElementById("grid").innerHTML = list.map(n => {
+    const cls = n.tag.startsWith("KNOWN") ? "KNOWN" : n.tag;
+    return `
+      <article class="card">
+        <div class="c-head">
+          <span style="color:var(--muted)">${esc(n.id)} · ${esc(n.subsystem)} · ${esc(n.dev_model)}</span>
+          <span class="tag ${cls}">${esc(n.tag)}</span>
+        </div>
+        <h3>${esc(n.title)}</h3>
+        <p class="note">${esc(n.note)}</p>
+        <div class="forum"><b>💬 Salty Forum Reply · ${esc(n.player_model)}</b>“${esc(n.forum_reply)}”</div>
+      </article>`;
+  }).join("");
+}
+
+fetch("./patch_notes_data.json").then(r => r.json()).then(d => {
+  NOTES = d.notes || [];
+  const subs = ["All", ...new Set(NOTES.map(x => x.subsystem))];
+  const pills = document.getElementById("pills");
+  pills.innerHTML = subs.map(s => `<button class="pill ${s==='All'?'active':''}" data-s="${esc(s)}">${esc(s)}</button>`).join("");
+  pills.querySelectorAll(".pill").forEach(b => {
+    b.addEventListener("click", () => {
+      subFilter = b.dataset.s;
+      pills.querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x === b));
+      render();
+    });
+  });
+  render();
+});
+</script>
+</body>
+</html>

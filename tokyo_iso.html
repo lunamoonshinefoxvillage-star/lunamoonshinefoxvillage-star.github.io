@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Isometric Neon Tokyo Midnight City Builder — Luna Moonshine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse at 50% 0%, #1c1d4a 0%, #070a18 65%, #04060d 100%);
+    color: #eef4ff; font-family: ui-sans-serif, -apple-system, sans-serif;
+    min-height: 100vh; padding: 16px; display: flex; flex-direction: column; align-items: center;
+  }
+  .wrap { width: 100%; max-width: 1060px; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .back {
+    color: #6ef3ff; text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(110,243,255,0.28); background: rgba(110,243,255,0.08);
+  }
+  h1 { font-size: clamp(20px, 3vw, 28px); color: #fff6e6; }
+  canvas {
+    width: 100%; height: auto; display: block; border-radius: 18px; background: #050816;
+    border: 1px solid rgba(110,243,255,0.3); box-shadow: 0 22px 60px rgba(0,0,0,0.65); cursor: pointer;
+  }
+  .tools { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; align-items: center; }
+  button {
+    background: rgba(255,255,255,0.07); color: #eef4ff; border: 1px solid rgba(110,243,255,0.24);
+    border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  button:hover, button.on { background: rgba(110,243,255,0.2); border-color: #6ef3ff; color: #fff; }
+  button.gold { background: linear-gradient(135deg, #ffbe55, #ff6fb5); color: #160912; border: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <h1>🏙️ Isometric Neon Tokyo 04:00 AM City Builder</h1>
+  </div>
+  <canvas id="c" width="980" height="560"></canvas>
+  <div class="tools" id="tools">
+    <button class="on" data-t="tower">🏢 Neon Tower</button>
+    <button data-t="ramen">🍜 Ramen Izakaya</button>
+    <button data-t="torii">⛩️ Shrine Torii</button>
+    <button data-t="sakura">🌸 Midnight Sakura</button>
+    <button data-t="vending">🥤 JIHANKI 404</button>
+    <button data-t="water">🌊 Canal Water</button>
+    <button data-t="road">🛣️ Rainy Asphalt</button>
+    <button data-t="clear">🧹 Erase</button>
+    <button class="gold" onclick="presetTokyo()">✨ Preset Shinjuku</button>
+    <button onclick="savePng()">📸 Export PNG</button>
+  </div>
+</div>
+
+<script>
+// Purr!! Cozy 12x12 isometric Tokyo diorama painter with twinkling neon windows & drifting snow!
+const can = document.getElementById("c"), ctx = can.getContext("2d");
+const W = can.width, H = can.height, N = 12;
+const TW = 68, TH = 34, OX = W * 0.5, OY = 115;
+
+let grid = Array.from({ length: N }, () => Array(N).fill("road"));
+let tool = "tower", hover = null;
+
+document.querySelectorAll("#tools button[data-t]").forEach(b => {
+  b.addEventListener("click", () => {
+    tool = b.dataset.t;
+    document.querySelectorAll("#tools button[data-t]").forEach(x => x.classList.toggle("on", x === b));
+  });
+});
+
+function iso(gx, gy) { return [OX + (gx - gy) * (TW / 2), OY + (gx + gy) * (TH / 2)]; }
+function screenToGrid(sx, sy) {
+  const dx = sx - OX, dy = sy - OY;
+  const gx = Math.floor((dx / (TW / 2) + dy / (TH / 2)) / 2);
+  const gy = Math.floor((dy / (TH / 2) - dx / (TW / 2)) / 2);
+  return (gx >= 0 && gx < N && gy >= 0 && gy < N) ? [gx, gy] : null;
+}
+
+window.presetTokyo = function() {
+  grid = Array.from({ length: N }, () => Array(N).fill("road"));
+  for (let i = 0; i < N; i++) { grid[i][5] = "water"; grid[i][6] = "water"; }
+  const layout = [
+    [1,1,"tower"],[1,2,"tower"],[2,1,"tower"],[2,3,"ramen"],[3,2,"vending"],[4,1,"sakura"],[4,3,"torii"],
+    [1,8,"tower"],[2,9,"tower"],[3,8,"ramen"],[4,9,"vending"],[5,8,"sakura"],[6,9,"tower"],
+    [7,2,"ramen"],[8,2,"torii"],[8,3,"sakura"],[9,1,"tower"],[9,3,"vending"],[10,2,"sakura"],
+    [7,8,"torii"],[8,8,"sakura"],[9,9,"tower"],[10,8,"ramen"],[10,10,"tower"],[6,2,"tower"],[5,2,"ramen"],
+  ];
+  for (const [x, y, k] of layout) grid[y][x] = k;
+};
+window.savePng = function() { const a = document.createElement("a"); a.download = "luna_isometric_tokyo.png"; a.href = can.toDataURL("image/png"); a.click(); };
+
+function drawTile(x, y, topCol, leftCol, rightCol, h = 8) {
+  const [cx, cy] = iso(x, y);
+  // Top face
+  ctx.fillStyle = topCol;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - h); ctx.lineTo(cx + TW/2, cy + TH/2 - h);
+  ctx.lineTo(cx, cy + TH - h); ctx.lineTo(cx - TW/2, cy + TH/2 - h);
+  ctx.closePath(); ctx.fill();
+  // Left face
+  ctx.fillStyle = leftCol;
+  ctx.beginPath();
+  ctx.moveTo(cx - TW/2, cy + TH/2 - h); ctx.lineTo(cx, cy + TH - h);
+  ctx.lineTo(cx, cy + TH); ctx.lineTo(cx - TW/2, cy + TH/2);
+  ctx.closePath(); ctx.fill();
+  // Right face
+  ctx.fillStyle = rightCol;
+  ctx.beginPath();
+  ctx.moveTo(cx + TW/2, cy + TH/2 - h); ctx.lineTo(cx, cy + TH - h);
+  ctx.lineTo(cx, cy + TH); ctx.lineTo(cx + TW/2, cy + TH/2);
+  ctx.closePath(); ctx.fill();
+}
+
+function drawBox(cx, cy, w, d, h, topC, leftC, rightC) {
+  ctx.fillStyle = topC;
+  ctx.beginPath(); ctx.moveTo(cx, cy - h - d); ctx.lineTo(cx + w, cy - h); ctx.lineTo(cx, cy - h + d); ctx.lineTo(cx - w, cy - h); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = leftC;
+  ctx.beginPath(); ctx.moveTo(cx - w, cy - h); ctx.lineTo(cx, cy - h + d); ctx.lineTo(cx, cy + d); ctx.lineTo(cx - w, cy); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = rightC;
+  ctx.beginPath(); ctx.moveTo(cx + w, cy - h); ctx.lineTo(cx, cy - h + d); ctx.lineTo(cx, cy + d); ctx.lineTo(cx + w, cy); ctx.closePath(); ctx.fill();
+}
+
+const SNOW = Array.from({ length: 65 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 1.8, vy: 0.4 + Math.random() * 0.8 }));
+
+function render(ms) {
+  const t = ms * 0.001;
+  ctx.fillStyle = "#050816"; ctx.fillRect(0, 0, W, H);
+  // Subtle moon glow top right
+  const mg = ctx.createRadialGradient(840, 88, 12, 840, 88, 95);
+  mg.addColorStop(0, "#eef9ff"); mg.addColorStop(0.35, "rgba(110,243,255,0.28)"); mg.addColorStop(1, "rgba(110,243,255,0)");
+  ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(840, 88, 95, 0, Math.PI * 2); ctx.fill();
+
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const k = grid[y][x];
+      const [cx, cy] = iso(x, y);
+      const by = cy + TH * 0.5;
+      if (k === "water") {
+        const shim = Math.sin(t * 2.5 + x * 0.8 + y * 0.6) * 8;
+        drawTile(x, y, `rgb(${18+shim},${56+shim},${98+shim})`, "#0e2947", "#143a63", 4);
+      } else {
+        drawTile(x, y, "#171f38", "#0d1224", "#121930", 8);
+      }
+      if (hover && hover[0] === x && hover[1] === y) {
+        ctx.strokeStyle = "#6ef3ff"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 8); ctx.lineTo(cx + TW/2, cy + TH/2 - 8);
+        ctx.lineTo(cx, cy + TH - 8); ctx.lineTo(cx - TW/2, cy + TH/2 - 8);
+        ctx.closePath(); ctx.stroke();
+      }
+
+      if (k === "tower") {
+        const bh = 58 + ((x * 19 + y * 31) % 44);
+        drawBox(cx, by - 8, 22, 11, bh, "#2d3e6e", "#172242", "#223059");
+        // Glowing cyan/pink neon roofline & windows
+        ctx.fillStyle = (x + y) % 2 ? "#6ef3ff" : "#ff6fb5";
+        ctx.fillRect(cx - 18, by - 8 - bh + 2, 36, 3);
+        ctx.fillStyle = "#ffe596";
+        for (let wy = 12; wy < bh - 8; wy += 12) {
+          ctx.fillRect(cx - 15, by - 8 - wy, 6, 4);
+          ctx.fillRect(cx + 7, by - 8 - wy, 6, 4);
+        }
+      } else if (k === "ramen") {
+        drawBox(cx, by - 8, 22, 11, 26, "#4d232b", "#2e161d", "#3d1d25");
+        ctx.fillStyle = "#ff4757";
+        ctx.beginPath(); ctx.arc(cx - 11, by - 20, 4.5, 0, Math.PI * 2); ctx.arc(cx + 11, by - 20, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffe299"; ctx.fillRect(cx - 8, by - 26, 16, 6);
+      } else if (k === "torii") {
+        ctx.fillStyle = "#e63946";
+        ctx.fillRect(cx - 14, by - 40, 4, 32); ctx.fillRect(cx + 10, by - 40, 4, 32);
+        ctx.fillRect(cx - 21, by - 44, 42, 5); ctx.fillRect(cx - 16, by - 35, 32, 3.5);
+      } else if (k === "sakura") {
+        ctx.fillStyle = "#4d3228"; ctx.fillRect(cx - 2.5, by - 24, 5, 16);
+        ctx.fillStyle = "#ff99cc";
+        ctx.beginPath(); ctx.arc(cx, by - 32, 14, 0, Math.PI * 2); ctx.arc(cx - 10, by - 26, 10, 0, Math.PI * 2); ctx.arc(cx + 10, by - 26, 10, 0, Math.PI * 2); ctx.fill();
+      } else if (k === "vending") {
+        drawBox(cx, by - 8, 12, 6, 24, "#6ef3ff", "#1c3357", "#274775");
+        ctx.fillStyle = "#e8fbff"; ctx.fillRect(cx + 2, by - 26, 8, 10);
+      }
+    }
+  }
+
+  // Drifting dawn snow
+  ctx.fillStyle = "rgba(225,245,255,0.65)";
+  for (const s of SNOW) {
+    s.y = (s.y + s.vy) % H;
+    s.x = (s.x + Math.sin(t + s.y * 0.02) * 0.3 + W) % W;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  }
+  requestAnimationFrame(render);
+}
+
+let painting = false;
+function applyAt(e) {
+  const r = can.getBoundingClientRect();
+  const cell = screenToGrid((e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (H / r.height));
+  hover = cell;
+  if (painting && cell) grid[cell[1]][cell[0]] = tool === "clear" ? "road" : tool;
+}
+can.addEventListener("pointerdown", e => { painting = true; applyAt(e); });
+can.addEventListener("pointermove", applyAt);
+window.addEventListener("pointerup", () => painting = false);
+
+presetTokyo();
+requestAnimationFrame(render);
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Complex Fourier Epicycles Drawing Machine — Luna Moonshine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #04060e; color: #eef4ff; font-family: ui-sans-serif, -apple-system, sans-serif;
+    min-height: 100vh; padding: 16px; display: flex; flex-direction: column; align-items: center;
+  }
+  .wrap { width: 100%; max-width: 1020px; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .back {
+    color: #6ef3ff; text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(110,243,255,0.28); background: rgba(110,243,255,0.08);
+  }
+  h1 { font-size: clamp(20px, 3vw, 28px); color: #fff6e6; }
+  canvas {
+    width: 100%; height: auto; display: block; border-radius: 18px; background: #03050c;
+    border: 1px solid rgba(110,243,255,0.32); box-shadow: 0 22px 60px rgba(0,0,0,0.65);
+    cursor: crosshair; touch-action: none;
+  }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  button {
+    background: rgba(255,255,255,0.08); color: #eef4ff; border: 1px solid rgba(110,243,255,0.28);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  button:hover { border-color: #ffbe55; background: rgba(110,243,255,0.18); }
+  button.primary { background: linear-gradient(135deg, #6ef3ff, #ff6fb5); color: #090c1a; border: none; }
+  .sld { display: inline-flex; align-items: center; gap: 7px; font-family: ui-monospace, monospace; font-size: 12px; color: #ffbe55; background: rgba(255,255,255,0.05); padding: 6px 12px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <h1>🌀 Complex Fourier Epicycles Drawing Machine</h1>
+  </div>
+  <canvas id="c" width="940" height="540"></canvas>
+  <div class="bar">
+    <button class="primary" onclick="loadPreset('cat')">🐱 Moon Cat</button>
+    <button onclick="loadPreset('torii')">⛩️ Torii Gate</button>
+    <button onclick="loadPreset('crescent')">🌙 Crescent Moon</button>
+    <button onclick="loadPreset('star')">⭐ 8-Point Star</button>
+    <span class="sld">HARMONICS <input id="harm" type="range" min="2" max="120" value="65" oninput="vH.textContent=this.value;trace=[]" /> <b id="vH">65</b></span>
+    <span class="sld">SPEED <input id="spd" type="range" min="1" max="15" value="5" /></span>
+    <span style="margin-left:auto;font-family:ui-monospace,monospace;font-size:11.5px;color:#9ab0d6">Draw any single closed stroke on the canvas to transform it into spinning DFT circles!</span>
+  </div>
+</div>
+
+<script>
+// Purr!! Exact Complex Discrete Fourier Transform X[k] = (1/N) * sum z[n] * exp(-i*2*pi*k*n/N)!
+const can = document.getElementById("c"), ctx = can.getContext("2d");
+const W = can.width, H = can.height, CX = W * 0.5, CY = H * 0.5;
+
+let fourier = [], trace = [], time = 0, drawing = false, rawPts = [];
+
+function dft(pts) {
+  const N = pts.length;
+  const out = [];
+  for (let k = -Math.floor(N / 2); k <= Math.floor((N - 1) / 2); k++) {
+    let re = 0, im = 0;
+    for (let n = 0; n < N; n++) {
+      const phi = (2 * Math.PI * k * n) / N;
+      const c = Math.cos(phi), s = Math.sin(phi);
+      re += pts[n].x * c + pts[n].y * s;
+      im += pts[n].y * c - pts[n].x * s;
+    }
+    re /= N; im /= N;
+    out.push({ freq: k, re, im, amp: Math.hypot(re, im), phase: Math.atan2(im, re) });
+  }
+  out.sort((a, b) => b.amp - a.amp);
+  return out;
+}
+
+function resample(poly, count = 140) {
+  const segs = []; let tot = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    const d = Math.hypot(b.x - a.x, b.y - a.y);
+    segs.push({ a, b, d }); tot += d;
+  }
+  const out = [];
+  for (let k = 0; k < count; k++) {
+    let target = (k / count) * tot, acc = 0;
+    for (const s of segs) {
+      if (acc + s.d >= target || s === segs[segs.length - 1]) {
+        const t = s.d > 0 ? (target - acc) / s.d : 0;
+        out.push({ x: s.a.x + (s.b.x - s.a.x) * t, y: s.a.y + (s.b.y - s.a.y) * t });
+        break;
+      }
+      acc += s.d;
+    }
+  }
+  return out;
+}
+
+function compileShape(poly) {
+  const pts = resample(poly, 130);
+  fourier = dft(pts);
+  document.getElementById("harm").max = fourier.length;
+  trace = []; time = 0;
+}
+
+window.loadPreset = function(kind) {
+  let poly = [];
+  if (kind === "cat") {
+    poly = [
+      {x:-110,y:20},{x:-120,y:-55},{x:-105,y:-165},{x:-45,y:-95},{x:0,y:-105},{x:45,y:-95},
+      {x:105,y:-165},{x:120,y:-55},{x:110,y:20},{x:140,y:75},{x:95,y:135},{x:0,y:150},
+      {x:-95,y:135},{x:-140,y:75}
+    ];
+  } else if (kind === "torii") {
+    poly = [
+      {x:-180,y:-145},{x:180,y:-145},{x:155,y:-108},{x:105,y:-108},{x:105,y:-75},{x:140,y:-75},
+      {x:140,y:-50},{x:105,y:-50},{x:105,y:155},{x:72,y:155},{x:72,y:-50},{x:-72,y:-50},
+      {x:-72,y:155},{x:-105,y:155},{x:-105,y:-50},{x:-140,y:-50},{x:-140,y:-75},{x:-105,y:-75},
+      {x:-105,y:-108},{x:-155,y:-108}
+    ];
+  } else if (kind === "crescent") {
+    for (let i = 0; i <= 36; i++) {
+      const a = -0.85 * Math.PI + (i / 36) * 1.7 * Math.PI;
+      poly.push({ x: Math.cos(a) * 155, y: Math.sin(a) * 155 });
+    }
+    for (let i = 36; i >= 0; i--) {
+      const a = -0.68 * Math.PI + (i / 36) * 1.36 * Math.PI;
+      poly.push({ x: 52 + Math.cos(a) * 122, y: Math.sin(a) * 122 });
+    }
+  } else {
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
+      const r = i % 2 === 0 ? 175 : 72;
+      poly.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+    }
+  }
+  compileShape(poly);
+};
+
+function ptr(e) {
+  const r = can.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (W / r.width) - CX, y: (e.clientY - r.top) * (H / r.height) - CY };
+}
+can.addEventListener("pointerdown", e => { drawing = true; rawPts = [ptr(e)]; trace = []; });
+can.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  const p = ptr(e), last = rawPts[rawPts.length - 1];
+  if (Math.hypot(p.x - last.x, p.y - last.y) > 4) rawPts.push(p);
+});
+window.addEventListener("pointerup", () => {
+  if (!drawing) return;
+  drawing = false;
+  if (rawPts.length > 8) compileShape(rawPts);
+});
+
+function frame() {
+  ctx.fillStyle = "#03050c"; ctx.fillRect(0, 0, W, H);
+  // Subtle blueprint grid
+  ctx.strokeStyle = "rgba(110,243,255,0.05)"; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  if (drawing) {
+    ctx.strokeStyle = "#ffbe55"; ctx.lineWidth = 3; ctx.beginPath();
+    rawPts.forEach((p, i) => i === 0 ? ctx.moveTo(CX + p.x, CY + p.y) : ctx.lineTo(CX + p.x, CY + p.y));
+    ctx.stroke();
+  } else if (fourier.length) {
+    const useN = Math.min(fourier.length, Number(document.getElementById("harm").value));
+    let x = CX, y = CY;
+    for (let i = 0; i < useN; i++) {
+      const f = fourier[i];
+      const px = x, py = y;
+      const ang = f.freq * time + f.phase;
+      x += f.amp * Math.cos(ang);
+      y += f.amp * Math.sin(ang);
+      if (f.amp > 1.2) {
+        ctx.strokeStyle = "rgba(110,243,255,0.20)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(px, py, f.amp, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = "rgba(255,190,85,0.52)";
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+      }
+    }
+    trace.unshift({ x, y });
+    if (trace.length > 650) trace.pop();
+
+    // Glowing neon reconstructed curve!
+    ctx.save();
+    ctx.shadowColor = "#ff6fb5"; ctx.shadowBlur = 14;
+    ctx.strokeStyle = "#ff78c4"; ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    trace.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+    ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    const spd = Number(document.getElementById("spd").value) * 0.0042;
+    time = (time + spd) % (Math.PI * 2);
+  }
+  requestAnimationFrame(frame);
+}
+
+loadPreset("cat");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

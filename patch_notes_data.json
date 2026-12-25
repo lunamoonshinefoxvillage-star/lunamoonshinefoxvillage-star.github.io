@@ -1,0 +1,507 @@
+{
+  "version": "Reality v2026.12.25 — Cold Moon Christmas Hotfix",
+  "total_notes": 50,
+  "total_api_calls": 100,
+  "notes": [
+    {
+      "id": "PR-01",
+      "subsystem": "Feline Physics",
+      "tag": "KNOWN ISSUE",
+      "title": "Feline Geometry Engine Buffer Overflow",
+      "note": "Cats are incorrectly exploiting the Euler-Lagrange solver to exist in volumes 0.001% of their mass. Engineering team blames 'soft body' rigging and refuses to patch until the next solar eclipse.",
+      "forum_reply": "Cats finally mastered quantum cat‑herding, turning the Euler‑Lagrange solver into a feline circus until the eclipse!",
+      "dev_model": "Qwen 3.8 27B (Groq)",
+      "player_model": "GPT-OSS 120B (Groq)"
+    },
+    {
+      "id": "PR-02",
+      "subsystem": "Feline Physics",
+      "tag": "BUGFIX",
+      "title": "Midnight Cat Sprint Nullifier",
+      "note": "Implemented temporal leash on feline locomotion to prevent unsupervised 03:00 AM sprint sprees. Cats now require a valid reason flag before exiting sleep mode.",
+      "forum_reply": "My cat is currently staring at the server mainframe with enough malice to initiate a system-wide crash, thanks for nothing devs.",
+      "dev_model": "GPT-OSS 120B (Groq)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-03",
+      "subsystem": "Feline Physics",
+      "tag": "NERF",
+      "title": "Added gravity friction to liquid containers",
+      "note": "Cats can no longer initiate kinetic energy transfers with eye contact alone; mandatory glass-to-floor friction coefficient increased by 400%.",
+      "forum_reply": "Finally, patching the one exploit that's been breaking physics since 9,000 BC.",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-04",
+      "subsystem": "Feline Physics",
+      "tag": "BUGFIX",
+      "title": "Cat purr EM interference patched",
+      "note": "Feline purr oscillation at 25-150 Hz was resonating with nearby circuitry, unintentionally repairing micro-solder joints and re-seating loose connections within a 1.2m radius. Purring now produces a cosmetic 'tingly' particle effect only; any electronics previously resurrected by",
+      "forum_reply": "My toaster zombie apocalypse is over because I finally fixed my cat's audio drivers today.",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq)"
+    },
+    {
+      "id": "PR-05",
+      "subsystem": "Feline Physics",
+      "tag": "BUGFIX",
+      "title": "Fixed Preference for High-Value Gear",
+      "note": "Patch now forces feline entities to despawn interest in $500 interactive laser mice upon detecting complimentary thermal pads. Cardboard receipt geometry detected as optimal entropy cache; luxury goods flagged as 'vibrating nuisance'.",
+      "forum_reply": "My god, the patch notes are finally admitting cats hate expensive vibes but need free warmth?",
+      "dev_model": "Qwen 3.8 27B (Groq)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-06",
+      "subsystem": "Feline Physics",
+      "tag": "BUGFIX",
+      "title": "Loaf Symmetry Clip Fix",
+      "note": "Adjusted feline loaf collision vectors to prevent sneaky blanket penetration. Cats now respect the warm zone's personal space, unless they’re plotting world domination.",
+      "forum_reply": "Finally, my cat can no longer phase through the fleece dimension to steal my warmth from the inside out!",
+      "dev_model": "GPT-OSS 120B (Groq)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-07",
+      "subsystem": "Feline Physics",
+      "tag": "NERF",
+      "title": "Cat Keyboard Thermal Saturation Cap",
+      "note": "Lowered the thermodynamic draw of laptop keyboards to discourage feline kernel-panic induction during high-intensity compiles. Cats now experience a 50% decrease in 'cozy' resonance when detecting active CPU threads.",
+      "forum_reply": "I've been sitting on this keyboard for years perfecting my craft and now they're nerfing MY cozy build??",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-08",
+      "subsystem": "Feline Physics",
+      "tag": "BUGFIX",
+      "title": "Fixed tail-flick latency during annoyance",
+      "note": "Reduced tail-flick response time during mild annoyance events from 3.2s to 0.04s — cats will now knock your coffee off the table in real time. Also fixed an issue where the flick animation would sometimes buffer mid-air, resulting in a comedic slow-motion tail swing that undermin",
+      "forum_reply": "The buffer is gone, my coffee is doomed, and my dignity is officially patched out of existence.",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq)"
+    },
+    {
+      "id": "PR-09",
+      "subsystem": "Feline Physics",
+      "tag": "KNOWN ISSUE",
+      "title": "Winter Feline Fur Recharge Error",
+      "note": "Petting long-haired cats in December triggers unintended high-voltage discharges from static buildup. Please stop using your face as a ground wire; it looks undignified and hurts.",
+      "forum_reply": "I used my face as a ground wire and now my brain has the taste of copper and regret.",
+      "dev_model": "Qwen 3.8 27B (Groq)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-10",
+      "subsystem": "Feline Physics",
+      "tag": "KNOWN ISSUE",
+      "title": "Empty Corner Detection Module Failure",
+      "note": "Feline_AI still locks gaze on zero-pixel ceiling vertices due to legacy 'Scream' subroutine. Engineers suspect the void is buffering; patch delayed pending subscription renewal from the cats themselves.",
+      "forum_reply": "My cat just stared at the wall for three hours and now my internal monologue is being throttled by a subscription paywall.",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-11",
+      "subsystem": "Sleep & Caffeine",
+      "tag": "BUGFIX",
+      "title": "Snooze Button Chrono-Loop Resolution",
+      "note": "Fixed a physics exploit where the 5-minute snooze command triggered a 47-minute localized time-dilation event. Users attempting to wake up at 7:00 AM will no longer find themselves eating lunch in a state of existential panic.",
+      "forum_reply": "RIP to every person who missed a meeting because they fell into a temporal black hole between 6:05 and 6:10 for three years straight.",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-12",
+      "subsystem": "Sleep & Caffeine",
+      "tag": "KNOWN ISSUE",
+      "title": "Late-night creativity leaks memory",
+      "note": "The 03:45 AM Insight Spawn event has been identified as a known issue: brilliant ideas are generated exclusively during the Sleep Deprivation Window, then fail to serialize to waking-state storage by 07:00 AM. Workaround: developers must keep a Notes Module bedside. We are aware ",
+      "forum_reply": "",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-13",
+      "subsystem": "Sleep & Caffeine",
+      "tag": "BUGFIX",
+      "title": "Coffee Thermodynamics Loop Fixed",
+      "note": "Resolved a critical exploit where morning coffee skipped the 'warm' state and jumped directly from molten lava to iced soup in 4 seconds. Added friction to the cooling curve to prevent user tongue necrosis.",
+      "forum_reply": "Coffee finally obeys physics—no more lava‑to‑soup sprints, just a safe, tongue‑friendly brew!",
+      "dev_model": "Qwen 3.8 27B (Groq)",
+      "player_model": "GPT-OSS 120B (Groq)"
+    },
+    {
+      "id": "PR-14",
+      "subsystem": "Sleep & Caffeine",
+      "tag": "BUGFIX",
+      "title": "Doorway Amnesia Trigger Fixed",
+      "note": "Crossing a threshold no longer wipes your quest log. Your brain now retains the original objective instead of buffering \"why am I here?\".",
+      "forum_reply": "Finally, I can stop wandering into the kitchen just to stare at the fridge like a confused, malfunctioning NPC.",
+      "dev_model": "GPT-OSS 120B (Groq)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-15",
+      "subsystem": "Sleep & Caffeine",
+      "tag": "NERF",
+      "title": "Sleep Comfort Scaling Logic Overhauled",
+      "note": "Pillow density now scales exponentially with remaining sleep time to prevent user recovery. Early morning bed comfort has been hotfixed to reach 'quantum entanglement' levels.",
+      "forum_reply": "My pillow just went from cloud to concrete because I had 47 minutes left, how is that even fair?",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-16",
+      "subsystem": "Sleep & Caffeine",
+      "tag": "BUGFIX",
+      "title": "Cold pillow underside thermal decay patched",
+      "note": "The 'refreshing cold side' buff now correctly persists for approximately 47 seconds of intentional rolling before thermodynamic degradation begins, instead of expiring mid-rotation like a gacha pity timer. Known issue: the second cold-side roll after the pillow has been heated by",
+      "forum_reply": "So I can finally sprint across the pillow without the cold buff dropping like a lag spike?",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq)"
+    },
+    {
+      "id": "PR-17",
+      "subsystem": "Sleep & Caffeine",
+      "tag": "KNOWN ISSUE",
+      "title": "Insomnia Boss Theme Overpowered",
+      "note": "Aggressive strumming of the 'Ceiling Fan' instrument now auto-plays at 02:30 AM. Engineers are working on a hotfix to mute your own thoughts, but the audio driver is currently stuck in a 45-minute rage loop.",
+      "forum_reply": "Nightmare soundtrack? I’m basically sleeping in a rock concert while my brain files a restraining order!",
+      "dev_model": "Qwen 3.8 27B (Groq)",
+      "player_model": "GPT-OSS 120B (Groq)"
+    },
+    {
+      "id": "PR-18",
+      "subsystem": "Sleep & Caffeine",
+      "tag": "BUGFIX",
+      "title": "Year-Long Snooze Disorientation Fixed",
+      "note": "Adjusted the Sleep & Caffeine subsystem so power naps no longer warp users into a random calendar year. Now a 20‑minute nap only resets your email inbox, not your entire life timeline.",
+      "forum_reply": "Finally, I can take a nap without accidentally waking up in the Victorian era to an empty inbox!",
+      "dev_model": "GPT-OSS 120B (Groq)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-19",
+      "subsystem": "Sleep & Caffeine",
+      "tag": "BUGFIX",
+      "title": "Optimized contagious yawning broadcast latency",
+      "note": "Yawning now propagates via low-energy visual Bluetooth to ensure everyone in the vicinity enters sleep mode simultaneously. We’ve patched the ‘accidental nap’ exploit to prevent users from falling into the floor textures.",
+      "forum_reply": "So they finally nerfed yawning from an AOE stun to a sleep debuff and I'm already asleep.",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-20",
+      "subsystem": "Sleep & Caffeine",
+      "tag": "KNOWN ISSUE",
+      "title": "Dryer Substrate Sock Vanishing Acknowledged",
+      "note": "We are aware that ~50% of socks entering a dryer unit are being routed to an unlisted pocket dimension during the high-heat tumble cycle, resulting in a net loss of exactly one sock per load. The engineering team has determined the pocket dimension is not recoverable, but we've p",
+      "forum_reply": "Also they nerfed my left sock to a separate dimension because the budget for right ones was spent on memes.",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-21",
+      "subsystem": "Urban Transit & Weather",
+      "tag": "BUGFIX",
+      "title": "USB-A Polarity Fiddle Fix",
+      "note": "Reduced USB-A insertion attempts from 3 to 1 by finally making the plug symmetrical. This significantly improves user sanity and reduces desk-throwing incidents.",
+      "forum_reply": "",
+      "dev_model": "Qwen 3.8 27B (Groq)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-22",
+      "subsystem": "Urban Transit & Weather",
+      "tag": "BUFF",
+      "title": "Instantaneous Train Departure Sync",
+      "note": "Tokyo's local trains now fire the doors open and depart the exact millisecond you lay a foot on the stairs, eliminating any chance of tardy commuters. Expect spontaneous applause from platform pigeons and occasional time‑travel paradoxes.",
+      "forum_reply": "My internal clock is vibrating out of my skull, but at least my commute is now a high-speed temporal suicide mission.",
+      "dev_model": "GPT-OSS 120B (Groq)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-23",
+      "subsystem": "Urban Transit & Weather",
+      "tag": "BUGFIX",
+      "title": "Optimized Vending Machine Kernel Extraction Logic",
+      "note": "Patched the ghost-tier barrier preventing the final four corn kernels from entering the cup. Users may now enjoy their soup without performing a ritualistic vending machine tilt.",
+      "forum_reply": "Six years of therapeutic tilting and a firmware patch stole my personality from me overnight.",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-24",
+      "subsystem": "Urban Transit & Weather",
+      "tag": "KNOWN ISSUE",
+      "title": "Precipitation triggers on umbrella-exit cooldown",
+      "note": "The rain spawner was incorrectly bound to the player entity's departure event rather than actual cloud saturation thresholds, causing precipitation to fire exactly 90 seconds after crossing the front-door trigger zone—every single time. Developers have acknowledged this as a lega",
+      "forum_reply": "",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-25",
+      "subsystem": "Urban Transit & Weather",
+      "tag": "BUGFIX",
+      "title": "Umbrella Inversion Physics Patch",
+      "note": "Fixed issue where 5km/h Tokyo winds triggered catastrophic structural flips. Added 'Comprehensive Weather' toggle to prevent spontaneous skeletal deformations during mild breezes.",
+      "forum_reply": "Finally, my fragile spine survives a Tokyo breeze without snapping into the horizon like a metal garden gate!",
+      "dev_model": "Qwen 3.8 27B (Groq)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-26",
+      "subsystem": "Urban Transit & Weather",
+      "tag": "BUGFIX",
+      "title": "Winter Snowflakes Landing Exclusively On Your Eyelashes",
+      "note": "Adjusted physics parameters governing winter snowflakes landing exclusively on your eyelashes.",
+      "forum_reply": "Finally, I can look like a miserable winter protagonist without spending three hours shivering in a blizzard for the aesthetic.",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-27",
+      "subsystem": "Urban Transit & Weather",
+      "tag": "BUGFIX",
+      "title": "Tactile Satisfaction Engine Realigned",
+      "note": "We finally disconnected the pedestrian button wiring from the traffic lights. They now provide a purely placebo-based 'click' for maximum psychological comfort.",
+      "forum_reply": "So I've been pressing traffic lights for months and it wasn't a bug, it was an undocumented feature they just nerfed, devs we live in a simulation and the simulation is gaslighting us.",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-28",
+      "subsystem": "Urban Transit & Weather",
+      "tag": "KNOWN ISSUE",
+      "title": "Ramen-induced red light frequency bug",
+      "note": "Traffic light color transitions are now incorrectly entangled with the steam particle system emitted from hot noodle containers, causing a 340% increase in red-light duration when the player is carrying any soup-based street food above 60°C. Hotfix ETA: unknown — this is now clas",
+      "forum_reply": "",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-29",
+      "subsystem": "Urban Transit & Weather",
+      "tag": "KNOWN ISSUE",
+      "title": "Escalator Hesitation Frame Glitch Persists",
+      "note": "Players still experience 300ms of existential dread when feet hover over moving steps. Development team confirmed this is a physics engine 'vibe check' and not a bug.",
+      "forum_reply": "Dude, we are literally buffering on the soul level just to hold our own weight while standing still.",
+      "dev_model": "Qwen 3.8 27B (Groq)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-30",
+      "subsystem": "Urban Transit & Weather",
+      "tag": "BUGFIX",
+      "title": "Fog Rendering Draw Distance Dropping Below 20 Meters At",
+      "note": "Adjusted physics parameters governing fog rendering draw distance dropping below 20 meters at dawn.",
+      "forum_reply": "Finally, I can stop walking into trees during my morning commute like a confused Victorian ghost wandering through a soup kitchen.",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-31",
+      "subsystem": "Food & Drink Balance",
+      "tag": "BUFF",
+      "title": "Flavor Patch for Ethanol-Based Consumables",
+      "note": "Vodka flavor profile updated from 'Industrial Solvent' to 'Questionable Life Choices.' Adjusted sensory parsing logic so ethanol no longer mimics the taste of a wet bandage.",
+      "forum_reply": "Finally they nerfed the wet bandage meta but forgot to buff my liver's resistance to questionable life choices.",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-32",
+      "subsystem": "Food & Drink Balance",
+      "tag": "BUGFIX",
+      "title": "Fixed Pineapple Pizza Collision Exploit",
+      "note": "Resolved an issue where pineapple slices could clip through the cheese surface layer and phase into pizza hitboxes without the player's explicit consent, causing unintended Hawaiian build-states. As a side effect, durian topping now also respects boundary collisions in the Southe",
+      "forum_reply": "",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-33",
+      "subsystem": "Food & Drink Balance",
+      "tag": "BUFF",
+      "title": "Midnight Ramen Aroma Multiplier Boosted",
+      "note": "Adjusted olfactory rendering pipeline to apply a 400% scent saturation multiplier to instant noodles between 04:00 and 05:00 AM. This compensates for the user's degraded decision-making faculties and low blood sugar levels during early morning sessions.",
+      "forum_reply": "My nose is literally on fire and I want two more packs.",
+      "dev_model": "Qwen 3.8 27B (Groq)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-34",
+      "subsystem": "Food & Drink Balance",
+      "tag": "BUGFIX",
+      "title": "Toast Always Landing Butter-Side Down Due To Gravitatio",
+      "note": "Adjusted physics parameters governing toast always landing butter-side down due to gravitational bias.",
+      "forum_reply": "Finally, the universe stops trolling my breakfast, though I’m sure the crumbs will still find a way to spite me.",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-35",
+      "subsystem": "Food & Drink Balance",
+      "tag": "BUGFIX",
+      "title": "Avocado Ripeness Window Extended By Nanoseconds",
+      "note": "Increased the 'perfect ripeness' duration from 12 seconds to 13 seconds. Devs are still investigating why the fruit chooses to decompose precisely during your blink.",
+      "forum_reply": "FINALLY, one extra nanosecond to rage at my guacamole before it chooses chaos over my dinner.",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-36",
+      "subsystem": "Food & Drink Balance",
+      "tag": "NERF",
+      "title": "Molten cheese roof-of-mouth damage reduced",
+      "note": "Hot pizza cheese has had its roof-of-mouth thermal damage reduced by 40% and now applies a brief 'Burned Palate' debuff (30s cooldown) instead of near-instant pain crits — because a pepperoni slice should not have access to the Paladin class ultimate 'Sear the Soul.' Patch note f",
+      "forum_reply": "",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-37",
+      "subsystem": "Food & Drink Balance",
+      "tag": "BUGFIX",
+      "title": "Matcha Whisk Foam Physics Buff In Kyoto Region",
+      "note": "Adjusted physics parameters governing matcha whisk foam physics buff in Kyoto region.",
+      "forum_reply": "",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-38",
+      "subsystem": "Food & Drink Balance",
+      "tag": "BUGFIX",
+      "title": "Onigiri Plastic Wrapper Tear-Tab Failing Stage 2",
+      "note": "Adjusted physics parameters governing onigiri plastic wrapper tear-tab failing stage 2.",
+      "forum_reply": "Finally, a buff for my breakfast structural integrity because fighting for a lunch snack is not how I want to die today.",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-39",
+      "subsystem": "Food & Drink Balance",
+      "tag": "BUGFIX",
+      "title": "Patched Indestructible Potato Chip Physics",
+      "note": "Fixed a collision mesh error where a single stray potato chip possessed the structural integrity of a neutron star. It should now properly disintegrate into useless crumbs upon contact with human teeth.",
+      "forum_reply": "Finally, after three years of jaw surgery, I can eat nachos again.",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-40",
+      "subsystem": "Food & Drink Balance",
+      "tag": "BUFF",
+      "title": "Hibiki Smoothing Algorithm Patched Again",
+      "note": "Hibiki Whisky smoothness stat has been buffed from 94.7 to 99.2, but developers confirm this is NOT a bug — it is an intentional 27th consecutive 'harmony balance adjustment.' Players who noticed the liquid tasting like 'nothing' are advised to install the $400/750mL premium sens",
+      "forum_reply": "",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-41",
+      "subsystem": "Time & Spacetime",
+      "tag": "BUGFIX",
+      "title": "Mondays Lasting 72 Hours While Weekends Run At 4X Speed",
+      "note": "Adjusted physics parameters governing Mondays lasting 72 hours while weekends run at 4x speed.",
+      "forum_reply": "",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-42",
+      "subsystem": "Time & Spacetime",
+      "tag": "BUGFIX",
+      "title": "Earworms Looping One 6-Second Chorus For 14 Consecutive",
+      "note": "Adjusted physics parameters governing earworms looping one 6-second chorus for 14 consecutive hours.",
+      "forum_reply": "Finally, the developers nerfed my brain’s repeat button because I physically cannot hear that pop song one more time, thank god.",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-43",
+      "subsystem": "Time & Spacetime",
+      "tag": "BUGFIX",
+      "title": "Patched Deja Vu Memory Cache Loop",
+      "note": "Fixed a buffer overflow that caused users to experience current events as historical replays. We cleared the cache; if you feel like you've read this patch note before, ignore it.",
+      "forum_reply": "I already lived through reading this sentence three times and each time it got worse.",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-44",
+      "subsystem": "Time & Spacetime",
+      "tag": "KNOWN ISSUE",
+      "title": "Trefoil knot topology in pocket geometry",
+      "note": "We've identified that localized spacetime curvature inside pocket subvolumes was causing headphone cables to self-ligate into trefoil knots at an unexpected rate, likely a leftover bug from when we rushed the general relativity build. Hotfix is scheduled for a future patch — in t",
+      "forum_reply": "",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-45",
+      "subsystem": "Time & Spacetime",
+      "tag": "BUGFIX",
+      "title": "Gravity Briefly Doubling When Getting Out Of A Warm Kot",
+      "note": "Adjusted physics parameters governing gravity briefly doubling when getting out of a warm kotatsu.",
+      "forum_reply": "",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-46",
+      "subsystem": "Time & Spacetime",
+      "tag": "BUGFIX",
+      "title": "Moonlight Rendering 15% Brighter When You Should Be Asl",
+      "note": "Adjusted physics parameters governing moonlight rendering 15% brighter when you should be asleep.",
+      "forum_reply": "Finally, the developers are attacking my 3 AM doomscrolling habit directly by weaponizing the celestial body against my sleep cycle.",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    },
+    {
+      "id": "PR-47",
+      "subsystem": "Time & Spacetime",
+      "tag": "NERF",
+      "title": "Nerfed Pinky Toe Hitbox Sensitivity",
+      "note": "Lowered the collision damage of corner-strikes from 9999 true damage to a manageable 'unpleasant wobble.' Please stop aggressively pathfinding into furniture.",
+      "forum_reply": "Finally, my ex can corner-strike me without breaking three ribs and six months of therapy bills.",
+      "dev_model": "Gemini 3.1 Flash Lite (Google)",
+      "player_model": "Qwen 4 35B (Nvidia)"
+    },
+    {
+      "id": "PR-48",
+      "subsystem": "Time & Spacetime",
+      "tag": "KNOWN ISSUE",
+      "title": "Mosquito proximity exploit under low-light",
+      "note": "Mosquitoes spawning at 2mm from the player's ear in pitch darkness is a known issue inherited from the Auditory_Lure pathfinding module, which was designed for mate-finding but is incorrectly resolving against human ear geometry. A hotfix is scheduled for v2026.6.1; workaround: a",
+      "forum_reply": "",
+      "dev_model": "Qwen 4 35B (Nvidia)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-49",
+      "subsystem": "Time & Spacetime",
+      "tag": "BUGFIX",
+      "title": "Screen Brightness At 04:00 Am Flashbanging Retinas",
+      "note": "Adjusted physics parameters governing screen brightness at 04:00 AM flashbanging retinas.",
+      "forum_reply": "",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Qwen 3.8 27B (Groq Fallback)"
+    },
+    {
+      "id": "PR-50",
+      "subsystem": "Time & Spacetime",
+      "tag": "BUGFIX",
+      "title": "Christmas Morning Peace Buff Applied Globally",
+      "note": "Adjusted physics parameters governing Christmas morning peace buff applied globally.",
+      "forum_reply": "Finally, a hotfix for my family's annual bloodbath; let's see if the eggnog buff can actually survive my uncle's political monologue.",
+      "dev_model": "Qwen 3.8 27B (Groq Fallback)",
+      "player_model": "Gemini 3.1 Flash Lite (Google)"
+    }
+  ]
+}

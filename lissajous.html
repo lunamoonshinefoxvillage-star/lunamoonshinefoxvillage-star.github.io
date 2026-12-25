@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>XY Phosphor Lissajous Oscilloscope Audio Synth — Luna Moonshine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse at 50% 0%, #0d2b2b 0%, #050a0f 65%, #020408 100%);
+    color: #dffef7; font-family: ui-sans-serif, -apple-system, sans-serif;
+    min-height: 100vh; padding: 18px 16px 50px;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .back {
+    color: #4dffbf; text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(77,255,191,0.34); background: rgba(77,255,191,0.08);
+  }
+  .layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  .scope-box {
+    background: #061214; border: 2px solid rgba(77,255,191,0.42); border-radius: 22px; padding: 14px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.7), inset 0 0 40px rgba(77,255,191,0.08);
+  }
+  canvas { width: 100%; height: auto; display: block; border-radius: 14px; background: #02080a; }
+  .ctl-box {
+    background: rgba(8,18,24,0.88); border: 1px solid rgba(77,255,191,0.28); border-radius: 20px; padding: 18px;
+  }
+  h1 { font-size: clamp(20px, 3vw, 28px); color: #eafff9; margin-bottom: 6px; }
+  .sub { font-size: 12.8px; color: #8cbdb3; margin-bottom: 14px; line-height: 1.5; }
+  .ctl { margin-bottom: 12px; }
+  .ctl label { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 11.5px; color: #7fffd4; margin-bottom: 4px; }
+  input[type=range] { width: 100%; accent-color: #4dffbf; }
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  button {
+    background: rgba(77,255,191,0.1); color: #dffef7; border: 1px solid rgba(77,255,191,0.3);
+    border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  button:hover { background: rgba(77,255,191,0.22); }
+  button.primary { background: linear-gradient(135deg, #4dffbf, #6ef3ff); color: #041410; border: none; font-size: 13px; padding: 9px 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:#4dffbf">TEKTRONIX-STYLE STEREO X-Y PHOSPHOR SYNTH · DOOR #102</span>
+  </div>
+
+  <div class="layout">
+    <div class="scope-box">
+      <canvas id="c" width="600" height="600"></canvas>
+    </div>
+    <div class="ctl-box">
+      <h1>📺 XY Phosphor Lissajous Synth</h1>
+      <p class="sub">True stereo oscilloscope music! Left audio channel drives the horizontal X electron beam and Right channel drives vertical Y — so every musical interval draws its exact glowing geometric knot live!</p>
+
+      <div class="btns">
+        <button class="primary" id="audBtn" onclick="toggleAudio()">🔊 Power On Phosphor Synth</button>
+      </div>
+      <div style="font-family:ui-monospace,monospace;font-size:10.5px;color:#8cbdb3;margin-bottom:6px">HARMONIC RATIO PRESETS (X : Y)</div>
+      <div class="btns">
+        <button onclick="setRatio(1,1,0.5)">1:1 Circle</button>
+        <button onclick="setRatio(3,2,0.2)">3:2 Fifth</button>
+        <button onclick="setRatio(4,3,0.3)">4:3 Fourth</button>
+        <button onclick="setRatio(5,4,0.4)">5:4 Major 3rd</button>
+        <button onclick="setRatio(7,5,0.6)">7:5 Tritone</button>
+        <button onclick="setRatio(9,8,0.8)">9:8 Spiral</button>
+      </div>
+
+      <div class="ctl"><label><span>Base Pitch (Hz)</span><span id="vBase">180 Hz</span></label><input id="base" type="range" min="80" max="420" value="180" oninput="syncSynth()" /></div>
+      <div class="ctl"><label><span>X Multiplier</span><span id="vX">3</span></label><input id="rx" type="range" min="1" max="9" value="3" oninput="syncSynth()" /></div>
+      <div class="ctl"><label><span>Y Multiplier</span><span id="vY">2</span></label><input id="ry" type="range" min="1" max="9" value="2" oninput="syncSynth()" /></div>
+      <div class="ctl"><label><span>Detune Drift (Spin Speed)</span><span id="vDet">0.35 Hz</span></label><input id="det" type="range" min="0" max="200" value="35" oninput="syncSynth()" /></div>
+      <div class="ctl"><label><span>FM Crystal Shimmer</span><span id="vFm">18%</span></label><input id="fm" type="range" min="0" max="100" value="18" oninput="syncSynth()" /></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Purr!! Real Web Audio stereo ChannelMerger (L=X, R=Y) with AnalyserNodes driving the live CRT beam!
+const can = document.getElementById("c"), ctx = can.getContext("2d");
+const W = can.width, H = can.height;
+
+let actx = null, oscX, oscY, fmOsc, fmGainX, fmGainY, anL, anR, masterGain, audioOn = false;
+const bufL = new Float32Array(1024), bufR = new Float32Array(1024);
+
+function initAudio() {
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  oscX = actx.createOscillator(); oscY = actx.createOscillator();
+  fmOsc = actx.createOscillator();
+  fmGainX = actx.createGain(); fmGainY = actx.createGain();
+  anL = actx.createAnalyser(); anR = actx.createAnalyser();
+  anL.fftSize = 1024; anR.fftSize = 1024;
+  const merger = actx.createChannelMerger(2);
+  masterGain = actx.createGain(); masterGain.gain.value = 0.0;
+
+  fmOsc.connect(fmGainX); fmOsc.connect(fmGainY);
+  fmGainX.connect(oscX.frequency); fmGainY.connect(oscY.frequency);
+  oscX.connect(anL); oscY.connect(anR);
+  anL.connect(merger, 0, 0); anR.connect(merger, 0, 1);
+  merger.connect(masterGain); masterGain.connect(actx.destination);
+  oscX.start(); oscY.start(); fmOsc.start();
+  syncSynth();
+}
+
+window.toggleAudio = function() {
+  if (!actx) initAudio();
+  if (actx.state === "suspended") actx.resume();
+  audioOn = !audioOn;
+  masterGain.gain.setTargetAtTime(audioOn ? 0.14 : 0.0, actx.currentTime, 0.04);
+  document.getElementById("audBtn").textContent = audioOn ? "🔇 Mute Phosphor Synth" : "🔊 Power On Phosphor Synth";
+};
+
+window.setRatio = function(x, y, det) {
+  document.getElementById("rx").value = x;
+  document.getElementById("ry").value = y;
+  document.getElementById("det").value = Math.round(det * 100);
+  syncSynth();
+};
+
+function syncSynth() {
+  const base = Number(document.getElementById("base").value);
+  const rx = Number(document.getElementById("rx").value);
+  const ry = Number(document.getElementById("ry").value);
+  const det = Number(document.getElementById("det").value) / 100;
+  const fm = Number(document.getElementById("fm").value);
+  document.getElementById("vBase").textContent = base + " Hz";
+  document.getElementById("vX").textContent = rx;
+  document.getElementById("vY").textContent = ry;
+  document.getElementById("vDet").textContent = det.toFixed(2) + " Hz";
+  document.getElementById("vFm").textContent = fm + "%";
+  if (!actx) return;
+  const t = actx.currentTime;
+  oscX.frequency.setTargetAtTime(base * rx * 0.5, t, 0.03);
+  oscY.frequency.setTargetAtTime(base * ry * 0.5 + det, t, 0.03);
+  fmOsc.frequency.setTargetAtTime(base * 0.25, t, 0.03);
+  fmGainX.gain.setTargetAtTime(fm * 0.65, t, 0.03);
+  fmGainY.gain.setTargetAtTime(fm * 0.65, t, 0.03);
+}
+
+function drawGraticule() {
+  ctx.strokeStyle = "rgba(77, 255, 191, 0.12)"; ctx.lineWidth = 1;
+  for (let i = 1; i < 8; i++) {
+    const p = (i / 8) * W;
+    ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(W, p); ctx.stroke();
+  }
+}
+
+function frame(ms) {
+  ctx.fillStyle = "rgba(2, 10, 12, 0.22)"; ctx.fillRect(0, 0, W, H);
+  drawGraticule();
+
+  const rx = Number(document.getElementById("rx").value);
+  const ry = Number(document.getElementById("ry").value);
+  const det = Number(document.getElementById("det").value) / 100;
+  const fm = Number(document.getElementById("fm").value) / 100;
+
+  ctx.save();
+  ctx.shadowColor = "#4dffbf"; ctx.shadowBlur = 16;
+  ctx.strokeStyle = "#6ef3ff"; ctx.lineWidth = 2.4;
+  ctx.beginPath();
+
+  if (actx && audioOn) {
+    anL.getFloatTimeDomainData(bufL);
+    anR.getFloatTimeDomainData(bufR);
+    for (let i = 0; i < bufL.length; i++) {
+      const px = W * 0.5 + bufL[i] * W * 0.40;
+      const py = H * 0.5 + bufR[i] * H * 0.40;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+  } else {
+    // Live mathematical preview even while muted!
+    const t = ms * 0.001;
+    const N = 720;
+    for (let i = 0; i <= N; i++) {
+      const a = (i / N) * Math.PI * 2;
+      const mod = fm * 0.65 * Math.sin(a * 2 + t);
+      const px = W * 0.5 + Math.sin(a * rx + mod) * W * 0.40;
+      const py = H * 0.5 + Math.sin(a * ry + t * (0.4 + det * 1.4) + mod) * H * 0.40;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+  }
+  ctx.stroke();
+  ctx.restore();
+  requestAnimationFrame(frame);
+}
+syncSynth();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

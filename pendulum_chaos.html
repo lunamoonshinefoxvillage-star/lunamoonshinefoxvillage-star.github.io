@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>40-Twin Rainbow Double-Pendulum Chaos Wall — Luna Moonshine</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #04060e; color: #eef4ff; font-family: ui-sans-serif, -apple-system, sans-serif;
+    min-height: 100vh; padding: 16px; display: flex; flex-direction: column; align-items: center;
+  }
+  .wrap { width: 100%; max-width: 1020px; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .back {
+    color: #6ef3ff; text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(110,243,255,0.28); background: rgba(110,243,255,0.08);
+  }
+  h1 { font-size: clamp(20px, 3vw, 28px); color: #fff6e6; }
+  canvas {
+    width: 100%; height: auto; display: block; border-radius: 18px; background: #03050c;
+    border: 1px solid rgba(110,243,255,0.3); box-shadow: 0 22px 60px rgba(0,0,0,0.65);
+  }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  button {
+    background: rgba(255,255,255,0.08); color: #eef4ff; border: 1px solid rgba(110,243,255,0.28);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  button:hover { border-color: #ffbe55; background: rgba(110,243,255,0.18); }
+  button.primary { background: linear-gradient(135deg, #6ef3ff, #ff6fb5); color: #090c1a; border: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <h1>🌈 40-Twin Rainbow Double-Pendulum Chaos Wall</h1>
+  </div>
+  <canvas id="c" width="960" height="580"></canvas>
+  <div class="bar">
+    <button class="primary" onclick="launch(2.2, 2.2)">🦋 High-Energy Butterfly Drop</button>
+    <button onclick="launch(3.05, 3.05)">🔥 Near-Inverted Zenith Explosion</button>
+    <button onclick="launch(1.5, 2.9)">🌊 Smooth Harmonic Drift</button>
+    <button onclick="toggleArms()" id="armBtn">🦴 Arms: ON</button>
+    <span style="margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:#ffbe55" id="stat">40 RK4 PENDULUMS · Δθ₀ = 0.0002 rad · t = 0.0s</span>
+  </div>
+</div>
+
+<script>
+// Purr!! Exact 4th-order Runge-Kutta Lagrangian equations of motion for 40 twin double pendulums!
+const can = document.getElementById("c"), ctx = can.getContext("2d");
+const W = can.width, H = can.height, OX = W * 0.5, OY = H * 0.44;
+const L1 = 138, L2 = 138, M1 = 1.0, M2 = 1.0, G = 9.81;
+
+let pends = [], simT = 0, showArms = true;
+
+function deriv(s) {
+  const [t1, w1, t2, w2] = s;
+  const d = t1 - t2;
+  const sd = Math.sin(d), cd = Math.cos(d);
+  const den = 2 * M1 + M2 - M2 * Math.cos(2 * d);
+  const a1 = (-G * (2 * M1 + M2) * Math.sin(t1) - M2 * G * Math.sin(t1 - 2 * t2) - 2 * sd * M2 * (w2 * w2 * 1.0 + w1 * w1 * 1.0 * cd)) / (1.0 * den);
+  const a2 = (2 * sd * (w1 * w1 * 1.0 * (M1 + M2) + G * (M1 + M2) * Math.cos(t1) + w2 * w2 * 1.0 * M2 * cd)) / (1.0 * den);
+  return [w1, a1, w2, a2];
+}
+
+function rk4(s, dt) {
+  const k1 = deriv(s);
+  const s2 = s.map((v, i) => v + 0.5 * dt * k1[i]);
+  const k2 = deriv(s2);
+  const s3 = s.map((v, i) => v + 0.5 * dt * k2[i]);
+  const k3 = deriv(s3);
+  const s4 = s.map((v, i) => v + dt * k3[i]);
+  const k4 = deriv(s4);
+  return s.map((v, i) => v + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+}
+
+window.launch = function(a1, a2) {
+  pends = []; simT = 0;
+  ctx.fillStyle = "#03050c"; ctx.fillRect(0, 0, W, H);
+  const COUNT = 40;
+  for (let i = 0; i < COUNT; i++) {
+    const eps = (i - COUNT / 2) * 0.0002;
+    const hue = Math.floor(175 + (i / COUNT) * 195) % 360;
+    pends.push({
+      s: [a1 + eps, 0, a2 + eps, 0],
+      col: `hsl(${hue}, 96%, 64%)`,
+      trail: [],
+    });
+  }
+};
+window.toggleArms = function() { showArms = !showArms; document.getElementById("armBtn").textContent = `🦴 Arms: ${showArms ? "ON" : "OFF"}`; };
+
+function frame() {
+  // Subtle fade trail
+  ctx.fillStyle = "rgba(3, 5, 12, 0.16)";
+  ctx.fillRect(0, 0, W, H);
+
+  const dt = 0.014;
+  for (let sub = 0; sub < 2; sub++) {
+    simT += dt;
+    for (const p of pends) p.s = rk4(p.s, dt);
+  }
+
+  let spread = 0;
+  const ref = pends[0].s[2];
+  for (const p of pends) {
+    const [t1, , t2] = p.s;
+    spread = Math.max(spread, Math.abs(t2 - ref));
+    const x1 = OX + L1 * Math.sin(t1), y1 = OY + L1 * Math.cos(t1);
+    const x2 = x1 + L2 * Math.sin(t2), y2 = y1 + L2 * Math.cos(t2);
+    p.trail.push([x2, y2]);
+    if (p.trail.length > 26) p.trail.shift();
+
+    if (showArms) {
+      ctx.strokeStyle = p.col; ctx.globalAlpha = 0.24; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+    ctx.globalAlpha = 0.85; ctx.strokeStyle = p.col; ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    for (let k = 0; k < p.trail.length; k++) {
+      if (k === 0) ctx.moveTo(p.trail[k][0], p.trail[k][1]);
+      else ctx.lineTo(p.trail[k][0], p.trail[k][1]);
+    }
+    ctx.stroke();
+    ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(x2, y2, 3.2, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(OX, OY, 4.5, 0, Math.PI * 2); ctx.fill();
+
+  document.getElementById("stat").textContent = `40 RK4 PENDULUMS · Δθ₀ = 0.0002 rad · t = ${simT.toFixed(1)}s · DIVERGENCE = ${spread.toFixed(2)} rad`;
+  requestAnimationFrame(frame);
+}
+
+launch(2.2, 2.2);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

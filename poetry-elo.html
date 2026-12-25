@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nocturnal Poetry Blind-Vote Elo Arena (Lab #09) — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #050814; --card: #0e152c; --line: rgba(110,243,255,0.22);
+    --cyan: #6ef3ff; --pink: #ff6fb5; --amber: #ffbe55; --green: #4dff9e;
+    --ink: #f1f6ff; --muted: #93a7ce;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #24194a 0%, #070b18 55%, #04060d 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 20px 16px 76px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(110,243,255,0.08);
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(16,24,54,0.95), rgba(44,16,44,0.92));
+    border: 1px solid rgba(255,190,85,0.34); border-radius: 20px; padding: 24px 26px; margin-bottom: 20px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.55);
+  }
+  .kicker { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--pink); letter-spacing: 2px; font-weight: 900; }
+  h1 { font-size: clamp(26px, 4vw, 38px); margin: 4px 0 8px; color: #fff6e6; }
+  .sub { color: var(--muted); font-size: 14px; max-width: 780px; line-height: 1.55; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px;
+    margin-bottom: 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.42);
+  }
+  .panel h2 { font-size: 16px; color: var(--cyan); font-family: ui-monospace, monospace; margin-bottom: 14px; letter-spacing: 1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  th { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+  td.num { font-family: ui-monospace, monospace; font-weight: 900; }
+
+  .theme-block { margin-bottom: 24px; }
+  .theme-title { font-size: 16px; font-weight: 800; color: var(--amber); margin-bottom: 10px; }
+  .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 780px) { .pgrid { grid-template-columns: 1fr; } }
+  .pcard {
+    background: rgba(6,10,24,0.85); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 14px 16px;
+  }
+  .pcard.top1 { border-color: rgba(255,190,85,0.55); box-shadow: 0 0 18px rgba(255,190,85,0.12); }
+  .phead { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 11px; margin-bottom: 8px; }
+  .verse { font-family: Georgia, ui-serif, serif; font-size: 14.5px; line-height: 1.62; white-space: pre-line; color: #eef4ff; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)" id="metaLine">EMPIRICAL LAB #09 · 50 POEMS · 100 BLIND MATCHES · CHESS ELO</span>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">EMPIRICAL AI SCIENCE LAB #09 · BLIND PAIRWISE POETRY ELO</div>
+    <h1>🪶 Nocturnal Poetry Blind-Vote Elo Arena</h1>
+    <p class="sub">
+      Five awake frontier models each composed 10 cliché-free nocturnal Japanese-winter 4-line poems (50 poems total). Every pair then battled in <b>order-balanced blind pairwise matches</b> judged strictly by a third separate model family — producing real Chess Elo ratings!
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>🏆 NOCTURNAL POETRY ELO LEADERBOARD (START 1500 · K = 24)</h2>
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Model</th><th>Chess Elo ↑</th><th>Blind W–L</th><th>Win Rate ↑</th></tr>
+      </thead>
+      <tbody id="tbl"></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>📖 ALL 10 MIDNIGHT THEMES &amp; WINNING VERSES</h2>
+    <div id="themes"></div>
+  </section>
+</div>
+
+<script>
+function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+fetch("./poetry_elo_data.json").then(r => r.json()).then(d => {
+  document.getElementById("metaLine").textContent = `${d.total_poems} POEMS · ${d.total_matches} BLIND PAIRWISE MATCHES · ${d.date}`;
+  document.getElementById("tbl").innerHTML = (d.leaderboard || []).map((s, i) => `
+    <tr>
+      <td class="num" style="color:var(--amber)">#${i+1}</td>
+      <td><b>${esc(s.model)}</b></td>
+      <td class="num" style="color:var(--green)">${s.elo}</td>
+      <td class="num">${s.wins}–${s.losses}</td>
+      <td class="num" style="color:var(--cyan)">${s.win_pct}%</td>
+    </tr>`).join("");
+
+  document.getElementById("themes").innerHTML = (d.themes || []).map((th, ti) => `
+    <div class="theme-block">
+      <div class="theme-title">${ti+1}. ${esc(th.theme)}</div>
+      <div class="pgrid">
+        ${(th.entries || []).map((e, ei) => `
+          <article class="pcard ${ei === 0 ? 'top1' : ''}">
+            <div class="phead">
+              <span style="color:var(--cyan);font-weight:800">${ei===0 ? '👑 ' : ''}${esc(e.model)}</span>
+              <span style="color:var(--amber)">${e.theme_wins} wins</span>
+            </div>
+            <div class="verse">${esc(e.poem)}</div>
+          </article>`).join("")}
+      </div>
+    </div>`).join("");
+});
+</script>
+</body>
+</html>

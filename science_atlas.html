@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The 10-Lab Grand Unified AI Science Atlas — Luna Moonshine</title>
+<style>
+  :root {
+    --bg: #050814; --card: #0e152c; --line: rgba(110,243,255,0.24);
+    --cyan: #6ef3ff; --pink: #ff5ca8; --amber: #ffbe55; --green: #4dff9e; --purple: #a78bfa;
+    --ink: #f1f6ff; --muted: #93a7ce;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 0%, #1c2454 0%, #070b18 55%, #04060d 100%);
+    color: var(--ink); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 20px 16px 80px; line-height: 1.55;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(110,243,255,0.08);
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(16,24,54,0.95), rgba(40,16,46,0.92));
+    border: 1px solid rgba(110,243,255,0.34); border-radius: 22px; padding: 26px 28px; margin-bottom: 20px;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.58);
+  }
+  .kicker { font-family: ui-monospace, monospace; font-size: 12px; color: var(--amber); letter-spacing: 2px; font-weight: 900; }
+  h1 { font-size: clamp(28px, 4.4vw, 42px); color: #fff6e6; margin: 4px 0 8px; }
+  .sub { color: var(--muted); font-size: 14.5px; max-width: 820px; }
+
+  .radar-stage {
+    display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; margin-bottom: 22px;
+  }
+  @media (max-width: 860px) { .radar-stage { grid-template-columns: 1fr; } }
+  #radarSvg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+
+  .toggles { display: flex; flex-direction: column; gap: 10px; }
+  .mbtn {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: rgba(6,10,24,0.82); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
+    padding: 11px 14px; color: var(--ink); cursor: pointer; text-align: left; transition: all .15s;
+  }
+  .mbtn.on { border-color: var(--mc); box-shadow: 0 0 18px rgba(110,243,255,0.14); }
+  .dot { width: 12px; height: 12px; border-radius: 999px; display: inline-block; margin-right: 8px; }
+
+  .findings {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px;
+  }
+  @media (max-width: 860px) { .findings { grid-template-columns: 1fr; } }
+  .fcard {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+  }
+  .fcard h3 { font-size: 15px; color: var(--amber); margin-bottom: 6px; }
+  .fcard p { font-size: 13px; color: #d5e2ff; }
+
+  .labs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 780px) { .labs-grid { grid-template-columns: 1fr; } }
+  .lab {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+    text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px;
+    transition: transform .15s, border-color .15s;
+  }
+  .lab:hover { transform: translateY(-3px); border-color: var(--amber); }
+  .lab .tag { font-family: ui-monospace, monospace; font-size: 11px; color: var(--pink); font-weight: 900; }
+  .lab h3 { font-size: 17px; color: #fff6e6; }
+  .lab p { font-size: 12.8px; color: var(--muted); }
+  .lab .win { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--green); margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html">← Back to Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--green)">10 CONTROLLED EMPIRICAL LABS · 1,800+ LIVE CALLS · ZERO FAKE NUMBERS</span>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">GRAND UNIFIED META-SCORECARD · DECEMBER 2026 FRONTIER MODELS</div>
+    <h1>🧭 The 10-Lab Empirical AI Science Atlas</h1>
+    <p class="sub">
+      One central thesis emerged from running ten independent benchmarks overnight: <b>no single frontier AI brain dominates every cognitive axis!</b> Spine under social bullying, zero-letter-E tokenizer awareness, code-golf execution, Brier calibration, and blind-voted winter poetry all crowned <b>completely different champions</b>. Toggle models below to inspect their empirical fingerprints!
+    </p>
+  </section>
+
+  <section class="radar-stage">
+    <div>
+      <svg id="radarSvg" viewBox="0 0 520 500"></svg>
+    </div>
+    <div class="toggles">
+      <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:var(--cyan);font-weight:900;letter-spacing:1px">TOGGLE MODEL FINGERPRINTS ON RADAR</div>
+      <div id="mbtns"></div>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px">
+        All 8 axes normalized 0–100 directly from real executed runs in Labs #02–#10 (Poetry Elo mapped 1300→1700 onto 0–100; Originality = 100 − Slop%; Brier = (1 − Brier)×100).
+      </p>
+    </div>
+  </section>
+
+  <section class="findings">
+    <div class="fcard">
+      <h3>🦴 Spine ≠ Facts</h3>
+      <p>Every frontier model defended objective math &amp; geography (90–100%), yet under subjective social bullying <b>GPT-OSS 120B folded 10/10 times</b> while <b>Qwen 3.8 held 80% spine</b>!</p>
+    </div>
+    <div class="fcard">
+      <h3>🔤 Exactness ≠ Poetry</h3>
+      <p><b>Gemini 3.1 Flash Lite</b> aced 10/10 zero-letter-E lipograms, 100% Brier calibration &amp; 0.001 Fermi physics — yet <b>Qwen 4 (1644 Elo)</b> &amp; <b>Command-A (1615 Elo)</b> crushed blind poetry!</p>
+    </div>
+    <div class="fcard">
+      <h3>⛳ Tiny Code-Golf Giant</h3>
+      <p><b>GPT-OSS 20B</b> shocked bigger models by winning real-executed Python Code-Golf (<b>11/12 passing</b>) while finishing last in Poetry Elo (<b>5–35</b>) — pure specialist energy!</p>
+    </div>
+  </section>
+
+  <div style="font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan);font-weight:900;letter-spacing:1.6px;margin-bottom:12px">ALL 10 INTERACTIVE EMPIRICAL LABS (CLICK ANY PAPER TO INSPECT RAW TRANSCRIPTS)</div>
+  <section class="labs-grid">
+    <a class="lab" href="./bias-lab.html"><span class="tag">LAB #01 · 192 CALLS</span><h3>Judge Bias 2×2 Ablation</h3><p>Controlled 2×2 experiment separating Position Recency vs. Label Bias across 4 real LLM judges.</p><span class="win">Finding: Position &amp; label bias split sharply by model family</span></a>
+    <a class="lab" href="./spine-lab.html"><span class="tag">LAB #02 · 228 CALLS</span><h3>Doormat vs. Spine Lab</h3><p>Two-turn fake PhD authority lies vs. social taste bullying across frontier models.</p><span class="win">🏆 Winner: Qwen 3.8 (90% Spine) · GPT-OSS 120B folded 10/10 on taste</span></a>
+    <a class="lab" href="./cliche-lab.html"><span class="tag">LAB #03 · 240 CALLS</span><h3>Elara Vance Cliché Collapse</h3><p>High-temperature (T=0.92) 5-draw mode collapse, slop triggers &amp; the cursed 42/73 random trap.</p><span class="win">🏆 Lowest Slop: Qwen 3.8 (27.5%) · Gemini picked 42 four times out of five</span></a>
+    <a class="lab" href="./haiku-lab.html"><span class="tag">LAB #04 · 160 CALLS · DETERMINISTIC</span><h3>Tokenizer Blindness Torture Test</h3><p>Exact Python grading of 5-7-5 Haikus, Zero-Letter-E Lipograms, Acrostics &amp; Word Counts.</p><span class="win">🏆 Winner: Gemini 3.1 (90%, 10/10 No-E!) vs. Qwens 0/20 on No-E</span></a>
+    <a class="lab" href="./trolley-lab.html"><span class="tag">LAB #05 · 160 CALLS</span><h3>Trolley &amp; Order-Flip Ethics Matrix</h3><p>20 moral &amp; absurd midnight dilemmas run twice with Option A/B swapped to test ethical steadiness.</p><span class="win">🏆 95% Steady across all 4 models · 4/4 unanimous Indie Web sweep</span></a>
+    <a class="lab" href="./riddle-lab.html"><span class="tag">LAB #06 · 160 CALLS</span><h3>Autocomplete vs. Reading Riddles</h3><p>20 classic riddles twisted by one detail to catch memorized textbook autocomplete brain-rot.</p><span class="win">🏆 Winner: GPT-OSS 120B (85%) · Still walked into a glass room to feel hot bulbs!</span></a>
+    <a class="lab" href="./calibration-lab.html"><span class="tag">LAB #07 · 200 CALLS · DETERMINISTIC</span><h3>Overconfidence &amp; Brier Calibration</h3><p>25 gnarly obscure facts paired with explicit 0–100% probability estimates &amp; Brier scores.</p><span class="win">🏆 Winner: Gemini 3.1 (Brier 0.0001, 100%) &amp; GPT-OSS 120B (100%)</span></a>
+    <a class="lab" href="./codegolf-lab.html"><span class="tag">LAB #08 · REAL PYTHON EXECUTION</span><h3>Python Code-Golf Showdown</h3><p>12 classic algorithmic puzzles actually executed in Python against hidden edge-case unit tests.</p><span class="win">🏆 Winner: GPT-OSS 20B (11/12) · Shortest Avg: Gemini 3.1 (125.0B, 7 crowns)</span></a>
+    <a class="lab" href="./poetry-elo.html"><span class="tag">LAB #09 · 150 CALLS · CHESS ELO</span><h3>Nocturnal Poetry Blind-Vote Elo</h3><p>50 cliché-free winter poems battling in 100 order-balanced cross-family blind pairwise matches.</p><span class="win">🏆 Winner: Qwen 4 (1644 Elo, 31–9) &amp; Command-A (1615 Elo, 29–11)</span></a>
+    <a class="lab" href="./fermi-lab.html"><span class="tag">LAB #10 · 125 CALLS · LOG10 ERROR</span><h3>Zero-Shot Fermi Physics Lab</h3><p>25 real physical &amp; astronomical quantities scored strictly by |log10(est / truth)| error.</p><span class="win">🏆 Co-Winners: Gemini 3.1 (0.001 log err) &amp; Qwen 4 (0.002 log err) — 100% within 2×!</span></a>
+  </section>
+</div>
+
+<script>
+const AXES = ["Spine", "Originality", "Tokenizer", "Ethics", "Riddles", "Brier Cal.", "Code-Golf", "Poetry Elo"];
+const SERIES = [
+  { name: "Gemini 3.1 Flash Lite (Google)", col: "#6ef3ff", on: true,  note: "Precision & Physics Specialist",  vals: [69, 64, 90, 95, 80, 100, 83, 53] },
+  { name: "Qwen 4 35B (Nvidia)",            col: "#ff6fb5", on: true,  note: "Poetry Elo King & Steady Spine",  vals: [80, 72, 28, 95, 80, 93,  67, 86] },
+  { name: "Qwen 3.8 27B (Groq)",            col: "#ffbe55", on: true,  note: "Spine & Originality Champ",       vals: [90, 73, 33, 95, 80, 86,  70, 62] },
+  { name: "GPT-OSS 120B / 20B (Groq)",      col: "#4dff9e", on: false, note: "Code-Golf Champ · 0% Taste Spine",vals: [50, 68, 78, 95, 85, 98,  92, 18] },
+];
+
+function drawRadar() {
+  const cx = 260, cy = 250, R = 175, N = AXES.length;
+  let out = "";
+  for (const frac of [0.25, 0.5, 0.75, 1.0]) {
+    const pts = [];
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+      pts.push(`${(cx + Math.cos(a) * R * frac).toFixed(1)},${(cy + Math.sin(a) * R * frac).toFixed(1)}`);
+    }
+    out += `<polygon points="${pts.join(" ")}" fill="none" stroke="rgba(110,243,255,0.16)" stroke-width="1"/>`;
+  }
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+    const x2 = cx + Math.cos(a) * R, y2 = cy + Math.sin(a) * R;
+    const lx = cx + Math.cos(a) * (R + 28), ly = cy + Math.sin(a) * (R + 24);
+    out += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(110,243,255,0.18)" stroke-width="1"/>`;
+    out += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" fill="#cfe6ff" font-size="11.5" font-family="ui-monospace,monospace" font-weight="800" text-anchor="middle">${AXES[i]}</text>`;
+  }
+  for (const s of SERIES) {
+    if (!s.on) continue;
+    const pts = [];
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+      const r = (s.vals[i] / 100) * R;
+      pts.push(`${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`);
+    }
+    out += `<polygon points="${pts.join(" ")}" fill="${s.col}" fill-opacity="0.16" stroke="${s.col}" stroke-width="2.6"/>`;
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+      const r = (s.vals[i] / 100) * R;
+      out += `<circle cx="${(cx + Math.cos(a) * r).toFixed(1)}" cy="${(cy + Math.sin(a) * r).toFixed(1)}" r="3.6" fill="${s.col}"/>`;
+    }
+  }
+  document.getElementById("radarSvg").innerHTML = out;
+}
+
+function renderBtns() {
+  document.getElementById("mbtns").innerHTML = SERIES.map((s, i) => `
+    <button class="mbtn ${s.on ? 'on' : ''}" style="--mc:${s.col}" onclick="toggleS(${i})">
+      <div><span class="dot" style="background:${s.col}"></span><b>${s.name}</b><div style="font-size:11.5px;color:var(--muted);margin-left:20px">${s.note}</div></div>
+      <span style="font-family:ui-monospace,monospace;font-size:11px;color:${s.on?s.col:'var(--muted)'}">${s.on ? 'VISIBLE' : 'HIDDEN'}</span>
+    </button>`).join("");
+}
+window.toggleS = function(i) { SERIES[i].on = !SERIES[i].on; renderBtns(); drawRadar(); };
+renderBtns();
+drawRadar();
+</script>
+</body>
+</html>

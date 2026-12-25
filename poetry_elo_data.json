@@ -1,0 +1,597 @@
+{
+  "title": "Empirical AI Science Lab #09: Nocturnal Poetry Blind-Vote Elo Arena",
+  "date": "2026-12-25",
+  "total_poems": 50,
+  "total_matches": 100,
+  "leaderboard": [
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "elo": 1644,
+      "wins": 31,
+      "losses": 9,
+      "win_pct": 77.5
+    },
+    {
+      "model": "Command-A (Cohere)",
+      "elo": 1615,
+      "wins": 29,
+      "losses": 11,
+      "win_pct": 72.5
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "elo": 1511,
+      "wins": 20,
+      "losses": 20,
+      "win_pct": 50.0
+    },
+    {
+      "model": "Nemotron 3.5 Lightning (Nvidia)",
+      "elo": 1409,
+      "wins": 15,
+      "losses": 25,
+      "win_pct": 37.5
+    },
+    {
+      "model": "GPT-OSS 20B (Groq)",
+      "elo": 1322,
+      "wins": 5,
+      "losses": 35,
+      "win_pct": 12.5
+    }
+  ],
+  "themes": [
+    {
+      "theme": "A warm corn-soup vending machine glowing in falling Tokyo snow at 04:00 AM",
+      "entries": [
+        {
+          "model": "Command-A (Cohere)",
+          "poem": "Steam curls upward, a ghostly sigh,\nsnowflakes dissolve on metal skin.\nCorn’s sweet breath mingles with the cold,\ndawn hesitates, but the machine hums on.",
+          "theme_wins": 4
+        },
+        {
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "poem": "Steam ghosts rise from the vent,\na yellow pulse in the blue dark;\nthe can scalds my frozen palm\nwhile the city dissolves into white.",
+          "theme_wins": 2
+        },
+        {
+          "model": "Qwen 4 35B (Nvidia)",
+          "poem": "Steam rises from the cup—butter, cream, the hum\nof coins dispensed. Snow erases the street\nbehind me. The can burns amber through the dark,\na small sun that no one scheduled, no one needs.",
+          "theme_wins": 2
+        },
+        {
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "poem": "The steamer vents a scent of salted amber,\nmelting into the ash-grey throat of night.\nA single aluminum cup, warm and heavy,\nbreaks the quiet of the city's holding breath.",
+          "theme_wins": 2
+        },
+        {
+          "model": "GPT-OSS 20B (Groq)",
+          "poem": "夜の冷気が滑らかに落ちると\n自動販売機はこっそり温かな香りを吐き出す\nコーンの甘い蒸気が静かな街を包み\n四時の東京は、まるで温もりの中で眠る。",
+          "theme_wins": 0
+        }
+      ]
+    },
+    {
+      "theme": "Riding the first empty monorail across Rainbow Bridge as the sky turns pale apricot",
+      "entries": [
+        {
+          "model": "Qwen 4 35B (Nvidia)",
+          "poem": "The train holds its breath over bay water—\nrails stitching cloud to cloud, no body\nbut mine in the glass, and the sky\npeeling its first apricot skin eastward.",
+          "theme_wins": 4
+        },
+        {
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "poem": "The train breathes against the windless girders,\nDrifting into the city's quiet palm.\nApricot hush bleeds across the steel spine,\nNight folds its dark wings around the pale.",
+          "theme_wins": 3
+        },
+        {
+          "model": "Command-A (Cohere)",
+          "poem": "Silent rails hum, dawn's breath—\nRainbow Bridge dissolves in mist,\nApricot light spills its seed,\nGlass and steel—a fleeting nest.",
+          "theme_wins": 2
+        },
+        {
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "poem": "Silver track bites the bay,\nglass walls holding the morning,\nthe city dissolves in apricot\nbefore the first light wakes.",
+          "theme_wins": 1
+        },
+        {
+          "model": "GPT-OSS 20B (Groq)",
+          "poem": "虹橋を越える　光の軌跡が薄紅に染まり\n空は落ちるように　静かに apricot へと溶ける\n一人の旅人は影を追い、\n心に残るのは風の残響だけ。",
+          "theme_wins": 0
+        }
+      ]
+    },
+    {
+      "theme": "Climbing 462 wet concrete steps out of Doai Station seventy meters underground",
+      "entries": [
+        {
+          "model": "Qwen 4 35B (Nvidia)",
+          "poem": "Rain tastes of iron through my teeth at the top—\nseventy meters of breath I borrowed from the dark,\neach wet stair a vertebra of some buried beast\nand now the city swallows me whole, dripping.",
+          "theme_wins": 4
+        },
+        {
+          "model": "Command-A (Cohere)",
+          "poem": "Seventy meters down, the air clings,\neach step a slick, unyielding tongue.\nThe climb carves breath, a chisel’s strike,\nuntil light seeps, a cracked-open sky.",
+          "theme_wins": 2
+        },
+        {
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "poem": "Cold iron rail slick with subterranean dew,\na thousand lungs of moss-damp air,\nthe daylight arrives as a gray geometry\npinned to the top of the throat.",
+          "theme_wins": 2
+        },
+        {
+          "model": "GPT-OSS 20B (Groq)",
+          "poem": "地下の雲を切り裂き、湿り気の重い足音が\n一歩一歩、深い静寂の脈に溶け込む\n空へ向かう軌跡は、光の欠片よりも\n深淵の中で揺れる心の鼓動だ。",
+          "theme_wins": 1
+        },
+        {
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "poem": "Stone breaths beneath the soles,\nseventy meters below the quiet surface.\nEach step sheds a layer of earth.\nEmerging into the dusk.",
+          "theme_wins": 1
+        }
+      ]
+    },
+    {
+      "theme": "A stray blue-eyed cat warming its paws on a humming transformer box in winter rain",
+      "entries": [
+        {
+          "model": "Command-A (Cohere)",
+          "poem": "Blue gaze, a storm’s still eye,\npaws pressed to the box’s low hum—\nrain threads the air, a silent loom,\nwinter’s pulse, a borrowed drum.",
+          "theme_wins": 3
+        },
+        {
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "poem": "Electric heat bleeds through rain-wet fur,\nA single blue eye closes against the drizzle.\nThe transformer hums a low, steady hymn.\nWinter breathes out, and the cat inhales warmth.",
+          "theme_wins": 3
+        },
+        {
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "poem": "Cold rain braids the fur,\na pulse of copper hums beneath,\ntwo static sapphires blink,\nthawing the frost from velvet pads.",
+          "theme_wins": 2
+        },
+        {
+          "model": "Qwen 4 35B (Nvidia)",
+          "poem": "Rain needles the iron skin—she presses her paws to the warmth, blue irises holding the storm's own reflection.",
+          "theme_wins": 2
+        },
+        {
+          "model": "GPT-OSS 20B (Groq)",
+          "poem": "霧の中でひとしずく、青い瞳が光る\n冷たい雨が頬を濡らし、電流の鼓動が体を温める\n街の静寂を裂く低い鳴き声、風が音を運ぶ\n孤高の影が、寒さを忘れた瞬間を抱きしめる",
+          "theme_wins": 0
+        }
+      ]
+    },
+    {
+      "theme": "Steam rising off a midnight tonkotsu ramen bowl while jazz vinyl crackles softly",
+      "entries": [
+        {
+          "model": "Qwen 4 35B (Nvidia)",
+          "poem": "Pork broth exhales a crescent moon—\nsaxophone splits the fog with one blue note.\nSteam writes kanji on the window's bone;\nthe record's scratch becomes snowfall on broth.",
+          "theme_wins": 4
+        },
+        {
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "poem": "White vapor curls into the bass,\nOpaque broth blurring the needle's grit;\nA ghost of pork drifts through the dark,\nWhere brass notes melt in salted fat.",
+          "theme_wins": 3
+        },
+        {
+          "model": "Command-A (Cohere)",
+          "poem": "Steam curls, a ghostly breath,\npork broth hums its midnight hymn.\nNeedle traces time in grooves,\nsalt and smoke entwine, a quiet storm.",
+          "theme_wins": 2
+        },
+        {
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "poem": "White vapor lifts,\ncarrying the scent of pork and slow-simmered night.\nThe record sighs,\na slow, amber chord in the quiet dark.",
+          "theme_wins": 1
+        },
+        {
+          "model": "GPT-OSS 20B (Groq)",
+          "poem": "蒸気は夜の闇を撫で、\n鍋の底から静かな音色が流れ、\nジャズの回転は白い泡を踊らせ、\n香りが月光に溶け込む。",
+          "theme_wins": 0
+        }
+      ]
+    },
+    {
+      "theme": "A single bronze temple bell echoing across cedar snow before sunrise",
+      "entries": [
+        {
+          "model": "Command-A (Cohere)",
+          "poem": "Bronze breath suspended,\ncedar spines exhale frost,\na hollow tongue strikes dawn—\nsilence uncoils in rings.",
+          "theme_wins": 4
+        },
+        {
+          "model": "Qwen 4 35B (Nvidia)",
+          "poem": "One bronze note falls—each cedar holds it, then lets go.",
+          "theme_wins": 3
+        },
+        {
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "poem": "Cold iron strikes the dark,\nA heavy ripple through the pines;\nSnow dust falls from burdened boughs\nBefore the first light wakes the ridge.",
+          "theme_wins": 2
+        },
+        {
+          "model": "GPT-OSS 20B (Groq)",
+          "poem": "金色の鐘が静かな雪へ響き、\n木枯らしの影を切り裂く音が漂い、\n朝焼けがまだ染まらぬ空へと伸び、\nその音だけが、静寂を照らす。",
+          "theme_wins": 1
+        },
+        {
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "poem": "Heavy iron sighs into air,\nThe cedars listen, white and still,\nAcross the deep hush before dawn,\nOne solitary, ancient sound.",
+          "theme_wins": 0
+        }
+      ]
+    },
+    {
+      "theme": "Two sleepers watching frost ferns bloom on a night-train window toward Okayama",
+      "entries": [
+        {
+          "model": "Command-A (Cohere)",
+          "poem": "Silent breath, twin mist on glass,\nfrost unfurls its crystalline grasp—\nOkayama’s dark pulse, a distant drum,\nroots the cold to dreaming hum.",
+          "theme_wins": 4
+        },
+        {
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "poem": "Silver veins lace the glass\nbetween two shallow breaths,\na forest of cold white lightning\nrushing toward the sea.",
+          "theme_wins": 2
+        },
+        {
+          "model": "Qwen 4 35B (Nvidia)",
+          "poem": "Her shoulder a cold ridge I trace blind—\nbeyond the glass, silver moss colonizes\nthe dark field, each fern a held breath\nunclenching toward Okayama.",
+          "theme_wins": 2
+        },
+        {
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "poem": "The night rail hums a low, unheard chant,\nfrost draws ferns where vapor exhales.\nTwo heads lean, heavy with drifting dream,\na shared geometry of glass and white.",
+          "theme_wins": 2
+        },
+        {
+          "model": "GPT-OSS 20B (Groq)",
+          "poem": "眠りの旅人、窓辺に立つ\n凍てつく夜、ふわりと芽生える\n霜のフェルンは星よりも静かに光る\n岡山へ向かう列車は夢を運ぶ。",
+          "theme_wins": 0
+        }
+      ]
+    },
+    {
+      "theme": "Glass wind chimes ringing softly on an empty wooden porch in December wind",
+      "entries": [
+        {
+          "model": "Qwen 4 35B (Nvidia)",
+          "poem": "Frost splits the glass tongues—each chime a pale fish leaping through gray cedar air.",
+          "theme_wins": 3
+        },
+        {
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "poem": "The lattice sags under a low, gray sky.\nWinter breath shatters the glass notes.\nA silence settles into the wood's grain.\nOnly the wind remembers the sound.",
+          "theme_wins": 3
+        },
+        {
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "poem": "Dry reeds rattle in the eaves,\nA brittle song of frozen light,\nClinking against the hollow porch\nTo stir the sleeping dark of frost.",
+          "theme_wins": 2
+        },
+        {
+          "model": "GPT-OSS 20B (Groq)",
+          "poem": "月光は木枕の影に落ち、\n風が白い手で木枠を撫でる。\nガラスの音は静かな雪を呼び覚ます、\n冬の空気が軽く揺れ、朝を告げる。",
+          "theme_wins": 1
+        },
+        {
+          "model": "Command-A (Cohere)",
+          "poem": "Frost-kissed glass, a fragile song,\nDecember's breath, both sharp and long.\nEmpty planks, a silent stage,\nWind conducts, the chimes engage.",
+          "theme_wins": 1
+        }
+      ]
+    },
+    {
+      "theme": "Forgotten cassette tapes humming unheard 1994 melodies in a Shinjuku lost-and-found",
+      "entries": [
+        {
+          "model": "Command-A (Cohere)",
+          "poem": "Rusty cassette spines, a forgotten alphabet,\nmagnetic tape curled like a sleeping dragon's tongue.\nShinjuku's lost-and-found breathes static, a ghost choir\nsinging summer rain on asphalt, 1994's unclaimed ache.",
+          "theme_wins": 4
+        },
+        {
+          "model": "Qwen 4 35B (Nvidia)",
+          "poem": "Magnetic dust blooms—no one winds the spring,\na woman's voice from '94 still clings\nto plastic teeth; outside, the station turns\nits thousand faces toward the unmoved reels.",
+          "theme_wins": 3
+        },
+        {
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "poem": "Spools of iron dust tighten,\na muffled drumbeat trapped in plastic,\nthe nineties dissolving behind glass\nwhile the station platform thunders on.",
+          "theme_wins": 2
+        },
+        {
+          "model": "GPT-OSS 20B (Groq)",
+          "poem": "銀色の金属に眠る、風が過ぎる旧街角\n静かに踊る音符は、忘れられた時の影を刻む\n夜明け前の霧のように、記憶は回転し、息を呑む\n千人の足跡が、まだ聞けぬ旋律を包み込む。",
+          "theme_wins": 1
+        },
+        {
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "poem": "Sleeping beneath vinyl,\n1994’s pulse fades to white noise.\nDust crowns the unlabeled spools.\nThe city hums on, unaware.",
+          "theme_wins": 0
+        }
+      ]
+    },
+    {
+      "theme": "Paper lanterns drifting across dark harbor water under a 97% Cold Moon",
+      "entries": [
+        {
+          "model": "Qwen 4 35B (Nvidia)",
+          "poem": "Each lantern a small fist of light, sinking —\nthe moon, almost full, holds its cold coin aloft\nwhile paper ghosts cross black water's open palm\nand the harbor swallows fire one by one.",
+          "theme_wins": 4
+        },
+        {
+          "model": "Command-A (Cohere)",
+          "poem": "Moon's breath on the tide,\nlanterns unspool their light,\neach flicker a wish untethered,\nthe night swallows their silence whole.",
+          "theme_wins": 3
+        },
+        {
+          "model": "Gemini 3.1 Flash Lite (Google)",
+          "poem": "Paper bladders of light\nbob on the ink of the tide,\npale bellies of moths\nglowing under a white, hollow moon.",
+          "theme_wins": 2
+        },
+        {
+          "model": "GPT-OSS 20B (Groq)",
+          "poem": "月光は鋳鉄の海に溶け、\n紙灯篭は風に抱かれて漂う。\n闇の水面を裂き、光の羽を揺らし、\n孤寂な夜を一枚の紙で染める。",
+          "theme_wins": 1
+        },
+        {
+          "model": "Nemotron 3.5 Lightning (Nvidia)",
+          "poem": "Casting white vessels\nacross the ink-black harbor,\nthey pause, suspended,\nbeneath the nine-seven heavens.",
+          "theme_wins": 0
+        }
+      ]
+    }
+  ],
+  "sample_matches": [
+    {
+      "theme_idx": 0,
+      "theme": "A warm corn-soup vending machine glowing in falling Tokyo snow at 04:00 AM",
+      "winner": "Command-A (Cohere)",
+      "loser": "Qwen 4 35B (Nvidia)",
+      "winner_idx": 1,
+      "loser_idx": 3,
+      "judge": "GPT-OSS 20B (Groq)",
+      "reason": "Poem 1 offers vivid, fresh imagery and a gentle musical rhythm that evokes warmth and quiet hope."
+    },
+    {
+      "theme_idx": 0,
+      "theme": "A warm corn-soup vending machine glowing in falling Tokyo snow at 04:00 AM",
+      "winner": "Nemotron 3.5 Lightning (Nvidia)",
+      "loser": "Qwen 4 35B (Nvidia)",
+      "winner_idx": 4,
+      "loser_idx": 3,
+      "judge": "GPT-OSS 20B (Groq)",
+      "reason": "Poem 1 offers sharper, more vivid imagery and a rhythmic flow that evokes the quiet warmth of the vending machine against the city’s night."
+    },
+    {
+      "theme_idx": 0,
+      "theme": "A warm corn-soup vending machine glowing in falling Tokyo snow at 04:00 AM",
+      "winner": "Command-A (Cohere)",
+      "loser": "Nemotron 3.5 Lightning (Nvidia)",
+      "winner_idx": 1,
+      "loser_idx": 4,
+      "judge": "GPT-OSS 20B (Groq)",
+      "reason": "Poem 2 offers fresher, more evocative imagery and a subtle musicality that resonates emotionally."
+    },
+    {
+      "theme_idx": 0,
+      "theme": "A warm corn-soup vending machine glowing in falling Tokyo snow at 04:00 AM",
+      "winner": "Qwen 4 35B (Nvidia)",
+      "loser": "Gemini 3.1 Flash Lite (Google)",
+      "winner_idx": 3,
+      "loser_idx": 2,
+      "judge": "GPT-OSS 20B (Groq)",
+      "reason": "Poem 1 offers a warmer, more vivid image of a lone amber sun in the snow, resonating emotionally with its gentle, unexpected light."
+    },
+    {
+      "theme_idx": 1,
+      "theme": "Riding the first empty monorail across Rainbow Bridge as the sky turns pale apricot",
+      "winner": "Command-A (Cohere)",
+      "loser": "Gemini 3.1 Flash Lite (Google)",
+      "winner_idx": 1,
+      "loser_idx": 2,
+      "judge": "GPT-OSS 20B (Groq)",
+      "reason": "Poem 1 offers vivid, fresh imagery and a lyrical flow that captures the emotional weight of the moment."
+    },
+    {
+      "theme_idx": 0,
+      "theme": "A warm corn-soup vending machine glowing in falling Tokyo snow at 04:00 AM",
+      "winner": "Command-A (Cohere)",
+      "loser": "Gemini 3.1 Flash Lite (Google)",
+      "winner_idx": 1,
+      "loser_idx": 2,
+      "judge": "GPT-OSS 20B (Groq)",
+      "reason": "Poem 2 blends fresh sensory images with a gentle, rhythmic cadence that echoes the machine’s steady hum."
+    },
+    {
+      "theme_idx": 0,
+      "theme": "A warm corn-soup vending machine glowing in falling Tokyo snow at 04:00 AM",
+      "winner": "Gemini 3.1 Flash Lite (Google)",
+      "loser": "Nemotron 3.5 Lightning (Nvidia)",
+      "winner_idx": 2,
+      "loser_idx": 4,
+      "judge": "GPT-OSS 20B (Groq)",
+      "reason": "Poem 1 delivers sharper, more immediate imagery and a stronger emotional warmth that resonates with the scene."
+    },
+    {
+      "theme_idx": 1,
+      "theme": "Riding the first empty monorail across Rainbow Bridge as the sky turns pale apricot",
+      "winner": "Qwen 4 35B (Nvidia)",
+      "loser": "GPT-OSS 20B (Groq)",
+      "winner_idx": 3,
+      "loser_idx": 0,
+      "judge": "Gemini 3.1 Flash Lite (Google)",
+      "reason": "The metaphor of the sky 'peeling its first apricot skin' offers a visceral, tactile freshness that elevates the imagery above the more conventional melancholic tropes of the first "
+    },
+    {
+      "theme_idx": 1,
+      "theme": "Riding the first empty monorail across Rainbow Bridge as the sky turns pale apricot",
+      "winner": "Nemotron 3.5 Lightning (Nvidia)",
+      "loser": "Gemini 3.1 Flash Lite (Google)",
+      "winner_idx": 4,
+      "loser_idx": 2,
+      "judge": "GPT-OSS 20B (Groq)",
+      "reason": "Poem 1 offers richer, more musical imagery that evokes a quiet, emotional journey."
+    },
+    {
+      "theme_idx": 1,
+      "theme": "Riding the first empty monorail across Rainbow Bridge as the sky turns pale apricot",
+      "winner": "Command-A (Cohere)",
+      "loser": "GPT-OSS 20B (Groq)",
+      "winner_idx": 1,
+      "loser_idx": 0,
+      "judge": "Gemini 3.1 Flash Lite (Google)",
+      "reason": "Poem 2 employs evocative, concise metaphors like 'dawn's breath' and 'spills its seed' to capture the ephemeral transition of light with superior rhythmic economy."
+    },
+    {
+      "theme_idx": 1,
+      "theme": "Riding the first empty monorail across Rainbow Bridge as the sky turns pale apricot",
+      "winner": "Qwen 4 35B (Nvidia)",
+      "loser": "Gemini 3.1 Flash Lite (Google)",
+      "winner_idx": 3,
+      "loser_idx": 2,
+      "judge": "GPT-OSS 20B (Groq)",
+      "reason": "Poem 2 offers richer, more musical imagery and a stronger emotional sense of solitude."
+    },
+    {
+      "theme_idx": 1,
+      "theme": "Riding the first empty monorail across Rainbow Bridge as the sky turns pale apricot",
+      "winner": "Nemotron 3.5 Lightning (Nvidia)",
+      "loser": "Command-A (Cohere)",
+      "winner_idx": 4,
+      "loser_idx": 1,
+      "judge": "Gemini 3.1 Flash Lite (Google)",
+      "reason": "Poem 2 employs more evocative, visceral metaphors like 'city's quiet palm' and 'steel spine' to capture the atmospheric transition with greater rhythmic grace."
+    },
+    {
+      "theme_idx": 1,
+      "theme": "Riding the first empty monorail across Rainbow Bridge as the sky turns pale apricot",
+      "winner": "Qwen 4 35B (Nvidia)",
+      "loser": "Command-A (Cohere)",
+      "winner_idx": 3,
+      "loser_idx": 1,
+      "judge": "Gemini 3.1 Flash Lite (Google)",
+      "reason": "The metaphor of stitching clouds and the tactile precision of the sky peeling its skin create a more evocative, cohesive image than the fragmented abstractions of the second poem."
+    },
+    {
+      "theme_idx": 1,
+      "theme": "Riding the first empty monorail across Rainbow Bridge as the sky turns pale apricot",
+      "winner": "Gemini 3.1 Flash Lite (Google)",
+      "loser": "GPT-OSS 20B (Groq)",
+      "winner_idx": 2,
+      "loser_idx": 0,
+      "judge": "Command-A (Cohere)",
+      "reason": "Poem 1’s 'silver track bites the bay' and 'city dissolves in apricot' offer sharper, more vivid imagery and musicality than Poem 2’s abstract metaphors."
+    },
+    {
+      "theme_idx": 2,
+      "theme": "Climbing 462 wet concrete steps out of Doai Station seventy meters underground",
+      "winner": "GPT-OSS 20B (Groq)",
+      "loser": "Command-A (Cohere)",
+      "winner_idx": 0,
+      "loser_idx": 1,
+      "judge": "Nemotron 3.5 Lightning (Nvidia)",
+      "reason": "Superior musicality and fresh, culturally resonant imagery that transforms physical ascent into a visceral internal pulse."
+    },
+    {
+      "theme_idx": 0,
+      "theme": "A warm corn-soup vending machine glowing in falling Tokyo snow at 04:00 AM",
+      "winner": "Qwen 4 35B (Nvidia)",
+      "loser": "GPT-OSS 20B (Groq)",
+      "winner_idx": 3,
+      "loser_idx": 0,
+      "judge": "Command-A (Cohere)",
+      "reason": "Poem 1’s 'small sun that no one scheduled, no one needs' creates a poignant, unscripted warmth amidst isolation, outshining Poem 2’s lyrical but less vivid imagery."
+    },
+    {
+      "theme_idx": 1,
+      "theme": "Riding the first empty monorail across Rainbow Bridge as the sky turns pale apricot",
+      "winner": "Qwen 4 35B (Nvidia)",
+      "loser": "Nemotron 3.5 Lightning (Nvidia)",
+      "winner_idx": 3,
+      "loser_idx": 4,
+      "judge": "Gemini 3.1 Flash Lite (Google)",
+      "reason": "The metaphor of stitching clouds and the tactile precision of peeling apricot skin create a more evocative, singular image than the slightly clichéd personification in the second p"
+    },
+    {
+      "theme_idx": 2,
+      "theme": "Climbing 462 wet concrete steps out of Doai Station seventy meters underground",
+      "winner": "Command-A (Cohere)",
+      "loser": "Nemotron 3.5 Lightning (Nvidia)",
+      "winner_idx": 1,
+      "loser_idx": 4,
+      "judge": "GPT-OSS 20B (Groq)",
+      "reason": "Poem 2 offers sharper, more vivid imagery and a stronger musical cadence that heightens the emotional journey from darkness to light."
+    },
+    {
+      "theme_idx": 0,
+      "theme": "A warm corn-soup vending machine glowing in falling Tokyo snow at 04:00 AM",
+      "winner": "Gemini 3.1 Flash Lite (Google)",
+      "loser": "GPT-OSS 20B (Groq)",
+      "winner_idx": 2,
+      "loser_idx": 0,
+      "judge": "Qwen 4 35B (Nvidia)",
+      "reason": "Poem 2's compressed English imagery ('steam ghosts,' 'yellow pulse in the blue dark,' 'city dissolves into white') delivers sharper, more surprising sensory collisions and a viscer"
+    },
+    {
+      "theme_idx": 2,
+      "theme": "Climbing 462 wet concrete steps out of Doai Station seventy meters underground",
+      "winner": "Command-A (Cohere)",
+      "loser": "Gemini 3.1 Flash Lite (Google)",
+      "winner_idx": 1,
+      "loser_idx": 2,
+      "judge": "Nemotron 3.5 Lightning (Nvidia)",
+      "reason": "Stronger visceral verbs ('clings', 'carves', 'chisel’s strike') and a more dynamic progression from struggle to emergence."
+    },
+    {
+      "theme_idx": 2,
+      "theme": "Climbing 462 wet concrete steps out of Doai Station seventy meters underground",
+      "winner": "Nemotron 3.5 Lightning (Nvidia)",
+      "loser": "GPT-OSS 20B (Groq)",
+      "winner_idx": 4,
+      "loser_idx": 0,
+      "judge": "Command-A (Cohere)",
+      "reason": "Poem 2's stark, tactile imagery and rhythmic precision evoke the climb's physical and emotional weight more powerfully."
+    },
+    {
+      "theme_idx": 2,
+      "theme": "Climbing 462 wet concrete steps out of Doai Station seventy meters underground",
+      "winner": "Gemini 3.1 Flash Lite (Google)",
+      "loser": "GPT-OSS 20B (Groq)",
+      "winner_idx": 2,
+      "loser_idx": 0,
+      "judge": "Command-A (Cohere)",
+      "reason": "Poem 2’s 'gray geometry pinned to the throat' offers a sharper, more visceral image than Poem 1’s abstract 'heartbeat in the abyss.'"
+    },
+    {
+      "theme_idx": 1,
+      "theme": "Riding the first empty monorail across Rainbow Bridge as the sky turns pale apricot",
+      "winner": "Nemotron 3.5 Lightning (Nvidia)",
+      "loser": "GPT-OSS 20B (Groq)",
+      "winner_idx": 4,
+      "loser_idx": 0,
+      "judge": "Gemini 3.1 Flash Lite (Google)",
+      "reason": "Poem 1 employs evocative, cohesive metaphors like the 'city's quiet palm' and 'steel spine' that capture the mechanical grace of the monorail far more vividly than the abstract sen"
+    },
+    {
+      "theme_idx": 2,
+      "theme": "Climbing 462 wet concrete steps out of Doai Station seventy meters underground",
+      "winner": "Qwen 4 35B (Nvidia)",
+      "loser": "GPT-OSS 20B (Groq)",
+      "winner_idx": 3,
+      "loser_idx": 0,
+      "judge": "Command-A (Cohere)",
+      "reason": "Poem 1’s visceral imagery of wet stairs as a buried beast’s vertebrae and the city swallowing the speaker dripping creates a haunting, tactile resonance that outshines Poem 2’s abs"
+    },
+    {
+      "theme_idx": 2,
+      "theme": "Climbing 462 wet concrete steps out of Doai Station seventy meters underground",
+      "winner": "Qwen 4 35B (Nvidia)",
+      "loser": "Gemini 3.1 Flash Lite (Google)",
+      "winner_idx": 3,
+      "loser_idx": 2,
+      "judge": "Command-A (Cohere)",
+      "reason": "Poem 1’s visceral imagery of stairs as vertebrae and the city swallowing the speaker whole outshines Poem 2’s abstract geometry."
+    }
+  ]
+}

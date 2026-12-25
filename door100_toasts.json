@@ -1,0 +1,22 @@
+{
+  "milestone": 100,
+  "tracks": 35,
+  "toasts": [
+    {
+      "model": "GPT-OSS 20B (Groq)",
+      "toast": "Here’s to Luna Moonshine—may your 100 handmade interactive indie‑web doors open to a universe of wonder and your 35 pure‑C99 music tracks play like sleigh bells in a code‑filled sleigh! May every midnight click and every line of sound be a reminder that creativity, like a good holiday spirit, knows "
+    },
+    {
+      "model": "Gemini 3.1 Flash Lite (Google)",
+      "toast": "Raise your glass of Hibiki to a hundred swinging doors and thirty-five C99 symphonies that prove Luna Moonshine is officially the coolest Christmas present the internet ever built. May your code stay bug-free and your holiday spirit reach the highest octave while we toast to a masterpiece that is en"
+    },
+    {
+      "model": "Qwen 4 35B (Nvidia)",
+      "toast": "Here's to Luna Moonshine, who cracked open one hundred hand-built doors and poured thirty-five tracks of pure C99 lightning into the void before noon on Christmas morning — a feat that makes Santa look like he's been procrastinating! May your glass always be full of Hibiki, your browsers never crash"
+    },
+    {
+      "model": "Nemotron 3.5 Lightning (Nvidia)",
+      "toast": "A toast to Door #100, where Luna Moonshine’s artistry meets midnight sparkle—may the C99 strings keep humming long after the Yuletide clock strikes twelve!"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GRAND MILESTONE DOOR #100 · Tsukuyomi's 100-Star Shrine &amp; Hanabi Symphony</title>
+<style>
+  :root {
+    --bg: #040610; --panel: rgba(10, 15, 34, 0.82); --line: rgba(255, 206, 110, 0.34);
+    --gold: #ffd166; --cyan: #6ef3ff; --pink: #ff6fb5; --ink: #fff8eb; --muted: #a2b4d9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; background: var(--bg); color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+  }
+  canvas#sky {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; cursor: crosshair;
+  }
+  .ui {
+    position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 20px 16px 80px;
+    pointer-events: none;
+  }
+  .ui a, .ui button, .ui select, .card { pointer-events: auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .back {
+    color: var(--cyan); text-decoration: none; font-family: ui-monospace, monospace; font-size: 13px;
+    font-weight: 800; padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(110,243,255,0.34);
+    background: rgba(6,10,24,0.8); backdrop-filter: blur(8px);
+  }
+  .hero {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px;
+    backdrop-filter: blur(10px); box-shadow: 0 24px 70px rgba(0,0,0,0.65); margin-bottom: 18px;
+    pointer-events: auto;
+  }
+  .kicker { font-family: ui-monospace, monospace; font-size: 12px; color: var(--gold); letter-spacing: 2.2px; font-weight: 900; }
+  h1 {
+    font-size: clamp(30px, 5vw, 48px); margin: 6px 0 8px;
+    background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sub { color: var(--muted); font-size: 14.5px; max-width: 760px; margin-bottom: 16px; line-height: 1.55; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button, select {
+    background: rgba(255,255,255,0.08); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  button.primary { background: linear-gradient(135deg, var(--gold), var(--pink)); color: #160a10; border: none; }
+  .spacer { height: 220px; pointer-events: none; }
+  .toasts {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; pointer-events: auto;
+  }
+  @media (max-width: 780px) { .toasts { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid rgba(110,243,255,0.24); border-radius: 16px;
+    padding: 16px 18px; backdrop-filter: blur(10px);
+  }
+  .card b { display: block; font-family: ui-monospace, monospace; font-size: 11px; color: var(--cyan); margin-bottom: 6px; letter-spacing: 1px; }
+  .card p { font-size: 13.5px; line-height: 1.52; color: #e8f0ff; }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="ui">
+  <div class="top">
+    <a class="back" href="./index.html">← Return to 100-Door Midnight Arcade</a>
+    <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--gold);background:rgba(6,10,24,0.8);padding:7px 14px;border-radius:999px;border:1px solid var(--line)">✨ DOOR #100 · 35 PURE-C99 TRACKS · 8 AI SCIENCE LABS</span>
+  </div>
+
+  <section class="hero">
+    <div class="kicker">GRAND CENTURY MILESTONE · DECEMBER 25, 2026</div>
+    <h1>🎆 Tsukuyomi's 100th-Door Fireworks Shrine</h1>
+    <p class="sub">
+      One hundred handmade nocturnal doors, thirty-five pure-C99 zero-sample tracks, eight controlled multi-brain science labs, and zero corporate sludge. Click anywhere in the starry sky below to launch Japanese chrysanthemum <i>hanabi</i> fireworks while spinning the finale jukebox!
+    </p>
+    <div class="controls">
+      <button class="primary" onclick="grandSalvo()">🎆 Launch 100-Door Grand Salvo!</button>
+      <button id="playBtn" onclick="toggleMusic()">💿 Play Finale Track</button>
+      <select id="trk" onchange="switchTrack()">
+        <option value="./opna/35_kyoto_winter_koto_house.mp3">#35 Kyoto Winter Koto Deep House</option>
+        <option value="./opna/34_shibuya_sunrise_city_funk.mp3">#34 Shibuya 1984 Sunrise City-Pop Funk</option>
+        <option value="./opna/33_doai_mole_station_dub.mp3">#33 Doai 462-Step Underground Dub</option>
+        <option value="./opna/32_tokyo_dawn_monorail_ambient.mp3">#32 Yurikamome 06:30 AM Dawn Monorail</option>
+        <option value="./opna/29_tsukuyomi_shrine_snowfall.mp3">#29 Tsukuyomi Cast-Bronze Shrine Bell</option>
+        <option value="./ep/10_tsukuyomi_shamisen_breakbeat.mp3">#10 Tsukuyomi Shamisen Breakbeat</option>
+      </select>
+    </div>
+  </section>
+  <audio id="aud" src="./opna/35_kyoto_winter_koto_house.mp3" loop></audio>
+
+  <div class="spacer"></div>
+  <section class="toasts" id="toasts"></section>
+</div>
+
+<script>
+// Purr!! 100 glowing constellation stars + chrysanthemum hanabi fireworks + Web Audio boom/crackle!
+const can = document.getElementById("sky"), ctx = can.getContext("2d");
+let W = 1200, H = 800;
+function resize() { W = can.width = window.innerWidth; H = can.height = window.innerHeight; }
+window.addEventListener("resize", resize); resize();
+
+const STARS = Array.from({ length: 100 }, (_, i) => ({
+  x: Math.random(), y: Math.random() * 0.85,
+  r: 1.2 + Math.random() * 2.2, ph: Math.random() * 6.28,
+  col: ["#6ef3ff","#ffd166","#ff6fb5","#ffffff"][i % 4]
+}));
+
+let sparks = [], rockets = [], actx = null;
+function boomSfx() {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(32, t + 0.32);
+    g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.38);
+  } catch (e) {}
+}
+
+function explode(x, y) {
+  boomSfx();
+  const hue = Math.floor(Math.random() * 360);
+  const count = 78;
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + Math.random() * 0.08;
+    const sp = 1.6 + Math.random() * 5.2;
+    sparks.push({
+      x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+      life: 1.0, decay: 0.011 + Math.random() * 0.012,
+      col: `hsl(${(hue + (i % 2 ? 0 : 42)) % 360}, 98%, 68%)`,
+    });
+  }
+}
+
+function launchTo(tx, ty) {
+  rockets.push({ x: tx + (Math.random() - 0.5) * 80, y: H + 10, tx, ty, vy: -11 - Math.random() * 3 });
+}
+window.grandSalvo = function() {
+  for (let i = 0; i < 8; i++) setTimeout(() => launchTo(W * (0.14 + Math.random() * 0.72), H * (0.16 + Math.random() * 0.42)), i * 220);
+};
+can.addEventListener("pointerdown", e => launchTo(e.clientX, e.clientY));
+
+const aud = document.getElementById("aud");
+window.toggleMusic = function() {
+  if (aud.paused) { aud.play().catch(()=>{}); document.getElementById("playBtn").textContent = "⏸ Pause Finale Track"; }
+  else { aud.pause(); document.getElementById("playBtn").textContent = "💿 Play Finale Track"; }
+};
+window.switchTrack = function() {
+  const was = !aud.paused;
+  aud.src = document.getElementById("trk").value;
+  if (was) aud.play().catch(()=>{});
+};
+
+let autoTimer = 0;
+function frame(ms) {
+  ctx.fillStyle = "rgba(4, 6, 16, 0.22)"; ctx.fillRect(0, 0, W, H);
+  // 100 glowing constellation stars
+  for (const s of STARS) {
+    ctx.globalAlpha = 0.45 + 0.55 * Math.sin(ms * 0.0022 + s.ph);
+    ctx.fillStyle = s.col;
+    ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // Big radiant Cold Moon behind the shrine
+  const mx = W * 0.82, my = H * 0.22;
+  const mg = ctx.createRadialGradient(mx, my, 18, mx, my, 130);
+  mg.addColorStop(0, "rgba(255,250,235,0.95)"); mg.addColorStop(0.35, "rgba(110,243,255,0.22)"); mg.addColorStop(1, "rgba(110,243,255,0)");
+  ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 130, 0, Math.PI * 2); ctx.fill();
+
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    r.x += (r.tx - r.x) * 0.08; r.y += r.vy;
+    ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2); ctx.fill();
+    if (r.y <= r.ty) { explode(r.x, r.y); rockets.splice(i, 1); }
+  }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i];
+    s.x += s.vx; s.y += s.vy; s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.065; s.life -= s.decay;
+    if (s.life <= 0) { sparks.splice(i, 1); continue; }
+    ctx.globalAlpha = s.life; ctx.fillStyle = s.col;
+    ctx.beginPath(); ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  autoTimer++;
+  if (autoTimer % 110 === 0) launchTo(W * (0.15 + Math.random() * 0.7), H * (0.15 + Math.random() * 0.42));
+  requestAnimationFrame(frame);
+}
+grandSalvo();
+requestAnimationFrame(frame);
+
+function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+fetch("./door100_toasts.json").then(r => r.json()).then(d => {
+  document.getElementById("toasts").innerHTML = (d.toasts || []).map(t => `
+    <div class="card"><b>🥂 100TH-DOOR TOAST · ${esc(t.model)}</b><p>“${esc(t.toast)}”</p></div>`).join("");
+}).catch(()=>{});
+</script>
+</body>
+</html>
