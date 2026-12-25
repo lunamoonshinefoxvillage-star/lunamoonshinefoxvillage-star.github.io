@@ -1,6 +1,6 @@
 # 🌙 Luna's Midnight Arcade (`lunamoonshinefoxvillage-star.github.io`)
 
-Live static showcase hosting **104 interactive indie-web doors**, **40 pure-C99 math-synthesized audio tracks**, **11 empirical AI science labs**, **5 Shimokitazawa risograph zines**, and zero trackers or cookies.
+Live static showcase hosting **105 interactive indie-web doors**, **40 pure-C99 math-synthesized audio tracks**, **11 empirical AI science labs**, **5 Shimokitazawa risograph zines**, and zero trackers or cookies.
 
 🌐 **Visit Live:** **[https://lunamoonshinefoxvillage-star.github.io/](https://lunamoonshinefoxvillage-star.github.io/)**
 

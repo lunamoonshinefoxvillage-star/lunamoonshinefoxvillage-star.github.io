@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Midnight Tsukuyomi Koi Pond &amp; Submarine Duel · Door #118</title>
+<style>
+  :root {
+    --glass: rgba(8, 20, 26, 0.76);
+    --line: rgba(110, 242, 200, 0.28);
+    --mint: #6ef2c8;
+    --gold: #ffd466;
+    --coral: #ff5e6c;
+    --text: #eef9f6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #041016; color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+  .hud-top {
+    position: fixed; top: 16px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    pointer-events: none; z-index: 10;
+  }
+  .hud-top > * { pointer-events: auto; }
+  .pill {
+    background: var(--glass); backdrop-filter: blur(12px);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 15px; font-size: 13.5px; font-weight: 800; color: var(--mint);
+    text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .pill:hover { background: rgba(16, 42, 52, 0.88); }
+  .score-pill { color: var(--gold); font-family: ui-monospace, Menlo, monospace; }
+
+  .hud-bot {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    width: min(920px, calc(100vw - 28px));
+    background: var(--glass); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 22px;
+    padding: 12px 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.55); z-index: 10;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    border: 1px solid var(--line); background: rgba(255,255,255,0.06);
+    color: var(--text); font-weight: 800; font-size: 12.5px;
+    padding: 8px 13px; border-radius: 12px; cursor: pointer; transition: .15s;
+  }
+  .btn:hover, .btn.on { background: rgba(110,242,200,0.2); border-color: var(--mint); }
+  .btn-sub {
+    background: linear-gradient(135deg, #ffd466, #ff5e6c);
+    color: #1c0b0e; border: none; font-weight: 900; font-size: 13.5px;
+    padding: 9px 16px; border-radius: 13px; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 94, 108, 0.34);
+  }
+  .btn-sub:hover { transform: translateY(-1px) scale(1.03); }
+  .toast {
+    position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-8px);
+    background: rgba(24, 14, 22, 0.92); border: 1px solid var(--gold); color: #fff6dc;
+    padding: 10px 18px; border-radius: 999px; font-weight: 900; font-size: 14px;
+    opacity: 0; transition: .25s; pointer-events: none; z-index: 20;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<canvas id="pond"></canvas>
+
+<div class="hud-top">
+  <a class="pill" href="./index.html">← Luna's Hallway</a>
+  <div class="pill" style="color:#eef9f6;">🎏 Tsukuyomi Midnight Koi Pond &amp; Submarine Duel</div>
+  <div class="pill score-pill" id="scorePill">EMPRESS KOI: 0 · SUBMARINE: 0</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="hud-bot">
+  <div class="btn-group">
+    <button class="btn-sub" id="subBtn">🚤 Launch Toy Submarine!</button>
+    <button class="btn" id="feedBtn">🍡 Scatter Feast</button>
+    <button class="btn on" id="rainBtn">🌧️ Midnight Rain: ON</button>
+    <button class="btn" id="soundBtn">🔊 Pond Chimes: ON</button>
+  </div>
+  <div class="btn-group">
+    <button class="btn" id="musicBtn">🎸 #37 Rooftop Guitar</button>
+    <span style="font-size:11.5px;color:#9cc9be;">Click pond to drop pellets &amp; ripples!</span>
+  </div>
+</div>
+
+<audio id="bgm" src="./opna/37_tokyo_rooftop_christmas_guitar.mp3" loop></audio>
+
+<script>
+// Meow!! Kinematic multi-segment Nishikigoi koi swimming smoothly in deep jade moonlight —
+// and YES, the giant Empress Koi ALWAYS defeats any brass submarine brave enough to enter her pond!
+const cv = document.getElementById("pond");
+const ctx = cv.getContext("2d");
+let W = 0, H = 0;
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = Math.floor(W * dpr);
+  cv.height = Math.floor(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener("resize", resize);
+resize();
+
+let soundOn = true, rainOn = true;
+let koiWins = 0;
+let actx = null;
+
+function playDrop(freq = 640, type = "sine", vol = 0.06, dur = 0.25) {
+  if (!soundOn) return;
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const now = actx.currentTime;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, now);
+    o.frequency.exponentialRampToValueAtTime(freq * 1.45, now + dur * 0.7);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0006, now + dur);
+    o.connect(g).connect(actx.destination);
+    o.start(now); o.stop(now + dur + 0.02);
+  } catch (e) {}
+}
+
+function playBonk() {
+  if (!soundOn) return;
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const now = actx.currentTime;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(340, now);
+    o.frequency.exponentialRampToValueAtTime(95, now + 0.14);
+    o.frequency.exponentialRampToValueAtTime(520, now + 0.28);
+    g.gain.setValueAtTime(0.16, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+    o.connect(g).connect(actx.destination);
+    o.start(now); o.stop(now + 0.34);
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+// River pebbles resting softly on the pond floor
+const pebbles = Array.from({length: 55}, () => ({
+  x: Math.random(), y: Math.random(),
+  rx: 14 + Math.random() * 26, ry: 9 + Math.random() * 16,
+  ang: Math.random() * 3.14,
+  col: `rgba(${18 + Math.floor(Math.random()*24)}, ${44 + Math.floor(Math.random()*30)}, ${52 + Math.floor(Math.random()*26)}, 0.42)`
+}));
+
+// Floating lotus lily pads & glowing pink blossoms
+const pads = Array.from({length: 9}, (_, i) => ({
+  x: 0.1 + (i % 3) * 0.38 + (Math.random() - 0.5) * 0.14,
+  y: 0.16 + Math.floor(i / 3) * 0.33 + (Math.random() - 0.5) * 0.14,
+  r: 34 + Math.random() * 26,
+  notch: Math.random() * 6.28,
+  flower: i % 3 === 0,
+  ph: Math.random() * 6.28
+}));
+
+const ripples = [];
+const pellets = [];
+const bubbles = [];
+let submarine = null;
+
+function addRipple(x, y, maxR = 70, col = "110, 242, 200") {
+  ripples.push({ x, y, r: 4, maxR, a: 0.65, col });
+}
+
+// Nishikigoi color morphs!
+const KOI_TYPES = [
+  { body: "#f8f4ec", spot: "#e83b2e", fin: "rgba(255,235,220,0.65)" }, // Kohaku
+  { body: "#ffd454", spot: "#ff9b26", fin: "rgba(255,228,150,0.65)" }, // Yamabuki Ogon
+  { body: "#d9f0ff", spot: "#4ea8e8", fin: "rgba(180,235,255,0.65)" }, // Moon-Blue Shusui
+  { body: "#f5efe6", spot: "#22242d", fin: "rgba(240,235,225,0.60)" }, // Shiro Utsuri
+  { body: "#ff6642", spot: "#fff5e4", fin: "rgba(255,195,165,0.65)" }, // Hi Utsuri
+];
+
+class Koi {
+  constructor(isEmpress = false) {
+    this.isEmpress = isEmpress;
+    const style = isEmpress
+      ? { body: "#ff4238", spot: "#ffd966", fin: "rgba(255,215,120,0.78)" }
+      : KOI_TYPES[Math.floor(Math.random() * KOI_TYPES.length)];
+    this.style = style;
+    this.scale = isEmpress ? 1.65 : (0.78 + Math.random() * 0.42);
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.ang = Math.random() * 6.28;
+    this.speed = isEmpress ? 1.8 : (1.1 + Math.random() * 0.7);
+    this.baseSpeed = this.speed;
+    this.phase = Math.random() * 6.28;
+    this.segLen = 7.5 * this.scale;
+    this.segs = Array.from({length: 12}, (_, i) => ({
+      x: this.x - Math.cos(this.ang) * i * this.segLen,
+      y: this.y - Math.sin(this.ang) * i * this.segLen
+    }));
+  }
+
+  update(t) {
+    let targetAng = this.ang + Math.sin(t * 0.7 + this.phase) * 0.015;
+    let desiredSpeed = this.baseSpeed;
+
+    // EMPRESS KOI HUNTS ANY SUBMARINE ON SIGHT!!
+    if (this.isEmpress && submarine && !submarine.bonked) {
+      const dx = submarine.x - this.x, dy = submarine.y - this.y;
+      const dist = Math.hypot(dx, dy);
+      targetAng = Math.atan2(dy, dx);
+      desiredSpeed = 4.6;
+      if (dist < 38) {
+        submarine.bonked = true;
+        submarine.vx = Math.cos(this.ang) * 7.5;
+        submarine.vy = Math.sin(this.ang) * 7.5;
+        submarine.spin = 0.24;
+        koiWins++;
+        document.getElementById("scorePill").textContent = `EMPRESS KOI: ${koiWins} · SUBMARINE: 0`;
+        addRipple(submarine.x, submarine.y, 140, "255, 212, 102");
+        for (let b = 0; b < 18; b++) {
+          bubbles.push({
+            x: submarine.x + (Math.random() - 0.5) * 30,
+            y: submarine.y + (Math.random() - 0.5) * 30,
+            r: 3 + Math.random() * 6, vy: -0.6 - Math.random() * 1.4, a: 0.9
+          });
+        }
+        playBonk();
+        showToast(`💥 BONK!! Empress Koi defeated Submarine #${koiWins}! Fish supremacy confirmed!`);
+      }
+    } else if (pellets.length) {
+      // Swim gracefully toward the nearest food pellet!
+      let best = null, bestD = 380;
+      for (const p of pellets) {
+        const d = Math.hypot(p.x - this.x, p.y - this.y);
+        if (d < bestD) { bestD = d; best = p; }
+      }
+      if (best) {
+        targetAng = Math.atan2(best.y - this.y, best.x - this.x);
+        desiredSpeed = this.baseSpeed * 1.95;
+        if (bestD < 16) {
+          best.eaten = true;
+          addRipple(best.x, best.y, 55, "255, 212, 102");
+          playDrop(520 + Math.random() * 240, "sine", 0.045, 0.18);
+        }
+      }
+    }
+
+    // Gentle pond edge steer-back
+    const margin = 75;
+    if (this.x < margin || this.x > W - margin || this.y < margin || this.y > H - margin) {
+      targetAng = Math.atan2(H / 2 - this.y, W / 2 - this.x);
+    }
+
+    let diff = targetAng - this.ang;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    this.ang += Math.max(-0.075, Math.min(0.075, diff * 0.09));
+    this.speed += (desiredSpeed - this.speed) * 0.08;
+
+    this.phase += 0.09 + this.speed * 0.06;
+    const wiggle = Math.sin(this.phase) * 0.14;
+    this.x += Math.cos(this.ang + wiggle) * this.speed;
+    this.y += Math.sin(this.ang + wiggle) * this.speed;
+
+    // Kinematic spine chain update!
+    this.segs[0].x = this.x;
+    this.segs[0].y = this.y;
+    for (let i = 1; i < this.segs.length; i++) {
+      const prev = this.segs[i - 1], cur = this.segs[i];
+      const a = Math.atan2(cur.y - prev.y, cur.x - prev.x);
+      cur.x = prev.x + Math.cos(a) * this.segLen;
+      cur.y = prev.y + Math.sin(a) * this.segLen;
+    }
+  }
+
+  draw() {
+    const widths = [7.5, 9.5, 10.2, 9.5, 8.2, 6.8, 5.5, 4.2, 3.1, 2.2, 1.5, 0.8].map(w => w * this.scale);
+    // Soft shadow on pond floor
+    ctx.save();
+    ctx.translate(10, 14);
+    ctx.fillStyle = "rgba(0, 6, 10, 0.34)";
+    for (let i = 0; i < this.segs.length - 1; i++) {
+      ctx.beginPath(); ctx.arc(this.segs[i].x, this.segs[i].y, widths[i], 0, 6.28); ctx.fill();
+    }
+    ctx.restore();
+
+    // Fluttering pectoral fins at segment 2
+    const s2 = this.segs[2], s1 = this.segs[1];
+    const hAng = Math.atan2(s1.y - s2.y, s1.x - s2.x);
+    const finFlutter = Math.sin(this.phase * 0.8) * 0.25;
+    [-1, 1].forEach(side => {
+      ctx.save();
+      ctx.translate(s2.x, s2.y);
+      ctx.rotate(hAng + side * (1.05 + finFlutter));
+      ctx.fillStyle = this.style.fin;
+      ctx.beginPath();
+      ctx.ellipse(9 * this.scale, 0, 11 * this.scale, 4.8 * this.scale, 0, 0, 6.28);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Translucent sweeping caudal tail fin!
+    const tail = this.segs[11], tPrev = this.segs[9];
+    const tAng = Math.atan2(tail.y - tPrev.y, tail.x - tPrev.x);
+    ctx.save();
+    ctx.translate(tail.x, tail.y);
+    ctx.rotate(tAng);
+    ctx.fillStyle = this.style.fin;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(14 * this.scale, -11 * this.scale, 22 * this.scale, -7 * this.scale);
+    ctx.quadraticCurveTo(10 * this.scale, 0, 22 * this.scale, 7 * this.scale);
+    ctx.quadraticCurveTo(14 * this.scale, 11 * this.scale, 0, 0);
+    ctx.fill();
+    ctx.restore();
+
+    // Smooth overlapping koi body segments + Nishikigoi markings
+    for (let i = this.segs.length - 1; i >= 0; i--) {
+      const s = this.segs[i];
+      ctx.fillStyle = this.style.body;
+      ctx.beginPath(); ctx.arc(s.x, s.y, widths[i], 0, 6.28); ctx.fill();
+      if (i === 1 || i === 4 || i === 5 || i === 8) {
+        ctx.fillStyle = this.style.spot;
+        ctx.beginPath(); ctx.arc(s.x, s.y, widths[i] * 0.72, 0, 6.28); ctx.fill();
+      }
+    }
+    // Empress Koi golden crown shimmer!
+    if (this.isEmpress) {
+      ctx.fillStyle = "#fff4bd";
+      ctx.beginPath(); ctx.arc(this.segs[0].x, this.segs[0].y, 4.8, 0, 6.28); ctx.fill();
+    }
+  }
+}
+
+const kois = [new Koi(true), ...Array.from({length: 10}, () => new Koi(false))];
+
+function launchSubmarine() {
+  submarine = {
+    x: 60, y: H * (0.25 + Math.random() * 0.5),
+    vx: 2.1, vy: (Math.random() - 0.5) * 0.7,
+    ang: 0, spin: 0, bonked: false, life: 360, pingT: 0
+  };
+  playDrop(880, "sine", 0.09, 0.35);
+  showToast("🚤 Brass Toy Submarine deployed! Watch out for the Empress Koi!");
+}
+
+function drawSubmarine(s) {
+  ctx.save();
+  ctx.translate(s.x, s.y);
+  ctx.rotate(s.ang);
+  // Brass hull
+  ctx.fillStyle = s.bonked ? "#9e6840" : "#e3ae4b";
+  ctx.strokeStyle = "#4d2f0c"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(0, 0, 26, 12, 0, 0, 6.28); ctx.fill(); ctx.stroke();
+  // Conning tower & glowing portholes
+  ctx.fillStyle = "#c98f2c";
+  ctx.fillRect(-6, -18, 12, 9);
+  ctx.fillStyle = s.bonked ? "#ff4769" : "#6ef3ff";
+  [-11, 0, 11].forEach(px => { ctx.beginPath(); ctx.arc(px, 0, 3.2, 0, 6.28); ctx.fill(); });
+  // Spinning rear propeller
+  ctx.strokeStyle = "#fff2c2"; ctx.lineWidth = 2.5;
+  const pH = 4 + Math.abs(Math.sin(performance.now() * 0.03)) * 8;
+  ctx.beginPath(); ctx.moveTo(-29, -pH); ctx.lineTo(-29, pH); ctx.stroke();
+  ctx.restore();
+}
+
+function tick(now) {
+  const t = now * 0.001;
+
+  // Deep jade moonlit water gradient
+  const bg = ctx.createRadialGradient(W * 0.5, H * 0.4, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.8);
+  bg.addColorStop(0, "#0b2e38");
+  bg.addColorStop(0.55, "#061b24");
+  bg.addColorStop(1, "#030d13");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Submerged smooth pebbles
+  for (const p of pebbles) {
+    ctx.save();
+    ctx.translate(p.x * W, p.y * H);
+    ctx.rotate(p.ang);
+    ctx.fillStyle = p.col;
+    ctx.beginPath(); ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, 6.28); ctx.fill();
+    ctx.restore();
+  }
+
+  // Soft reflected crescent moon on the pond water
+  ctx.save();
+  ctx.globalAlpha = 0.14;
+  ctx.fillStyle = "#d9f4ff";
+  ctx.beginPath(); ctx.arc(W * 0.78, H * 0.24, 58, 0, 6.28); ctx.fill();
+  ctx.globalCompositeOperation = "source-over";
+  ctx.restore();
+
+  // Ambient midnight raindrops
+  if (rainOn && Math.random() < 0.065) {
+    addRipple(Math.random() * W, Math.random() * H, 36 + Math.random() * 28, "139, 230, 255");
+  }
+
+  // Update & draw koi fish!
+  for (const k of kois) { k.update(t); k.draw(); }
+
+  // Update & draw submarine duel!
+  if (submarine) {
+    submarine.x += submarine.vx;
+    submarine.y += submarine.vy;
+    if (submarine.bonked) {
+      submarine.vx *= 0.96; submarine.vy *= 0.96;
+      submarine.ang += submarine.spin;
+      submarine.spin *= 0.97;
+      submarine.life--;
+      if (submarine.life <= 0) submarine = null;
+    } else {
+      submarine.ang = Math.atan2(submarine.vy, submarine.vx);
+      submarine.pingT++;
+      if (submarine.pingT % 45 === 0) {
+        addRipple(submarine.x, submarine.y, 90, "255, 212, 102");
+        playDrop(1100, "sine", 0.035, 0.22);
+      }
+      if (submarine.x > W - 50) submarine.vx = -Math.abs(submarine.vx);
+      if (submarine.x < 50) submarine.vx = Math.abs(submarine.vx);
+    }
+    if (submarine) drawSubmarine(submarine);
+  }
+
+  // Pellets
+  for (let i = pellets.length - 1; i >= 0; i--) {
+    const p = pellets[i];
+    if (p.eaten) { pellets.splice(i, 1); continue; }
+    ctx.fillStyle = "#ffe099";
+    ctx.beginPath(); ctx.arc(p.x, p.y, 4.2, 0, 6.28); ctx.fill();
+  }
+
+  // Bubbles
+  for (let i = bubbles.length - 1; i >= 0; i--) {
+    const b = bubbles[i];
+    b.y += b.vy; b.a -= 0.015;
+    if (b.a <= 0) { bubbles.splice(i, 1); continue; }
+    ctx.strokeStyle = `rgba(210, 248, 255, ${b.a})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.28); ctx.stroke();
+  }
+
+  // Expanding water ripples
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    const r = ripples[i];
+    r.r += 1.35; r.a -= 0.012;
+    if (r.a <= 0 || r.r > r.maxR) { ripples.splice(i, 1); continue; }
+    ctx.strokeStyle = `rgba(${r.col}, ${r.a})`;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 6.28); ctx.stroke();
+  }
+
+  // Floating lotus lily pads on top of the water!
+  for (const p of pads) {
+    const px = p.x * W + Math.sin(t * 0.5 + p.ph) * 5;
+    const py = p.y * H + Math.cos(t * 0.4 + p.ph) * 4;
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(p.notch + Math.sin(t * 0.3 + p.ph) * 0.06);
+    ctx.fillStyle = "rgba(22, 92, 68, 0.86)";
+    ctx.strokeStyle = "rgba(110, 242, 200, 0.25)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, p.r, 0.28, Math.PI * 2 - 0.28);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    if (p.flower) {
+      for (let pet = 0; pet < 8; pet++) {
+        ctx.save();
+        ctx.rotate((pet * Math.PI) / 4);
+        ctx.fillStyle = pet % 2 === 0 ? "#ffb3d1" : "#ffe0ee";
+        ctx.beginPath(); ctx.ellipse(9, 0, 10, 4.5, 0, 0, 6.28); ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = "#ffd466";
+      ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, 6.28); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  requestAnimationFrame(tick);
+}
+
+cv.addEventListener("pointerdown", e => {
+  pellets.push({ x: e.clientX, y: e.clientY, eaten: false });
+  addRipple(e.clientX, e.clientY, 75, "110, 242, 200");
+  playDrop(420 + Math.random() * 280, "sine", 0.055, 0.24);
+});
+let lastMove = 0;
+cv.addEventListener("pointermove", e => {
+  if (performance.now() - lastMove > 90) {
+    addRipple(e.clientX, e.clientY, 42, "139, 230, 255");
+    lastMove = performance.now();
+  }
+});
+
+document.getElementById("subBtn").onclick = launchSubmarine;
+document.getElementById("feedBtn").onclick = () => {
+  for (let i = 0; i < 8; i++) {
+    const x = W * (0.2 + Math.random() * 0.6), y = H * (0.2 + Math.random() * 0.6);
+    pellets.push({ x, y, eaten: false });
+    addRipple(x, y, 60, "255, 212, 102");
+  }
+  playDrop(660, "sine", 0.06, 0.28);
+};
+document.getElementById("rainBtn").onclick = () => {
+  rainOn = !rainOn;
+  const b = document.getElementById("rainBtn");
+  b.classList.toggle("on", rainOn);
+  b.textContent = rainOn ? "🌧️ Midnight Rain: ON" : "☁️ Midnight Rain: OFF";
+};
+document.getElementById("soundBtn").onclick = () => {
+  soundOn = !soundOn;
+  const b = document.getElementById("soundBtn");
+  b.classList.toggle("on", soundOn);
+  b.textContent = soundOn ? "🔊 Pond Chimes: ON" : "🔇 Pond Chimes: OFF";
+};
+const bgm = document.getElementById("bgm");
+document.getElementById("musicBtn").onclick = () => {
+  const b = document.getElementById("musicBtn");
+  if (bgm.paused) { bgm.play().catch(()=>{}); b.classList.add("on"); b.textContent = "⏸ Pause Rooftop Guitar"; }
+  else { bgm.pause(); b.classList.remove("on"); b.textContent = "🎸 #37 Rooftop Guitar"; }
+};
+
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
